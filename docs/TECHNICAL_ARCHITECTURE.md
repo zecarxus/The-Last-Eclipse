@@ -186,6 +186,7 @@ The feature branch `prototype/forest-slice-polish` currently contains:
 - A touchscreen virtual joystick, right-side camera drag and an INSPECT button.
 - A reusable interactable script and two inspectable story clues.
 - A small objective sequence: inspect both clues, then reach the Old Watchtower.
+- A simple inspected-state visual on clue markers (question mark becomes a green check).
 - A manual verification checklist in `docs/FOREST_TESTING_CHECKLIST.md`.
 
 The prototype is still a bootstrap implementation: `scripts/main.gd` creates the environment, player and HUD procedurally. Split these into authored scenes when the current slice has passed runtime validation; avoid a premature architecture rewrite.
