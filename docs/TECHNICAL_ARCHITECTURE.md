@@ -70,7 +70,7 @@ Suggested future scene responsibilities:
 - Main/bootstrap: load configuration and enter the selected game flow.
 - World scene: environment, navigation and world objects.
 - Player scene: movement, camera and player presentation.
-- Interactable scene: common interaction contract for clues, doors and objects.
+- Interactable scene/script: common interaction contract for clues, doors and objects. The forest prototype uses `scripts/interactable.gd` and an `interactables` group for discovery.
 - UI scenes: menus, HUD, chat and settings.
 - Network session manager: connection lifecycle, host state and player roster.
 
