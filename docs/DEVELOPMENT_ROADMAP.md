@@ -20,6 +20,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Prove the basic feel of exploration on one Android device.
 
+**Prototype source status:** A first source-only implementation is on branch `prototype/forest-exploration-slice`. See `docs/FOREST_SLICE.md`. The following remain unchecked until they are imported and tested in Godot.
+
 - [ ] Compact forest test environment with clear landmarks.
 - [ ] Basic third-person player movement.
 - [ ] Camera follow and look controls.
