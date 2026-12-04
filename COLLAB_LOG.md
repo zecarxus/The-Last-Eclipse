@@ -190,3 +190,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Kept clue interactions enabled from the start and preserved one-time inspected-state feedback.
 
 **Verification:** Reviewed the main-scene construction, shared interactable component and player target-selection path. Confirmed the watchtower is registered as an interactable, begins disabled, is enabled after the two clue inspections, and completes the objective only through its interaction signal. Updated the testing guide/checklist. No Godot executable is available; parser, runtime, collision, UI and device behaviour remain untested.
+
+## ChatGPT — 2026-12-04 — Sealed stairwell story lead
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Added a surface-level stone stairwell entrance near the Old Watchtower, with a dark threshold and a carved-symbol marker.
+- The entrance starts locked. Inspecting both forest traces unlocks the watchtower map case; inspecting that map case unlocks the stairwell.
+- Inspecting the stairwell records the next story checkpoint and points toward the underground chamber as the next build milestone.
+- Kept the underground chamber explicitly out of scope for this pass rather than implying it already exists.
+
+**Verification:** Updated source and acceptance documentation through GitHub. No Godot executable is available in this workflow, so GDScript parsing, visual placement, collision, runtime interaction, Android export and device performance remain untested.
