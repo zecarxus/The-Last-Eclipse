@@ -14,7 +14,8 @@
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
-- A gated objective sequence: inspect both traces to unlock the Old Watchtower map case, then inspect the map to complete the forest checkpoint.
+- A gated objective sequence: inspect both traces to unlock the Old Watchtower map case, then inspect it to reveal a sealed stairwell and inspect that entrance to reach the next story checkpoint.
+- A surface-level stone stairwell entrance with a carved-symbol clue; the underground chamber itself is not built yet.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
