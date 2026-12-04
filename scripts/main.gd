@@ -289,6 +289,12 @@ func _build_underground_chamber() -> void:
 	floor_collision.shape = floor_shape
 	floor_body.add_child(floor_collision)
 	add_child(floor_body)
+	var chamber_light := OmniLight3D.new()
+	chamber_light.position = center + Vector3(0, 2.8, 0)
+	chamber_light.light_color = Color(0.72, 0.79, 0.76)
+	chamber_light.light_energy = 1.4
+	chamber_light.omni_range = 13.0
+	add_child(chamber_light)
 	for data in [[Vector3(0, 2, -7), Vector3(14, 4, 0.5)], [Vector3(0, 2, 7), Vector3(14, 4, 0.5)], [Vector3(-7, 2, 0), Vector3(0.5, 4, 14)], [Vector3(7, 2, 0), Vector3(0.5, 4, 14)]]:
 		var wall := StaticBody3D.new()
 		wall.position = center + data[0]
