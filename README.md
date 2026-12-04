@@ -10,7 +10,9 @@ The repository is the shared source of truth for human and AI contributors.
 - [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
-- [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — safe handoffs and review workflow for ChatGPT, Claude, Gemini and human contributors.
+- [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
+- [COLLAB.md](COLLAB.md) — quick-start instructions for any AI or human joining the shared workspace.
+- [COLLAB_LOG.md](COLLAB_LOG.md) — append-only handoff log for review requests, findings and next actions.
 
 ## Technology direction
 
