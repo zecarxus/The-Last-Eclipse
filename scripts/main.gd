@@ -101,7 +101,7 @@ func _build_tree_line() -> void:
 		trunk_shape.radius = 0.34
 		trunk_shape.height = tree_height
 		trunk_collision.shape = trunk_shape
-		trunk_collision.position.y = 2.25
+		trunk_collision.position.y = tree_height * 0.5
 		trunk_body.add_child(trunk_collision)
 		add_child(trunk_body)
 		var trunk := MeshInstance3D.new()
