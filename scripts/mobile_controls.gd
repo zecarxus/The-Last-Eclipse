@@ -1,0 +1,55 @@
+extends Control
+class_name MobileControls
+
+var move_vector: Vector2 = Vector2.ZERO
+var look_delta: Vector2 = Vector2.ZERO
+var _move_finger: int = -1
+var _look_finger: int = -1
+var _move_origin: Vector2 = Vector2.ZERO
+var _move_current: Vector2 = Vector2.ZERO
+var _stick_radius: float = 78.0
+var _look_sensitivity: float = 0.006
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			if event.position.x < size.x * 0.45 and _move_finger == -1:
+				_move_finger = event.index
+				_move_origin = event.position
+				_move_current = event.position
+				_update_move()
+			elif event.position.x >= size.x * 0.45 and _look_finger == -1:
+				_look_finger = event.index
+		else:
+			if event.index == _move_finger:
+				_move_finger = -1
+				move_vector = Vector2.ZERO
+				queue_redraw()
+			if event.index == _look_finger:
+				_look_finger = -1
+	elif event is InputEventScreenDrag:
+		if event.index == _move_finger:
+			_move_current = event.position
+			_update_move()
+		elif event.index == _look_finger:
+			look_delta += event.screen_relative * _look_sensitivity
+
+func consume_look_delta() -> Vector2:
+	var result := look_delta
+	look_delta = Vector2.ZERO
+	return result
+
+func _update_move() -> void:
+	var offset := _move_current - _move_origin
+	move_vector = Vector2(offset.x, offset.y).limit_length(_stick_radius) / _stick_radius
+	queue_redraw()
+
+func _draw() -> void:
+	if _move_finger != -1:
+		draw_circle(_move_origin, _stick_radius, Color(0.08, 0.10, 0.13, 0.34))
+		draw_arc(_move_origin, _stick_radius, 0.0, TAU, 48, Color(0.75, 0.78, 0.82, 0.7), 3.0)
+		draw_circle(_move_origin + move_vector * _stick_radius, 25.0, Color(0.82, 0.84, 0.86, 0.75))
