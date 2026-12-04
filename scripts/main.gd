@@ -93,12 +93,13 @@ func _build_tree_line() -> void:
 		var z := rng.randf_range(-38.0, 38.0)
 		if Vector2(x, z).length() < 8.0:
 			continue
+		var tree_height := rng.randf_range(3.0, 4.5)
 		var trunk_body := StaticBody3D.new()
 		trunk_body.position = Vector3(x, 0.0, z)
 		var trunk_collision := CollisionShape3D.new()
 		var trunk_shape := CylinderShape3D.new()
 		trunk_shape.radius = 0.34
-		trunk_shape.height = 4.5
+		trunk_shape.height = tree_height
 		trunk_collision.shape = trunk_shape
 		trunk_collision.position.y = 2.25
 		trunk_body.add_child(trunk_collision)
@@ -107,7 +108,7 @@ func _build_tree_line() -> void:
 		var trunk_mesh := CylinderMesh.new()
 		trunk_mesh.top_radius = 0.22
 		trunk_mesh.bottom_radius = 0.34
-		trunk_mesh.height = rng.randf_range(3.0, 4.5)
+		trunk_mesh.height = tree_height
 		var bark := StandardMaterial3D.new()
 		bark.albedo_color = Color(0.16, 0.12, 0.095)
 		trunk_mesh.material = bark
