@@ -11,6 +11,7 @@
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
 - Touchscreen left-side virtual joystick and right-side camera drag.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
+- Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A short objective: inspect both traces, then reach the Old Watchtower.
