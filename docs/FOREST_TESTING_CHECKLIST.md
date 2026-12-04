@@ -1,0 +1,75 @@
+# Forest Slice — Verification Checklist
+
+This checklist separates source review from tests that require the Godot editor or an Android device.
+
+## Environment record
+
+Fill these in when testing:
+- Godot version:
+- Export templates installed:
+- Test phone model:
+- Android version:
+- Screen resolution / aspect ratio:
+- Date:
+- Tester:
+
+## 1. Editor import
+
+- [ ] Open the repository at branch `prototype/forest-slice-polish`.
+- [ ] Confirm the project opens in Godot 4 without configuration warnings.
+- [ ] Wait for script scanning/import to finish.
+- [ ] Confirm there are no parse errors in `main.gd`, `player_controller.gd`, `mobile_controls.gd`, or `interactable.gd`.
+- [ ] Confirm the main scene path resolves to `scenes/main.tscn`.
+- [ ] Run the project with F6/F5 and confirm the forest scene appears.
+
+Record exact error text and the script/line number for every failure.
+
+## 2. Desktop movement and camera
+
+- [ ] WASD movement works in all four directions.
+- [ ] Arrow-key movement works.
+- [ ] Diagonal movement is not faster than straight movement.
+- [ ] Player remains grounded on the forest floor.
+- [ ] Player cannot pass through tree trunks or the watchtower.
+- [ ] Hold right mouse and move to rotate the camera.
+- [ ] Releasing right mouse releases capture.
+- [ ] Escape releases capture.
+- [ ] Camera pitch remains within a usable range.
+
+## 3. Interaction and objective
+
+- [ ] Approach the Broken Survey Marker; the HUD shows its name.
+- [ ] Press E; the description appears.
+- [ ] Move away and return; the inspected description remains visible while nearby.
+- [ ] Approach the Unfamiliar Footprints and inspect them.
+- [ ] After both clues are inspected, the objective changes to the Old Watchtower.
+- [ ] Reach the watchtower; the objective-complete message appears.
+- [ ] Repeated inspection does not count the same clue twice.
+
+## 4. Android touch controls
+
+- [ ] Export/install a debug build on the target phone.
+- [ ] Left-side touch drag moves the player.
+- [ ] Releasing the movement finger stops movement.
+- [ ] A second finger on the right side rotates the camera.
+- [ ] Releasing the look finger stops camera input.
+- [ ] Touching INSPECT does not start camera-look input.
+- [ ] The joystick and buttons remain reachable in portrait/landscape changes if rotation is enabled.
+- [ ] Repeat on a narrow and a wide aspect ratio if available.
+
+## 5. Performance and stability
+
+- [ ] Run for at least 10 minutes without a crash.
+- [ ] Check for noticeable stutter when the scene first loads.
+- [ ] Check frame pacing while rotating the camera through the trees.
+- [ ] Check device temperature and battery behaviour.
+- [ ] Confirm the game remains responsive after repeated clue interactions.
+
+## Result
+
+- Editor import: NOT TESTED
+- Desktop runtime: NOT TESTED
+- Android runtime: NOT TESTED
+- Performance: NOT TESTED
+
+Do not mark a section passed based only on reading the source. Attach screenshots or exact error logs to the project issue/PR when possible.
