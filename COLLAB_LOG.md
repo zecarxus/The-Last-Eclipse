@@ -146,3 +146,18 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Changed the collision centre to `tree_height * 0.5`, matching the visible trunk's centre for every generated tree.
 
 **Verification:** Confirmed the previous fixed offset was present, updated the source through GitHub, and committed the correction. No Godot parser or runtime test was available; physical collision behaviour remains unverified in-engine.
+
+
+## ChatGPT — 2026-12-04 — Repository consistency and defensive source pass
+
+**Status:** DOCUMENTATION AND SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Work completed:**
+- Re-audited the project configuration, main scene, player controller, mobile controls, interactable component and current architecture notes.
+- Corrected the stale README and technical-architecture status sections. They now distinguish the source-only forest prototype from unimplemented multiplayer/chat/voice/opening-sequence work, and link the forest guide and test checklist.
+- Made the objective update's player reference guard explicit with `is_instance_valid(player)`.
+- Reconfirmed that generated tree collision centres now use each tree's actual height (`tree_height * 0.5)) rather than a fixed offset.
+
+**Verification:** Read the current branch files and confirmed the expected source changes were present before updating. No Godot editor/runtime is available here, so no parser, gameplay, Android or performance tests were run. All acceptance checks remain pending.
