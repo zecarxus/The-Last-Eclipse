@@ -348,6 +348,7 @@ func _build_underground_chamber() -> void:
 	chamber_exit.set_script(INTERACTABLE_SCRIPT)
 	chamber_exit.set("display_name", "Return to the Forest")
 	chamber_exit.set("description", "You climb back toward the watchtower and the cold forest air.")
+	chamber_exit.set("interaction_enabled", false)
 	chamber_exit.add_to_group("interactables")
 	var exit_marker := Label3D.new()
 	exit_marker.name = "MarkerLabel"
@@ -462,6 +463,7 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		_enter_underground_chamber()
 		return
 	if target == chamber_monument:
+		chamber_exit.set("interaction_enabled", true)
 		objective_label.text = "Objective: return to the forest and continue toward Edrath"
 		return
 	if target == chamber_exit:
