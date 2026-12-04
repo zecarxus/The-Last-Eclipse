@@ -9,6 +9,7 @@ var status_label: Label
 var objective_label: Label
 var objective_complete: bool = false
 var inspected_trace_count: int = 0
+var watchtower: StaticBody3D
 
 func _ready() -> void:
 	_ensure_input_actions()
@@ -81,7 +82,7 @@ func _build_environment() -> void:
 	add_child(ground)
 
 	_build_tree_line()
-	_build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
+	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 
@@ -128,8 +129,13 @@ func _build_tree_line() -> void:
 		crown.position = Vector3(x, trunk_mesh.height + 0.7, z)
 		add_child(crown)
 
-func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> void:
+func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
+	tower.set_script(INTERACTABLE_SCRIPT)
+	tower.set("display_name", landmark_name)
+	tower.set("description", "The watchtower door is sealed, but a weathered map case is fixed beside it. Its markings show a route toward Edrath — and a second path that has been scratched away.")
+	tower.set("interaction_enabled", false)
+	tower.add_to_group("interactables")
 	tower.position = at
 	var body := MeshInstance3D.new()
 	var block := BoxMesh.new()
@@ -147,6 +153,13 @@ func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> void:
 	collision.shape = shape
 	collision.position.y = 2.5
 	tower.add_child(collision)
+	var marker_label := Label3D.new()
+	marker_label.name = "MarkerLabel"
+	marker_label.text = "?"
+	marker_label.position = Vector3(0, 6.1, 0)
+	marker_label.font_size = 42
+	marker_label.modulate = Color(0.92, 0.78, 0.48)
+	tower.add_child(marker_label)
 	add_child(tower)
 	var sign := Label3D.new()
 	sign.text = landmark_name
@@ -154,6 +167,7 @@ func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> void:
 	sign.font_size = 32
 	sign.modulate = Color(0.82, 0.82, 0.75)
 	add_child(sign)
+	return tower
 
 func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	var clue := Node3D.new()
@@ -266,14 +280,13 @@ func _build_hud() -> void:
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
 
-func _on_interactable_inspected(_target: Node3D) -> void:
+func _on_interactable_inspected(target: Node3D) -> void:
+	if target == watchtower:
+		objective_complete = true
+		objective_label.text = "Chapter checkpoint reached — the route to Edrath is revealed."
+		return
+
 	inspected_trace_count += 1
 	if inspected_trace_count >= 2 and not objective_complete:
-		objective_label.text = "Objective: reach the Old Watchtower"
-
-func _process(_delta: float) -> void:
-	if objective_complete or inspected_trace_count < 2 or not is_instance_valid(player):
-		return
-	if player.global_position.distance_to(Vector3(0, 0, -12)) <= 3.5:
-		objective_complete = true
-		objective_label.text = "Objective complete — the watchtower map is within reach."
+		watchtower.set("interaction_enabled", true)
+		objective_label.text = "Objective: inspect the Old Watchtower map case"
