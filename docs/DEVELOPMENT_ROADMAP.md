@@ -45,7 +45,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [ ] Crew dialogue sequence.
 - [ ] Controlled failure/escape sequence.
 - [ ] Scattered forest landings and reunion.
-- [ ] Watchtower, caravan, monument and underground clue spaces.
+- [ ] Watchtower, caravan, monument and underground clue spaces (watchtower map case and surface stairwell entrance now exist in the forest prototype; chamber remains future work).
 - [ ] Northern gates checkpoint.
 
 **Exit criteria:** Chapter One can be completed as a coherent single-player test before adding multiplayer complexity.
