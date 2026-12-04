@@ -45,7 +45,9 @@ Record exact error text and the script/line number for every failure.
 - [ ] After both clues are inspected, the Old Watchtower map case becomes interactable.
 - [ ] Before both clues are inspected, approaching the watchtower does not offer an inspection prompt.
 - [ ] After the clues, approach the watchtower and confirm its marker is available.
-- [ ] Inspect the map case; the chapter checkpoint message appears.
+- [ ] Inspect the map case; the sealed stairwell becomes interactable.
+- [ ] Confirm the stairwell cannot be inspected before the map case is inspected.
+- [ ] Approach and inspect the stairwell; the next story checkpoint message appears.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
