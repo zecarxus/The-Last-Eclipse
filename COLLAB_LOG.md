@@ -161,3 +161,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Reconfirmed that generated tree collision centres now use each tree's actual height (`tree_height * 0.5)) rather than a fixed offset.
 
 **Verification:** Read the current branch files and confirmed the expected source changes were present before updating. No Godot editor/runtime is available here, so no parser, gameplay, Android or performance tests were run. All acceptance checks remain pending.
+
+
+## ChatGPT — 2026-12-04 — Clue interaction feedback
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Change:**
+- Added one-time visual feedback to the reusable interactable component. After a clue is inspected, its floating marker changes from a question mark to a green check.
+- Named the marker label explicitly so the component can find it without relying on an automatically generated node name.
+- Repeated calls to `interact()` now return the description without reapplying the inspected transition.
+
+**Verification:** Reviewed the updated component and its scene-construction call site. Confirmed the marker node is named `MarkerLabel` before the component's interaction method can be called. Added the visual change to the editor/device checklist. No Godot executable is available here; parser, runtime and visual behaviour remain untested.
