@@ -220,3 +220,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the forest guide and testing checklist to describe and verify the new sequence.
 
 **Verification:** Read the current main script and checklist before editing; source changes and documentation commits were accepted by GitHub. The source has not been parsed or run in Godot. In particular, chamber lighting, collision, transition positions, camera behaviour after teleporting, mobile interaction targeting and performance still require editor/device verification. No Android APK has been exported.
+
+## ChatGPT — 2026-12-04 — Gate underground chamber return
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Change:** The underground return interaction now starts disabled. Inspecting the lighthouse monument enables the return route and updates the objective. The existing chamber geometry, light, monument and forest transition remain in place.
+
+**Verification:** Reviewed the source and updated the manual acceptance checklist. No Godot parser/editor/runtime or Android export was available; all runtime and device checks remain pending.
