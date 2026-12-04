@@ -11,6 +11,8 @@ var objective_complete: bool = false
 var inspected_trace_count: int = 0
 var watchtower: StaticBody3D
 var stairwell: StaticBody3D
+var chamber_monument: Node3D
+var chamber_exit: Node3D
 
 func _ready() -> void:
 	_ensure_input_actions()
@@ -87,6 +89,7 @@ func _build_environment() -> void:
 	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
+	_build_underground_chamber()
 
 func _build_tree_line() -> void:
 	var rng := RandomNumberGenerator.new()
@@ -266,6 +269,101 @@ func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	clue.add_child(label)
 	add_child(clue)
 
+func _build_underground_chamber() -> void:
+	var center := Vector3(0, -7.5, -45)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.19, 0.20, 0.19)
+	stone.roughness = 1.0
+	var floor_body := StaticBody3D.new()
+	floor_body.name = "UndergroundChamberFloor"
+	floor_body.position = center
+	var floor_mesh := MeshInstance3D.new()
+	var floor_box_mesh := BoxMesh.new()
+	floor_box_mesh.size = Vector3(14, 0.5, 14)
+	floor_box_mesh.material = stone
+	floor_mesh.mesh = floor_box_mesh
+	floor_body.add_child(floor_mesh)
+	var floor_collision := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(14, 0.5, 14)
+	floor_collision.shape = floor_shape
+	floor_body.add_child(floor_collision)
+	add_child(floor_body)
+	for data in [[Vector3(0, 2, -7), Vector3(14, 4, 0.5)], [Vector3(0, 2, 7), Vector3(14, 4, 0.5)], [Vector3(-7, 2, 0), Vector3(0.5, 4, 14)], [Vector3(7, 2, 0), Vector3(0.5, 4, 14)]]:
+		var wall := StaticBody3D.new()
+		wall.position = center + data[0]
+		var wall_mesh := MeshInstance3D.new()
+		var wall_box := BoxMesh.new()
+		wall_box.size = data[1]
+		wall_box.material = stone
+		wall_mesh.mesh = wall_box
+		wall.add_child(wall_mesh)
+		var wall_collision := CollisionShape3D.new()
+		var wall_shape := BoxShape3D.new()
+		wall_shape.size = data[1]
+		wall_collision.shape = wall_shape
+		wall.add_child(wall_collision)
+		add_child(wall)
+	chamber_monument = Node3D.new()
+	chamber_monument.name = "LighthouseMonument"
+	chamber_monument.position = center + Vector3(0, 1, -2)
+	chamber_monument.set_script(INTERACTABLE_SCRIPT)
+	chamber_monument.set("display_name", "The Lighthouse Monument")
+	chamber_monument.set("description", "A carved lighthouse symbol matches the vessel that brought you here. Six shallow impressions circle the monument. The stone feels older than the kingdom above.")
+	chamber_monument.add_to_group("interactables")
+	var monument_mesh := MeshInstance3D.new()
+	var monument_box := BoxMesh.new()
+	monument_box.size = Vector3(2, 2, 1)
+	monument_box.material = stone
+	monument_mesh.mesh = monument_box
+	chamber_monument.add_child(monument_mesh)
+	var monument_collision := CollisionShape3D.new()
+	var monument_shape := BoxShape3D.new()
+	monument_shape.size = Vector3(2, 2, 1)
+	monument_collision.shape = monument_shape
+	chamber_monument.add_child(monument_collision)
+	var symbol := Label3D.new()
+	symbol.text = "✦"
+	symbol.position = Vector3(0, 0.2, 0.56)
+	symbol.font_size = 72
+	symbol.modulate = Color(0.76, 0.82, 0.78)
+	chamber_monument.add_child(symbol)
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position.y = 1.7
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	chamber_monument.add_child(marker)
+	add_child(chamber_monument)
+	chamber_exit = Node3D.new()
+	chamber_exit.name = "StairwellReturn"
+	chamber_exit.position = center + Vector3(0, 0, 5.2)
+	chamber_exit.set_script(INTERACTABLE_SCRIPT)
+	chamber_exit.set("display_name", "Return to the Forest")
+	chamber_exit.set("description", "You climb back toward the watchtower and the cold forest air.")
+	chamber_exit.add_to_group("interactables")
+	var exit_marker := Label3D.new()
+	exit_marker.name = "MarkerLabel"
+	exit_marker.text = "↑"
+	exit_marker.position.y = 1.8
+	exit_marker.font_size = 52
+	exit_marker.modulate = Color(0.72, 0.82, 0.78)
+	chamber_exit.add_child(exit_marker)
+	add_child(chamber_exit)
+
+func _enter_underground_chamber() -> void:
+	player.global_position = Vector3(0, -6, -45)
+	player.velocity = Vector3.ZERO
+	objective_label.text = "Objective: inspect the lighthouse symbol beneath the watchtower"
+	status_label.text = "Beneath the forest"
+
+func _return_to_forest() -> void:
+	player.global_position = Vector3(4.5, 1, -11)
+	player.velocity = Vector3.ZERO
+	objective_label.text = "Objective: find the route beyond the forest"
+	status_label.text = "Forest surface"
+
 func _build_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Player"
@@ -355,8 +453,13 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		return
 
 	if target == stairwell:
-		objective_complete = true
-		objective_label.text = "Forest checkpoint reached — the stairwell leads below the watchtower. The chamber awaits."
+		_enter_underground_chamber()
+		return
+	if target == chamber_monument:
+		objective_label.text = "Objective: return to the forest and continue toward Edrath"
+		return
+	if target == chamber_exit:
+		_return_to_forest()
 		return
 
 	inspected_trace_count += 1
