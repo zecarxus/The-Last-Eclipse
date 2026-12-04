@@ -10,6 +10,8 @@ The repository is the shared source of truth for human and AI contributors.
 - [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
+- [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
+- [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — editor, desktop, Android and performance checks.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
 - [COLLAB.md](COLLAB.md) — quick-start instructions for any AI or human joining the shared workspace.
 - [COLLAB_LOG.md](COLLAB_LOG.md) — append-only handoff log for review requests, findings and next actions.
@@ -53,9 +55,11 @@ See [the full roadmap](docs/DEVELOPMENT_ROADMAP.md). The high-level sequence is:
 
 ## Current status
 
-**Documentation foundation committed.** The repository currently contains a minimal Godot project configuration, a basic 3D main scene and a startup script, plus the design/story/technical/roadmap/collaboration documents.
+**Source prototype implemented; runtime validation pending.** The feature branches `prototype/forest-exploration-slice` and `prototype/forest-slice-polish` contain a procedural forest blockout, a third-person placeholder player, desktop and touch controls, two inspectable clues, tree-trunk collision and a short objective ending at the Old Watchtower.
 
-**Important:** the project has not yet been imported and run in the Godot editor or tested on Android in this workflow. No playable forest, multiplayer, chat or voice implementation is claimed yet. Treat those as planned work until their acceptance criteria have been tested.
+The current implementation is proposed through pull requests; it has not been merged into the default branch. The project has not yet been imported or run in the Godot editor in this workflow, and no Android export or device test has been performed. The source should be treated as an unverified prototype, not a tested playable build. See `docs/FOREST_SLICE.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+
+Multiplayer, chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain planned; they are not implemented in the current slice.
 
 ## Audio and licensing
 
