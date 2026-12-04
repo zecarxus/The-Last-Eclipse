@@ -175,3 +175,18 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Repeated calls to `interact()` now return the description without reapplying the inspected transition.
 
 **Verification:** Reviewed the updated component and its scene-construction call site. Confirmed the marker node is named `MarkerLabel` before the component's interaction method can be called. Added the visual change to the editor/device checklist. No Godot executable is available here; parser, runtime and visual behaviour remain untested.
+
+
+## ChatGPT — 2026-12-04 — Gated watchtower story checkpoint
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Converted the Old Watchtower into a third interactable world object with its own short map-case discovery text and floating marker.
+- Added an `interaction_enabled` gate to the shared interactable component. The watchtower starts locked and is excluded from nearby-interaction selection until both forest clues have been inspected.
+- Replaced automatic proximity-based objective completion with an explicit map-case inspection. The chapter checkpoint now completes only when the player inspects the unlocked watchtower.
+- Kept clue interactions enabled from the start and preserved one-time inspected-state feedback.
+
+**Verification:** Reviewed the main-scene construction, shared interactable component and player target-selection path. Confirmed the watchtower is registered as an interactable, begins disabled, is enabled after the two clue inspections, and completes the objective only through its interaction signal. Updated the testing guide/checklist. No Godot executable is available; parser, runtime, collision, UI and device behaviour remain untested.
