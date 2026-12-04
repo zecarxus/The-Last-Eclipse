@@ -13,6 +13,10 @@ var watchtower: StaticBody3D
 var stairwell: StaticBody3D
 var chamber_monument: Node3D
 var chamber_exit: Node3D
+var pause_overlay: Control
+var pause_button: Button
+var sensitivity_slider: HSlider
+var sensitivity_value_label: Label
 
 func _ready() -> void:
 	_ensure_input_actions()
@@ -21,6 +25,11 @@ func _ready() -> void:
 	_build_hud()
 	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The New Eclipse — Forest Exploration Slice loaded.")
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
 
 func _ensure_input_actions() -> void:
 	var actions := {
@@ -469,6 +478,114 @@ func _build_hud() -> void:
 	inspect_button.offset_bottom = -48
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
+
+	pause_button = Button.new()
+	pause_button.text = "Ⅱ"
+	pause_button.tooltip_text = "Pause"
+	pause_button.custom_minimum_size = Vector2(58, 48)
+	pause_button.anchor_left = 1.0
+	pause_button.anchor_right = 1.0
+	pause_button.offset_left = -82
+	pause_button.offset_top = 20
+	pause_button.offset_right = -24
+	pause_button.offset_bottom = 68
+	pause_button.pressed.connect(_toggle_pause)
+	layer.add_child(pause_button)
+	_build_pause_menu(layer)
+
+func _build_pause_menu(layer: CanvasLayer) -> void:
+	pause_overlay = Control.new()
+	pause_overlay.name = "PauseOverlay"
+	pause_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_overlay.visible = false
+	pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(pause_overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.015, 0.025, 0.03, 0.82)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	pause_overlay.add_child(shade)
+
+	var panel := PanelContainer.new()
+	panel.anchor_left = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -190
+	panel.offset_top = -190
+	panel.offset_right = 190
+	panel.offset_bottom = 190
+	panel.custom_minimum_size = Vector2(380, 380)
+	pause_overlay.add_child(panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 14)
+	panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	layout.add_child(heading)
+
+	var settings_title := Label.new()
+	settings_title.text = "Camera sensitivity"
+	layout.add_child(settings_title)
+
+	sensitivity_slider = HSlider.new()
+	sensitivity_slider.min_value = 0.001
+	sensitivity_slider.max_value = 0.006
+	sensitivity_slider.step = 0.00025
+	sensitivity_slider.value = player.look_sensitivity
+	sensitivity_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
+	layout.add_child(sensitivity_slider)
+
+	sensitivity_value_label = Label.new()
+	sensitivity_value_label.text = "%.4f" % player.look_sensitivity
+	sensitivity_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(sensitivity_value_label)
+
+	var resume := Button.new()
+	resume.text = "RESUME"
+	resume.custom_minimum_size.y = 48
+	resume.pressed.connect(_resume_game)
+	layout.add_child(resume)
+
+	var restart := Button.new()
+	restart.text = "RESTART FOREST SLICE"
+	restart.custom_minimum_size.y = 48
+	restart.pressed.connect(_restart_slice)
+	layout.add_child(restart)
+
+	var note := Label.new()
+	note.text = "Progress is not saved in this prototype."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(note)
+
+func _toggle_pause() -> void:
+	_set_paused(not get_tree().paused)
+
+func _set_paused(paused: bool) -> void:
+	get_tree().paused = paused
+	pause_overlay.visible = paused
+	if pause_button:
+		pause_button.text = "▶" if paused else "Ⅱ"
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _resume_game() -> void:
+	_set_paused(false)
+
+func _restart_slice() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_sensitivity_changed(value: float) -> void:
+	player.look_sensitivity = value
+	sensitivity_value_label.text = "%.4f" % value
 
 func _on_interactable_inspected(target: Node3D) -> void:
 	if target == watchtower:
