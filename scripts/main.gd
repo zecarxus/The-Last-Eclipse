@@ -19,6 +19,7 @@ var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_input_actions()
 	_build_environment()
 	_build_player()
@@ -400,6 +401,7 @@ func _return_to_forest() -> void:
 func _build_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Player"
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.set_script(PLAYER_SCRIPT)
 	player.position = Vector3(0, 1.0, 5.0)
 	var capsule := CapsuleMesh.new()
@@ -433,6 +435,7 @@ func _build_hud() -> void:
 	var controls := Control.new()
 	controls.set_script(MOBILE_SCRIPT)
 	controls.name = "MobileControls"
+	controls.process_mode = Node.PROCESS_MODE_PAUSABLE
 	controls.add_to_group("mobile_controls")
 	layer.add_child(controls)
 	player.mobile_controls = controls
