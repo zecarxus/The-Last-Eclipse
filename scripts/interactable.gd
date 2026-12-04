@@ -5,5 +5,12 @@ extends Node3D
 var inspected: bool = false
 
 func interact() -> String:
+	if inspected:
+		return description
+
 	inspected = true
+	var marker_label := get_node_or_null("MarkerLabel") as Label3D
+	if marker_label:
+		marker_label.text = "✓"
+		marker_label.modulate = Color(0.55, 0.88, 0.62)
 	return description
