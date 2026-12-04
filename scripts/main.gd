@@ -176,6 +176,7 @@ func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	marker.position.y = 0.35
 	clue.add_child(marker)
 	var label := Label3D.new()
+	label.name = "MarkerLabel"
 	label.text = "?"
 	label.position.y = 1.0
 	label.font_size = 42
