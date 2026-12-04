@@ -66,6 +66,8 @@ func _update_nearby_clue() -> void:
 	for clue in get_tree().get_nodes_in_group("interactables"):
 		if not is_instance_valid(clue):
 			continue
+		if not bool(clue.get("interaction_enabled")):
+			continue
 		var distance := global_position.distance_to(clue.global_position)
 		if distance < closest_distance:
 			closest_distance = distance
@@ -82,7 +84,7 @@ func _update_nearby_clue() -> void:
 
 func interact() -> void:
 	if nearby_interactable and is_instance_valid(nearby_interactable):
-		if nearby_interactable.has_method("interact") and not nearby_interactable.get("inspected"):
+		if nearby_interactable.has_method("interact") and bool(nearby_interactable.get("interaction_enabled")) and not bool(nearby_interactable.get("inspected")):
 			var message: String = str(nearby_interactable.call("interact"))
 			if hud_label:
 				hud_label.text = message
