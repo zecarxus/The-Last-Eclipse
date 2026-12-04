@@ -10,6 +10,7 @@ var objective_label: Label
 var objective_complete: bool = false
 var inspected_trace_count: int = 0
 var watchtower: StaticBody3D
+var stairwell: StaticBody3D
 
 func _ready() -> void:
 	_ensure_input_actions()
@@ -83,6 +84,7 @@ func _build_environment() -> void:
 
 	_build_tree_line()
 	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
+	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 
@@ -168,6 +170,72 @@ func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticB
 	sign.modulate = Color(0.82, 0.82, 0.75)
 	add_child(sign)
 	return tower
+
+func _build_stairwell(at: Vector3) -> StaticBody3D:
+	var entrance := StaticBody3D.new()
+	entrance.name = "SealedStairwell"
+	entrance.set_script(INTERACTABLE_SCRIPT)
+	entrance.set("display_name", "Sealed Stairwell")
+	entrance.set("description", "The map's second mark matches this stone entrance. A narrow stair descends beneath the watchtower, but a fallen slab blocks the way. The air below is cold, and a faint lighthouse symbol is carved into the threshold.")
+	entrance.set("interaction_enabled", false)
+	entrance.add_to_group("interactables")
+	entrance.position = at
+
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.24, 0.25, 0.23)
+	stone.roughness = 1.0
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.018, 0.025, 0.028)
+	dark.roughness = 1.0
+
+	for side in [-1.0, 1.0]:
+		var post := MeshInstance3D.new()
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(0.55, 2.2, 0.7)
+		post_mesh.material = stone
+		post.mesh = post_mesh
+		post.position = Vector3(side * 1.15, 1.1, 0)
+		entrance.add_child(post)
+
+	var lintel := MeshInstance3D.new()
+	var lintel_mesh := BoxMesh.new()
+	lintel_mesh.size = Vector3(2.85, 0.45, 0.85)
+	lintel_mesh.material = stone
+	lintel.mesh = lintel_mesh
+	lintel.position = Vector3(0, 2.25, 0)
+	entrance.add_child(lintel)
+
+	var opening := MeshInstance3D.new()
+	var opening_mesh := BoxMesh.new()
+	opening_mesh.size = Vector3(1.65, 0.08, 0.12)
+	opening_mesh.material = dark
+	opening.mesh = opening_mesh
+	opening.position = Vector3(0, 0.06, -0.18)
+	entrance.add_child(opening)
+
+	var collision := CollisionShape3D.new()
+	var collision_shape := BoxShape3D.new()
+	collision_shape.size = Vector3(2.85, 2.7, 0.85)
+	collision.shape = collision_shape
+	collision.position.y = 1.35
+	entrance.add_child(collision)
+
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position = Vector3(0, 3.0, 0)
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	entrance.add_child(marker)
+	add_child(entrance)
+
+	var symbol := Label3D.new()
+	symbol.text = "✦"
+	symbol.position = at + Vector3(0, 0.18, -0.62)
+	symbol.font_size = 28
+	symbol.modulate = Color(0.70, 0.78, 0.76)
+	add_child(symbol)
+	return entrance
 
 func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	var clue := Node3D.new()
@@ -282,8 +350,13 @@ func _build_hud() -> void:
 
 func _on_interactable_inspected(target: Node3D) -> void:
 	if target == watchtower:
+		stairwell.set("interaction_enabled", true)
+		objective_label.text = "Objective: investigate the newly revealed stairwell"
+		return
+
+	if target == stairwell:
 		objective_complete = true
-		objective_label.text = "Chapter checkpoint reached — the route to Edrath is revealed."
+		objective_label.text = "Forest checkpoint reached — the stairwell leads below the watchtower. The chamber awaits."
 		return
 
 	inspected_trace_count += 1
