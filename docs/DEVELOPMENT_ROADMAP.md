@@ -1,0 +1,112 @@
+# The New Eclipse — Development Roadmap
+
+This roadmap is deliberately staged. Dates are not promised until the team knows its available hardware, time and build workflow.
+
+## Stage 0 — Project foundation
+
+**Goal:** Make the repository understandable and reproducible.
+
+- [x] Create initial Godot 4 project scaffold.
+- [x] Record engine and language direction.
+- [x] Record game concept and initial multiplayer goals.
+- [x] Add design, story and technical documentation.
+- [ ] Import project in Godot 4 and resolve any import/configuration errors.
+- [ ] Establish a repeatable Android export process.
+- [ ] Record minimum target device specifications.
+
+**Exit criteria:** The project opens in the chosen Godot version and a reproducible build can be produced.
+
+## Stage 1 — First playable forest slice
+
+**Goal:** Prove the basic feel of exploration on one Android device.
+
+- [ ] Compact forest test environment with clear landmarks.
+- [ ] Basic third-person player movement.
+- [ ] Camera follow and look controls.
+- [ ] Mobile touch controls.
+- [ ] One context-sensitive interaction.
+- [ ] Two or three inspectable story clues.
+- [ ] Basic pause/settings interface.
+- [ ] Performance baseline on target hardware.
+
+**Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug.
+
+## Stage 2 — Opening sequence
+
+**Goal:** Turn the first chapter into a short playable introduction.
+
+- [ ] Flying lighthouse establishing scene.
+- [ ] Four rotor-like mechanisms and top lantern represented clearly.
+- [ ] Gliding boats visible beneath the vessel.
+- [ ] Opening narration and subtitle support.
+- [ ] Crew dialogue sequence.
+- [ ] Controlled failure/escape sequence.
+- [ ] Scattered forest landings and reunion.
+- [ ] Watchtower, caravan, monument and underground clue spaces.
+- [ ] Northern gates checkpoint.
+
+**Exit criteria:** Chapter One can be completed as a coherent single-player test before adding multiplayer complexity.
+
+## Stage 3 — Multiplayer foundation
+
+**Goal:** Make a private session reliable before adding large content.
+
+- [ ] Session creation and invite/join flow.
+- [ ] Player spawn and identity handling.
+- [ ] Movement synchronisation.
+- [ ] Disconnect and reconnect behaviour.
+- [ ] Host departure/session closure behaviour.
+- [ ] Shared interaction and checkpoint state.
+- [ ] Test with two devices, then increase toward six.
+
+**Exit criteria:** A small group can complete the forest slice without state divergence or frequent disconnections.
+
+## Stage 4 — Communication
+
+- [ ] Session text chat.
+- [ ] Mute/block controls.
+- [ ] Voice provider/transport evaluation.
+- [ ] Party voice proof of concept.
+- [ ] Push-to-talk and mute controls.
+- [ ] Android network interruption testing.
+- [ ] Privacy and cost review.
+- [ ] Proximity voice only if party voice is stable and the feature remains worthwhile.
+
+**Exit criteria:** Players can communicate reliably and can always disable voice.
+
+## Stage 5 — Edrath hub
+
+- [ ] First town/settlement blockout.
+- [ ] A small set of functional NPCs.
+- [ ] Merchant and tavern interactions.
+- [ ] Guard/gate dialogue.
+- [ ] First faction contacts.
+- [ ] First contracts.
+- [ ] Shared campaign checkpoint and save tests.
+
+**Exit criteria:** The group can enter Edrath, explore, accept a contract and see a persistent consequence.
+
+## Stage 6 — Consequences and expansion
+
+- [ ] Faction relationship state.
+- [ ] NPC trust and knowledge state.
+- [ ] Contract branching.
+- [ ] World-remembers feedback.
+- [ ] Additional locations and chapters.
+- [ ] More characters, animation, art and audio.
+- [ ] Long-session performance and save integrity testing.
+
+## Stage 7 — Release preparation
+
+- [ ] Device compatibility matrix.
+- [ ] Accessibility and comfort review.
+- [ ] Privacy and third-party service review.
+- [ ] Copyright and music licence audit.
+- [ ] Crash reporting strategy with data minimisation.
+- [ ] Store listing assets and policies.
+- [ ] Closed testing with the six-player group.
+- [ ] Release checklist and rollback plan.
+
+## Working rule
+
+Do not mark a feature complete because a script or scene exists. Mark it complete only after the acceptance criteria are run and tested. Label untested work honestly.
