@@ -190,7 +190,7 @@ func _build_stairwell(at: Vector3) -> StaticBody3D:
 	entrance.name = "SealedStairwell"
 	entrance.set_script(INTERACTABLE_SCRIPT)
 	entrance.set("display_name", "Sealed Stairwell")
-	entrance.set("description", "The map's second mark matches this stone entrance. A narrow stair descends beneath the watchtower, but a fallen slab blocks the way. The air below is cold, and a faint lighthouse symbol is carved into the threshold.")
+	entrance.set("description", "The map's second mark matches this stone entrance. A narrow stair descends beneath the watchtower. The old stone seal gives way with a low groan, revealing cold air and a faint lighthouse symbol carved into the threshold.")
 	entrance.set("interaction_enabled", false)
 	entrance.add_to_group("interactables")
 	entrance.position = at
