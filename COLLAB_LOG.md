@@ -254,3 +254,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Documented pause-menu acceptance checks and updated the Stage 1 roadmap.
 
 **Limitations:** Camera sensitivity is not saved between runs. Progress is not saved. No Godot parser, runtime, Android export or Samsung A04s test has been performed in this environment.
+
+
+## ChatGPT — 2026-12-04 — Chamber inscription discovery
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Changes:**
+- Added a stone inscription plaque inside the underground chamber.
+- Its interaction begins locked; inspecting the lighthouse monument reveals the plaque.
+- Reading the plaque reveals the prophecy fragment: “When the final shadow crosses the sun, the world shall remember what it was made to forget.”
+- The return interaction now unlocks only after the inscription is read, creating a three-step chamber sequence: monument, inscription, return.
+- Updated the forest guide, test checklist and roadmap to reflect the new progression.
+
+**Verification:** Source-level assertions only. Godot import, parser, scene layout, interaction distance, Android export and physical-device testing remain pending.
