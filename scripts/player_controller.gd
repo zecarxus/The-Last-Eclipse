@@ -15,7 +15,6 @@ var mobile_controls: MobileControls
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _ready() -> void:
-	mobile_controls = get_tree().get_first_node_in_group("mobile_controls") as MobileControls
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -45,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	var camera_basis := camera_pivot.global_basis
 	var forward := -camera_basis.z
 	var right := camera_basis.x
-	var direction := (right * input_vector.x + forward * -input_vector.y)
+	var direction := right * input_vector.x + forward * -input_vector.y
 	direction.y = 0.0
 	direction = direction.normalized()
 
@@ -71,11 +70,14 @@ func _update_nearby_clue() -> void:
 			closest = clue
 	nearby_clue = closest
 	if hud_label:
-		hud_label.text = "E / INTERACT  ·  " + str(nearby_clue.get("clue_title")) if nearby_clue else "Explore the forest"
+		if nearby_clue:
+			hud_label.text = "E / INSPECT  ·  " + str(nearby_clue.get_meta("clue_title", "Clue"))
+		else:
+			hud_label.text = "Explore the forest"
 
 func interact() -> void:
 	if nearby_clue and is_instance_valid(nearby_clue):
-		var message: String = str(nearby_clue.get("clue_description"))
+		var message: String = str(nearby_clue.get_meta("clue_description", "Nothing unusual."))
 		if hud_label:
 			hud_label.text = message
 		nearby_clue.set_meta("inspected", true)
