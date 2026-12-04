@@ -204,3 +204,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Kept the underground chamber explicitly out of scope for this pass rather than implying it already exists.
 
 **Verification:** Updated source and acceptance documentation through GitHub. No Godot executable is available in this workflow, so GDScript parsing, visual placement, collision, runtime interaction, Android export and device performance remain untested.
+
+
+## ChatGPT — 2026-12-04 — Underground lighthouse chamber
+
+**Status:** SOURCE IMPLEMENTED — runtime and Android verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Built a compact underground stone chamber below the forest, with a floor, four collision walls and a soft overhead light.
+- Added a lighthouse-symbol monument with an inspectable story description referencing the six impressions around its base.
+- Changed stairwell inspection into a transition that moves the player into the chamber and updates the objective.
+- Added an interactable return marker that moves the player back to the forest near the watchtower.
+- Updated the forest guide and testing checklist to describe and verify the new sequence.
+
+**Verification:** Read the current main script and checklist before editing; source changes and documentation commits were accepted by GitHub. The source has not been parsed or run in Godot. In particular, chamber lighting, collision, transition positions, camera behaviour after teleporting, mobile interaction targeting and performance still require editor/device verification. No Android APK has been exported.
