@@ -47,7 +47,10 @@ Record exact error text and the script/line number for every failure.
 - [ ] After the clues, approach the watchtower and confirm its marker is available.
 - [ ] Inspect the map case; the sealed stairwell becomes interactable.
 - [ ] Confirm the stairwell cannot be inspected before the map case is inspected.
-- [ ] Approach and inspect the stairwell; the next story checkpoint message appears.
+- [ ] Approach and inspect the stairwell; the player enters the underground chamber.
+- [ ] Confirm the chamber floor and walls prevent falling or walking out of the room.
+- [ ] Approach and inspect the lighthouse monument; its description appears and the objective updates.
+- [ ] Approach and inspect the return marker; the player returns to the forest near the watchtower.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
