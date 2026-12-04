@@ -133,3 +133,16 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Touch input still needs testing against actual safe areas, screen rotations and the INSPECT button's hit region.
 
 **Verification:** GitHub source was fetched and reviewed after writes. No Godot executable is installed in this environment, so editor import, parser, runtime, export and Android tests were not performed. The checklist is intentionally left NOT TESTED.
+
+
+## ChatGPT — 2026-12-04 — Source audit: tree collision alignment
+
+**Status:** SOURCE FIX COMMITTED — runtime verification still pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Finding and fix:**
+- A source re-audit found that generated tree trunks use random visual/collision heights, but the collision shape's vertical centre was fixed at 2.25 units. This could leave the collision body misaligned for trees shorter or taller than 4.5 units.
+- Changed the collision centre to `tree_height * 0.5`, matching the visible trunk's centre for every generated tree.
+
+**Verification:** Confirmed the previous fixed offset was present, updated the source through GitHub, and committed the correction. No Godot parser or runtime test was available; physical collision behaviour remains unverified in-engine.
