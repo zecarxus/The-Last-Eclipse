@@ -1,0 +1,43 @@
+# Forest Exploration Slice — Prototype 01
+
+**Branch:** `prototype/forest-exploration-slice`  
+**Status:** Source committed; Godot import/runtime and Android tests not yet run.
+
+## Included
+
+- Compact forest clearing assembled from primitive geometry.
+- Watchtower landmark for orientation.
+- Third-person placeholder player with collision and camera follow.
+- Desktop movement (WASD / arrow keys) and right-mouse camera look.
+- Touchscreen left-side virtual joystick and right-side camera drag.
+- Two inspectable story clues, plus a basic HUD and INSPECT button.
+
+## Run instructions
+
+1. Open this branch's repository folder in Godot 4.
+2. Let the editor finish importing the project.
+3. Run the project with F5.
+4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
+5. Touchscreen: drag on the left side to move, drag on the right side to look, tap INSPECT near a clue.
+
+## Acceptance checks
+
+- [ ] Project imports without parse/resource errors.
+- [ ] Main scene starts and displays the forest.
+- [ ] Player remains grounded and collides with the floor and watchtower.
+- [ ] Keyboard movement and camera look work.
+- [ ] Touch joystick and camera drag work on Android.
+- [ ] INSPECT button and E key display clue text when close to either clue.
+- [ ] Frame pacing is acceptable on the minimum target Android device.
+
+## Known limitations
+
+- Placeholder geometry only; no production character model, animation, authored foliage or sound.
+- Trees are simple primitive meshes generated at startup.
+- No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
+- Touch layout is a proof of concept and needs aspect-ratio/device testing.
+- The code has not yet been imported or executed in Godot in this workflow.
+
+## Next milestone
+
+Import and run this slice in Godot 4, fix any parser/runtime issues, then test touch controls on one Android device before adding authored assets or multiplayer.
