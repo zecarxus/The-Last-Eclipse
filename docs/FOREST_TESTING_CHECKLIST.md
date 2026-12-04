@@ -45,6 +45,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] After both clues are inspected, the objective changes to the Old Watchtower.
 - [ ] Reach the watchtower; the objective-complete message appears.
 - [ ] Repeated inspection does not count the same clue twice.
+- [ ] An inspected clue changes its floating marker from `?` to a green check.
 
 ## 4. Android touch controls
 
