@@ -15,6 +15,10 @@ func _ready() -> void:
 	_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
