@@ -29,7 +29,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Mobile touch controls (source implemented; runtime validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
 - [x] Two inspectable story clues (source implemented; runtime validation pending).
-- [ ] Basic pause/settings interface.
+- [x] Basic pause/settings interface (source implemented: pause/resume, restart and in-session camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
 **Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug.
