@@ -8,7 +8,9 @@ class_name ForestPlayer
 
 var camera_yaw: float = 0.0
 var camera_pitch: float = -0.18
-var nearby_clue: Node3D
+signal interactable_inspected(target: Node3D)
+
+var nearby_interactable: Node3D
 var hud_label: Label
 var mobile_controls: MobileControls
 
@@ -23,8 +25,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera_pitch = clampf(camera_pitch - event.relative.y * look_sensitivity, -0.85, 0.35)
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if event.pressed else Input.MOUSE_MODE_VISIBLE
 	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
 		interact()
 
@@ -61,23 +63,25 @@ func _physics_process(delta: float) -> void:
 func _update_nearby_clue() -> void:
 	var closest: Node3D
 	var closest_distance := 2.8
-	for clue in get_tree().get_nodes_in_group("clues"):
+	for clue in get_tree().get_nodes_in_group("interactables"):
 		if not is_instance_valid(clue):
 			continue
 		var distance := global_position.distance_to(clue.global_position)
 		if distance < closest_distance:
 			closest_distance = distance
 			closest = clue
-	nearby_clue = closest
+	nearby_interactable = closest
 	if hud_label:
-		if nearby_clue:
-			hud_label.text = "E / INSPECT  ·  " + str(nearby_clue.get_meta("clue_title", "Clue"))
+		if nearby_interactable:
+			hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get_meta("clue_title", "Clue"))
 		else:
 			hud_label.text = "Explore the forest"
 
 func interact() -> void:
-	if nearby_clue and is_instance_valid(nearby_clue):
-		var message: String = str(nearby_clue.get_meta("clue_description", "Nothing unusual."))
+	if nearby_interactable and is_instance_valid(nearby_interactable):
+		var message: String = str(nearby_interactable.get_meta("clue_description", "Nothing unusual."))
 		if hud_label:
 			hud_label.text = message
-		nearby_clue.set_meta("inspected", true)
+		if not nearby_interactable.get_meta("inspected", false):
+			nearby_interactable.set_meta("inspected", true)
+			interactable_inspected.emit(nearby_interactable)
