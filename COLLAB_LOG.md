@@ -230,3 +230,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** The underground return interaction now starts disabled. Inspecting the lighthouse monument enables the return route and updates the objective. The existing chamber geometry, light, monument and forest transition remain in place.
 
 **Verification:** Reviewed the source and updated the manual acceptance checklist. No Godot parser/editor/runtime or Android export was available; all runtime and device checks remain pending.
+
+## ChatGPT — 2026-12-04 — Six impressions around the monument
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Added six shallow, dark stone impressions arranged in a circle around the lighthouse monument. This turns the six-impressions clue from description-only text into a visible environmental detail.
+
+**Verification:** Source-level checks confirm the six-instance loop and the chamber progression gates are present. Visual appearance, geometry overlap and Android rendering still need Godot/device testing.
