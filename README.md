@@ -2,42 +2,59 @@
 
 A private, six-player dark-fantasy co-op adventure for Android, built in stages.
 
+## Project documents
+
+The repository is the shared source of truth for human and AI contributors.
+
+- [Game Design Document](docs/GAME_DESIGN.md) — concept, player experience, gameplay loop, world, multiplayer and audio direction.
+- [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
+- [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
+- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
+- [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — safe handoffs and review workflow for ChatGPT, Claude, Gemini and human contributors.
+
 ## Technology direction
 
 - **Engine:** Godot 4
 - **Primary language:** GDScript
 - **Platform target:** Android first
-- **Networking:** Godot high-level multiplayer API, initially designed around private sessions of up to six players
-- **Rust:** not part of the first prototype. It can be evaluated later for a specific performance-critical system if profiling proves it is needed.
+- **Networking:** Godot high-level multiplayer API is the initial candidate for private sessions of up to six players; validate before committing to production architecture.
+- **Rust:** not part of the first prototype. Evaluate only if profiling identifies a specific performance-critical need.
 
-This is a deliberate choice: Godot gives us an established 3D renderer, Android export path, scene tools, and multiplayer primitives. Rust would add integration and build complexity before we have a playable game. It does not automatically make graphics better or guarantee higher frame rates.
+Godot provides an established 3D renderer, Android export workflow, scene system and multiplayer primitives. Rust would add integration and build complexity before a playable baseline exists; it does not automatically improve graphics or guarantee higher frame rates.
 
 ## Multiplayer communication
 
 Planned features:
+- Session text chat for the six players in a private game.
+- Optional voice chat, subject to selecting and testing an Android-compatible provider/transport.
+- Push-to-talk, mute self, mute individual players and a master voice toggle.
+- Party voice first; proximity voice only after party voice is reliable.
 
-- **Session text chat:** reliable messages for the six players in the same game session.
-- **Voice chat:** planned as an optional feature, subject to choosing and testing a suitable Android-compatible voice transport/service.
-- **Voice controls:** push-to-talk, mute self, mute individual players, and a master voice-chat toggle.
-- **Proximity voice:** a possible later enhancement; first make stable party voice work.
-
-Text chat and voice will be separate systems from moment-to-moment movement updates, so chat traffic does not interfere with gameplay networking.
+Chat and voice remain separate from movement/state replication. Private invite-only sessions are the initial scope; public matchmaking is not required for the first release.
 
 ## World and visual direction
 
-The opening begins aboard a literal flying lighthouse: a glowing lantern above, four windmill-like rotors, and gliding boats attached underneath. The six mercenaries escape when the vessel is lost over the forest near Edrath. The world should balance inhabited settlements and ordinary life with gothic architecture and uncanny mysteries surrounding the Presence.
+The opening begins aboard a literal flying lighthouse: a glowing lantern above, four windmill-like rotating flight mechanisms, and gliding boats attached underneath. Its builders copied fragments of Edrathian flight technology without fully understanding the original system. The six mercenaries escape when the vessel is lost over the forest near Edrath.
 
-The visual target is atmospheric, detailed, and scalable for mobile hardware. We will build a small polished vertical slice before expanding the world.
+Edrath is a functioning kingdom with ordinary people, towns, merchants, guards and institutions, alongside gothic architecture and uncanny mysteries surrounding the Presence. The target is atmospheric, detailed and scalable for mobile hardware. Build a small polished vertical slice before expanding the world.
 
 ## Development milestones
 
-1. Project foundation and mobile-friendly 3D test scene.
-2. Character movement, camera, interaction, and environment prototype.
-3. Multiplayer lobby and six-player session synchronization.
-4. Session text chat and player communication UI.
-5. Optional voice-chat prototype and Android device testing.
-6. Forest opening vertical slice, then expand toward Edrath.
+See [the full roadmap](docs/DEVELOPMENT_ROADMAP.md). The high-level sequence is:
+1. Project foundation and import/build verification.
+2. Playable mobile forest slice: movement, camera, interaction and clues.
+3. Opening chapter and flying-lighthouse sequence.
+4. Private multiplayer sessions and shared state.
+5. Text chat, then optional party voice.
+6. Edrath hub, contracts, factions and persistent consequences.
+7. Device testing, accessibility, privacy and release preparation.
 
 ## Current status
 
-Project initialized. The features above are goals, not claims that they are already implemented. Voice chat requires additional integration and real-device testing. No copyrighted music recordings are bundled; soundtrack cues remain placeholders until the required game-use permissions are secured.
+**Documentation foundation committed.** The repository currently contains a minimal Godot project configuration, a basic 3D main scene and a startup script, plus the design/story/technical/roadmap/collaboration documents.
+
+**Important:** the project has not yet been imported and run in the Godot editor or tested on Android in this workflow. No playable forest, multiplayer, chat or voice implementation is claimed yet. Treat those as planned work until their acceptance criteria have been tested.
+
+## Audio and licensing
+
+Soundtrack references supplied by the project owner are documented as placeholders in the Story Bible. No copyrighted music recordings are bundled. There is no general short-duration exemption for using copyrighted music in a game; obtain game-use rights or use original/licensed alternatives before distribution.
