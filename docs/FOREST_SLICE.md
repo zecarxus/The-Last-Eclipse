@@ -12,6 +12,7 @@
 - Touchscreen left-side virtual joystick and right-side camera drag.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Collision on generated tree trunks.
+- A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A short objective: inspect both traces, then reach the Old Watchtower.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
@@ -33,6 +34,7 @@
 - [ ] Touch joystick and camera drag work on Android.
 - [ ] INSPECT button and E key display clue text when close to either clue.
 - [ ] Tree trunks block player movement.
+- [ ] Interactable component returns its description and marks the object inspected.
 - [ ] Inspecting both clues updates the objective; reaching the watchtower completes it.
 - [ ] Frame pacing is acceptable on the minimum target Android device.
 
