@@ -14,7 +14,7 @@
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
-- A short objective: inspect both traces, then reach the Old Watchtower.
+- A gated objective sequence: inspect both traces to unlock the Old Watchtower map case, then inspect the map to complete the forest checkpoint.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
@@ -40,7 +40,9 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - [ ] INSPECT button and E key display clue text when close to either clue.
 - [ ] Tree trunks block player movement.
 - [ ] Interactable component returns its description and marks the object inspected.
-- [ ] Inspecting both clues updates the objective; reaching the watchtower completes it.
+- [ ] Inspecting both clues unlocks the watchtower map interaction.
+- [ ] The watchtower cannot be inspected before both clues are found.
+- [ ] Inspecting the map case completes the forest checkpoint.
 - [ ] Frame pacing is acceptable on the minimum target Android device.
 
 ## Known limitations
