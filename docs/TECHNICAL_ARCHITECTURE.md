@@ -1,0 +1,181 @@
+# The New Eclipse — Technical Architecture
+
+**Status:** Initial architecture proposal; validate through prototypes and device testing.  
+**Current engine direction:** Godot 4  
+**Primary language:** GDScript  
+**Initial target:** Android  
+**Initial party size target:** Six players in private sessions
+
+## 1. Architecture principles
+
+1. Prefer the simplest architecture that can be tested early.
+2. Separate gameplay state from chat and voice transport.
+3. Keep authoritative game state explicit.
+4. Do not add a backend service until a prototype demonstrates the need.
+5. Profile on actual target devices before optimising based on assumptions.
+6. Treat privacy, reconnection and failure handling as core requirements.
+7. Document what has actually been tested.
+
+## 2. Engine and language
+
+Godot 4 with GDScript is the initial choice because it provides a 3D scene system, mobile export workflow, UI tools and high-level multiplayer APIs in one engine.
+
+Rust is not part of the first prototype. Consider a lower-level component only when profiling identifies a specific bottleneck and a clear integration boundary. A different language does not automatically improve rendering or frame rate.
+
+## 3. Rendering strategy
+
+The repository currently uses the Compatibility renderer as a conservative starting point. This is not a final quality decision.
+
+Before selecting production settings:
+- Identify the minimum Android devices to support.
+- Test Compatibility and Mobile renderer options on those devices.
+- Measure frame time, memory use, thermal behaviour and battery drain.
+- Establish scalable quality settings for shadows, effects, view distance and resolution.
+- Prefer stable frame pacing over expensive visual effects.
+
+The desired art direction is atmospheric and detailed. Achieve it through composition, lighting discipline, materials, silhouettes, animation and sound rather than relying only on high polygon counts.
+
+## 4. Proposed project layout
+
+```text
+res://
+  assets/
+    audio/
+    characters/
+    environment/
+    materials/
+    ui/
+  docs/
+  scenes/
+    main.tscn
+    world/
+    characters/
+    ui/
+  scripts/
+    core/
+    player/
+    world/
+    interaction/
+    networking/
+    chat/
+  tests/
+  addons/
+```
+
+Do not add empty folders merely for appearance; create them when their first real asset or script is added.
+
+## 5. Scene and gameplay boundaries
+
+Suggested future scene responsibilities:
+- Main/bootstrap: load configuration and enter the selected game flow.
+- World scene: environment, navigation and world objects.
+- Player scene: movement, camera and player presentation.
+- Interactable scene: common interaction contract for clues, doors and objects.
+- UI scenes: menus, HUD, chat and settings.
+- Network session manager: connection lifecycle, host state and player roster.
+
+Keep scene responsibilities small. Avoid one enormous script controlling every subsystem.
+
+## 6. Networking proposal
+
+Initial candidate: Godot high-level multiplayer API with a host-authoritative session model. This is a proposal, not a final commitment; test host migration needs, latency and reliability before expanding.
+
+### State categories
+- **Authoritative shared state:** quest flags, world changes, NPC state, shared inventory if introduced, checkpoint progress.
+- **Replicated transient state:** player transforms, animation state and short-lived interaction signals.
+- **Local-only state:** graphics settings, input preferences, audio levels and UI layout.
+- **Player identity/profile:** only the minimum identifier needed for a private session.
+
+### Reliability principles
+- Validate important actions on the authority.
+- Do not trust a client to award quest completion or modify shared persistent state without validation.
+- Use appropriate update rates for movement rather than sending every frame as reliable traffic.
+- Handle disconnects, reconnect attempts, host departure and session closure explicitly.
+- Test poor connections and interrupted sessions.
+- Keep session membership private and invite-based in the first release.
+
+### Save model
+Separate shared campaign progress from per-player preferences. A checkpoint should record enough state to restore the group consistently. Decide later whether the host device or a small dedicated backend owns persistent saves; do not silently assume a phone can safely host a permanent world.
+
+## 7. Text chat
+
+Text chat is a session feature, not part of movement replication.
+
+Initial requirements:
+- Private session scope.
+- Bounded message length and rate.
+- Basic input validation.
+- Mute/block controls.
+- No unnecessary storage of message history.
+- Clear feedback when messages cannot be sent.
+- Avoid collecting personal information in chat metadata.
+
+## 8. Voice chat
+
+Voice is optional and should be integrated only after core multiplayer is stable.
+
+Evaluation checklist for any provider or transport:
+- Android support and Godot integration path.
+- Six-player party reliability.
+- Latency and bandwidth behaviour.
+- Push-to-talk support.
+- Mute-self and mute-individual controls.
+- Master voice toggle.
+- Privacy policy, data handling and age suitability.
+- Pricing, free-tier limits and future scaling costs.
+- Recovery after network interruption.
+
+Start with party voice. Proximity voice requires additional spatial routing and testing and is deferred.
+
+Do not implement voice by streaming raw audio through ordinary gameplay RPCs. Use a purpose-built voice transport/service if selected.
+
+## 9. Mobile controls
+
+The first mobile prototype should support:
+- Touch movement input.
+- Camera look input.
+- A context-sensitive interact control.
+- Responsive UI at common phone aspect ratios.
+- Adjustable sensitivity.
+- Optional controller support later if it is useful.
+
+Keep touch controls unobtrusive and ensure they do not cover important interactions.
+
+## 10. Performance and quality
+
+Measure:
+- Average and worst-case frame time.
+- Memory use and scene loading.
+- Thermal throttling during longer sessions.
+- Network bandwidth per player.
+- Reconnection time.
+- Battery impact.
+
+Optimisation candidates include level-of-detail, visibility ranges, baked or simplified lighting where appropriate, object pooling when profiling supports it, texture budgets and limiting expensive transparent effects.
+
+## 11. Security and privacy baseline
+
+- Private invite-only sessions initially.
+- Do not embed service secrets or API keys in the client.
+- Keep credentials and server secrets out of Git.
+- Validate client-originated state changes.
+- Collect the minimum personal data required.
+- Make voice optional and provide mute controls.
+- Do not store chat or voice recordings by default.
+- Document any third-party service and its data handling before integration.
+
+## 12. Build and test strategy
+
+Every milestone should state:
+- What changed.
+- How to run it.
+- What is expected to happen.
+- What has been tested and on which device/runtime.
+- Known limitations.
+- Next acceptance criteria.
+
+A file committed to GitHub is not proof that the project imports, runs, exports or performs correctly. Runtime and Android testing must be reported separately from code review.
+
+## 13. Current technical status
+
+The repository currently contains a minimal Godot project configuration, a basic 3D main scene and a startup script. The files have been committed, but no Godot editor/runtime or Android device test has been performed in this workflow. Treat the current project as a scaffold only.
