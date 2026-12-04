@@ -12,6 +12,7 @@ var inspected_trace_count: int = 0
 var watchtower: StaticBody3D
 var stairwell: StaticBody3D
 var chamber_monument: Node3D
+var chamber_inscription: Node3D
 var chamber_exit: Node3D
 var pause_overlay: Control
 var pause_button: Button
@@ -369,6 +370,35 @@ func _build_underground_chamber() -> void:
 		impression.position = center + Vector3(cos(angle) * 2.45, 0.285, sin(angle) * 2.45)
 		add_child(impression)
 
+	chamber_inscription = Node3D.new()
+	chamber_inscription.name = "SixthInscription"
+	chamber_inscription.position = center + Vector3(0, 1.0, -6.45)
+	chamber_inscription.set_script(INTERACTABLE_SCRIPT)
+	chamber_inscription.set("display_name", "The Sixth Inscription")
+	chamber_inscription.set("description", "The worn letters read: “When the final shadow crosses the sun, the world shall remember what it was made to forget.” Beneath the words, six names have been carefully erased. The cuts are old; the dust around them is not.")
+	chamber_inscription.set("interaction_enabled", false)
+	chamber_inscription.add_to_group("interactables")
+	var inscription_plaque := MeshInstance3D.new()
+	var plaque_mesh := BoxMesh.new()
+	plaque_mesh.size = Vector3(3.2, 1.35, 0.22)
+	plaque_mesh.material = stone
+	inscription_plaque.mesh = plaque_mesh
+	chamber_inscription.add_child(inscription_plaque)
+	var inscription_text := Label3D.new()
+	inscription_text.text = "WHEN THE FINAL SHADOW\nCROSSES THE SUN"
+	inscription_text.position = Vector3(0, 0.12, 0.13)
+	inscription_text.font_size = 28
+	inscription_text.modulate = Color(0.76, 0.79, 0.72)
+	chamber_inscription.add_child(inscription_text)
+	var inscription_marker := Label3D.new()
+	inscription_marker.name = "MarkerLabel"
+	inscription_marker.text = "?"
+	inscription_marker.position = Vector3(0, 0.95, 0.14)
+	inscription_marker.font_size = 38
+	inscription_marker.modulate = Color(0.92, 0.78, 0.48)
+	chamber_inscription.add_child(inscription_marker)
+	add_child(chamber_inscription)
+
 	chamber_exit = Node3D.new()
 	chamber_exit.name = "StairwellReturn"
 	chamber_exit.position = center + Vector3(0, 0, 5.2)
@@ -600,6 +630,10 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		_enter_underground_chamber()
 		return
 	if target == chamber_monument:
+		chamber_inscription.set("interaction_enabled", true)
+		objective_label.text = "Objective: read the inscription behind the monument"
+		return
+	if target == chamber_inscription:
 		chamber_exit.set("interaction_enabled", true)
 		objective_label.text = "Objective: return to the forest and continue toward Edrath"
 		return
