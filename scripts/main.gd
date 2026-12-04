@@ -271,7 +271,7 @@ func _on_interactable_inspected(_target: Node3D) -> void:
 		objective_label.text = "Objective: reach the Old Watchtower"
 
 func _process(_delta: float) -> void:
-	if objective_complete or inspected_trace_count < 2 or not player:
+	if objective_complete or inspected_trace_count < 2 or not is_instance_valid(player):
 		return
 	if player.global_position.distance_to(Vector3(0, 0, -12)) <= 3.5:
 		objective_complete = true
