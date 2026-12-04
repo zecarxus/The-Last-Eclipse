@@ -73,18 +73,17 @@ func _update_nearby_clue() -> void:
 	nearby_interactable = closest
 	if hud_label:
 		if nearby_interactable:
-			if nearby_interactable.get_meta("inspected", false):
-				hud_label.text = str(nearby_interactable.get_meta("clue_description", "Nothing unusual."))
+			if nearby_interactable.get("inspected"):
+				hud_label.text = str(nearby_interactable.get("description"))
 			else:
-				hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get_meta("clue_title", "Clue"))
+				hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get("display_name"))
 		else:
 			hud_label.text = "Explore the forest"
 
 func interact() -> void:
 	if nearby_interactable and is_instance_valid(nearby_interactable):
-		var message: String = str(nearby_interactable.get_meta("clue_description", "Nothing unusual."))
-		if hud_label:
-			hud_label.text = message
-		if not nearby_interactable.get_meta("inspected", false):
-			nearby_interactable.set_meta("inspected", true)
+		if nearby_interactable.has_method("interact") and not nearby_interactable.get("inspected"):
+			var message: String = str(nearby_interactable.call("interact"))
+			if hud_label:
+				hud_label.text = message
 			interactable_inspected.emit(nearby_interactable)
