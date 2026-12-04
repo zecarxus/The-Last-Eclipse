@@ -15,7 +15,7 @@
 - Collision on generated tree trunks.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
-- A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument and a return interaction.
+- A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument, six visible stone impressions arranged around it and a return interaction.
 - The return interaction begins locked; inspecting the monument unlocks it and updates the objective, then returning brings the player back to the forest surface.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
