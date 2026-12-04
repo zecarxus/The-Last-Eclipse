@@ -51,8 +51,10 @@ Record exact error text and the script/line number for every failure.
 - [ ] Confirm the chamber floor and walls prevent falling or walking out of the room.
 - [ ] Approach and inspect the lighthouse monument; its description appears and the objective updates.
 - [ ] Confirm six shallow impressions are visible around the monument.
-- [ ] Confirm the return marker cannot be inspected before the monument is inspected.
-- [ ] Inspect the monument; confirm the return marker becomes available and the objective updates.
+- [ ] Confirm the prophecy inscription cannot be inspected before the monument is inspected.
+- [ ] Inspect the monument; confirm the inscription becomes available and the objective updates.
+- [ ] Inspect the inscription; confirm the return marker becomes available and the objective updates.
+- [ ] Confirm the return marker cannot be inspected before the inscription is read.
 - [ ] Inspect the return marker; the player returns to the forest near the watchtower.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
