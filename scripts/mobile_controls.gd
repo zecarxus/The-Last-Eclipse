@@ -12,6 +12,7 @@ var _look_sensitivity: float = 0.006
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _input(event: InputEvent) -> void:
@@ -22,7 +23,7 @@ func _input(event: InputEvent) -> void:
 				_move_origin = event.position
 				_move_current = event.position
 				_update_move()
-			elif event.position.x >= size.x * 0.45 and _look_finger == -1:
+			elif event.position.x >= size.x * 0.45 and event.position.y < size.y - 132.0 and _look_finger == -1:
 				_look_finger = event.index
 		else:
 			if event.index == _move_finger:
