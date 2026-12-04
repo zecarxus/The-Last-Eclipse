@@ -185,7 +185,7 @@ The feature branch `prototype/forest-slice-polish` currently contains:
 - A third-person placeholder player with keyboard movement and camera look.
 - A touchscreen virtual joystick, right-side camera drag and an INSPECT button.
 - A reusable interactable script and two inspectable story clues.
-- A gated objective sequence: inspect both clues to unlock the Old Watchtower map case, inspect the map to reveal a sealed stairwell, then inspect the entrance to reach the next story checkpoint.
+- A gated objective sequence: inspect both clues to unlock the Old Watchtower map case; inspect the map to reveal a sealed stairwell; inspect the entrance to enter the underground chamber; inspect the lighthouse monument to unlock the return route.
 - A simple inspected-state visual on clue markers (question mark becomes a green check).
 - A manual verification checklist in `docs/FOREST_TESTING_CHECKLIST.md`.
 
