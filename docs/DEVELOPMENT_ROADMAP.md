@@ -12,6 +12,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add design, story and technical documentation.
 - [ ] Import project in Godot 4 and resolve any import/configuration errors.
 - [ ] Establish a repeatable Android export process.
+- [x] Add a repeatable forest-slice manual verification checklist (`docs/FOREST_TESTING_CHECKLIST.md`).
 - [ ] Record minimum target device specifications.
 
 **Exit criteria:** The project opens in the chosen Godot version and a reproducible build can be produced.
