@@ -18,6 +18,7 @@
 - A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument, six visible stone impressions arranged around it and a return interaction.
 - The return interaction begins locked; inspecting the monument unlocks it and updates the objective, then returning brings the player back to the forest surface.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
+- A mobile-friendly pause overlay is available from the top-right pause button or Escape, with resume, restart and an in-session camera-sensitivity slider.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
 ## Verification guide
