@@ -342,6 +342,23 @@ func _build_underground_chamber() -> void:
 	marker.modulate = Color(0.92, 0.78, 0.48)
 	chamber_monument.add_child(marker)
 	add_child(chamber_monument)
+
+	# Six shallow dark stone impressions circle the monument, matching its description.
+	var impression_material := StandardMaterial3D.new()
+	impression_material.albedo_color = Color(0.055, 0.065, 0.062)
+	impression_material.roughness = 1.0
+	for impression_index in range(6):
+		var angle := TAU * float(impression_index) / 6.0
+		var impression := MeshInstance3D.new()
+		var impression_mesh := CylinderMesh.new()
+		impression_mesh.top_radius = 0.22
+		impression_mesh.bottom_radius = 0.22
+		impression_mesh.height = 0.035
+		impression_mesh.material = impression_material
+		impression.mesh = impression_mesh
+		impression.position = center + Vector3(cos(angle) * 2.45, 0.285, sin(angle) * 2.45)
+		add_child(impression)
+
 	chamber_exit = Node3D.new()
 	chamber_exit.name = "StairwellReturn"
 	chamber_exit.position = center + Vector3(0, 0, 5.2)
