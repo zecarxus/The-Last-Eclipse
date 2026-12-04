@@ -31,7 +31,8 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 2. Let the editor finish importing the project.
 3. Run the project with F5.
 4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
-5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue.
+5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue, and use the top-right pause control for pause/settings.
+6. Pause menu: adjust camera sensitivity for the current run, resume, or restart the forest slice. These settings are not saved between runs.
 
 ## Acceptance checks
 
