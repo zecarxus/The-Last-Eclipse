@@ -5,12 +5,15 @@ const MOBILE_SCRIPT := preload("res://scripts/mobile_controls.gd")
 
 var player: ForestPlayer
 var status_label: Label
+var objective_label: Label
+var objective_complete: bool = false
 
 func _ready() -> void:
 	_ensure_input_actions()
 	_build_environment()
 	_build_player()
 	_build_hud()
+	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The New Eclipse — Forest Exploration Slice loaded.")
 
 func _ensure_input_actions() -> void:
@@ -88,6 +91,16 @@ func _build_tree_line() -> void:
 		var z := rng.randf_range(-38.0, 38.0)
 		if Vector2(x, z).length() < 8.0:
 			continue
+		var trunk_body := StaticBody3D.new()
+		trunk_body.position = Vector3(x, 0.0, z)
+		var trunk_collision := CollisionShape3D.new()
+		var trunk_shape := CylinderShape3D.new()
+		trunk_shape.radius = 0.34
+		trunk_shape.height = 4.5
+		trunk_collision.shape = trunk_shape
+		trunk_collision.position.y = 2.25
+		trunk_body.add_child(trunk_collision)
+		add_child(trunk_body)
 		var trunk := MeshInstance3D.new()
 		var trunk_mesh := CylinderMesh.new()
 		trunk_mesh.top_radius = 0.22
@@ -143,7 +156,7 @@ func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	var clue := Node3D.new()
 	clue.name = clue_name.replace(" ", "")
 	clue.position = at
-	clue.add_to_group("clues")
+	clue.add_to_group("interactables")
 	clue.set_meta("clue_title", clue_name)
 	clue.set_meta("clue_description", description)
 	var marker := MeshInstance3D.new()
@@ -214,6 +227,13 @@ func _build_hud() -> void:
 	layer.add_child(status_label)
 	player.hud_label = status_label
 
+	objective_label = Label.new()
+	objective_label.position = Vector2(24, 52)
+	objective_label.add_theme_font_size_override("font_size", 16)
+	objective_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
+	objective_label.text = "Objective: inspect the two strange traces"
+	layer.add_child(objective_label)
+
 	var help := Label.new()
 	help.text = "WASD / left stick: move     Right mouse / right-side drag: look     E: inspect"
 	help.anchor_left = 0.0
@@ -240,3 +260,22 @@ func _build_hud() -> void:
 	inspect_button.offset_bottom = -48
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
+
+func _on_interactable_inspected(_target: Node3D) -> void:
+	var inspected_count := 0
+	for target in get_tree().get_nodes_in_group("interactables"):
+		if target.get_meta("inspected", false):
+			inspected_count += 1
+	if inspected_count >= 2 and not objective_complete:
+		objective_label.text = "Objective: reach the Old Watchtower"
+
+func _process(_delta: float) -> void:
+	if objective_complete or not player:
+		return
+	var inspected_count := 0
+	for target in get_tree().get_nodes_in_group("interactables"):
+		if target.get_meta("inspected", false):
+			inspected_count += 1
+	if inspected_count >= 2 and player.global_position.distance_to(Vector3(0, 0, -12)) <= 3.5:
+		objective_complete = true
+		objective_label.text = "Objective complete — the watchtower map is within reach."
