@@ -1,6 +1,6 @@
 # Forest Exploration Slice — Prototype 01
 
-**Branch:** `prototype/forest-exploration-slice`  
+**Branch:** `prototype/forest-slice-polish` (based on `prototype/forest-exploration-slice`)  
 **Status:** Source committed; Godot import/runtime and Android tests not yet run.
 
 ## Included
@@ -11,6 +11,10 @@
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
 - Touchscreen left-side virtual joystick and right-side camera drag.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
+- Collision on generated tree trunks.
+- A short objective: inspect both traces, then reach the Old Watchtower.
+- Mouse capture releases when the right mouse button is released or Escape is pressed.
+- Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
 ## Run instructions
 
@@ -18,7 +22,7 @@
 2. Let the editor finish importing the project.
 3. Run the project with F5.
 4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
-5. Touchscreen: drag on the left side to move, drag on the right side to look, tap INSPECT near a clue.
+5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue.
 
 ## Acceptance checks
 
@@ -28,16 +32,19 @@
 - [ ] Keyboard movement and camera look work.
 - [ ] Touch joystick and camera drag work on Android.
 - [ ] INSPECT button and E key display clue text when close to either clue.
+- [ ] Tree trunks block player movement.
+- [ ] Inspecting both clues updates the objective; reaching the watchtower completes it.
 - [ ] Frame pacing is acceptable on the minimum target Android device.
 
 ## Known limitations
 
 - Placeholder geometry only; no production character model, animation, authored foliage or sound.
-- Trees are simple primitive meshes generated at startup.
+- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
-- Touch layout is a proof of concept and needs aspect-ratio/device testing.
+- Touch layout is still a proof of concept and needs aspect-ratio/device testing.
 - The code has not yet been imported or executed in Godot in this workflow.
 
 ## Next milestone
 
 Import and run this slice in Godot 4, fix any parser/runtime issues, then test touch controls on one Android device before adding authored assets or multiplayer.
+
