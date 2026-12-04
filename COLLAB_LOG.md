@@ -238,3 +238,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** Added six shallow, dark stone impressions arranged in a circle around the lighthouse monument. This turns the six-impressions clue from description-only text into a visible environmental detail.
 
 **Verification:** Source-level checks confirm the six-instance loop and the chamber progression gates are present. Visual appearance, geometry overlap and Android rendering still need Godot/device testing.
+
+
+## ChatGPT — 2026-12-04 — Pause and camera settings
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Changes:**
+- Added a top-right pause control for touch devices and Escape-key pause handling for desktop.
+- Added a dimmed pause overlay with Resume and Restart Forest Slice actions.
+- Added an in-session camera-sensitivity slider, initially set to the current controller default.
+- Set the root/menu to process while paused and explicitly keep the player and mobile controls pausable, so the menu remains interactive while gameplay stops.
+- Documented pause-menu acceptance checks and updated the Stage 1 roadmap.
+
+**Limitations:** Camera sensitivity is not saved between runs. Progress is not saved. No Godot parser, runtime, Android export or Samsung A04s test has been performed in this environment.
