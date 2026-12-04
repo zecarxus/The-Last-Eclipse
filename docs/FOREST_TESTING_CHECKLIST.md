@@ -57,7 +57,16 @@ Record exact error text and the script/line number for every failure.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
-## 4. Android touch controls
+## 4. Pause menu and settings
+
+- [ ] Tap the top-right pause button; gameplay and camera movement stop.
+- [ ] Tap RESUME; gameplay continues.
+- [ ] Adjust camera sensitivity; camera look responds to the new value.
+- [ ] Restart the slice; the scene returns to its initial state.
+- [ ] Press Escape to pause and unpause on desktop.
+- [ ] Confirm the pause panel fits the landscape viewport and all controls are reachable.
+
+## 5. Android touch controls
 
 - [ ] Export/install a debug build on the target phone.
 - [ ] Left-side touch drag moves the player.
@@ -68,7 +77,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] The joystick and buttons remain reachable in portrait/landscape changes if rotation is enabled.
 - [ ] Repeat on a narrow and a wide aspect ratio if available.
 
-## 5. Performance and stability
+## 6. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
