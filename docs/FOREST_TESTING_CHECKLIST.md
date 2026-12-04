@@ -42,8 +42,10 @@ Record exact error text and the script/line number for every failure.
 - [ ] Press E; the description appears.
 - [ ] Move away and return; the inspected description remains visible while nearby.
 - [ ] Approach the Unfamiliar Footprints and inspect them.
-- [ ] After both clues are inspected, the objective changes to the Old Watchtower.
-- [ ] Reach the watchtower; the objective-complete message appears.
+- [ ] After both clues are inspected, the Old Watchtower map case becomes interactable.
+- [ ] Before both clues are inspected, approaching the watchtower does not offer an inspection prompt.
+- [ ] After the clues, approach the watchtower and confirm its marker is available.
+- [ ] Inspect the map case; the chapter checkpoint message appears.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
