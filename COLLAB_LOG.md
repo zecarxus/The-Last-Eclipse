@@ -110,3 +110,26 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** Source inspected and edited through GitHub. No Godot parser, editor, runtime, export or Android device tests were run. All new acceptance checks remain unchecked.
 
 **Review notes:** The interaction system is now group/metadata driven, but it remains a lightweight prototype convention rather than a reusable resource/class. Tree trunk collision is approximate; crowns remain non-colliding. Touch safe-area and unusual aspect ratios still require device testing.
+
+
+## ChatGPT — 2026-12-04 — Interaction architecture and verification pass
+
+**Status:** SOURCE UPDATED — all runtime verification remains pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Additional changes:**
+- Added `scripts/interactable.gd` as a reusable world-object interaction component with a display name, description and inspected state.
+- Changed clue objects to use that component and changed the player to invoke its `interact()` method.
+- Changed objective progress to increment from the one-time interaction signal instead of scanning every interactable every frame.
+- Matched generated tree collision height to the corresponding visible trunk height.
+- Set the handheld display orientation to landscape for the third-person exploration layout.
+- Added `docs/FOREST_TESTING_CHECKLIST.md` with reproducible editor, desktop, Android and performance checks.
+- Updated the roadmap and architecture notes to distinguish source implementation from runtime validation.
+
+**Source review notes:**
+- The forest bootstrap still creates geometry and UI at runtime; this is acceptable for a blockout but should be split into authored scenes as the prototype grows.
+- The player currently discovers nearby interactables by scanning the group each physics frame. This is fine for two objects; later, switch to an Area3D-based proximity system when the number of interactables grows.
+- Touch input still needs testing against actual safe areas, screen rotations and the INSPECT button's hit region.
+
+**Verification:** GitHub source was fetched and reviewed after writes. No Godot executable is installed in this environment, so editor import, parser, runtime, export and Android tests were not performed. The checklist is intentionally left NOT TESTED.
