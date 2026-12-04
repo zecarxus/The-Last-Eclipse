@@ -50,7 +50,9 @@ Record exact error text and the script/line number for every failure.
 - [ ] Approach and inspect the stairwell; the player enters the underground chamber.
 - [ ] Confirm the chamber floor and walls prevent falling or walking out of the room.
 - [ ] Approach and inspect the lighthouse monument; its description appears and the objective updates.
-- [ ] Approach and inspect the return marker; the player returns to the forest near the watchtower.
+- [ ] Confirm the return marker cannot be inspected before the monument is inspected.
+- [ ] Inspect the monument; confirm the return marker becomes available and the objective updates.
+- [ ] Inspect the return marker; the player returns to the forest near the watchtower.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
