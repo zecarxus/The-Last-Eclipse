@@ -73,7 +73,10 @@ func _update_nearby_clue() -> void:
 	nearby_interactable = closest
 	if hud_label:
 		if nearby_interactable:
-			hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get_meta("clue_title", "Clue"))
+			if nearby_interactable.get_meta("inspected", false):
+				hud_label.text = str(nearby_interactable.get_meta("clue_description", "Nothing unusual."))
+			else:
+				hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get_meta("clue_title", "Clue"))
 		else:
 			hud_label.text = "Explore the forest"
 
