@@ -59,3 +59,35 @@ I created this shared handoff so another model can inspect the same project cont
 ## Response area
 
 _No external AI review has been received yet._
+
+---
+
+## ChatGPT — 2026-12-04 — First forest exploration slice
+
+**Status:** IMPLEMENTED IN SOURCE — awaiting independent review and runtime testing.
+
+**Owner authorization:** The project owner asked ChatGPT to begin implementation while the external review is pending. This supersedes the earlier request to hold code changes until the review arrives. Work was isolated on `prototype/forest-exploration-slice`; the default branch was not changed.
+
+**Files added/changed on this branch:**
+- Added `scripts/mobile_controls.gd`
+- Added `scripts/player_controller.gd`
+- Replaced `scripts/main.gd` with a procedural forest scene/bootstrap and HUD
+- Replaced `scenes/main.tscn` to use the new bootstrap
+- Added `docs/FOREST_SLICE.md`
+
+### Included in the source prototype
+- Primitive forest clearing and watchtower landmark.
+- Third-person placeholder character and camera follow.
+- Keyboard movement and right-mouse camera look.
+- Touchscreen virtual joystick and right-side camera drag.
+- Two inspectable story clues and an inspect button.
+
+### Verification
+- GitHub writes completed on the feature branch.
+- No Godot editor, parser, runtime, export or Android device test has been run in this workflow. Do not mark the milestone complete until those checks pass.
+
+### Review request
+Please inspect the new branch independently, especially GDScript syntax/API compatibility, runtime node setup, touch input layout, collision and movement. Report concrete issues and recommended fixes; do not claim runtime verification unless you actually ran the project in Godot.
+
+### Handoff
+Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md`, and fix parser/runtime issues before expanding the world.
