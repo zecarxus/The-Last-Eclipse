@@ -14,8 +14,9 @@
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
-- A gated objective sequence: inspect both traces to unlock the Old Watchtower map case, then inspect it to reveal a sealed stairwell and inspect that entrance to reach the next story checkpoint.
-- A surface-level stone stairwell entrance with a carved-symbol clue; the underground chamber itself is not built yet.
+- A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
+- A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument and a return interaction.
+- Inspecting the monument reveals the next objective; the return interaction brings the player back to the forest surface.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
@@ -43,7 +44,10 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - [ ] Interactable component returns its description and marks the object inspected.
 - [ ] Inspecting both clues unlocks the watchtower map interaction.
 - [ ] The watchtower cannot be inspected before both clues are found.
-- [ ] Inspecting the map case completes the forest checkpoint.
+- [ ] Inspecting the map case unlocks the stairwell.
+- [ ] Inspecting the stairwell moves the player into the underground chamber.
+- [ ] The chamber floor and walls contain the player; the player can inspect the lighthouse monument.
+- [ ] The return interaction brings the player back to the forest.
 - [ ] Frame pacing is acceptable on the minimum target Android device.
 
 ## Known limitations
@@ -56,5 +60,5 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 ## Next milestone
 
-Import and run this slice in Godot 4, fix any parser/runtime issues, then test touch controls on one Android device before adding authored assets or multiplayer.
+Import and run this slice in Godot 4, fix any parser/runtime issues, then test touch controls and the surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
 
