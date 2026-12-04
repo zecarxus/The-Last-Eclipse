@@ -91,3 +91,22 @@ Please inspect the new branch independently, especially GDScript syntax/API comp
 
 ### Handoff
 Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md`, and fix parser/runtime issues before expanding the world.
+
+
+## ChatGPT — 2026-12-04 — Forest slice polish pass
+
+**Status:** SOURCE UPDATED — Godot import/runtime and Android tests still pending.
+
+**Branch:** `prototype/forest-slice-polish`, based on `prototype/forest-exploration-slice`.
+
+**Changes:**
+- Added static collision bodies to generated tree trunks so the forest is no longer purely decorative geometry.
+- Generalised player targeting from the `clues` group to an `interactables` group and added a one-time inspection signal.
+- Added a small objective loop: inspect both story traces, then reach the Old Watchtower.
+- Made right-mouse camera capture release on button-up as well as Escape.
+- Scaled the mobile joystick radius against viewport size and excluded the lower-right inspect-button area from camera-look touch capture.
+- Updated `docs/FOREST_SLICE.md` with the new controls, objective and acceptance checks.
+
+**Verification:** Source inspected and edited through GitHub. No Godot parser, editor, runtime, export or Android device tests were run. All new acceptance checks remain unchecked.
+
+**Review notes:** The interaction system is now group/metadata driven, but it remains a lightweight prototype convention rather than a reusable resource/class. Tree trunk collision is approximate; crowns remain non-colliding. Touch safe-area and unusual aspect ratios still require device testing.
