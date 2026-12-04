@@ -17,6 +17,10 @@
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
+## Verification guide
+
+Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and performance results. The project is configured for landscape orientation because the current exploration camera and touch layout are designed around a wide play area.
+
 ## Run instructions
 
 1. Open this branch's repository folder in Godot 4.
