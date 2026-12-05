@@ -88,6 +88,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Adjust camera sensitivity; camera look responds to the new value.
 - [ ] Restart the slice; the scene returns to its initial state.
 - [ ] Press Escape to pause and unpause on desktop.
+- [ ] Use Android system Back to open the pause menu; confirm the game remains paused until RESUME is selected.
 - [ ] Confirm the HUD repositions after a viewport resize and top-left text does not overlap the view/pause buttons.
 - [ ] Confirm the INSPECT button remains reachable and does not overlap the touch-look region.
 - [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
@@ -104,6 +105,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] Touching INSPECT does not start camera-look input.
 - [ ] Touching the view-mode or pause buttons does not rotate the camera.
 - [ ] Switching apps and returning does not leave movement or camera input stuck.
+- [ ] While moving with the virtual joystick, open pause; after resuming, the player remains still until a fresh movement touch begins.
+- [ ] While rotating the camera with a touch drag, open pause; after resuming, the camera does not jump from stale touch input.
 - [ ] Controls remain reachable on narrow and wide aspect ratios.
 - [ ] Test both FPP and TPP for at least five minutes each.
 - [ ] Check accidental touches near screen edges and Android gesture areas.
