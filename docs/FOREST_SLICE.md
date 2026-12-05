@@ -1,7 +1,7 @@
 # Forest Exploration Slice — Prototype 01
 
 **Branch:** `prototype/character-presence` (based on `prototype/forest-slice-polish`)  
-**Status:** Character presentation source added; Godot import/runtime and Android tests not yet run.
+**Status:** Source prototype implemented; headless Godot import and brief main-scene smoke test pass in GitHub Actions. Editor visual review and Android device tests remain pending.
 
 ## Included
 
@@ -39,16 +39,16 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 3. Run the project with F5.
 4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
 5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue, and use the top-right pause control for pause/settings.
-6. Pause menu: adjust camera sensitivity for the current run, resume, or restart the forest slice. These settings are not saved between runs.
+6. Pause menu: adjust camera sensitivity, resume, or restart the forest slice. Camera sensitivity is saved locally on the device and restored on the next launch; campaign progress is not saved.
 
 ## Acceptance checks
 
-- [ ] Project imports without parse/resource errors.
+- [x] Headless project import and script parse pass in the automated Godot 4.4.1 workflow; confirm again in the editor before visual acceptance.
 - [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
 - [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
 - [ ] Warm waylight feels like a subtle comfort point rather than a bright beacon.
 - [ ] Ambient motes remain subtle, do not resemble objective markers and do not distract from clues.
-- [ ] Main scene starts and displays the forest.
+- [x] Main scene launches briefly in the automated headless smoke test; visual presentation still requires editor/device review.
 - [ ] Player remains grounded and collides with the floor and watchtower.
 - [ ] Procedural humanoid appears in place of the visible capsule.
 - [ ] Character faces its direction of travel without rotating the camera.
@@ -74,7 +74,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
-- The code has not yet been imported or executed in Godot in this workflow.
+- The code has passed a headless Godot 4.4.1 import/script-parse step and a brief main-scene launch in CI. It has not yet been visually reviewed in the editor or tested on Android.
 
 ## Next milestone
 
