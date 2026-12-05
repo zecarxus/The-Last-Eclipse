@@ -17,6 +17,7 @@ var chamber_exit: Node3D
 var caravan_wreck: Node3D
 var pause_overlay: Control
 var pause_button: Button
+var view_mode_button: Button
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
 var wind_clock: float = 0.0
@@ -711,6 +712,19 @@ func _build_hud() -> void:
 	help.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
 	layer.add_child(help)
 
+	view_mode_button = Button.new()
+	view_mode_button.text = "TPP"
+	view_mode_button.tooltip_text = "Switch first-person / third-person view (V)"
+	view_mode_button.custom_minimum_size = Vector2(58, 48)
+	view_mode_button.anchor_left = 1.0
+	view_mode_button.anchor_right = 1.0
+	view_mode_button.offset_left = -154
+	view_mode_button.offset_top = 20
+	view_mode_button.offset_right = -96
+	view_mode_button.offset_bottom = 68
+	view_mode_button.pressed.connect(_toggle_view_mode)
+	layer.add_child(view_mode_button)
+
 	var inspect_button := Button.new()
 	inspect_button.text = "INSPECT"
 	inspect_button.custom_minimum_size = Vector2(132, 54)
@@ -863,3 +877,9 @@ func _on_interactable_inspected(target: Node3D) -> void:
 	if inspected_trace_count >= 2 and not objective_complete:
 		watchtower.set("interaction_enabled", true)
 		objective_label.text = "Objective: inspect the Old Watchtower map case"
+
+
+func _toggle_view_mode() -> void:
+	player.toggle_view_mode()
+	view_mode_button.text = "FPP" if player.is_first_person else "TPP"
+	view_mode_button.tooltip_text = "Current view: First-person" if player.is_first_person else "Current view: Third-person"
