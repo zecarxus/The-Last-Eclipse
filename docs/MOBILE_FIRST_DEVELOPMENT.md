@@ -18,6 +18,8 @@ Android is the primary platform for The New Eclipse. Desktop input remains usefu
 - Project UI stretch mode is set to canvas_items with expand aspect handling so 2D HUD elements can scale with the viewport.
 - Mobile look input now ignores the top-right view/pause controls and bottom-right inspection area.
 - Touch state is cleared when the app loses window focus, preventing a stuck virtual stick after interruption.
+- Android's system Back action opens the in-game pause menu; it does not immediately close the exploration slice.
+- The bottom-left control hint is constrained to its own HUD area so it does not sit beneath the inspection button.
 - Existing movement and look inputs remain separate so two-finger movement/look can operate together.
 
 ## Not yet verified
