@@ -41,14 +41,14 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
 - [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
 - [x] Mobile touch controls (source implemented, including analog joystick strength and separate two-finger camera look; runtime validation pending).
-- [x] Reunion camp staging with five companion placeholders, campfire, bedrolls, supply bundles, lantern and optional campfire reflection (source implemented; visual/performance validation pending).
+- [x] Reunion camp staging with five hidden-until-found companion placeholders, campfire, bedrolls, supply bundles, lantern and a campfire reflection that changes after the full crew returns (source implemented; visual/performance validation pending).
 - [x] Five separated-crew discovery points reveal companions at camp and track reunion count (source implemented; runtime and route validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
 - [x] Two inspectable story clues (source implemented; runtime validation pending).
 - [x] Basic pause/settings interface (source implemented: pause/resume, restart and locally persisted camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Latest push run #91 and pull-request run #92 passed on commit `6c06c7f`; runs #90 and earlier also passed after the previous camp updates. The staged crew-discovery commits are newer and awaiting their own workflow result. Earlier failures were on older commits and were corrected; a green workflow remains a parser/startup gate, not a substitute for visual, input, collision or device acceptance. A green workflow is a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Latest push run #103 and pull-request run #102 passed on commit `5522702`; both Godot import/smoke and repository integrity checks succeeded. The subsequent reunion-feedback and documentation commits are now in runs #104–#108; repository-integrity jobs have passed so far, while Godot import/smoke jobs are still running. Earlier failures were on older commits and were corrected; a green workflow remains a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
 
 **Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 
