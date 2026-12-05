@@ -135,7 +135,29 @@ The interface should show readable feedback: heading, altitude, speed, fuel rese
 6. **The decision to abandon ship:** the pilot and crew prepare the gliding boats. The escape is a coordinated sequence with a short, tense window—not an arbitrary cut to the forest.
 7. **Scattered landings:** the six glide down separately, beginning the existing forest reunion chapter.
 
+**Flight difficulty and fairness — important gameplay rule**
+
+The pilot station should look complicated, but the actual handling must be approachable on a phone. The challenge comes from reading the situation and making a few meaningful corrections, not from demanding simulator-level precision.
+
+- Use a small set of primary controls during flight: thrust, lift, steering and stabilisation. Keep rotor tuning, lantern output and reserve routing as secondary adjustments that can be made when there is breathing room.
+- Give every control a clear label, a short plain-language hint and immediate feedback. If a setting is unsafe, explain what is happening instead of silently punishing the player.
+- Let the pilot make several small mistakes and recover. Avoid instant failure from one missed input, narrow timing window or accidental touch.
+- Include a short, calm familiarisation stretch before conditions worsen. A crew member can explain one control at a time, while the player tries it safely.
+- Make the handling forgiving: moderate input ranges, visible heading drift, gentle correction windows and no requirement to hold multiple controls simultaneously.
+- On touchscreens, use large controls with separated hit areas, a clear neutral position and a way to undo an adjustment.
+- Reward good flying with a steadier ride, more time to prepare the gliders, fewer crew injuries in the fictional aftermath, and clearer control over where the group lands. Do not let good flying cancel the story's eventual loss of the vessel.
+
+**Fuel is the unavoidable story clock.** The lighthouse begins the journey with less usable reserve than the crew believes. Even if the pilot handles every control well, the reserve eventually becomes insufficient to sustain the flight. Careful flying can reduce waste and delay the warning threshold, but cannot create fuel or prevent the final emergency. Poor control, excessive thrust, overusing stabilisation or leaving the lantern at full output can accelerate the shortage.
+
+The sequence therefore has two distinct outcomes:
+1. **Pilot performance changes the quality and timing of the emergency.** A steady pilot buys time, keeps the vessel more level and gives the crew a better-prepared escape.
+2. **The underlying fuel shortage guarantees that the flight cannot continue indefinitely.** Weather and the unexplained interruption then compound the emergency, without making the pilot's skill irrelevant.
+
+Do not turn the fuel shortage into a hidden timer that abruptly ends the sequence. Show the reserve dropping through readable gauges, warning lamps and crew observations. Give the pilot enough warning to understand the problem and participate in preparing the gliders. The final escape should feel like the consequence of a deteriorating journey, not a surprise fail state.
+
 **Failure should be layered, not predetermined by one joke or one button.** Poor piloting can make the situation worse, but even a careful pilot can be overwhelmed by depleted reserves, weather and the unexplained interruption. If the player flies well, the crash should still arise from circumstances the controls cannot fully solve. If the player flies badly, the crew should acknowledge the mistakes without turning the pilot into a cartoon or making the player feel that the entire story was decided by a single missed input.
+
+ Poor piloting can make the situation worse, but even a careful pilot can be overwhelmed by depleted reserves, weather and the unexplained interruption. If the player flies well, the crash should still arise from circumstances the controls cannot fully solve. If the player flies badly, the crew should acknowledge the mistakes without turning the pilot into a cartoon or making the player feel that the entire story was decided by a single missed input.
 
 The exact cause of the final loss of flight remains deliberately unresolved. Fuel shortage, natural conditions, system failure and the unexplained event can all contribute. Do not reveal which one was ultimately decisive during the opening.
 
