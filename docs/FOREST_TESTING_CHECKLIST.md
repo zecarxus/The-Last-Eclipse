@@ -44,7 +44,18 @@ Record exact error text and the script/line number for every failure.
 - [ ] Camera movement has a subtle step rhythm while walking and settles when standing still.
 - [ ] Tree visuals sway gently at different phases while their trunk collision remains stable.
 
-## 3. Interaction and objective
+## 3. First-person / third-person camera modes
+
+- [ ] On-screen view button switches from TPP to FPP and updates its label.
+- [ ] On-screen view button switches back from FPP to TPP.
+- [ ] Desktop V key switches modes without moving or resetting the player.
+- [ ] FPP camera sits at a comfortable eye height without clipping into the placeholder body.
+- [ ] Placeholder character is hidden in FPP and visible again in TPP.
+- [ ] Camera look, movement, inspection and pause controls continue working in both modes.
+- [ ] First-person movement bob is subtle and comfortable.
+- [ ] View button does not overlap pause or inspection controls on phone aspect ratios.
+
+## 4. Interaction and objective
 
 - [ ] Approach the Broken Survey Marker; the HUD shows its name.
 - [ ] Press E; the description appears.
@@ -70,7 +81,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
-## 4. Pause menu and settings
+## 5. Pause menu and settings
 
 - [ ] Tap the top-right pause button; gameplay and camera movement stop.
 - [ ] Tap RESUME; gameplay continues.
@@ -79,7 +90,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Press Escape to pause and unpause on desktop.
 - [ ] Confirm the pause panel fits the landscape viewport and all controls are reachable.
 
-## 5. Android touch controls
+## 6. Android touch controls
 
 - [ ] Export/install a debug build on the target phone.
 - [ ] Left-side touch drag moves the player.
