@@ -532,3 +532,24 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 **Verification:** Added a manual relaunch check to the forest acceptance checklist. Godot parser/CI validation is pending for the latest commit; Android persistence must still be confirmed on the target phone.
 
+
+
+---
+
+## ChatGPT — 2026-12-05 — Master project handoff created
+
+**Status:** CREATED AND COMMITTED TO MAIN.
+
+**Owner request:** The owner asked for one durable repository file recording the project's history, requests, decisions, implementation, future plans and working preferences so a new chat can resume without requiring the original explanation again. The owner also asked that this file be updated whenever meaningful progress is made.
+
+**Files changed:**
+- Added `docs/MASTER_HANDOFF.md` — mandatory first-read project memory and continuation instructions.
+- Updated `COLLAB.md` — instructs every contributor to read the master handoff first and keep it updated.
+- Updated `README.md` — makes the handoff the first entry point and reflects the current map-first priority and actual implementation status.
+- Appended this entry to `COLLAB_LOG.md`.
+
+**Key current priority recorded:** Complete the world atlas/geography first. Pause new multiplayer expansion while retaining the existing networking source. Preserve the owner's forest opening and unresolved story mysteries.
+
+**Accuracy notes:** The handoff records the last inspected main commit as `21728a86`. At creation, GitHub Actions run #154 was still recorded as in progress and must be checked again. No APK exists; no Android device or live multiplayer test has been performed. Old documentation contains stale branch/status notes and should be reconciled as encountered.
+
+**Next action:** Check current Actions status, then continue Stage A world atlas work. Update this handoff after the next meaningful change.

@@ -1,0 +1,371 @@
+# THE LAST ECLIPSE — MASTER PROJECT HANDOFF
+
+**Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
+**Repository:** https://github.com/zecarxus/The-New-Eclipse  
+**Default branch:** `main`  
+**Last refreshed:** 2026-12-05  
+**Last inspected main commit:** `21728a86dfbfb69ad2d78122d1389fa3a72fd9ed`  
+**Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
+
+> **START HERE — mandatory continuation rule**
+>
+> If the owner says **“check the repo”**, **“continue”**, **“pick up where we left off”**, or similar, first read this file from the current `main` branch. Then read the current README, roadmap, relevant design/story/technical documents, and inspect the actual source files and latest GitHub Actions runs before changing anything. Do not ask the owner to re-explain the game or rely on an old chat summary as current truth. Treat this handoff as the index and summary, not a substitute for inspecting source code.
+>
+> After every meaningful implementation, design decision, scope change, test result, discovered bug, or owner correction, update this file and the relevant specialist document. Keep the “Current state”, “Next actions”, “Decision log” and “Recent work” sections current. The owner may leave a chat at any time; repository documentation must remain sufficient for a fresh session to resume.
+>
+> A fresh chat cannot read this file merely because the owner says “check the repo”; it must actually open the repository and read this file first. Never claim automatic/background memory or monitoring.
+
+---
+
+## 1. Project identity and owner intent
+
+**Game:** A private, six-player, dark-fantasy cooperative adventure / exploration RPG, Android-first.  
+**Engine:** Godot 4.4.1 stable.  
+**Language:** GDScript.  
+**Primary test device:** Samsung Galaxy A04s (SM-A047F).  
+**Owner's development situation:** The owner is working from an Android phone and currently has no laptop. They want the assistant to make as much concrete repository progress as possible, choose sensible technical approaches, and tell them clearly when there is a meaningful build ready to test. They are not expected to understand every implementation detail.
+
+### Owner's collaboration preferences and standing requests
+
+- “Continue” means inspect the live repo and make actual progress, not merely describe a plan.
+- Work in substantial, coherent batches when possible. Do not pretend to work in the background between messages; no background monitoring is available.
+- Make technical decisions independently when the design intent is clear. Ask only when an owner decision is genuinely necessary.
+- Be honest about what is implemented, what is merely documented, what was automated-tested, and what still needs a real device or multiplayer test.
+- No invented ETA. Report milestone progress and blockers instead.
+- The owner asked for a persistent, detailed handoff so a new chat can resume without repeating the original explanation. Keep it updated throughout development.
+- The owner has previously requested checks of GitHub Actions notification emails every few project exchanges because failures may arrive by email. There is no background Gmail monitoring; check at a sensible interval when tools are available and mention the latest check.
+- The owner previously authorized merging PR #3. They later explicitly asked for direct commits to `main` rather than leaving work stranded in a PR/feature branch. Default to direct, focused commits to `main` unless the owner changes that instruction or repository protections make it impossible. Never force-push.
+- The owner may ask Claude for independent story/design feedback. Do not compete with or discourage that; incorporate external suggestions only after review and owner approval.
+- The owner decided not to involve Gemini for now. Current working mode is solo implementation.
+- The owner expects a notification when an Android APK is genuinely ready for Samsung A04s testing. Do not ask them to test prematurely.
+- User values thoughtful, strategic reasoning and honest challenge rather than automatic praise. Keep updates clear and substantive.
+
+## 2. High concept and core experience
+
+Six mercenaries from a neighbouring kingdom are sent to Edrath. They travel aboard a **flying lighthouse**: a lighthouse-shaped flying vessel with a great lantern above, four visible windmill-like rotating flight mechanisms, and gliding boats attached beneath it. The neighbouring kingdom copied fragments of Edrathian flight technology but does not fully understand the system.
+
+Near the end of the journey, the lantern flickers, instruments fail and an unexplained darkness interrupts the flight. The six release the gliding boats and land separately in a forest. They reunite, investigate the wilderness and eventually approach Edrath.
+
+The game should alternate between:
+- ordinary companionship and quiet human moments;
+- exploration, discovery and environmental storytelling;
+- mystery, contradictory evidence and unsettling anomalies;
+- consequential choices, faction relationships and contracts;
+- cooperative play that feels like six friends sharing one journey.
+
+Edrath is a living, inhabited kingdom—not a dead wasteland. People work, trade, govern, argue, celebrate and have ordinary concerns. Beneath that normality lies the mystery of **the Presence**.
+
+## 3. Creative direction and non-negotiable story boundaries
+
+### Atmosphere
+
+- Dark fantasy, indie 3D with a pixel-art / stylised visual sensibility.
+- “Comfortably uncanny”: cold yet comfortable, strange yet soothing, adventurous rather than relentlessly grim.
+- Moonlit cobalt / blue-grey spaces, old enormous trees, moss-covered gothic architecture, glowing water or lanterns, soft fog, warm firelight pockets.
+- Balance mystery and comfort. Quiet beauty should exist alongside unease.
+- Mobile-first: visual richness must be achieved through composition, lighting, silhouettes, materials and restrained effects, not uncontrolled polygon/effect complexity.
+
+### The Presence — preserve uncertainty
+
+The Presence is a working name for an intelligence/entity associated with something beneath Edrath. It may be a god, creature, ancient mind or something outside those categories. Its nature, origin, motive and limits are deliberately unresolved.
+
+Do not:
+- decide early that it is evil or benevolent;
+- explain every anomaly as one power or mechanism;
+- confirm it caused the flying lighthouse failure;
+- make one faction the unquestionable source of truth.
+
+Clues may support several interpretations. People should disagree sincerely. Preserve uncertainty around the lighthouse's disappearance, extra footprints, missing village and ancient history.
+
+### Prophecy (exact current wording)
+
+> “When the final shadow crosses the sun, the world shall remember what it was made to forget.”
+
+### History and factions
+
+Four broad eras:
+1. First Age
+2. Age of Silence
+3. Age of Crowns
+4. Present Age
+
+Four factions:
+- Crown of Edrath
+- Veiled Archive
+- Free Companies
+- Order of the Last Light
+
+Each faction should contain internal disagreements, sincere members and opportunists. None has the whole truth.
+
+### Six protagonists
+
+Narrative roles (not rigid classes or personality constraints):
+1. Organiser — owner's starting role in the original concept; helps coordinate the group.
+2. Pilot — handles the flying lighthouse.
+3. Negotiator
+4. Veteran
+5. Researcher
+6. Unpredictable one
+
+All six should participate in core exploration and investigation. The owner said one of the six is driving/piloting the lighthouse. Do not force a personality or fixed class on the player occupying a role.
+
+## 4. Opening flight — explicit owner requirements
+
+The flying lighthouse should be interactive, not only a cutscene. One of the six pilots it. The pilot is inexperienced but the controls should be **challenging and genuinely drivable**, not deliberately impossible or frustrating.
+
+### Controls
+
+Primary controls:
+- thrust;
+- lift / buoyancy;
+- steering (pitch, roll and yaw can be presented through an approachable interface);
+- stabilisation.
+
+Secondary controls, usable when there is breathing room:
+- rotor balance / synchronisation (four visible rotor-like mechanisms);
+- trim;
+- lantern output / power management;
+- reserve/fuel routing and instrument selection;
+- guarded emergency glider release.
+
+Show understandable feedback: heading, altitude, speed, fuel reserve, rotor balance, lantern output, wind and warnings. Mobile touch targets must be large. Do not require holding many controls simultaneously or make the player do simulator-level finger gymnastics.
+
+### Difficulty and story outcome
+
+- Give the pilot a calm familiarisation period.
+- Let several small mistakes be recoverable.
+- Explain unsafe settings through clear feedback; do not silently punish.
+- Pilot skill affects how stable the journey is, how early the crew notices danger and how prepared they are for escape.
+- **Fuel shortage is an unavoidable story constraint**: even a good pilot cannot make the limited fuel last to Edrath.
+- Weather/system strain and an unexplained interruption compound the emergency. Do not present pilot incompetence as the sole cause.
+- The flight must remain drivable and fun despite the eventual forced escape.
+- The final cause of the unexplained interruption remains unresolved.
+
+Planned sequence: departure/familiarisation → gentle wind correction → system strain/fuel warnings → worsening weather → unexplained instrument/lantern event → crew prepares/releases gliders → six scattered landings → forest reunion.
+
+## 5. World structure — current strategic priority: MAP FIRST
+
+The owner asked whether completing the map/world geography first would be better. We agreed yes: pause expansion of multiplayer features and establish the world atlas/geographical relationships first. Existing networking code remains in the repo; do not discard it.
+
+Use connected authored regions with intentional transitions, not one technically expensive seamless world.
+
+### Six broad map regions
+
+1. **Neighbouring kingdom** — origin of the mission and flying lighthouse departure. Name, exact position and borders are undecided.
+2. **Flight corridor** — route from the neighbouring kingdom toward Edrath; flying lighthouse route, fuel limits and crash/escape area. Exact distance, duration and border geography are undecided.
+3. **Wilderness / forest landing region** — six separate landing areas, reunion camp, watchtower, caravan, monument, underground chamber and missing-village mystery.
+4. **Northern approach** — roads, smaller settlements, checkpoints and northern gates.
+5. **Edrath** — functioning kingdom, capital, markets, homes, government, workshops, guards, institutions and factions.
+6. **Wider world** — connected countryside, other territories, trade routes, passes, rivers and future chapter regions. Exact geography remains open.
+
+### Edrath capital district working labels (not final canon)
+
+- Gateward — northern entrance, customs, patrols, travellers and caravan yards.
+- Old Quarter — older stone streets, public wells, homes and layered architecture.
+- Market Ward — merchants, workshops, food stalls and trade houses.
+- Civic Rise — government, court, records and administration.
+- Lantern Precinct — observatory, technical workshops and light/engineering institutions.
+- Archive Close — libraries, restricted records and scholarly institutions.
+- Riverside — docks, mills, warehouses, ferries and working neighbourhoods.
+
+These are functional planning labels only. Do not silently treat them as final in-world names.
+
+### Geography workflow
+
+1. Stage A — world atlas: relative positions, orientation, scale, terrain, borders, waterways, routes, settlements and region connections. Clearly mark unknown/provisional details.
+2. Stage B — Chapter One map: playable wilderness and northern approach, preserving the owner's opening beats.
+3. Stage C — Edrath: capital hub and surrounding geography.
+4. Later — wider realm and other nations when needed by story/gameplay.
+
+Do not lock the neighbouring kingdom name, Edrath coastline, major rivers, exact borders, capital name or unexplained crash cause without owner input. Use provisional labels and state assumptions. The next meaningful deliverable should be a coherent geographical atlas/region connection map, not a pile of disconnected locations.
+
+## 6. Forest opening — preserve the owner's foundation
+
+The opening forest chapter must retain these beats:
+- six glider landings scattered across the forest;
+- the group reunites at a temporary camp;
+- an abandoned watchtower with old maps;
+- a destroyed merchant caravan;
+- a monument whose symbol resembles the flying lighthouse;
+- an underground room/chamber;
+- a village absent from maps;
+- a distant silhouette;
+- six sets of footprints appearing in the morning despite the group's belief nobody left camp;
+- a route toward the northern gates of Edrath;
+- guards react uneasily to the group's route because locals do not normally use that forest road.
+
+Existing prototype source includes a reunion camp, five hidden companion placeholders revealed by five search markers, watchtower, clue progression, chamber, lighthouse symbol, six stone impressions, gated prophecy inscription, return path and caravan ledger with an uncharted village marked by six notches. These are source implementations/placeholders, not finished art, dialogue or runtime-verified content.
+
+The forest should include quiet clearings, streams, old roads, sheltered ruins and scenic places as well as unsettling evidence.
+
+## 7. Edrath, campaign and contracts
+
+Edrath should feel inhabited: markets, taverns, government offices, guard posts, homes, workshops, religious/historical institutions, ordinary residents and faction contacts.
+
+Story framework proposal (not locked canon):
+- Six begin with an ordinary mercenary contract; it becomes the doorway into a wider investigation.
+- A sealed Edrathian instrument/component and documents could be part of the delivery. This is a proposal only; owner may replace it.
+- The intended recipient may be unavailable, missing, dead or deny arranging the transfer. Exact choice remains open.
+- The missing flying lighthouse and failed journey give the six practical reasons to investigate and remain in Edrath.
+- Working mystery concept: some Edrathian devices may preserve/reproduce patterns or impressions (“mnemonic engineering”, working term only). Records can be incomplete or contradictory. Do not treat this theory as a confirmed explanation of the Presence.
+
+Contract concepts:
+- The Silent Noble
+- Dragon's Inheritance
+- Knowledge Leaks
+- The Exiled Commander
+- Missing Light
+
+These are concepts, not implemented quests or locked scripts.
+
+## 8. Current technical architecture
+
+- Godot 4.4.1 stable; GDScript.
+- Android-first.
+- Godot Compatibility renderer is current conservative starting point, not a final quality decision.
+- Private co-op target: six players.
+- ENet / Godot high-level multiplayer is the initial candidate.
+- No public matchmaking requirement for first release.
+- Start with LAN testing; direct address/port joining is not an invite-code or relay service.
+- Text chat and optional voice are planned later. Party voice first if pursued; push-to-talk, self mute, individual mute and master toggle are requirements. Proximity voice only after party voice works reliably.
+- Rust is not part of the first prototype; only consider lower-level components if profiling proves a specific bottleneck.
+- Keep authoritative shared state explicit. Privacy, reconnection, failure handling and device performance are core requirements.
+
+## 9. Repository implementation — current source status
+
+### Forest prototype
+
+Files include `scripts/main.gd`, `scripts/player_controller.gd`, `scripts/mobile_controls.gd`, `scripts/reunion_camp.gd`, `scripts/interactable.gd`, presentation scripts and `scenes/main.tscn`.
+
+Source currently contains:
+- procedural forest blockout and watchtower landmark;
+- third-person player, camera and first-/third-person mode;
+- desktop movement and touchscreen joystick/camera drag;
+- HUD and inspect interaction;
+- reusable interactable component;
+- objective sequence: two traces → Old Watchtower map case → sealed stairwell → underground chamber → monument → return to surface → caravan ledger → uncharted village;
+- chamber with lighthouse symbol, six stone impressions and gated prophecy inscription;
+- reunion camp with firepit, bedrolls, supplies and lantern;
+- five hidden crew placeholders and five search markers; each discovery reveals one camp companion;
+- procedural humanoid presentation and basic movement-driven limb animation;
+- primitive tree collision, environmental sway, fog/lighting/motes and restrained moonlit palette experiment;
+- pause overlay, restart and locally saved camera sensitivity.
+
+Important limitations:
+- Procedural placeholder geometry/art; no final models, animations, environment assets or soundscape.
+- Companion discovery is reveal-only, not companion AI, pathfinding or dialogue.
+- Campaign progress is not saved.
+- Visual quality, collision, navigation, touch ergonomics, frame pacing and thermal performance need editor/device checks.
+- No physical Android test has been performed.
+
+### Multiplayer source foundation
+
+`scripts/network_session.gd` is an autoload and provides initial ENet host/join lifecycle, six-player cap, display-name roster, peer join/leave handling, status and explicit leave. Main scene contains a host/join panel.
+
+Recent first-pass remote presence:
+- client sends position/yaw snapshots to host;
+- host validates sender exists in roster and relays snapshots;
+- clients create lightweight remote capsule proxies with name labels;
+- proxies interpolate toward latest position/yaw;
+- roster changes refresh labels/remove departed proxies.
+
+This is only a source-level foundation:
+- no Godot multiplayer runtime test yet;
+- remote proxies are not full player controller/character scenes;
+- no prediction/reconciliation, lag compensation, authoritative collision or anti-cheat;
+- shared interactions, clues, companion discovery and checkpoint state are not synchronised;
+- no reconnect, host migration, invite codes, relay or internet matchmaking;
+- two-device LAN test is required before expansion.
+
+**Strategic priority changed:** do not spend the next work batch adding more multiplayer. Focus on world atlas/map first, while leaving current network foundation intact.
+
+### Android export
+
+No APK exists. No verified `export_presets.cfg`. No Android export workflow has produced an APK. Do not tell the owner to test yet.
+
+Before APK is called ready:
+1. Generate/verify Godot 4.4.1 Android export preset.
+2. Confirm matching 4.4.1 export templates.
+3. Reproducible JDK 17 + Android SDK toolchain.
+4. CI debug APK export.
+5. Verify APK package and ARM64 library.
+6. Owner manually installs and launches on Samsung Galaxy A04s.
+7. Record startup, touch input, readability, frame pacing and thermal observations.
+
+See `docs/ANDROID_EXPORT.md`.
+
+## 10. Verification and honesty rules
+
+- Automated GitHub Actions workflow: `.github/workflows/godot-validation.yml`.
+- It imports the project in Godot headless editor mode and briefly launches the main scene; repository-integrity checks also run.
+- A green workflow proves only that those automated gates passed. It does not prove visual correctness, mobile input, collision/navigation quality, performance, multiplayer behaviour or device compatibility.
+- No local Godot editor/runtime is available in this assistant workflow; do not claim local run/import or APK build.
+- Before reporting status, fetch the latest Actions runs for the current main commit and inspect job conclusions/logs when needed.
+- Distinguish “source implemented”, “headless import/smoke passed”, “editor checked”, “device tested” and “multiplayer tested”.
+- The roadmap must never mark features complete merely because code exists.
+
+## 11. Current repository state and recent commits
+
+**Default branch:** `main`.  
+**Latest inspected commit at handoff creation:** `21728a86dfbfb69ad2d78122d1389fa3a72fd9ed` — “Document first remote player presence and movement replication” (2026-12-05).
+
+Recent direct-to-main commits in the latest implementation batch:
+- `04c4581e` — Add host-relayed player transform replication.
+- `f199dfd5` — Add remote crew player proxies and movement smoothing.
+- `332b9412` — Clarify forgiving pilot controls and unavoidable fuel outcome.
+- `9026f756` — Track initial remote presence and movement replication.
+- `268b4c9b` — Validate remote player networking foundation.
+- `f2ac6104` — Refresh remote crew name tags when lobby roster updates.
+- `dd95ea84` — Run multiplayer guards before repository validation exits.
+- `21728a86` — Document first remote player presence and movement replication.
+
+At last recorded check, Actions run #154 for commit `21728a86` was still in progress (Godot import/smoke and repository validation jobs in progress). Re-check current Actions state; do not assume it passed.
+
+Older documentation may contain stale statements about feature branches, PRs or older implementation status. Prefer this handoff plus the live `main` source and newest roadmap. Update stale specialist documents when encountered.
+
+## 12. Immediate next actions
+
+1. **Check current main and CI:** verify latest commit, workflow runs and whether run #154 completed.
+2. **Inspect map source documents:** `docs/WORLD_ATLAS.md`, `docs/GAME_DESIGN.md`, `docs/STORY_BIBLE.md`, `docs/MAIN_STORY_FRAMEWORK.md`, and roadmap.
+3. **Build Stage A world atlas:** establish a coherent provisional spatial layout, map orientation, regional adjacency, terrain, routes, borders and travel logic. Mark unresolved geography clearly; don't silently invent canon.
+4. **Create a clear region-connection diagram / map specification** in the repo and define how it translates into playable authored regions.
+5. Update `docs/DEVELOPMENT_ROADMAP.md` so map-first is the active work priority and multiplayer expansion is paused pending map milestone.
+6. Keep this handoff updated after each substantial change and add a dated append-only entry to `COLLAB_LOG.md`.
+7. Once geography is approved/coherent, build the Chapter One wilderness and northern approach blockout, then Edrath.
+8. Resume multiplayer integration/testing after the map milestone, not before it unless a critical foundation bug blocks progress.
+
+## 13. Open decisions — do not silently decide
+
+- Name and precise location of neighbouring kingdom.
+- Edrath's precise borders, coastline, river system, capital name and final district names.
+- Exact flight route, duration, map scale and crash/escape coordinates.
+- Whether the flying lighthouse was destroyed, taken or displaced; keep unresolved.
+- Exact contract, sealed delivery and first Edrath contact in the story proposal.
+- Which role the owner personally plays in a multiplayer session and whether roles are player-selected.
+- How large the initial playable regions should be after performance testing.
+- Which optional contracts and branching consequences enter the first playable release.
+
+## 14. Music and licensing notes
+
+Owner supplied music references for mood/timed placeholders:
+- “Brutus” — Buttress
+- “Hide” — Dorian Concept
+- “Around the World” — ATC
+- “Resident Evil Drive” — Capcom
+
+These are inspiration/reference markers only. Do not bundle or reproduce copyrighted recordings. Use original/licensed alternatives or timed placeholders such as “[track placeholder] at [location/time] for [duration] seconds.” Complete a licence audit before distribution.
+
+## 15. How to update this handoff
+
+After meaningful work:
+- Update the current branch/commit and Actions state.
+- Update implemented vs pending status.
+- Record changed files and why.
+- Record what was actually tested and exact outcome.
+- Record new bugs/risks and the next concrete action.
+- Record owner corrections and decisions, preserving earlier decisions unless explicitly superseded.
+- Add a concise dated entry to `COLLAB_LOG.md`; do not rewrite prior entries.
+- Keep specialist documents (story bible, atlas, technical architecture, roadmap, testing docs) authoritative for their specific topics.
+- Never put private credentials, personal data or private chat transcripts in the repository. This is a project memory, not an export of the owner's private conversations.
+
+**Last handoff refresh:** 2026-12-05 — initial comprehensive project memory created after owner requested a durable cross-chat handoff.
