@@ -35,6 +35,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] Releasing right mouse releases capture.
 - [ ] Escape releases capture.
 - [ ] Camera pitch remains within a usable range.
+- [ ] Camera movement has a subtle step rhythm while walking and settles when standing still.
+- [ ] Tree visuals sway gently at different phases while their trunk collision remains stable.
 
 ## 3. Interaction and objective
 
@@ -58,6 +60,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Inspect the return marker; the player returns to the forest near the watchtower and the caravan objective appears.
 - [ ] Confirm the caravan cannot be inspected before returning from the chamber.
 - [ ] Inspect the broken caravan; its route ledger reveals a village absent from the map and updates the trail checkpoint.
+- [ ] Player contact nudges loose caravan crates; crates settle without sliding or accelerating uncontrollably.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
