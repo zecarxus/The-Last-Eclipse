@@ -56,12 +56,12 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Turn the first chapter into a short playable introduction.
 
-- [ ] Flying lighthouse establishing scene.
+- [ ] Flying lighthouse establishing scene with an interactive pilot station and multi-system flight tutorial.
 - [ ] Four rotor-like mechanisms and top lantern represented clearly.
 - [ ] Gliding boats visible beneath the vessel.
 - [ ] Opening narration and subtitle support.
 - [ ] Crew dialogue sequence.
-- [ ] Controlled failure/escape sequence.
+- [ ] Layered flight failure/escape sequence (pilot input, fuel reserve, weather and unexplained instrument event all contribute; final cause remains unresolved).
 - [ ] Scattered forest landings and reunion.
 - [ ] Watchtower, caravan, monument and underground clue spaces (watchtower, gated stairwell, chamber blockout, lighthouse monument and gated prophecy inscription now exist in source; runtime validation pending).
 - [x] Abandoned caravan blockout and uncharted-village route ledger (source implemented; runtime validation pending).
