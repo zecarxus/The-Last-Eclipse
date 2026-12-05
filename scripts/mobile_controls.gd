@@ -3,12 +3,12 @@ class_name MobileControls
 
 var move_vector: Vector2 = Vector2.ZERO
 var look_delta: Vector2 = Vector2.ZERO
+var look_sensitivity: float = 0.006
 var _move_finger: int = -1
 var _look_finger: int = -1
 var _move_origin: Vector2 = Vector2.ZERO
 var _move_current: Vector2 = Vector2.ZERO
 var _stick_radius: float = 78.0
-var _look_sensitivity: float = 0.006
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -22,7 +22,7 @@ func _notification(what: int) -> void:
 		_reset_touch_state()
 
 func _is_touch_blocked(point: Vector2) -> bool:
-	# Keep the top-right camera/pause controls and bottom-right inspect button
+	# Keep the top-right camera/pause controls and bottom-right inspection area
 	# out of the look zone, even if a user begins a drag directly on them.
 	if point.x >= size.x - 190.0 and point.y <= 96.0:
 		return true
@@ -54,7 +54,7 @@ func _input(event: InputEvent) -> void:
 			_move_current = event.position
 			_update_move()
 		elif event.index == _look_finger:
-			look_delta += event.screen_relative * _look_sensitivity
+			look_delta += event.screen_relative * look_sensitivity
 
 func _reset_touch_state() -> void:
 	_move_finger = -1
