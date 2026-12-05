@@ -22,6 +22,7 @@ Android is the primary platform for The New Eclipse. Desktop input remains usefu
 - Android's system Back action opens the in-game pause menu; it does not immediately close the exploration slice.
 - The bottom-left control hint is constrained to its own HUD area so it does not sit beneath the inspection button.
 - Existing movement and look inputs remain separate so two-finger movement/look can operate together.
+- Virtual joystick magnitude is preserved by the player controller, allowing gradual movement speed instead of turning every thumb drag into full-speed movement.
 
 ## Not yet verified
 
