@@ -18,7 +18,9 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
-	elif what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+	elif what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		# Desktop window focus and Android application focus are distinct
+		# lifecycle notifications. Clear both touch slots for either case.
 		_reset_touch_state()
 
 func _is_touch_blocked(point: Vector2) -> bool:
