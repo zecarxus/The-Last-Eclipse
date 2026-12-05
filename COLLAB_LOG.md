@@ -463,3 +463,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Reason:** The current forest's interactables are all constructed before the player is added to the scene. Re-querying the group every physics frame was unnecessary recurring work and allocated a fresh result array each time.
 
 **Verification:** Confirmed the main scene builds the environment and its interactables before adding the player. GitHub accepted the player-controller source change. No Godot parser/runtime or Android performance test is available here; the optimisation is source-reviewed, not runtime-measured.
+
+
+## ChatGPT — 2026-12-05 — Idempotent movement input setup
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Movement key bindings are now added only when the matching physical key is not already present in the InputMap. Godot's InputMap persists across scene reloads, so repeatedly restarting the forest slice no longer appends duplicate WASD/arrow-key events.
+
+**Verification:** Reviewed the exact input setup block and applied a targeted replacement. GitHub accepted the source update. GDScript parsing, repeated restart behaviour and desktop/Android input remain untested in Godot.
