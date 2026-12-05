@@ -1,6 +1,6 @@
 # Forest Slice — Verification Checklist
 
-This checklist separates source review from tests that require the Godot editor or an Android device.
+This checklist separates source review from tests that require the Godot editor or an Android device. Android is the primary acceptance platform.
 
 ## Environment record
 
@@ -15,11 +15,11 @@ Fill these in when testing:
 
 ## 1. Editor import
 
-- [ ] Open the repository at branch `prototype/character-presence`.
+- [ ] Open the repository at branch prototype/character-presence.
 - [ ] Confirm the project opens in Godot 4 without configuration warnings.
 - [ ] Wait for script scanning/import to finish.
-- [ ] Confirm there are no parse errors in `main.gd`, `player_controller.gd`, `player_presentation.gd`, `mobile_controls.gd`, or `interactable.gd`.
-- [ ] Confirm the main scene path resolves to `scenes/main.tscn`.
+- [ ] Confirm there are no parse errors in main.gd, player_controller.gd, player_presentation.gd, mobile_controls.gd, or interactable.gd.
+- [ ] Confirm the main scene path resolves to scenes/main.tscn.
 - [ ] Run the project with F6/F5 and confirm the forest scene appears.
 
 Record exact error text and the script/line number for every failure.
@@ -79,7 +79,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Inspect the broken caravan; its route ledger reveals a village absent from the map and updates the trail checkpoint.
 - [ ] Player contact nudges loose caravan crates; crates settle without sliding or accelerating uncontrollably.
 - [ ] Repeated inspection does not count the same clue twice.
-- [ ] An inspected clue changes its floating marker from `?` to a green check.
+- [ ] An inspected clue changes its floating marker from ? to a green check.
 
 ## 5. Pause menu and settings
 
@@ -88,7 +88,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] Adjust camera sensitivity; camera look responds to the new value.
 - [ ] Restart the slice; the scene returns to its initial state.
 - [ ] Press Escape to pause and unpause on desktop.
-- [ ] Confirm the pause panel fits the landscape viewport and all controls are reachable.
+- [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
+- [ ] Confirm all pause controls remain reachable without scrolling or clipping.
 
 ## 6. Android touch controls
 
@@ -96,13 +97,16 @@ Record exact error text and the script/line number for every failure.
 - [ ] Left-side touch drag moves the player.
 - [ ] Character facing and limb animation respond correctly to touch movement.
 - [ ] Releasing the movement finger stops movement.
-- [ ] A second finger on the right side rotates the camera.
+- [ ] A second finger on the right side rotates the camera at the same time as movement.
 - [ ] Releasing the look finger stops camera input.
 - [ ] Touching INSPECT does not start camera-look input.
-- [ ] The joystick and buttons remain reachable in portrait/landscape changes if rotation is enabled.
-- [ ] Repeat on a narrow and a wide aspect ratio if available.
+- [ ] Touching the view-mode or pause buttons does not rotate the camera.
+- [ ] Switching apps and returning does not leave movement or camera input stuck.
+- [ ] Controls remain reachable on narrow and wide aspect ratios.
+- [ ] Test both FPP and TPP for at least five minutes each.
+- [ ] Check accidental touches near screen edges and Android gesture areas.
 
-## 6. Atmosphere and visual comfort
+## 7. Atmosphere and visual comfort
 
 - [ ] Fog creates depth without hiding navigation or interactable clues.
 - [ ] Ambient lighting preserves a calm, readable forest floor and character silhouette.
@@ -111,13 +115,14 @@ Record exact error text and the script/line number for every failure.
 - [ ] The atmosphere remains comfortable to explore for several minutes; it does not feel like constant horror lighting.
 - [ ] Check the atmosphere on the minimum target Android device for readability and frame pacing.
 
-## 7. Performance and stability
+## 8. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
 - [ ] Check frame pacing while rotating the camera through the trees.
 - [ ] Check device temperature and battery behaviour.
 - [ ] Confirm the game remains responsive after repeated clue interactions.
+- [ ] Record frame rate/frame pacing, memory use and thermal behaviour rather than estimating them.
 
 ## Result
 
