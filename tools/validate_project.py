@@ -28,6 +28,20 @@ for scene in (ROOT / "scenes").glob("*.tscn"):
     for path in re.findall(r'path="res://([^"]+)"', content):
         require_file(path, str(scene.relative_to(ROOT)))
 
+# Guard mobile analogue movement against normalizing every touch to full speed.
+player_controller = (ROOT / "scripts" / "player_controller.gd").read_text(encoding="utf-8")
+if "var input_strength := clampf(input_vector.length(), 0.0, 1.0)" not in player_controller:
+    errors.append("scripts/player_controller.gd: mobile input magnitude is not clamped and preserved")
+if "direction = direction.normalized() * input_strength" not in player_controller:
+    errors.append("scripts/player_controller.gd: movement heading does not preserve joystick strength")
+
+# Persisted camera sensitivity must reject non-finite values before clamping.
+main_script = (ROOT / "scripts" / "main.gd").read_text(encoding="utf-8")
+if "if is_finite(parsed_sensitivity):" not in main_script:
+    errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
+if "clampf(parsed_sensitivity, 0.001, 0.006)" not in main_script:
+    errors.append("scripts/main.gd: saved camera sensitivity is not clamped to the supported range")
+
 # Validate local Markdown links and reject accidental escaped line breaks.
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
