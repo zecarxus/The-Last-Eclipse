@@ -7,6 +7,7 @@ var fire_core: MeshInstance3D
 var fire_glow: OmniLight3D
 var fire_clock: float = 0.0
 var companions: Array[Node3D] = []
+var found_companions: int = 0
 
 func _ready() -> void:
 	_build_firepit()
@@ -187,6 +188,7 @@ func _build_companions() -> void:
 		companion.rotation.y = atan2(-toward_fire.x, -toward_fire.z)
 		companion.scale = Vector3.ONE * (0.96 + float(i % 3) * 0.035)
 		add_child(companion)
+		companion.visible = false
 		companions.append(companion)
 
 		# Small individual gear accents distinguish silhouettes without
@@ -209,3 +211,17 @@ func _build_companions() -> void:
 		pack.mesh = pack_mesh
 		pack.position = Vector3(0, 1.0, 0.23)
 		companion.add_child(pack)
+
+
+func reveal_companion(index: int) -> bool:
+	if index < 0 or index >= companions.size():
+		return false
+	var companion := companions[index]
+	if companion.visible:
+		return false
+	companion.visible = true
+	found_companions += 1
+	return true
+
+func get_found_companion_count() -> int:
+	return found_companions
