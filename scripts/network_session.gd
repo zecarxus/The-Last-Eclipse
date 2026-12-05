@@ -6,6 +6,7 @@ signal session_state_changed(state: String, detail: String)
 signal roster_changed(players: Dictionary)
 signal peer_joined(peer_id: int, player_name: String)
 signal peer_left(peer_id: int, player_name: String)
+signal transform_received(peer_id: int, world_position: Vector3, yaw: float)
 
 const MAX_PLAYERS: int = 6
 const DEFAULT_PORT: int = 24560
@@ -81,6 +82,31 @@ func is_host() -> bool:
 
 func get_player_count() -> int:
 	return players.size()
+
+func send_player_transform(world_position: Vector3, yaw: float) -> void:
+	if state == SessionState.HOSTING:
+		transform_received.emit(1, world_position, yaw)
+		_relay_player_transform.rpc(1, world_position, yaw)
+	elif state == SessionState.CLIENT:
+		_submit_player_transform.rpc_id(1, world_position, yaw)
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _submit_player_transform(world_position: Vector3, yaw: float) -> void:
+	if not is_host():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id <= 1 or not players.has(sender_id):
+		return
+	if not world_position.is_finite() or not is_finite(yaw):
+		return
+	transform_received.emit(sender_id, world_position, yaw)
+	_relay_player_transform.rpc(sender_id, world_position, yaw)
+
+@rpc("authority", "call_remote", "unreliable")
+func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) -> void:
+	if peer_id <= 1 or not world_position.is_finite() or not is_finite(yaw):
+		return
+	transform_received.emit(peer_id, world_position, yaw)
 
 func _is_valid_port(port: int) -> bool:
 	return port >= MIN_PORT and port <= MAX_PORT
