@@ -13,7 +13,8 @@
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
-- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.\n- A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
+- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
+- A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
 - The abandoned caravan's loose cargo crates use rigid-body physics and can be nudged by the moving player; damping helps them settle instead of sliding forever.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
@@ -41,7 +42,11 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 - [ ] Project imports without parse/resource errors.
 - [ ] Main scene starts and displays the forest.
-- [ ] Player remains grounded and collides with the floor and watchtower.\n- [ ] Procedural humanoid appears in place of the visible capsule.\n- [ ] Character faces its direction of travel without rotating the camera.\n- [ ] Arms and legs swing naturally while moving and settle when stopping.\n- [ ] Character feet visually meet the ground without obvious penetration or floating.
+- [ ] Player remains grounded and collides with the floor and watchtower.
+- [ ] Procedural humanoid appears in place of the visible capsule.
+- [ ] Character faces its direction of travel without rotating the camera.
+- [ ] Arms and legs swing naturally while moving and settle when stopping.
+- [ ] Character feet visually meet the ground without obvious penetration or floating.
 - [ ] Keyboard movement and camera look work.
 - [ ] Touch joystick and camera drag work on Android.
 - [ ] INSPECT button and E key display clue text when close to either clue.
