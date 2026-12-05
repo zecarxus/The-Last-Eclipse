@@ -1,0 +1,156 @@
+extends Node
+## Private ENet session lifecycle for The Last Eclipse.
+## Membership only: player spawning and transform replication are separate milestones.
+
+signal session_state_changed(state: String, detail: String)
+signal roster_changed(players: Dictionary)
+signal peer_joined(peer_id: int, player_name: String)
+signal peer_left(peer_id: int, player_name: String)
+
+const MAX_PLAYERS: int = 6
+const DEFAULT_PORT: int = 24560
+const MIN_PORT: int = 1024
+const MAX_PORT: int = 65535
+
+enum SessionState { OFFLINE, HOSTING, CONNECTING, CLIENT }
+
+var state: SessionState = SessionState.OFFLINE
+var local_player_name: String = "Player"
+var players: Dictionary = {}
+var _enet_peer: ENetMultiplayerPeer
+
+func _ready() -> void:
+	multiplayer.peer_connected.connect(_on_peer_connected)
+	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	multiplayer.connected_to_server.connect(_on_connected_to_server)
+	multiplayer.connection_failed.connect(_on_connection_failed)
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+
+func create_host(port: int = DEFAULT_PORT, player_name: String = "Host") -> Error:
+	if state != SessionState.OFFLINE:
+		return ERR_ALREADY_IN_USE
+	if not _is_valid_port(port):
+		return ERR_INVALID_PARAMETER
+	local_player_name = _clean_player_name(player_name, "Host")
+	var candidate := ENetMultiplayerPeer.new()
+	var result := candidate.create_server(port, MAX_PLAYERS - 1)
+	if result != OK:
+		_emit_state("offline", "Could not start host (error %d)." % result)
+		return result
+	_enet_peer = candidate
+	multiplayer.multiplayer_peer = _enet_peer
+	state = SessionState.HOSTING
+	players.clear()
+	players[1] = local_player_name
+	roster_changed.emit(players.duplicate(true))
+	_emit_state("hosting", "Private session open on port %d. Waiting for players." % port)
+	return OK
+
+func join_session(address: String, port: int = DEFAULT_PORT, player_name: String = "Player") -> Error:
+	if state != SessionState.OFFLINE:
+		return ERR_ALREADY_IN_USE
+	if not _is_valid_port(port) or address.strip_edges().is_empty():
+		return ERR_INVALID_PARAMETER
+	local_player_name = _clean_player_name(player_name, "Player")
+	var candidate := ENetMultiplayerPeer.new()
+	var result := candidate.create_client(address.strip_edges(), port)
+	if result != OK:
+		_emit_state("offline", "Could not start connection (error %d)." % result)
+		return result
+	_enet_peer = candidate
+	multiplayer.multiplayer_peer = _enet_peer
+	state = SessionState.CONNECTING
+	players.clear()
+	_emit_state("connecting", "Connecting to %s:%d..." % [address.strip_edges(), port])
+	return OK
+
+func leave_session() -> void:
+	if state == SessionState.OFFLINE:
+		return
+	if _enet_peer:
+		_enet_peer.close()
+		_enet_peer = null
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	players.clear()
+	state = SessionState.OFFLINE
+	roster_changed.emit(players.duplicate(true))
+	_emit_state("offline", "You left the session.")
+
+func is_host() -> bool:
+	return state == SessionState.HOSTING and multiplayer.is_server()
+
+func get_player_count() -> int:
+	return players.size()
+
+func _is_valid_port(port: int) -> bool:
+	return port >= MIN_PORT and port <= MAX_PORT
+
+func _clean_player_name(value: String, fallback: String) -> String:
+	var cleaned := value.strip_edges()
+	if cleaned.is_empty():
+		cleaned = fallback
+	return cleaned.substr(0, 20)
+
+func _on_peer_connected(peer_id: int) -> void:
+	if not is_host():
+		return
+	players[peer_id] = "Joining..."
+	_broadcast_roster()
+	peer_joined.emit(peer_id, "Joining...")
+
+func _on_peer_disconnected(peer_id: int) -> void:
+	var old_name := str(players.get(peer_id, "Player"))
+	players.erase(peer_id)
+	if is_host():
+		_broadcast_roster()
+	peer_left.emit(peer_id, old_name)
+	roster_changed.emit(players.duplicate(true))
+
+func _on_connected_to_server() -> void:
+	state = SessionState.CLIENT
+	_emit_state("connected", "Connected. Registering your player name...")
+	request_join.rpc_id(1, local_player_name)
+
+func _on_connection_failed() -> void:
+	_reset_after_connection_error("Connection failed. Check the host address and network.")
+
+func _on_server_disconnected() -> void:
+	_reset_after_connection_error("The host disconnected. The session has ended.")
+
+func _reset_after_connection_error(message: String) -> void:
+	if _enet_peer:
+		_enet_peer.close()
+		_enet_peer = null
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	players.clear()
+	state = SessionState.OFFLINE
+	roster_changed.emit(players.duplicate(true))
+	_emit_state("offline", message)
+
+func _broadcast_roster() -> void:
+	roster_changed.emit(players.duplicate(true))
+	_receive_roster.rpc(players)
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_join(player_name: String) -> void:
+	if not is_host():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id <= 1 or not multiplayer.get_peers().has(sender_id):
+		return
+	if not players.has(sender_id) or players.size() > MAX_PLAYERS:
+		return
+	players[sender_id] = _clean_player_name(player_name, "Player")
+	_broadcast_roster()
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_roster(roster: Dictionary) -> void:
+	if roster.size() > MAX_PLAYERS:
+		return
+	players = roster.duplicate(true)
+	roster_changed.emit(players.duplicate(true))
+	if state == SessionState.CLIENT:
+		_emit_state("connected", "In session with %d/%d players." % [players.size(), MAX_PLAYERS])
+
+func _emit_state(state_name: String, detail: String) -> void:
+	session_state_changed.emit(state_name, detail)
