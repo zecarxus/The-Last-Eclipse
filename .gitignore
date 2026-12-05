@@ -1,0 +1,11 @@
+# Godot editor cache and imported assets
+.godot/
+
+# Exported builds and temporary packages
+/exported/
+*.apk
+*.aab
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db

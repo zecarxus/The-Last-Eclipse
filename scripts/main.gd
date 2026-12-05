@@ -1,6 +1,1030 @@
 extends Node3D
 
-## First project boot scene. This is a foundation, not the finished forest level.
+const PLAYER_SCRIPT := preload("res://scripts/player_controller.gd")
+const MOBILE_SCRIPT := preload("res://scripts/mobile_controls.gd")
+const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
+const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
+
+var player: ForestPlayer
+var status_label: Label
+var objective_label: Label
+var crew_progress_label: Label
+var objective_complete: bool = false
+var inspected_trace_count: int = 0
+var watchtower: StaticBody3D
+var stairwell: StaticBody3D
+var chamber_monument: Node3D
+var chamber_inscription: Node3D
+var chamber_exit: Node3D
+var caravan_wreck: Node3D
+var reunion_camp_memory: Node3D
+var reunion_camp: Node3D
+var reunion_search_markers: Array[Node3D] = []
+var pause_overlay: Control
+var pause_button: Button
+var view_mode_button: Button
+var inspect_button: Button
+var help_label: Label
+var pause_panel: PanelContainer
+var sensitivity_slider: HSlider
+var sensitivity_value_label: Label
+var wind_clock: float = 0.0
+var wind_sway_nodes: Array[Node3D] = []
+var ambient_mote_nodes: Array[Node3D] = []
 
 func _ready() -> void:
-    print("The New Eclipse — project booted.")
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_ensure_input_actions()
+	_build_environment()
+	_cache_atmosphere_nodes()
+	_build_player()
+	_load_settings()
+	_build_hud()
+	get_viewport().size_changed.connect(_layout_hud)
+	_layout_hud()
+	player.interactable_inspected.connect(_on_interactable_inspected)
+	print("The New Eclipse — Forest Exploration Slice loaded.")
+
+func _cache_atmosphere_nodes() -> void:
+	# These groups are static after scene construction. Cache them once rather
+	# than querying the SceneTree every frame on the target mobile hardware.
+	wind_sway_nodes.clear()
+	ambient_mote_nodes.clear()
+	for node in get_tree().get_nodes_in_group("wind_sway"):
+		if node is Node3D:
+			wind_sway_nodes.append(node)
+	for node in get_tree().get_nodes_in_group("ambient_motes"):
+		if node is Node3D:
+			ambient_mote_nodes.append(node)
+
+func _process(delta: float) -> void:
+	# The main scene processes while paused so the pause UI remains responsive;
+	# freeze environmental motion as well to avoid movement behind the menu.
+	if get_tree().paused:
+		return
+	wind_clock += delta
+	for tree_visual in wind_sway_nodes:
+		if not is_instance_valid(tree_visual):
+			continue
+		var phase := float(tree_visual.get_meta("wind_phase", 0.0))
+		var strength := float(tree_visual.get_meta("wind_strength", 0.012))
+		tree_visual.rotation.z = sin(wind_clock * 0.72 + phase) * strength
+		tree_visual.rotation.x = cos(wind_clock * 0.53 + phase) * strength * 0.45
+	for mote in ambient_mote_nodes:
+		if not is_instance_valid(mote):
+			continue
+		var phase := float(mote.get_meta("mote_phase", 0.0))
+		var drift := float(mote.get_meta("mote_drift", 0.12))
+		var home: Vector3 = mote.get_meta("mote_home", mote.position)
+		mote.position = home + Vector3(sin(wind_clock * 0.24 + phase) * drift, sin(wind_clock * 0.42 + phase) * 0.12, cos(wind_clock * 0.19 + phase) * drift)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	# Android's system Back action should open the in-game pause menu rather
+	# than immediately backgrounding/exiting the exploration slice.
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_toggle_pause()
+
+func _ensure_input_actions() -> void:
+	var actions := {
+		"move_left": KEY_A,
+		"move_right": KEY_D,
+		"move_forward": KEY_W,
+		"move_back": KEY_S
+	}
+	for action_name in actions:
+		if not InputMap.has_action(action_name):
+			InputMap.add_action(action_name)
+		_add_key_binding_once(action_name, actions[action_name])
+	for pair in [[ "move_left", KEY_LEFT ], [ "move_right", KEY_RIGHT ], [ "move_forward", KEY_UP ], [ "move_back", KEY_DOWN ]]:
+		_add_key_binding_once(pair[0], pair[1])
+
+func _add_key_binding_once(action_name: StringName, keycode: int) -> void:
+	# InputMap survives scene reloads. Avoid accumulating duplicate bindings
+	# whenever the forest slice is restarted from its pause menu.
+	for existing_event in InputMap.action_get_events(action_name):
+		if existing_event is InputEventKey and existing_event.physical_keycode == keycode:
+			return
+	var key_event := InputEventKey.new()
+	key_event.physical_keycode = keycode
+	InputMap.action_add_event(action_name, key_event)
+
+func _build_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	environment.fog_enabled = true
+	environment.fog_light_color = Color(0.12, 0.18, 0.31)
+	environment.fog_density = 0.008
+	environment.fog_sun_scatter = 0.08
+	environment.fog_aerial_perspective = 0.28
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.012, 0.024, 0.075)
+	sky_material.sky_horizon_color = Color(0.075, 0.11, 0.22)
+	sky_material.ground_bottom_color = Color(0.008, 0.014, 0.034)
+	sky_material.ground_horizon_color = Color(0.038, 0.064, 0.12)
+	sky.sky_material = sky_material
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.27, 0.34, 0.54)
+	environment.ambient_light_energy = 0.76
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var world_environment := WorldEnvironment.new()
+	world_environment.environment = environment
+	add_child(world_environment)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-48, -32, 0)
+	sun.light_energy = 0.38
+	sun.light_color = Color(0.48, 0.59, 0.92)
+	sun.shadow_enabled = true
+	add_child(sun)
+
+	var ground := StaticBody3D.new()
+	ground.name = "ForestGround"
+	var ground_mesh := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(90, 90)
+	var ground_material := StandardMaterial3D.new()
+	ground_material.albedo_color = Color(0.075, 0.105, 0.09)
+	ground_material.roughness = 1.0
+	plane.material = ground_material
+	ground_mesh.mesh = plane
+	ground.add_child(ground_mesh)
+	var ground_collision := CollisionShape3D.new()
+	var ground_shape := BoxShape3D.new()
+	ground_shape.size = Vector3(90, 0.3, 90)
+	ground_collision.shape = ground_shape
+	ground_collision.position.y = -0.15
+	ground.add_child(ground_collision)
+	add_child(ground)
+	_build_ground_accents()
+
+	_build_tree_line()
+	_build_atmosphere_details()
+	_build_reunion_camp()
+	_build_reunion_search()
+	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
+	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
+	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
+	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
+	_build_underground_chamber()
+	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
+
+func _build_reunion_camp() -> void:
+	var camp := Node3D.new()
+	camp.name = "ReunionCamp"
+	camp.set_script(REUNION_CAMP_SCRIPT)
+	camp.position = Vector3(0, 0, 0.6)
+	add_child(camp)
+	reunion_camp_memory = camp.get_node_or_null("CampfireRest")
+	reunion_camp = camp
+
+
+func _build_reunion_search() -> void:
+	# The five crew members begin separated after the crash. Each marker is a
+	# simple, optional discovery point; finding one reveals that crew member at camp.
+	var search_points: Array[Vector3] = [
+		Vector3(-13.0, 0.0, -4.0),
+		Vector3(14.0, 0.0, -9.0),
+		Vector3(-18.0, 0.0, -20.0),
+		Vector3(16.0, 0.0, -27.0),
+		Vector3(1.0, 0.0, -35.0)
+	]
+	for index in range(search_points.size()):
+		var marker := Node3D.new()
+		marker.name = "SeparatedCrew_%02d" % (index + 1)
+		marker.position = search_points[index]
+		marker.set_script(INTERACTABLE_SCRIPT)
+		marker.set("display_name", "A Crew Member")
+		marker.set("description", "A familiar voice answers from beyond the trees. One of the others made it down safely and can find the way back to camp.")
+		marker.set_meta("companion_index", index)
+		marker.add_to_group("interactables")
+		var beacon := MeshInstance3D.new()
+		var beacon_mesh := SphereMesh.new()
+		beacon_mesh.radius = 0.18
+		beacon_mesh.height = 0.36
+		var beacon_material := StandardMaterial3D.new()
+		beacon_material.albedo_color = Color(0.35, 0.62, 0.78)
+		beacon_material.emission_enabled = true
+		beacon_material.emission = Color(0.12, 0.32, 0.48)
+		beacon_mesh.material = beacon_material
+		beacon.mesh = beacon_mesh
+		beacon.position.y = 0.55
+		marker.add_child(beacon)
+		var marker_label := Label3D.new()
+		marker_label.name = "MarkerLabel"
+		marker_label.text = "?"
+		marker_label.position.y = 1.05
+		marker_label.font_size = 32
+		marker_label.modulate = Color(0.62, 0.82, 0.9)
+		marker.add_child(marker_label)
+		add_child(marker)
+		reunion_search_markers.append(marker)
+
+func _build_ground_accents() -> void:
+	# A single MultiMesh keeps the small ground stones to one mesh instance,
+	# adding foreground scale cues without dozens of separate draw calls.
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radius = 0.5
+	stone_mesh.height = 1.0
+	stone_mesh.radial_segments = 7
+	stone_mesh.rings = 4
+	var stone_material := StandardMaterial3D.new()
+	stone_material.albedo_color = Color(0.105, 0.13, 0.19)
+	stone_material.roughness = 1.0
+	stone_mesh.material = stone_material
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.mesh = stone_mesh
+	multimesh.instance_count = 54
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 61309
+	var placed := 0
+	var attempts := 0
+	while placed < multimesh.instance_count and attempts < 240:
+		attempts += 1
+		var x := rng.randf_range(-34.0, 34.0)
+		var z := rng.randf_range(-34.0, 5.0)
+		var point := Vector2(x, z)
+		# Keep the spawn clearing, main approach and known clue locations clear.
+		if point.length() < 7.0:
+			continue
+		if absf(x) < 2.8 and z < -3.0 and z > -23.0:
+			continue
+		if point.distance_to(Vector2(4.0, -5.0)) < 2.4:
+			continue
+		if point.distance_to(Vector2(-7.0, -15.0)) < 2.4:
+			continue
+		var scale := Vector3(rng.randf_range(0.18, 0.42), rng.randf_range(0.035, 0.075), rng.randf_range(0.14, 0.34))
+		var rotation := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
+		var basis := Basis.from_euler(rotation).scaled(scale)
+		multimesh.set_instance_transform(placed, Transform3D(basis, Vector3(x, scale.y * 0.45, z)))
+		var shade := rng.randf_range(0.82, 1.12)
+		multimesh.set_instance_color(placed, Color(shade, shade, shade * rng.randf_range(1.0, 1.12), 1.0))
+		placed += 1
+
+	multimesh.instance_count = placed
+	var accents := MultiMeshInstance3D.new()
+	accents.name = "GroundStoneAccents"
+	accents.multimesh = multimesh
+	add_child(accents)
+
+func _build_atmosphere_details() -> void:
+	# Small emissive motes provide a quiet sense of depth without costly
+	# per-particle lights or a heavy post-processing effect on mobile.
+	var mote_materials: Array[StandardMaterial3D] = []
+	for tint in [Color(0.30, 0.48, 0.92), Color(0.72, 0.55, 0.34)]:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		material.emission_enabled = true
+		material.emission = tint * 0.42
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mote_materials.append(material)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 90217
+	for i in range(18):
+		var mote := MeshInstance3D.new()
+		mote.name = "AmbientMote"
+		var mesh := SphereMesh.new()
+		mesh.radius = rng.randf_range(0.018, 0.032)
+		mesh.height = mesh.radius * 2.0
+		mesh.radial_segments = 6
+		mesh.rings = 4
+		mesh.material = mote_materials[i % mote_materials.size()]
+		mote.mesh = mesh
+		var home := Vector3(rng.randf_range(-17.0, 17.0), rng.randf_range(0.35, 2.8), rng.randf_range(-27.0, 5.0))
+		mote.position = home
+		mote.set_meta("mote_home", home)
+		mote.set_meta("mote_phase", rng.randf_range(0.0, TAU))
+		mote.set_meta("mote_drift", rng.randf_range(0.08, 0.28))
+		mote.add_to_group("ambient_motes")
+		add_child(mote)
+
+	# A single low-energy warm light gives the watchtower approach a calm
+	# visual anchor against the cool forest palette. It is not an interactable.
+	var waylight := OmniLight3D.new()
+	waylight.name = "DistantWaylight"
+	waylight.position = Vector3(1.8, 1.15, -10.2)
+	waylight.light_color = Color(0.82, 0.57, 0.34)
+	waylight.light_energy = 0.32
+	waylight.omni_range = 5.5
+	waylight.shadow_enabled = false
+	add_child(waylight)
+
+func _build_tree_line() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 41027
+	for i in range(42):
+		var x := rng.randf_range(-38.0, 38.0)
+		var z := rng.randf_range(-38.0, 38.0)
+		if Vector2(x, z).length() < 8.0:
+			continue
+		var tree_height := rng.randf_range(3.0, 4.5)
+		var trunk_body := StaticBody3D.new()
+		trunk_body.position = Vector3(x, 0.0, z)
+		var trunk_collision := CollisionShape3D.new()
+		var trunk_shape := CylinderShape3D.new()
+		trunk_shape.radius = 0.34
+		trunk_shape.height = tree_height
+		trunk_collision.shape = trunk_shape
+		trunk_collision.position.y = tree_height * 0.5
+		trunk_body.add_child(trunk_collision)
+		add_child(trunk_body)
+		var tree_visual := Node3D.new()
+		tree_visual.name = "WindSwayTree"
+		tree_visual.position = Vector3(x, 0, z)
+		tree_visual.set_meta("wind_phase", rng.randf_range(0.0, TAU))
+		tree_visual.set_meta("wind_strength", rng.randf_range(0.008, 0.018))
+		tree_visual.add_to_group("wind_sway")
+		var trunk := MeshInstance3D.new()
+		var trunk_mesh := CylinderMesh.new()
+		trunk_mesh.top_radius = 0.22
+		trunk_mesh.bottom_radius = 0.34
+		trunk_mesh.height = tree_height
+		var bark := StandardMaterial3D.new()
+		bark.albedo_color = Color(0.16, 0.12, 0.095)
+		trunk_mesh.material = bark
+		trunk.mesh = trunk_mesh
+		trunk.position.y = trunk_mesh.height * 0.5
+		tree_visual.add_child(trunk)
+
+		var crown := MeshInstance3D.new()
+		var crown_mesh := SphereMesh.new()
+		crown_mesh.radius = rng.randf_range(1.15, 1.75)
+		crown_mesh.height = crown_mesh.radius * rng.randf_range(1.45, 2.0)
+		var leaves := StandardMaterial3D.new()
+		var leaf_tone := rng.randf_range(-0.012, 0.018)
+		leaves.albedo_color = Color(0.045 + leaf_tone, 0.082 + leaf_tone, 0.135 + leaf_tone * 0.5)
+		leaves.roughness = 1.0
+		crown_mesh.material = leaves
+		crown.mesh = crown_mesh
+		# Break the repeated ball-like silhouette without adding extra draw calls.
+		crown.scale = Vector3(rng.randf_range(0.78, 1.22), rng.randf_range(0.82, 1.28), rng.randf_range(0.78, 1.18))
+		crown.rotation = Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
+		crown.position = Vector3(rng.randf_range(-0.22, 0.22), tree_height + rng.randf_range(0.45, 0.95), rng.randf_range(-0.22, 0.22))
+		tree_visual.add_child(crown)
+		add_child(tree_visual)
+
+func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
+	var tower := StaticBody3D.new()
+	tower.set_script(INTERACTABLE_SCRIPT)
+	tower.set("display_name", landmark_name)
+	tower.set("description", "The watchtower door is sealed, but a weathered map case is fixed beside it. Its markings show a route toward Edrath — and a second path that has been scratched away.")
+	tower.set("interaction_enabled", false)
+	tower.add_to_group("interactables")
+	tower.position = at
+	var body := MeshInstance3D.new()
+	var block := BoxMesh.new()
+	block.size = Vector3(3.0, 5.0, 3.0)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = tint
+	material.roughness = 0.95
+	block.material = material
+	body.mesh = block
+	body.position.y = 2.5
+	tower.add_child(body)
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(3.0, 5.0, 3.0)
+	collision.shape = shape
+	collision.position.y = 2.5
+	tower.add_child(collision)
+	var marker_label := Label3D.new()
+	marker_label.name = "MarkerLabel"
+	marker_label.text = "?"
+	marker_label.position = Vector3(0, 6.1, 0)
+	marker_label.font_size = 42
+	marker_label.modulate = Color(0.92, 0.78, 0.48)
+	tower.add_child(marker_label)
+	add_child(tower)
+	var sign := Label3D.new()
+	sign.text = landmark_name
+	sign.position = at + Vector3(0, 5.4, 0)
+	sign.font_size = 32
+	sign.modulate = Color(0.82, 0.82, 0.75)
+	add_child(sign)
+	return tower
+
+func _build_stairwell(at: Vector3) -> StaticBody3D:
+	var entrance := StaticBody3D.new()
+	entrance.name = "SealedStairwell"
+	entrance.set_script(INTERACTABLE_SCRIPT)
+	entrance.set("display_name", "Sealed Stairwell")
+	entrance.set("description", "The map's second mark matches this stone entrance. A narrow stair descends beneath the watchtower. The old stone seal gives way with a low groan, revealing cold air and a faint lighthouse symbol carved into the threshold.")
+	entrance.set("interaction_enabled", false)
+	entrance.add_to_group("interactables")
+	entrance.position = at
+
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.24, 0.25, 0.23)
+	stone.roughness = 1.0
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color(0.018, 0.025, 0.028)
+	dark.roughness = 1.0
+
+	for side in [-1.0, 1.0]:
+		var post := MeshInstance3D.new()
+		var post_mesh := BoxMesh.new()
+		post_mesh.size = Vector3(0.55, 2.2, 0.7)
+		post_mesh.material = stone
+		post.mesh = post_mesh
+		post.position = Vector3(side * 1.15, 1.1, 0)
+		entrance.add_child(post)
+
+	var lintel := MeshInstance3D.new()
+	var lintel_mesh := BoxMesh.new()
+	lintel_mesh.size = Vector3(2.85, 0.45, 0.85)
+	lintel_mesh.material = stone
+	lintel.mesh = lintel_mesh
+	lintel.position = Vector3(0, 2.25, 0)
+	entrance.add_child(lintel)
+
+	var opening := MeshInstance3D.new()
+	var opening_mesh := BoxMesh.new()
+	opening_mesh.size = Vector3(1.65, 0.08, 0.12)
+	opening_mesh.material = dark
+	opening.mesh = opening_mesh
+	opening.position = Vector3(0, 0.06, -0.18)
+	entrance.add_child(opening)
+
+	var collision := CollisionShape3D.new()
+	var collision_shape := BoxShape3D.new()
+	collision_shape.size = Vector3(2.85, 2.7, 0.85)
+	collision.shape = collision_shape
+	collision.position.y = 1.35
+	entrance.add_child(collision)
+
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position = Vector3(0, 3.0, 0)
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	entrance.add_child(marker)
+	add_child(entrance)
+
+	var symbol := Label3D.new()
+	symbol.text = "✦"
+	symbol.position = at + Vector3(0, 0.18, -0.62)
+	symbol.font_size = 28
+	symbol.modulate = Color(0.70, 0.78, 0.76)
+	add_child(symbol)
+	return entrance
+
+func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
+	var clue := Node3D.new()
+	clue.name = clue_name.replace(" ", "")
+	clue.position = at
+	clue.set_script(INTERACTABLE_SCRIPT)
+	clue.set("display_name", clue_name)
+	clue.set("description", description)
+	clue.add_to_group("interactables")
+	var marker := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.22
+	mesh.height = 0.44
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.72, 0.59, 0.31)
+	material.emission_enabled = true
+	material.emission = Color(0.20, 0.12, 0.035)
+	mesh.material = material
+	marker.mesh = mesh
+	marker.position.y = 0.35
+	clue.add_child(marker)
+	var label := Label3D.new()
+	label.name = "MarkerLabel"
+	label.text = "?"
+	label.position.y = 1.0
+	label.font_size = 42
+	label.modulate = Color(0.92, 0.78, 0.48)
+	clue.add_child(label)
+	add_child(clue)
+
+func _build_underground_chamber() -> void:
+	var center := Vector3(0, -7.5, -45)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.19, 0.20, 0.19)
+	stone.roughness = 1.0
+	var floor_body := StaticBody3D.new()
+	floor_body.name = "UndergroundChamberFloor"
+	floor_body.position = center
+	var floor_mesh := MeshInstance3D.new()
+	var floor_box_mesh := BoxMesh.new()
+	floor_box_mesh.size = Vector3(14, 0.5, 14)
+	floor_box_mesh.material = stone
+	floor_mesh.mesh = floor_box_mesh
+	floor_body.add_child(floor_mesh)
+	var floor_collision := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(14, 0.5, 14)
+	floor_collision.shape = floor_shape
+	floor_body.add_child(floor_collision)
+	add_child(floor_body)
+	var chamber_light := OmniLight3D.new()
+	chamber_light.position = center + Vector3(0, 2.8, 0)
+	chamber_light.light_color = Color(0.72, 0.79, 0.76)
+	chamber_light.light_energy = 1.4
+	chamber_light.omni_range = 13.0
+	add_child(chamber_light)
+	for data in [[Vector3(0, 2, -7), Vector3(14, 4, 0.5)], [Vector3(0, 2, 7), Vector3(14, 4, 0.5)], [Vector3(-7, 2, 0), Vector3(0.5, 4, 14)], [Vector3(7, 2, 0), Vector3(0.5, 4, 14)]]:
+		var wall := StaticBody3D.new()
+		wall.position = center + data[0]
+		var wall_mesh := MeshInstance3D.new()
+		var wall_box := BoxMesh.new()
+		wall_box.size = data[1]
+		wall_box.material = stone
+		wall_mesh.mesh = wall_box
+		wall.add_child(wall_mesh)
+		var wall_collision := CollisionShape3D.new()
+		var wall_shape := BoxShape3D.new()
+		wall_shape.size = data[1]
+		wall_collision.shape = wall_shape
+		wall.add_child(wall_collision)
+		add_child(wall)
+	chamber_monument = Node3D.new()
+	chamber_monument.name = "LighthouseMonument"
+	chamber_monument.position = center + Vector3(0, 1, -2)
+	chamber_monument.set_script(INTERACTABLE_SCRIPT)
+	chamber_monument.set("display_name", "The Lighthouse Monument")
+	chamber_monument.set("description", "A carved lighthouse symbol matches the vessel that brought you here. Six shallow impressions circle the monument. The stone feels older than the kingdom above.")
+	chamber_monument.add_to_group("interactables")
+	var monument_mesh := MeshInstance3D.new()
+	var monument_box := BoxMesh.new()
+	monument_box.size = Vector3(2, 2, 1)
+	monument_box.material = stone
+	monument_mesh.mesh = monument_box
+	chamber_monument.add_child(monument_mesh)
+	var monument_collision := CollisionShape3D.new()
+	var monument_shape := BoxShape3D.new()
+	monument_shape.size = Vector3(2, 2, 1)
+	monument_collision.shape = monument_shape
+	chamber_monument.add_child(monument_collision)
+	var symbol := Label3D.new()
+	symbol.text = "✦"
+	symbol.position = Vector3(0, 0.2, 0.56)
+	symbol.font_size = 72
+	symbol.modulate = Color(0.76, 0.82, 0.78)
+	chamber_monument.add_child(symbol)
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position.y = 1.7
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	chamber_monument.add_child(marker)
+	add_child(chamber_monument)
+
+	# Six shallow dark stone impressions circle the monument, matching its description.
+	var impression_material := StandardMaterial3D.new()
+	impression_material.albedo_color = Color(0.055, 0.065, 0.062)
+	impression_material.roughness = 1.0
+	for impression_index in range(6):
+		var angle := TAU * float(impression_index) / 6.0
+		var impression := MeshInstance3D.new()
+		var impression_mesh := CylinderMesh.new()
+		impression_mesh.top_radius = 0.22
+		impression_mesh.bottom_radius = 0.22
+		impression_mesh.height = 0.035
+		impression_mesh.material = impression_material
+		impression.mesh = impression_mesh
+		impression.position = center + Vector3(cos(angle) * 2.45, 0.285, sin(angle) * 2.45)
+		add_child(impression)
+
+	chamber_inscription = Node3D.new()
+	chamber_inscription.name = "SixthInscription"
+	chamber_inscription.position = center + Vector3(0, 1.0, -6.45)
+	chamber_inscription.set_script(INTERACTABLE_SCRIPT)
+	chamber_inscription.set("display_name", "The Sixth Inscription")
+	chamber_inscription.set("description", "The worn letters read: “When the final shadow crosses the sun, the world shall remember what it was made to forget.” Beneath the words, six names have been carefully erased. The cuts are old; the dust around them is not.")
+	chamber_inscription.set("interaction_enabled", false)
+	chamber_inscription.add_to_group("interactables")
+	var inscription_plaque := MeshInstance3D.new()
+	var plaque_mesh := BoxMesh.new()
+	plaque_mesh.size = Vector3(3.2, 1.35, 0.22)
+	plaque_mesh.material = stone
+	inscription_plaque.mesh = plaque_mesh
+	chamber_inscription.add_child(inscription_plaque)
+	var inscription_text := Label3D.new()
+	inscription_text.text = "WHEN THE FINAL SHADOW\nCROSSES THE SUN"
+	inscription_text.position = Vector3(0, 0.12, 0.13)
+	inscription_text.font_size = 28
+	inscription_text.modulate = Color(0.76, 0.79, 0.72)
+	chamber_inscription.add_child(inscription_text)
+	var inscription_marker := Label3D.new()
+	inscription_marker.name = "MarkerLabel"
+	inscription_marker.text = "?"
+	inscription_marker.position = Vector3(0, 0.95, 0.14)
+	inscription_marker.font_size = 38
+	inscription_marker.modulate = Color(0.92, 0.78, 0.48)
+	chamber_inscription.add_child(inscription_marker)
+	add_child(chamber_inscription)
+
+	chamber_exit = Node3D.new()
+	chamber_exit.name = "StairwellReturn"
+	chamber_exit.position = center + Vector3(0, 0, 5.2)
+	chamber_exit.set_script(INTERACTABLE_SCRIPT)
+	chamber_exit.set("display_name", "Return to the Forest")
+	chamber_exit.set("description", "You climb back toward the watchtower and the cold forest air.")
+	chamber_exit.set("interaction_enabled", false)
+	chamber_exit.add_to_group("interactables")
+	var exit_marker := Label3D.new()
+	exit_marker.name = "MarkerLabel"
+	exit_marker.text = "↑"
+	exit_marker.position.y = 1.8
+	exit_marker.font_size = 52
+	exit_marker.modulate = Color(0.72, 0.82, 0.78)
+	chamber_exit.add_child(exit_marker)
+	add_child(chamber_exit)
+
+func _enter_underground_chamber() -> void:
+	player.global_position = Vector3(0, -6, -45)
+	player.velocity = Vector3.ZERO
+	objective_label.text = "Objective: inspect the lighthouse symbol beneath the watchtower"
+	status_label.text = "Beneath the forest"
+
+func _return_to_forest() -> void:
+	player.global_position = Vector3(4.5, 1, -11)
+	player.velocity = Vector3.ZERO
+	caravan_wreck.set("interaction_enabled", true)
+	objective_label.text = "Objective: inspect the abandoned caravan on the trail"
+	status_label.text = "Forest surface"
+
+func _build_caravan_wreck(at: Vector3) -> void:
+	caravan_wreck = Node3D.new()
+	caravan_wreck.name = "AbandonedCaravan"
+	caravan_wreck.position = at
+	caravan_wreck.set_script(INTERACTABLE_SCRIPT)
+	caravan_wreck.set("display_name", "The Abandoned Caravan")
+	caravan_wreck.set("description", "A merchant cart lies broken across the trail. Its cargo has been searched, but there are no bodies and no clear signs of a struggle. A damp route ledger is pinned beneath a wheel: it marks a village absent from the watchtower map. Six small notches have been cut into the page beside the village name.")
+	caravan_wreck.set("interaction_enabled", false)
+	caravan_wreck.add_to_group("interactables")
+	var timber := StandardMaterial3D.new()
+	timber.albedo_color = Color(0.25, 0.16, 0.105)
+	timber.roughness = 1.0
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.16, 0.17, 0.16)
+	iron.metallic = 0.35
+	var bed := MeshInstance3D.new()
+	var bed_mesh := BoxMesh.new()
+	bed_mesh.size = Vector3(2.8, 0.22, 1.65)
+	bed_mesh.material = timber
+	bed.mesh = bed_mesh
+	bed.position = Vector3(0, 0.82, 0)
+	caravan_wreck.add_child(bed)
+	for side in [-1.0, 1.0]:
+		var wheel := MeshInstance3D.new()
+		var wheel_mesh := CylinderMesh.new()
+		wheel_mesh.top_radius = 0.48
+		wheel_mesh.bottom_radius = 0.48
+		wheel_mesh.height = 0.18
+		wheel_mesh.material = timber
+		wheel.mesh = wheel_mesh
+		wheel.rotation_degrees.z = 90
+		wheel.position = Vector3(side * 1.0, 0.52, 0.88)
+		caravan_wreck.add_child(wheel)
+	for offset in [Vector3(-0.9, 1.35, -0.45), Vector3(0.85, 1.35, -0.45), Vector3(-0.2, 1.35, 0.45)]:
+		var crate := RigidBody3D.new()
+		crate.name = "LooseCargoCrate"
+		crate.mass = 1.8
+		crate.linear_damp = 2.0
+		crate.angular_damp = 3.0
+		crate.position = offset
+		var crate_mesh_instance := MeshInstance3D.new()
+		var crate_mesh := BoxMesh.new()
+		crate_mesh.size = Vector3(0.8, 0.65, 0.7)
+		crate_mesh.material = timber
+		crate_mesh_instance.mesh = crate_mesh
+		crate.add_child(crate_mesh_instance)
+		var crate_collision := CollisionShape3D.new()
+		var crate_shape := BoxShape3D.new()
+		crate_shape.size = Vector3(0.8, 0.65, 0.7)
+		crate_collision.shape = crate_shape
+		crate.add_child(crate_collision)
+		caravan_wreck.add_child(crate)
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position = Vector3(0, 2.5, 0)
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	caravan_wreck.add_child(marker)
+	add_child(caravan_wreck)
+func _build_player() -> void:
+	player = CharacterBody3D.new()
+	player.name = "Player"
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	player.set_script(PLAYER_SCRIPT)
+	player.position = Vector3(0, 1.0, 5.0)
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.38
+	capsule.height = 1.7
+	var visual := MeshInstance3D.new()
+	visual.mesh = capsule
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.28, 0.34, 0.38)
+	capsule.material = material
+	player.add_child(visual)
+	var collision := CollisionShape3D.new()
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.38
+	shape.height = 1.7
+	collision.shape = shape
+	player.add_child(collision)
+	var pivot := Node3D.new()
+	pivot.name = "CameraPivot"
+	pivot.position.y = 0.55
+	player.add_child(pivot)
+	var camera := Camera3D.new()
+	camera.position = Vector3(0, 1.1, 5.2)
+	camera.current = true
+	pivot.add_child(camera)
+	add_child(player)
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var controls := Control.new()
+	controls.set_script(MOBILE_SCRIPT)
+	controls.name = "MobileControls"
+	controls.process_mode = Node.PROCESS_MODE_PAUSABLE
+	controls.add_to_group("mobile_controls")
+	layer.add_child(controls)
+	player.mobile_controls = controls
+
+	status_label = Label.new()
+	status_label.position = Vector2(20, 16)
+	status_label.add_theme_font_size_override("font_size", 20)
+	status_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.84))
+	status_label.text = "Explore the forest"
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layer.add_child(status_label)
+	player.hud_label = status_label
+
+	objective_label = Label.new()
+	objective_label.position = Vector2(20, 48)
+	objective_label.add_theme_font_size_override("font_size", 16)
+	objective_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
+	objective_label.text = "Objective: inspect the two strange traces"
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layer.add_child(objective_label)
+
+	crew_progress_label = Label.new()
+	crew_progress_label.name = "CrewProgress"
+	crew_progress_label.position = Vector2(20, 96)
+	crew_progress_label.add_theme_font_size_override("font_size", 14)
+	crew_progress_label.add_theme_color_override("font_color", Color(0.48, 0.72, 0.78))
+	crew_progress_label.text = "CREW REUNITED  0/5"
+	layer.add_child(crew_progress_label)
+
+	help_label = Label.new()
+	help_label.name = "ControlHint"
+	help_label.text = "LEFT: MOVE   •   RIGHT: LOOK"
+	help_label.add_theme_font_size_override("font_size", 14)
+	help_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
+	layer.add_child(help_label)
+
+	view_mode_button = Button.new()
+	view_mode_button.text = "TPP"
+	view_mode_button.tooltip_text = "Switch first-person / third-person view"
+	view_mode_button.custom_minimum_size = Vector2(64, 56)
+	view_mode_button.pressed.connect(_toggle_view_mode)
+	layer.add_child(view_mode_button)
+
+	inspect_button = Button.new()
+	inspect_button.text = "INSPECT"
+	inspect_button.custom_minimum_size = Vector2(144, 60)
+	inspect_button.pressed.connect(player.interact)
+	layer.add_child(inspect_button)
+
+	pause_button = Button.new()
+	pause_button.text = "Ⅱ"
+	pause_button.tooltip_text = "Pause"
+	pause_button.custom_minimum_size = Vector2(64, 56)
+	pause_button.pressed.connect(_toggle_pause)
+	layer.add_child(pause_button)
+	_build_pause_menu(layer)
+
+func _layout_hud() -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var width := viewport_size.x
+	var height := viewport_size.y
+	var text_width := maxf(160.0, width - 190.0)
+	if status_label:
+		status_label.position = Vector2(20, 16)
+		status_label.size = Vector2(text_width, 30)
+	if objective_label:
+		objective_label.position = Vector2(20, 48)
+		objective_label.size = Vector2(text_width, 48)
+	if crew_progress_label:
+		crew_progress_label.position = Vector2(20, 98)
+		crew_progress_label.size = Vector2(text_width, 24)
+	if help_label:
+		help_label.position = Vector2(20, height - 34.0)
+		help_label.size = Vector2(maxf(140.0, width - 220.0), 26.0)
+	if view_mode_button:
+		view_mode_button.position = Vector2(width - 148.0, 16)
+		view_mode_button.size = Vector2(64, 56)
+	if pause_button:
+		pause_button.position = Vector2(width - 76.0, 16)
+		pause_button.size = Vector2(64, 56)
+	if inspect_button:
+		inspect_button.position = Vector2(width - 168.0, height - 84.0)
+		inspect_button.size = Vector2(144, 60)
+	if pause_panel:
+		var panel_width := minf(380.0, width - 32.0)
+		var panel_height := minf(380.0, height - 32.0)
+		pause_panel.offset_left = -panel_width * 0.5
+		pause_panel.offset_right = panel_width * 0.5
+		pause_panel.offset_top = -panel_height * 0.5
+		pause_panel.offset_bottom = panel_height * 0.5
+
+func _build_pause_menu(layer: CanvasLayer) -> void:
+	pause_overlay = Control.new()
+	pause_overlay.name = "PauseOverlay"
+	pause_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_overlay.visible = false
+	pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(pause_overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.015, 0.025, 0.03, 0.82)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	pause_overlay.add_child(shade)
+
+	pause_panel = PanelContainer.new()
+	pause_panel.anchor_left = 0.5
+	pause_panel.anchor_top = 0.5
+	pause_panel.anchor_right = 0.5
+	pause_panel.anchor_bottom = 0.5
+	pause_panel.custom_minimum_size = Vector2(280, 300)
+	pause_overlay.add_child(pause_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 14)
+	pause_panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	layout.add_child(heading)
+
+	var settings_title := Label.new()
+	settings_title.text = "Camera sensitivity"
+	layout.add_child(settings_title)
+
+	sensitivity_slider = HSlider.new()
+	sensitivity_slider.min_value = 0.001
+	sensitivity_slider.max_value = 0.006
+	sensitivity_slider.step = 0.00025
+	sensitivity_slider.value = player.look_sensitivity
+	sensitivity_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sensitivity_slider.value_changed.connect(_on_sensitivity_changed)
+	layout.add_child(sensitivity_slider)
+
+	sensitivity_value_label = Label.new()
+	sensitivity_value_label.text = "%.4f" % player.look_sensitivity
+	sensitivity_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(sensitivity_value_label)
+
+	var resume := Button.new()
+	resume.text = "RESUME"
+	resume.custom_minimum_size.y = 48
+	resume.pressed.connect(_resume_game)
+	layout.add_child(resume)
+
+	var restart := Button.new()
+	restart.text = "RESTART FOREST SLICE"
+	restart.custom_minimum_size.y = 48
+	restart.pressed.connect(_restart_slice)
+	layout.add_child(restart)
+
+	var note := Label.new()
+	note.text = "Progress is not saved in this prototype."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(note)
+
+func _toggle_pause() -> void:
+	_set_paused(not get_tree().paused)
+
+func _set_paused(paused: bool) -> void:
+	# Clear both mobile fingers before pausing/resuming. A touch that began
+	# before the pause menu opened must never keep moving the player afterward.
+	if player and player.mobile_controls:
+		player.mobile_controls.reset_input_state()
+	get_tree().paused = paused
+	pause_overlay.visible = paused
+	if pause_button:
+		pause_button.text = "▶" if paused else "Ⅱ"
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _resume_game() -> void:
+	_set_paused(false)
+
+func _restart_slice() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _load_settings() -> void:
+	# Keep player preferences across app restarts without treating them as
+	# campaign progress or requiring an account/cloud save system.
+	var settings := ConfigFile.new()
+	var error := settings.load("user://settings.cfg")
+	if error != OK:
+		return
+	var saved_sensitivity: Variant = settings.get_value("controls", "look_sensitivity", player.look_sensitivity)
+	if saved_sensitivity is float or saved_sensitivity is int:
+		var parsed_sensitivity := float(saved_sensitivity)
+		# Config files can be edited or corrupted outside the game. Reject NaN
+		# and infinity before clamping so camera input always stays predictable.
+		if is_finite(parsed_sensitivity):
+			player.look_sensitivity = clampf(parsed_sensitivity, 0.001, 0.006)
+
+func _save_settings() -> void:
+	if not is_finite(player.look_sensitivity):
+		push_warning("Skipped saving invalid camera sensitivity.")
+		return
+	var settings := ConfigFile.new()
+	settings.set_value("controls", "look_sensitivity", clampf(player.look_sensitivity, 0.001, 0.006))
+	var error := settings.save("user://settings.cfg")
+	if error != OK:
+		push_warning("Could not save player settings: %s" % error)
+
+func _on_sensitivity_changed(value: float) -> void:
+	player.look_sensitivity = value
+	sensitivity_value_label.text = "%.4f" % value
+	_save_settings()
+
+func _on_interactable_inspected(target: Node3D) -> void:
+	if target == reunion_camp_memory:
+		if reunion_camp and int(reunion_camp.call("get_found_companion_count")) < 5:
+			status_label.text = "The camp is waiting for the others to return"
+		else:
+			status_label.text = "A rare quiet moment beneath the trees"
+		return
+	if target.has_meta("companion_index"):
+		var companion_index := int(target.get_meta("companion_index"))
+		var found := bool(reunion_camp.call("reveal_companion", companion_index)) if reunion_camp else false
+		if found:
+			var count := int(reunion_camp.call("get_found_companion_count"))
+			target.set("display_name", "Crew Member Found")
+			var marker_label := target.get_node_or_null("MarkerLabel") as Label3D
+			if marker_label:
+				marker_label.text = "✓"
+				marker_label.modulate = Color(0.45, 0.85, 0.65)
+			status_label.text = "One of the crew made it back to camp (%d/5)" % count
+			if crew_progress_label:
+				crew_progress_label.text = "CREW REUNITED  %d/5" % count
+				crew_progress_label.add_theme_color_override("font_color", Color(0.48, 0.72, 0.78) if count < 5 else Color(0.58, 0.84, 0.66))
+			if count == 5:
+				status_label.text = "All five have returned. The crew is together again."
+				if reunion_camp_memory:
+					reunion_camp_memory.set("description", "The five others have made it back. Packs are gathered, bedrolls are unrolled, and the fire gives the six of you a rare moment to breathe. For a little while, the forest can wait.")
+		return
+	if target == watchtower:
+		stairwell.set("interaction_enabled", true)
+		objective_label.text = "Objective: investigate the newly revealed stairwell"
+		return
+
+	if target == stairwell:
+		_enter_underground_chamber()
+		return
+	if target == chamber_monument:
+		chamber_inscription.set("interaction_enabled", true)
+		objective_label.text = "Objective: read the inscription behind the monument"
+		return
+	if target == chamber_inscription:
+		chamber_exit.set("interaction_enabled", true)
+		objective_label.text = "Objective: return to the forest and continue toward Edrath"
+		return
+	if target == chamber_exit:
+		_return_to_forest()
+		return
+	if target == caravan_wreck:
+		objective_complete = true
+		objective_label.text = "Forest trail discovered — an uncharted village is marked in the ledger"
+		status_label.text = "A village missing from the map"
+		return
+
+	inspected_trace_count += 1
+	if inspected_trace_count >= 2 and not objective_complete:
+		watchtower.set("interaction_enabled", true)
+		objective_label.text = "Objective: inspect the Old Watchtower map case"
+
+
+func _toggle_view_mode() -> void:
+	player.toggle_view_mode()
+	view_mode_button.text = "FPP" if player.is_first_person else "TPP"
+	view_mode_button.tooltip_text = "Current view: First-person" if player.is_first_person else "Current view: Third-person"

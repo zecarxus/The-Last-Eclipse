@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Lightweight repository integrity checks; Godot remains the GDScript parser."""
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+
+def require_file(relative: str, source: str) -> None:
+    if not (ROOT / relative).is_file():
+        errors.append(f"{source}: missing referenced file {relative}")
+
+project = (ROOT / "project.godot").read_text(encoding="utf-8")
+main_scene = re.search(r'^run/main_scene="res://([^"]+)"', project, re.MULTILINE)
+if not main_scene:
+    errors.append("project.godot: run/main_scene is missing or malformed")
+else:
+    require_file(main_scene.group(1), "project.godot")
+
+for script in (ROOT / "scripts").glob("*.gd"):
+    content = script.read_text(encoding="utf-8")
+    for path in re.findall(r'res://([A-Za-z0-9_./-]+)', content):
+        require_file(path, str(script.relative_to(ROOT)))
+
+for scene in (ROOT / "scenes").glob("*.tscn"):
+    content = scene.read_text(encoding="utf-8")
+    for path in re.findall(r'path="res://([^"]+)"', content):
+        require_file(path, str(scene.relative_to(ROOT)))
+
+# Guard mobile analogue movement against normalizing every touch to full speed.
+player_controller = (ROOT / "scripts" / "player_controller.gd").read_text(encoding="utf-8")
+if "var input_strength := clampf(input_vector.length(), 0.0, 1.0)" not in player_controller:
+    errors.append("scripts/player_controller.gd: mobile input magnitude is not clamped and preserved")
+if "direction = direction.normalized() * input_strength" not in player_controller:
+    errors.append("scripts/player_controller.gd: movement heading does not preserve joystick strength")
+
+
+# Load the main script once for the mobile-settings and camp wiring guards.
+main_script = (ROOT / "scripts" / "main.gd").read_text(encoding="utf-8")
+
+# Reunion camp staging must remain wired into the main scene.
+if 'const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")' not in main_script:
+    errors.append("scripts/main.gd: reunion camp script is not preloaded")
+if "_build_reunion_camp()" not in main_script:
+    errors.append("scripts/main.gd: reunion camp is not added to the forest scene")
+if not (ROOT / "scripts" / "reunion_camp.gd").is_file():
+    errors.append("scripts/reunion_camp.gd: missing reunion camp implementation")
+else:
+    camp_script = (ROOT / "scripts" / "reunion_camp.gd").read_text(encoding="utf-8")
+    if "for i in range(5):" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp must stage five companions beside the player")
+    if 'companion.call("update_motion", delta, Vector3.ZERO, 3.5, true)' not in camp_script:
+        errors.append("scripts/reunion_camp.gd: companions must remain in the idle animation state")
+    if "CampfireLight" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: campfire lighting is missing")
+    if "Bedroll_" not in camp_script or "SupplyBundle_" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp resting supplies are missing")
+    if "is_instance_valid(companion) and companion.visible" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: hidden companions should not receive idle updates")
+    if "func reveal_companion(index: int) -> bool:" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: companion discovery reveal method is missing")
+    if "companion.visible = false" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: companions should begin separated from camp")
+    if "CampLantern" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp lantern is missing")
+    if "CampfireRest" not in camp_script or "interactable" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: optional campfire interaction is missing")
+if 'reunion_camp_memory = camp.get_node_or_null("CampfireRest")' not in main_script:
+    errors.append("scripts/main.gd: campfire interaction is not connected to the forest scene")
+if "_build_reunion_search()" not in main_script or "func _build_reunion_search() -> void:" not in main_script:
+    errors.append("scripts/main.gd: separated crew discovery points are missing")
+if "reunion_camp_memory.set" not in main_script:
+    errors.append("scripts/main.gd: camp reflection is not updated after full reunion")
+if "crew_progress_label = Label.new()" not in main_script or "CREW REUNITED  0/5" not in main_script:
+    errors.append("scripts/main.gd: persistent crew reunion progress HUD is missing")
+if 'crew_progress_label.text = "CREW REUNITED  %d/5" % count' not in main_script:
+    errors.append("scripts/main.gd: crew reunion HUD does not update on discovery")
+if 'target.has_meta("companion_index")' not in main_script:
+    errors.append("scripts/main.gd: crew discovery interaction is not connected")
+if "if target == reunion_camp_memory:" not in main_script:
+    errors.append("scripts/main.gd: campfire interaction must not count as a story trace")
+
+# Persisted camera sensitivity must reject non-finite values before clamping.
+if "if is_finite(parsed_sensitivity):" not in main_script:
+    errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
+if "clampf(parsed_sensitivity, 0.001, 0.006)" not in main_script:
+    errors.append("scripts/main.gd: saved camera sensitivity is not clamped to the supported range")
+
+# Validate local Markdown links and reject accidental escaped line breaks.
+for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
+    content = markdown.read_text(encoding="utf-8")
+    relative_markdown = markdown.relative_to(ROOT)
+    if r"\n" in content:
+        errors.append(f"{relative_markdown}: contains a literal escaped newline; use a real line break")
+    for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", content):
+        target = target.strip().split("#", 1)[0]
+        if not target or target.startswith(("https://", "http://", "mailto:")):
+            continue
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        linked_path = (markdown.parent / target).resolve()
+        if not linked_path.exists():
+            errors.append(f"{relative_markdown}: broken local Markdown link {target}")
+
+if errors:
+    print("Repository integrity checks failed:")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+
+print("Repository integrity checks passed.")
+
+# Multiplayer session foundation must remain registered and bounded to six players.
+network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
+if 'NetworkSession="*res://scripts/network_session.gd"' not in project:
+    errors.append("project.godot: NetworkSession autoload is missing")
+if "const MAX_PLAYERS: int = 6" not in network_script:
+    errors.append("scripts/network_session.gd: private session limit must remain six")
+if "candidate.create_server(port, MAX_PLAYERS - 1)" not in network_script:
+    errors.append("scripts/network_session.gd: host must reserve five remote slots")
+if '@rpc("any_peer", "call_remote", "reliable")' not in network_script:
+    errors.append("scripts/network_session.gd: client join registration RPC is missing")

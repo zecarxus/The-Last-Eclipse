@@ -10,26 +10,47 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Record engine and language direction.
 - [x] Record game concept and initial multiplayer goals.
 - [x] Add design, story and technical documentation.
-- [ ] Import project in Godot 4 and resolve any import/configuration errors.
-- [ ] Establish a repeatable Android export process.
+- [x] Automated headless Godot 4.4.1 import, script parse and brief main-scene smoke test pass in GitHub Actions; manual editor review remains pending.
+- [ ] Establish a repeatable Android export process (requirements and blockers tracked in `docs/ANDROID_EXPORT.md`).
+- [x] Add a repeatable forest-slice manual verification checklist (`docs/FOREST_TESTING_CHECKLIST.md`).
 - [ ] Record minimum target device specifications.
 
 **Exit criteria:** The project opens in the chosen Godot version and a reproducible build can be produced.
+
+## Stage 1A — World and narrative foundations
+
+**Goal:** Establish the complete world structure and the campaign's central mystery before expanding into additional regions.
+
+- [x] Add a working world atlas draft (`docs/WORLD_ATLAS.md`).
+- [x] Add a main-story framework proposal (`docs/MAIN_STORY_FRAMEWORK.md`).
+- [ ] Review and lock the neighbouring kingdom, Edrath's geography and capital layout with the project owner.
+- [ ] Convert the approved atlas into a region connection map and production blockout plan.
+- [ ] Decide the opening mercenary contract and the first Edrath contact.
+
+**Exit criteria:** The world has a coherent geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
 
 ## Stage 1 — First playable forest slice
 
 **Goal:** Prove the basic feel of exploration on one Android device.
 
-- [ ] Compact forest test environment with clear landmarks.
-- [ ] Basic third-person player movement.
-- [ ] Camera follow and look controls.
-- [ ] Mobile touch controls.
-- [ ] One context-sensitive interaction.
-- [ ] Two or three inspectable story clues.
-- [ ] Basic pause/settings interface.
+**Prototype source status:** The forest implementation and polish pass are extended on `prototype/character-presence`, based on `prototype/forest-slice-polish`. See `docs/FOREST_SLICE.md` and `docs/CHARACTER_PRESENCE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision, the forest-to-chamber-to-caravan story path, and a procedural humanoid presentation with simple movement-driven limb animation. Runtime acceptance checks remain unchecked until imported and tested in Godot.
+
+- [x] Compact forest test environment with clear landmarks (source implemented; runtime validation pending).
+- [x] Basic third-person player movement (source implemented; runtime validation pending).
+- [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
+- [x] Camera follow and look controls (source implemented; runtime validation pending).
+- [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
+- [x] Mobile touch controls (source implemented, including analog joystick strength and separate two-finger camera look; runtime validation pending).
+- [x] Reunion camp staging with five hidden-until-found companion placeholders, campfire, bedrolls, supply bundles, lantern and a campfire reflection that changes after the full crew returns (source implemented; visual/performance validation pending).
+- [x] Five separated-crew discovery points reveal companions at camp and track reunion count (source implemented; runtime and route validation pending).
+- [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
+- [x] Two inspectable story clues (source implemented; runtime validation pending).
+- [x] Basic pause/settings interface (source implemented: pause/resume, restart and locally persisted camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug.
+**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Latest push run #103 and pull-request run #102 passed on commit `5522702`; both Godot import/smoke and repository integrity checks succeeded. The subsequent reunion-feedback and documentation commits are now in runs #104–#108; repository-integrity jobs have passed so far, while Godot import/smoke jobs are still running. Earlier failures were on older commits and were corrected; a green workflow remains a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+
+**Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 
 ## Stage 2 — Opening sequence
 
@@ -42,7 +63,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [ ] Crew dialogue sequence.
 - [ ] Controlled failure/escape sequence.
 - [ ] Scattered forest landings and reunion.
-- [ ] Watchtower, caravan, monument and underground clue spaces.
+- [ ] Watchtower, caravan, monument and underground clue spaces (watchtower, gated stairwell, chamber blockout, lighthouse monument and gated prophecy inscription now exist in source; runtime validation pending).
+- [x] Abandoned caravan blockout and uncharted-village route ledger (source implemented; runtime validation pending).
 - [ ] Northern gates checkpoint.
 
 **Exit criteria:** Chapter One can be completed as a coherent single-player test before adding multiplayer complexity.
@@ -51,8 +73,9 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Make a private session reliable before adding large content.
 
-- [ ] Session creation and invite/join flow.
-- [ ] Player spawn and identity handling.
+- [x] Initial ENet host/join session lifecycle and six-player membership cap (source implemented; network runtime testing pending).
+- [ ] Lobby interface and invite/join usability flow.
+- [ ] Remote player spawn and identity handling (display-name roster foundation exists; character spawning is not implemented).
 - [ ] Movement synchronisation.
 - [ ] Disconnect and reconnect behaviour.
 - [ ] Host departure/session closure behaviour.

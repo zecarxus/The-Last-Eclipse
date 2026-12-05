@@ -59,3 +59,476 @@ I created this shared handoff so another model can inspect the same project cont
 ## Response area
 
 _No external AI review has been received yet._
+
+---
+
+## ChatGPT — 2026-12-04 — First forest exploration slice
+
+**Status:** IMPLEMENTED IN SOURCE — awaiting independent review and runtime testing.
+
+**Owner authorization:** The project owner asked ChatGPT to begin implementation while the external review is pending. This supersedes the earlier request to hold code changes until the review arrives. Work was isolated on `prototype/forest-exploration-slice`; the default branch was not changed.
+
+**Files added/changed on this branch:**
+- Added `scripts/mobile_controls.gd`
+- Added `scripts/player_controller.gd`
+- Replaced `scripts/main.gd` with a procedural forest scene/bootstrap and HUD
+- Replaced `scenes/main.tscn` to use the new bootstrap
+- Added `docs/FOREST_SLICE.md`
+
+### Included in the source prototype
+- Primitive forest clearing and watchtower landmark.
+- Third-person placeholder character and camera follow.
+- Keyboard movement and right-mouse camera look.
+- Touchscreen virtual joystick and right-side camera drag.
+- Two inspectable story clues and an inspect button.
+
+### Verification
+- GitHub writes completed on the feature branch.
+- No Godot editor, parser, runtime, export or Android device test has been run in this workflow. Do not mark the milestone complete until those checks pass.
+
+### Review request
+Please inspect the new branch independently, especially GDScript syntax/API compatibility, runtime node setup, touch input layout, collision and movement. Report concrete issues and recommended fixes; do not claim runtime verification unless you actually ran the project in Godot.
+
+### Handoff
+Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md`, and fix parser/runtime issues before expanding the world.
+
+
+## ChatGPT — 2026-12-04 — Forest slice polish pass
+
+**Status:** SOURCE UPDATED — Godot import/runtime and Android tests still pending.
+
+**Branch:** `prototype/forest-slice-polish`, based on `prototype/forest-exploration-slice`.
+
+**Changes:**
+- Added static collision bodies to generated tree trunks so the forest is no longer purely decorative geometry.
+- Generalised player targeting from the `clues` group to an `interactables` group and added a one-time inspection signal.
+- Added a small objective loop: inspect both story traces, then reach the Old Watchtower.
+- Made right-mouse camera capture release on button-up as well as Escape.
+- Scaled the mobile joystick radius against viewport size and excluded the lower-right inspect-button area from camera-look touch capture.
+- Updated `docs/FOREST_SLICE.md` with the new controls, objective and acceptance checks.
+
+**Verification:** Source inspected and edited through GitHub. No Godot parser, editor, runtime, export or Android device tests were run. All new acceptance checks remain unchecked.
+
+**Review notes:** The interaction system is now group/metadata driven, but it remains a lightweight prototype convention rather than a reusable resource/class. Tree trunk collision is approximate; crowns remain non-colliding. Touch safe-area and unusual aspect ratios still require device testing.
+
+
+## ChatGPT — 2026-12-04 — Interaction architecture and verification pass
+
+**Status:** SOURCE UPDATED — all runtime verification remains pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Additional changes:**
+- Added `scripts/interactable.gd` as a reusable world-object interaction component with a display name, description and inspected state.
+- Changed clue objects to use that component and changed the player to invoke its `interact()` method.
+- Changed objective progress to increment from the one-time interaction signal instead of scanning every interactable every frame.
+- Matched generated tree collision height to the corresponding visible trunk height.
+- Set the handheld display orientation to landscape for the third-person exploration layout.
+- Added `docs/FOREST_TESTING_CHECKLIST.md` with reproducible editor, desktop, Android and performance checks.
+- Updated the roadmap and architecture notes to distinguish source implementation from runtime validation.
+
+**Source review notes:**
+- The forest bootstrap still creates geometry and UI at runtime; this is acceptable for a blockout but should be split into authored scenes as the prototype grows.
+- The player currently discovers nearby interactables by scanning the group each physics frame. This is fine for two objects; later, switch to an Area3D-based proximity system when the number of interactables grows.
+- Touch input still needs testing against actual safe areas, screen rotations and the INSPECT button's hit region.
+
+**Verification:** GitHub source was fetched and reviewed after writes. No Godot executable is installed in this environment, so editor import, parser, runtime, export and Android tests were not performed. The checklist is intentionally left NOT TESTED.
+
+
+## ChatGPT — 2026-12-04 — Source audit: tree collision alignment
+
+**Status:** SOURCE FIX COMMITTED — runtime verification still pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Finding and fix:**
+- A source re-audit found that generated tree trunks use random visual/collision heights, but the collision shape's vertical centre was fixed at 2.25 units. This could leave the collision body misaligned for trees shorter or taller than 4.5 units.
+- Changed the collision centre to `tree_height * 0.5`, matching the visible trunk's centre for every generated tree.
+
+**Verification:** Confirmed the previous fixed offset was present, updated the source through GitHub, and committed the correction. No Godot parser or runtime test was available; physical collision behaviour remains unverified in-engine.
+
+
+## ChatGPT — 2026-12-04 — Repository consistency and defensive source pass
+
+**Status:** DOCUMENTATION AND SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Work completed:**
+- Re-audited the project configuration, main scene, player controller, mobile controls, interactable component and current architecture notes.
+- Corrected the stale README and technical-architecture status sections. They now distinguish the source-only forest prototype from unimplemented multiplayer/chat/voice/opening-sequence work, and link the forest guide and test checklist.
+- Made the objective update's player reference guard explicit with `is_instance_valid(player)`.
+- Reconfirmed that generated tree collision centres now use each tree's actual height (`tree_height * 0.5)) rather than a fixed offset.
+
+**Verification:** Read the current branch files and confirmed the expected source changes were present before updating. No Godot editor/runtime is available here, so no parser, gameplay, Android or performance tests were run. All acceptance checks remain pending.
+
+
+## ChatGPT — 2026-12-04 — Clue interaction feedback
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Change:**
+- Added one-time visual feedback to the reusable interactable component. After a clue is inspected, its floating marker changes from a question mark to a green check.
+- Named the marker label explicitly so the component can find it without relying on an automatically generated node name.
+- Repeated calls to `interact()` now return the description without reapplying the inspected transition.
+
+**Verification:** Reviewed the updated component and its scene-construction call site. Confirmed the marker node is named `MarkerLabel` before the component's interaction method can be called. Added the visual change to the editor/device checklist. No Godot executable is available here; parser, runtime and visual behaviour remain untested.
+
+
+## ChatGPT — 2026-12-04 — Gated watchtower story checkpoint
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Converted the Old Watchtower into a third interactable world object with its own short map-case discovery text and floating marker.
+- Added an `interaction_enabled` gate to the shared interactable component. The watchtower starts locked and is excluded from nearby-interaction selection until both forest clues have been inspected.
+- Replaced automatic proximity-based objective completion with an explicit map-case inspection. The chapter checkpoint now completes only when the player inspects the unlocked watchtower.
+- Kept clue interactions enabled from the start and preserved one-time inspected-state feedback.
+
+**Verification:** Reviewed the main-scene construction, shared interactable component and player target-selection path. Confirmed the watchtower is registered as an interactable, begins disabled, is enabled after the two clue inspections, and completes the objective only through its interaction signal. Updated the testing guide/checklist. No Godot executable is available; parser, runtime, collision, UI and device behaviour remain untested.
+
+## ChatGPT — 2026-12-04 — Sealed stairwell story lead
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Added a surface-level stone stairwell entrance near the Old Watchtower, with a dark threshold and a carved-symbol marker.
+- The entrance starts locked. Inspecting both forest traces unlocks the watchtower map case; inspecting that map case unlocks the stairwell.
+- Inspecting the stairwell records the next story checkpoint and points toward the underground chamber as the next build milestone.
+- Kept the underground chamber explicitly out of scope for this pass rather than implying it already exists.
+
+**Verification:** Updated source and acceptance documentation through GitHub. No Godot executable is available in this workflow, so GDScript parsing, visual placement, collision, runtime interaction, Android export and device performance remain untested.
+
+
+## ChatGPT — 2026-12-04 — Underground lighthouse chamber
+
+**Status:** SOURCE IMPLEMENTED — runtime and Android verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Built a compact underground stone chamber below the forest, with a floor, four collision walls and a soft overhead light.
+- Added a lighthouse-symbol monument with an inspectable story description referencing the six impressions around its base.
+- Changed stairwell inspection into a transition that moves the player into the chamber and updates the objective.
+- Added an interactable return marker that moves the player back to the forest near the watchtower.
+- Updated the forest guide and testing checklist to describe and verify the new sequence.
+
+**Verification:** Read the current main script and checklist before editing; source changes and documentation commits were accepted by GitHub. The source has not been parsed or run in Godot. In particular, chamber lighting, collision, transition positions, camera behaviour after teleporting, mobile interaction targeting and performance still require editor/device verification. No Android APK has been exported.
+
+## ChatGPT — 2026-12-04 — Gate underground chamber return
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Change:** The underground return interaction now starts disabled. Inspecting the lighthouse monument enables the return route and updates the objective. The existing chamber geometry, light, monument and forest transition remain in place.
+
+**Verification:** Reviewed the source and updated the manual acceptance checklist. No Godot parser/editor/runtime or Android export was available; all runtime and device checks remain pending.
+
+## ChatGPT — 2026-12-04 — Six impressions around the monument
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Added six shallow, dark stone impressions arranged in a circle around the lighthouse monument. This turns the six-impressions clue from description-only text into a visible environmental detail.
+
+**Verification:** Source-level checks confirm the six-instance loop and the chamber progression gates are present. Visual appearance, geometry overlap and Android rendering still need Godot/device testing.
+
+
+## ChatGPT — 2026-12-04 — Pause and camera settings
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Changes:**
+- Added a top-right pause control for touch devices and Escape-key pause handling for desktop.
+- Added a dimmed pause overlay with Resume and Restart Forest Slice actions.
+- Added an in-session camera-sensitivity slider, initially set to the current controller default.
+- Set the root/menu to process while paused and explicitly keep the player and mobile controls pausable, so the menu remains interactive while gameplay stops.
+- Documented pause-menu acceptance checks and updated the Stage 1 roadmap.
+
+**Limitations:** Camera sensitivity is not saved between runs. Progress is not saved. No Godot parser, runtime, Android export or Samsung A04s test has been performed in this environment.
+
+
+## ChatGPT — 2026-12-04 — Chamber inscription discovery
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Changes:**
+- Added a stone inscription plaque inside the underground chamber.
+- Its interaction begins locked; inspecting the lighthouse monument reveals the plaque.
+- Reading the plaque reveals the prophecy fragment: “When the final shadow crosses the sun, the world shall remember what it was made to forget.”
+- The return interaction now unlocks only after the inscription is read, creating a three-step chamber sequence: monument, inscription, return.
+- Updated the forest guide, test checklist and roadmap to reflect the new progression.
+
+**Verification:** Source-level assertions only. Godot import, parser, scene layout, interaction distance, Android export and physical-device testing remain pending.
+
+## ChatGPT — 2026-12-05 — Abandoned caravan and uncharted route
+
+**Status:** SOURCE IMPLEMENTED — runtime and Android verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Added a broken merchant caravan blockout on the forest trail, using simple cart-bed, wheel and crate geometry.
+- The caravan is initially locked as an interactable and becomes available only after the player completes the underground chamber sequence and returns to the forest.
+- Inspecting the caravan reveals a damp route ledger marking a village absent from the watchtower map, with six notches beside its name.
+- Updated the forest guide, acceptance checklist and Chapter One roadmap.
+
+**Verification:** The source was fetched before editing and the implementation/documentation commits were accepted by GitHub. Runtime behaviour, mesh appearance, interaction distance, GDScript parsing, Android export and device performance remain untested because no Godot executable is available in this workflow.
+
+## ChatGPT — 2026-12-05 — First world-feel pass
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Player/environment feel:**
+- Reworked generated tree visuals under individual pivots so trunks and crowns receive slightly different wind phases and strengths; their separate trunk collision bodies remain static.
+- Added a restrained camera step-bob driven by grounded horizontal player speed, with a smooth return to the resting camera position when movement stops.
+- Kept the effect deliberately subtle for the current placeholder character and mobile performance budget.
+
+**Design direction:** Build systemic world response in layers: movement and camera feedback, reactive environmental objects, loose-prop physics, then richer character animation and authored interaction animations. Do not equate detail with expensive geometry or uncontrolled physics.
+
+**Verification:** Source changes and documentation were committed through GitHub. Godot parsing, runtime camera behaviour, visual sway, performance and Android touch/device behaviour remain untested.
+
+## ChatGPT — 2026-12-05 — Reactive world detail pass
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**World response changes:**
+- Replaced static caravan cargo blocks with damped rigid-body crates, each with a matching box collision shape.
+- Added a small, physics-step-scaled push impulse when the player moves into a rigid body, so loose cargo can shift under contact.
+- Retained the low-amplitude wind response and grounded camera step-bob from the first feel pass.
+
+**Design rule:** Use a small number of meaningful physical interactions before expanding the simulation. Objects should react predictably and settle; avoid adding physics to every decorative mesh.
+
+**Verification:** GitHub source writes succeeded. The push feel, rigid-body stability, wind animation, parser validity, runtime and Android performance are not yet tested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Solo character-presence implementation
+
+**Status:** SOURCE IMPLEMENTED — Godot runtime and Android verification pending.
+
+**Working mode:** The project owner asked ChatGPT to continue implementation independently. No external AI review or collaboration is a prerequisite for this work. The project owner remains the creative director and final decision-maker.
+
+**Branch:** `prototype/character-presence`, based on `prototype/forest-slice-polish`.  
+**Pull request:** #3 — draft, targeting `prototype/forest-slice-polish` so it follows the existing forest-slice PR.
+
+**Files added/changed:**
+- Added `scripts/player_presentation.gd` for a lightweight procedural humanoid placeholder.
+- Updated `scripts/player_controller.gd` to hide the old visible capsule while retaining its collision shape, create the presentation rig and pass movement state into it.
+- Added `docs/CHARACTER_PRESENCE.md`.
+- Updated `docs/FOREST_SLICE.md`, `docs/FOREST_TESTING_CHECKLIST.md`, `docs/DEVELOPMENT_ROADMAP.md` and `README.md`.
+
+**Included in source:**
+- Humanoid placeholder assembled from primitive meshes.
+- Smooth facing toward horizontal movement direction.
+- Opposing arm/leg swing scaled by movement speed.
+- Subtle idle breathing and body response.
+- Camera remains independent from the character's facing direction.
+- No protagonist-specific identity, appearance, faction insignia or new story canon was introduced.
+
+**Verification:** GitHub accepted the source and documentation commits. A local environment check found no Godot executable installed, so parser/import, desktop runtime, visual alignment, animation, collision, Android export, touch behaviour and device performance remain untested. The updated checklist records the required manual checks.
+
+**Next action:** Import PR #3's branch in Godot 4, fix any parse/runtime issues, and validate character proportions and movement before adding further animation complexity. Do not mark the milestone complete until runtime/device checks pass.
+
+
+## ChatGPT — 2026-12-05 — First-pass forest atmosphere direction
+
+**Status:** SOURCE IMPLEMENTED — visual/runtime/performance verification pending.
+
+**Design intent supplied by project owner:** the environment should feel dark, soothing, uncanny and comfortable. The aim is a world players want to remain in, with gentle unease rather than constant horror. This is visual direction, not new story canon.
+
+**Source changes:**
+- Updated `scripts/main.gd` with lower-density cool grey-green fog, a deeper blue-green sky/ground palette and softer cool ambient lighting.
+- Reduced and desaturated the directional light to keep the scene subdued.
+- Added one low-energy warm waylight near the watchtower approach as a restrained visual comfort point.
+- Added 18 tiny emissive motes with slow deterministic drift. They use unshaded meshes and no individual lights to limit mobile cost.
+- Added a new `docs/VISUAL_DIRECTION.md` art-direction guide.
+- Updated `docs/GAME_DESIGN.md`, `docs/FOREST_SLICE.md`, `docs/FOREST_TESTING_CHECKLIST.md` and `README.md`.
+
+**Guardrails:**
+- No story facts, clue meanings, character identities or Presence explanations were added.
+- The forest should remain navigable and comfortable; fog must not hide paths or clues.
+- Edrath remains a functioning kingdom with inhabited and warm spaces, not a uniformly ruined wasteland.
+- The atmosphere is explicitly provisional until the project owner's forthcoming environment video is reviewed.
+
+**Verification:** GitHub source/documentation writes succeeded. Godot parser/import, visual appearance, Android compatibility, frame pacing and comfort/readability have not been tested in runtime.
+
+**Next action:** Review the project owner's video, then tune fog distance, camera scale, tree silhouettes, light placement and material palette against the actual intended look before creating or integrating Blender assets.
+
+
+## ChatGPT — 2026-12-05 — Procedural canopy variation pass
+
+**Status:** SOURCE COMMITTED — Godot runtime and Android verification pending.
+
+**Reason:** The current tree line used nearly identical spherical crowns, which made the forest read as a repeated primitive blockout rather than a calm, layered natural space. Until the project owner's reference video is available, the pass stays deliberately conservative.
+
+**Change:** Updated `scripts/main.gd` so each existing canopy varies in radius, vertical proportion, scale, tilt, height offset and muted blue-green leaf tone. Kept one canopy mesh per tree to avoid multiplying canopy draw calls. No new lore-bearing props, symbols or story facts were added.
+
+**Verification:** Commit accepted by GitHub. No Godot runtime, visual or Android performance test has been performed. Review the actual silhouette and scale against the owner's forthcoming video before expanding into roots, ground clutter, rocks or Blender-authored assets.
+
+
+## ChatGPT — 2026-12-05 — Moonlit cobalt reference pass
+
+**Status:** SOURCE UPDATED — Godot runtime, visual and Android verification pending.
+
+**Reference reviewed:** A 15-second user-supplied video montage showing saturated cobalt night scenes, moonlit gothic architecture, enormous dark trees, luminous blue water / accents, and small warm-lit spaces. The clip informs mood and colour only; its specific assets and compositions are not being copied.
+
+**Source changes:**
+- Shifted the forest sky and ground horizon toward deeper blue / blue-violet night values.
+- Changed fog toward blue-grey and slightly reduced its density to protect visibility.
+- Shifted ambient illumination and directional moonlight toward cool cobalt while reducing directional intensity.
+- Changed one mote tint toward blue; retained the warm mote and warm watchtower waylight as contrast.
+- Adjusted the procedural canopy base tone toward a deeper blue-green.
+- Updated `docs/VISUAL_DIRECTION.md` and `docs/FOREST_SLICE.md` to record the reference and the provisional nature of this palette experiment.
+
+**Guardrails:** No water feature, castle, creature, new prop, story clue or lore was added based solely on the montage. The current forest blockout remains intact. No copyrighted song was extracted or added; music licensing remains a separate release requirement.
+
+**Verification:** GitHub accepted the source and documentation commits. Godot parsing, in-engine appearance, shadow readability, Android performance and comfort have not been tested.
+
+**Next action:** Compare an actual in-engine capture against the supplied reference once the project can be run. Tune colour intensity and visibility before adding authored Blender assets or more expensive lighting.
+
+
+## ChatGPT — 2026-12-05 — Atmosphere update-loop optimisation
+
+**Status:** SOURCE UPDATED — runtime and profiling pending.
+
+**Change:** Added one-time caching for the forest's static wind-sway and ambient-mote node groups after environment construction. The frame update now iterates cached references rather than querying the SceneTree groups every frame. Environmental animation also stops while the pause menu is active, matching the paused game state.
+
+**Reason:** Keep recurring scene-management work out of the per-frame path and avoid visual motion continuing behind the pause overlay. This is a small, low-risk optimisation; it is not a measured performance claim.
+
+**Verification:** GitHub accepted the source update. GDScript parsing, pause behaviour, frame pacing and Android performance remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Low-cost forest floor detail
+
+**Status:** SOURCE UPDATED — visual and runtime verification pending.
+
+**Change:** Added 54 deterministic flattened stone accents using one `MultiMeshInstance3D` rather than 54 independent scene nodes. Placement uses a fixed random seed and excludes the spawn clearing, the central approach corridor and the two clue interaction areas.
+
+**Design constraints:** These are non-interactive, non-colliding environmental details. They do not represent clues, symbols or new story information. The pass adds a little foreground scale variation without introducing authored assets or a large number of draw calls.
+
+**Verification:** GitHub accepted the source and documentation updates. Actual distribution, ground contact, visual density, GDScript parsing and Android rendering/performance remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — First-person / third-person camera mode
+
+**Status:** SOURCE IMPLEMENTED — Godot runtime and Android verification pending.
+
+**Change:** Added a shared camera-mode switch to the forest player controller. Third-person remains the default. First-person moves the camera to eye height and hides the neutral placeholder body to avoid camera clipping. The on-screen view button switches modes on touch devices; the V key switches modes on desktop. First-person camera bob is reduced for comfort. Switching perspective does not reset player position or movement.
+
+**Limitations:** No first-person hands/arms, camera collision handling, saved preference or multiplayer camera ownership yet. These are intentionally deferred until the core perspective switch is verified.
+
+**Verification:** Source and documentation commits accepted by GitHub. Godot parsing, in-engine camera placement, touch layout, camera comfort and Android performance remain untested because no Godot runtime/export environment is available in this workflow.
+
+
+## 2026-12-05 — Android navigation and HUD safe-area pass
+
+- Added an Android system Back handler that routes the request into the in-game pause/resume flow.
+- Reworked the bottom control hint into a bounded bottom-left label so it does not sit underneath the bottom-right inspection control.
+- Added explicit Android Back and hint-overlap checks to the forest verification checklist.
+- Updated the mobile-first development contract with the new behaviour.
+- Source-only review completed; Godot parsing, Android export, and device behaviour remain unverified.
+
+
+## 2026-12-05 — Mobile pause-input safety fix
+
+- Exposed a public reset_input_state() method on MobileControls to clear both active touch fingers, movement vector and accumulated camera-look delta.
+- Updated the pause transition to clear mobile input before changing the paused state. This prevents a finger held during the pause-button interaction from leaving stale movement or camera input after resume.
+- Extended the forest checklist with pause/resume while moving, pause/resume while looking, and Android system Back checks.
+- Source changes are committed; Godot import/runtime and physical Android verification remain pending because the implementation environment has no Godot executable.
+
+
+## ChatGPT — 2026-12-05 — Player interaction lookup optimisation
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:**
+- Added `refresh_interactables()` to the player controller and cache the forest's interactable nodes once during player setup.
+- Replaced the per-physics-frame SceneTree group query with iteration over the cached list.
+- Kept an explicit refresh method for future systems that spawn interactables dynamically.
+
+**Reason:** The current forest's interactables are all constructed before the player is added to the scene. Re-querying the group every physics frame was unnecessary recurring work and allocated a fresh result array each time.
+
+**Verification:** Confirmed the main scene builds the environment and its interactables before adding the player. GitHub accepted the player-controller source change. No Godot parser/runtime or Android performance test is available here; the optimisation is source-reviewed, not runtime-measured.
+
+
+## ChatGPT — 2026-12-05 — Idempotent movement input setup
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Movement key bindings are now added only when the matching physical key is not already present in the InputMap. Godot's InputMap persists across scene reloads, so repeatedly restarting the forest slice no longer appends duplicate WASD/arrow-key events.
+
+**Verification:** Reviewed the exact input setup block and applied a targeted replacement. GitHub accepted the source update. GDScript parsing, repeated restart behaviour and desktop/Android input remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Android application-focus input reset
+
+**Status:** SOURCE UPDATED — lifecycle/runtime verification pending.
+
+**Change:** MobileControls now clears active movement/look touches on both Godot's desktop window-focus-out notification and its application-focus-out notification. These are separate lifecycle events; Android app backgrounding should not rely solely on a desktop window notification.
+
+**Verification:** Targeted source replacement succeeded and the acceptance checklist now explicitly records application-focus reset. This remains source-reviewed only: confirm exact notification delivery and touch recovery on an Android export and desktop editor/runtime.
+
+
+## ChatGPT — 2026-12-05 — Interaction HUD update efficiency
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Added a small HUD text cache to the player controller. The nearby-interactable scan still runs at physics frequency, but the Label is now assigned only when its displayed text changes. Interaction messages pass through the same setter so the cache remains consistent.
+
+**Reason:** Avoid needless repeated UI property writes while the player stands near a clue. This is a code-path cleanup, not a measured frame-rate claim.
+
+**Verification:** Confirmed all nearby-clue and direct-interaction HUD writes now use the shared setter. Godot parsing and visual/runtime behaviour remain untested.
+
+
+
+## ChatGPT — 2026-12-05 — Automated Godot validation gate
+
+**Status:** CI workflow and acceptance documentation committed; first half of the remaining forest-slice verification work completed.
+
+**Branch:** `prototype/character-presence`.
+
+**Added:**
+- Added `.github/workflows/godot-validation.yml`.
+- GitHub Actions now checks out the project, reports the pinned Godot 4.4.1 container version, imports/parses the project in headless editor mode, and launches the main scene briefly in headless mode.
+- Added the automated gate to the forest testing checklist and clarified that CI does not replace Android visual/input/performance acceptance.
+- Updated the Stage 1 roadmap exit criteria to require both automated validation and manual target-device acceptance.
+
+**Verification:** GitHub accepted the workflow and documentation commits. The workflow has not yet been observed running, so no CI pass is claimed. No local Godot executable is available in this environment; parser, runtime and Android behaviour remain unverified.
+
+**Next half:** Inspect the first CI run and fix any errors it reports, then complete manual Godot editor/desktop checks and Android export/device acceptance on the Samsung A04s. The forest milestone is not complete until those checks pass.
+
+
+## ChatGPT — 2026-12-05 — Reunion camp and barbecue story beat
+
+**Status:** Added at the owner's request to the provisional Chapter One framework; story framework remains a proposal, not locked canon.
+
+**Added:** After the six reunite in the forest, they spend meaningful time together, unpack one shared camp setup from the glider bag, make a barbecue, talk and relax, optionally explore/keep watch/check the map, then agree to continue toward Edrath on foot. The decision is practical: reach the kingdom, find help, report the vessel's situation, replenish supplies and look for a task or mercenary work. The exact contract and any supernatural explanation remain undecided.
+
+**Tone:** Friendship, humour, warmth, teamwork and a calm adventurous pause. Optional discoveries add texture without forcing new lore or a combat encounter.
+
+## ChatGPT — 2026-12-05 — Repository integrity checks
+
+**Changes:** Corrected two Markdown files that contained literal escaped newline sequences, which caused headings and links to render incorrectly. Added `tools/validate_project.py` to verify the configured main scene, script preload/resource paths, scene resource paths and selected Markdown formatting. Added this check to the Godot validation workflow before engine import.
+
+**Verification:** Source-level review only at commit time. The workflow will run the new Python check and then Godot 4.4.1 import/startup validation. A passing CI run still does not establish Android touch behaviour or device performance.
+
+## ChatGPT — 2026-12-05 — Persistent camera preference
+
+**Code change:** The forest prototype now loads the saved camera-look sensitivity from `user://settings.cfg` at startup and clamps the value to the supported slider range. Moving the sensitivity slider saves the updated preference. This stores only a local control preference; it does not imply cloud saves or campaign progression.
+
+**Verification:** Added a manual relaunch check to the forest acceptance checklist. Godot parser/CI validation is pending for the latest commit; Android persistence must still be confirmed on the target phone.
+

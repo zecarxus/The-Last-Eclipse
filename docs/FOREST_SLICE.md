@@ -1,0 +1,91 @@
+# Forest Exploration Slice — Prototype 01
+
+**Branch:** `prototype/character-presence` (based on `prototype/forest-slice-polish`)  
+**Status:** Source prototype implemented; headless Godot import and brief main-scene smoke test pass in GitHub Actions. Editor visual review and Android device tests remain pending.
+
+## Included
+
+- Compact forest clearing assembled from primitive geometry.
+- A reunion camp at the clearing: the campfire, bedrolls, supply bundles and lantern are present from the start, while five companion placeholders remain hidden until the player finds them at separate forest discovery points. Each discovery reveals one companion at camp. The companions use the existing procedural humanoid rig with subtle idle breathing; this is a lightweight discovery/reveal prototype, not companion pathfinding, dialogue or final character design. The optional campfire reflection changes once the full crew has returned.
+- Watchtower landmark for orientation.
+- Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
+- Desktop movement (WASD / arrow keys) and right-mouse camera look.
+- Touchscreen left-side virtual joystick and right-side camera drag.
+- Two inspectable story clues, plus a basic HUD and INSPECT button.
+- Inspected clues visibly change their floating marker from a question mark to a green check.
+- Collision on generated tree trunks.
+- Deterministic, flattened stone ground accents rendered through one MultiMesh instance, with clear zones around the spawn area, approach and clue locations.
+- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
+- First-pass atmosphere experiment: moonlit cobalt / blue-grey night palette, low-density distance fog, a single restrained warm waylight near the watchtower approach, and a small set of softly emissive drifting motes. The palette is a provisional response to the supplied visual-reference clip; see `docs/VISUAL_DIRECTION.md`.
+- Atmosphere animation caches the static wind-sway and mote node groups after scene construction instead of querying the SceneTree every frame; environmental motion pauses with the game.
+- A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
+- The abandoned caravan's loose cargo crates use rigid-body physics and can be nudged by the moving player; damping helps them settle instead of sliding forever.
+- A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
+- A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
+- A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument, six visible stone impressions arranged around it, a gated prophecy inscription and a return interaction.
+- The return interaction begins locked; inspecting the monument unlocks it and updates the objective, then returning brings the player back to the forest surface.
+- Returning from the chamber unlocks a broken merchant caravan on the trail; inspecting its route ledger reveals an uncharted village marked with six notches.
+- Mouse capture releases when the right mouse button is released or Escape is pressed.
+- A mobile-friendly pause overlay is available from the top-right pause button or Escape, with resume, restart and a locally persisted camera-sensitivity slider.
+- Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
+
+## Verification guide
+
+Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and performance results. The project is configured for landscape orientation because the current exploration camera and touch layout are designed around a wide play area.
+
+## Run instructions
+
+1. Open this branch's repository folder in Godot 4.
+2. Let the editor finish importing the project.
+3. Run the project with F5.
+4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
+5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue, and use the top-right pause control for pause/settings.
+6. Pause menu: adjust camera sensitivity, resume, or restart the forest slice. Camera sensitivity is saved locally on the device and restored on the next launch; campaign progress is not saved.
+
+## Acceptance checks
+
+- [x] Headless project import and script parse pass in the automated Godot 4.4.1 workflow; confirm again in the editor before visual acceptance.
+- [ ] Reunion camp reads clearly as a temporary resting place; bedrolls, supply bundles and lantern are visible without obstructing the player spawn or navigation.
+- [ ] Companions remain hidden at the camp until their discovery points are inspected.
+- [ ] Campfire glow remains restrained and does not wash out nearby materials.
+- [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
+- [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
+- [ ] Warm waylight feels like a subtle comfort point rather than a bright beacon.
+- [ ] Ambient motes remain subtle, do not resemble objective markers and do not distract from clues.
+- [x] Main scene launches briefly in the automated headless smoke test; visual presentation still requires editor/device review.
+- [ ] Player remains grounded and collides with the floor and watchtower.
+- [ ] Procedural humanoid appears in place of the visible capsule.
+- [ ] Character faces its direction of travel without rotating the camera.
+- [ ] Arms and legs swing naturally while moving and settle when stopping.
+- [ ] Character feet visually meet the ground without obvious penetration or floating.
+- [ ] Keyboard movement and camera look work.
+- [ ] Touch joystick and camera drag work on Android.
+- [ ] INSPECT button and E key display clue text when close to either clue.
+- [ ] Tree trunks block player movement.
+- [ ] Interactable component returns its description and marks the object inspected.
+- [ ] Inspecting both clues unlocks the watchtower map interaction.
+- [ ] The watchtower cannot be inspected before both clues are found.
+- [ ] Inspecting the map case unlocks the stairwell.
+- [ ] Inspecting the stairwell moves the player into the underground chamber.
+- [ ] The chamber floor and walls contain the player; the player can inspect the lighthouse monument.
+- [ ] The return interaction brings the player back to the forest.
+- [ ] Frame pacing is acceptable on the minimum target Android device.
+
+## Known limitations
+
+- Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The five camp companions reuse the same neutral rig with only small gear/scale differences; the six protagonists do not yet have individual visual designs, dialogue, reunion triggers or companion AI.
+- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Small decorative ground stones are non-colliding and batched in one MultiMesh. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
+- Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
+- No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
+- Touch layout is still a proof of concept and needs aspect-ratio/device testing.
+- The code has passed a headless Godot 4.4.1 import/script-parse step and a brief main-scene launch in CI. It has not yet been visually reviewed in the editor or tested on Android.
+
+## Next milestone
+
+Import and run this branch in Godot 4, fix any parser/runtime issues, then validate the procedural character presentation, touch controls and surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
+
+
+
+## Separated crew discovery
+
+The five companions now begin hidden at the camp. Five marked search points are placed through the forest; inspecting each point reveals one companion at camp and updates the status counter. This is a lightweight discovery/reveal prototype, not companion pathfinding, dialogue, or a cinematic reunion. All five can be found in one exploration session. The campfire reflection remains optional and does not advance the main clue chain.

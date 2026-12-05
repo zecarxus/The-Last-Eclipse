@@ -10,6 +10,11 @@ The repository is the shared source of truth for human and AI contributors.
 - [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
+- [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
+- [Visual Direction](docs/VISUAL_DIRECTION.md) — dark, soothing, uncanny and comfortable art-direction guidance.
+- [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
+- [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — automated CI, editor, desktop, Android and performance checks.
+- [Godot validation workflow](.github/workflows/godot-validation.yml) — headless project import and main-scene smoke test.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
 - [COLLAB.md](COLLAB.md) — quick-start instructions for any AI or human joining the shared workspace.
 - [COLLAB_LOG.md](COLLAB_LOG.md) — append-only handoff log for review requests, findings and next actions.
@@ -53,9 +58,11 @@ See [the full roadmap](docs/DEVELOPMENT_ROADMAP.md). The high-level sequence is:
 
 ## Current status
 
-**Documentation foundation committed.** The repository currently contains a minimal Godot project configuration, a basic 3D main scene and a startup script, plus the design/story/technical/roadmap/collaboration documents.
+**Source prototype implemented; automated headless validation passed.** The current solo-development branch `prototype/character-presence` builds on `prototype/forest-slice-polish`. It contains a procedural forest blockout, desktop and touch controls, a procedural humanoid player presentation with movement-driven limb animation, a first-pass fog-and-light atmosphere experiment, two inspectable clues, tree-trunk collision, an underground chamber and the abandoned caravan / missing-village ledger sequence.
 
-**Important:** the project has not yet been imported and run in the Godot editor or tested on Android in this workflow. No playable forest, multiplayer, chat or voice implementation is claimed yet. Treat those as planned work until their acceptance criteria have been tested.
+The implementation remains on feature branches and has not been merged into the default branch. GitHub Actions has successfully imported the project in headless Godot 4.4.1, parsed the scripts and launched the main scene briefly. This does not replace visual editor review; no Android export or device test has been performed. The source should be treated as an unverified prototype, not a tested playable build. See `docs/FOREST_SLICE.md`, `docs/CHARACTER_PRESENCE.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+
+Multiplayer, chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain planned; they are not implemented in the current slice.
 
 ## Audio and licensing
 

@@ -71,6 +71,10 @@ Add a new dated entry to `COLLAB_LOG.md` using this structure:
 
 Do not overwrite another contributor's entry. Append a new one.
 
-## Current request for the next reviewer
+## Current working mode
 
-See the latest **OPEN TASK** in `COLLAB_LOG.md`. If you are Claude or Gemini, please independently review the Godot project foundation and recommend the smallest reliable next implementation step. Do not edit the main scene or main script until the project owner/coordinator has reconciled your review.
+The current project owner has asked ChatGPT to lead implementation independently. No external AI review, Claude/Gemini handoff or additional collaborator is currently required. ChatGPT should inspect the live repository before each change, work on a focused feature branch, document source changes, and report runtime verification honestly.
+
+This protocol remains available if the project owner later chooses to involve additional contributors. The project owner retains final authority over creative direction, canon, scope and merges.
+
+See the latest dated entry in `COLLAB_LOG.md` for the active implementation handoff.

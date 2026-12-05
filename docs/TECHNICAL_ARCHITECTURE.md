@@ -70,7 +70,7 @@ Suggested future scene responsibilities:
 - Main/bootstrap: load configuration and enter the selected game flow.
 - World scene: environment, navigation and world objects.
 - Player scene: movement, camera and player presentation.
-- Interactable scene: common interaction contract for clues, doors and objects.
+- Interactable scene/script: common interaction contract for clues, doors and objects. The forest prototype uses `scripts/interactable.gd` and an `interactables` group for discovery.
 - UI scenes: menus, HUD, chat and settings.
 - Network session manager: connection lifecycle, host state and player roster.
 
@@ -178,4 +178,25 @@ A file committed to GitHub is not proof that the project imports, runs, exports 
 
 ## 13. Current technical status
 
-The repository currently contains a minimal Godot project configuration, a basic 3D main scene and a startup script. The files have been committed, but no Godot editor/runtime or Android device test has been performed in this workflow. Treat the current project as a scaffold only.
+### Implemented in source (runtime unverified)
+
+The feature branch `prototype/forest-slice-polish` currently contains:
+- A procedural forest blockout with a watchtower landmark, simple tree-trunk collision and low-amplitude wind response on tree visuals.
+- Subtle movement camera bob driven by grounded horizontal player speed.
+- Loose caravan cargo crates use damped rigid-body physics; the player applies a small time-scaled impulse on contact.
+- A third-person player with keyboard movement and camera look, plus a separate procedural humanoid placeholder that turns toward movement and uses a simple speed-driven arm/leg cycle (runtime unverified).
+- A touchscreen virtual joystick, right-side camera drag and an INSPECT button.
+- A reusable interactable script and two inspectable story clues.
+- A gated objective sequence: inspect both clues to unlock the Old Watchtower map case; inspect the map to reveal a sealed stairwell; inspect the entrance to enter the underground chamber; inspect the lighthouse monument to unlock the return route.
+- A simple inspected-state visual on clue markers (question mark becomes a green check).
+- A manual verification checklist in `docs/FOREST_TESTING_CHECKLIST.md`.
+
+The prototype is still a bootstrap implementation: `scripts/main.gd` creates the environment, player and HUD procedurally. The player presentation is now separated into `scripts/player_presentation.gd`, while movement remains in `scripts/player_controller.gd`. Split more systems into authored scenes when the current slice has passed runtime validation; avoid a premature architecture rewrite.
+
+### Not yet verified
+
+GitHub Actions has passed a headless Godot 4.4.1 editor import/script-parse step and a brief main-scene launch. Visual behaviour in the editor, Android export, touch behaviour on a physical device and performance have not been tested. These acceptance checks remain pending. A CI smoke test is not a substitute for running the project on the target phone.
+
+### Not yet implemented
+
+A first ENet session lifecycle and six-player roster foundation now exist in `scripts/network_session.gd`; the lobby UI, remote player spawning, movement replication, shared persistent state, text chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain future milestones. Do not describe them as implemented until code and acceptance tests exist.
