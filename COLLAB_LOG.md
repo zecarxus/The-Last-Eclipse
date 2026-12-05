@@ -441,3 +441,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added explicit Android Back and hint-overlap checks to the forest verification checklist.
 - Updated the mobile-first development contract with the new behaviour.
 - Source-only review completed; Godot parsing, Android export, and device behaviour remain unverified.
+
+
+## 2026-12-05 — Mobile pause-input safety fix
+
+- Exposed a public reset_input_state() method on MobileControls to clear both active touch fingers, movement vector and accumulated camera-look delta.
+- Updated the pause transition to clear mobile input before changing the paused state. This prevents a finger held during the pause-button interaction from leaving stale movement or camera input after resume.
+- Extended the forest checklist with pause/resume while moving, pause/resume while looking, and Android system Back checks.
+- Source changes are committed; Godot import/runtime and physical Android verification remain pending because the implementation environment has no Godot executable.
