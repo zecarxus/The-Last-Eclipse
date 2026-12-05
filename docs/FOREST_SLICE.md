@@ -68,7 +68,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 ## Known limitations
 
 - Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The six protagonists do not yet have individual visual designs.
-- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision.
+- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
 - Atmospheric fog, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
