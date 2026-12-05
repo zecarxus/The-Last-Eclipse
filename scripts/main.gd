@@ -844,6 +844,10 @@ func _toggle_pause() -> void:
 	_set_paused(not get_tree().paused)
 
 func _set_paused(paused: bool) -> void:
+	# Clear both mobile fingers before pausing/resuming. A touch that began
+	# before the pause menu opened must never keep moving the player afterward.
+	if player and player.mobile_controls:
+		player.mobile_controls.reset_input_state()
 	get_tree().paused = paused
 	pause_overlay.visible = paused
 	if pause_button:
