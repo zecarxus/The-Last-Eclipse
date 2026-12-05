@@ -74,7 +74,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 **Goal:** Make a private session reliable before adding large content.
 
 - [x] Initial ENet host/join session lifecycle and six-player membership cap (source implemented; network runtime testing pending).
-- [x] Initial host/join panel with player name, address, port, session status and roster (source implemented; mobile layout/runtime testing pending).\n- [ ] Invite-code flow and internet relay usability.
+- [x] Initial host/join panel with player name, address, port, session status and roster (source implemented; mobile layout/runtime testing pending).
+- [ ] Invite-code flow and internet relay usability.
 - [ ] Remote player spawn and identity handling (display-name roster foundation exists; character spawning is not implemented).
 - [ ] Movement synchronisation.
 - [ ] Disconnect and reconnect behaviour.
