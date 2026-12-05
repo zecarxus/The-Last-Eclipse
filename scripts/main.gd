@@ -18,6 +18,8 @@ var caravan_wreck: Node3D
 var pause_overlay: Control
 var pause_button: Button
 var view_mode_button: Button
+var inspect_button: Button
+var pause_panel: PanelContainer
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
 var wind_clock: float = 0.0
@@ -31,6 +33,8 @@ func _ready() -> void:
 	_cache_atmosphere_nodes()
 	_build_player()
 	_build_hud()
+	get_viewport().size_changed.connect(_layout_hud)
+	_layout_hud()
 	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The New Eclipse — Forest Exploration Slice loaded.")
 
@@ -685,73 +689,85 @@ func _build_hud() -> void:
 	player.mobile_controls = controls
 
 	status_label = Label.new()
-	status_label.position = Vector2(24, 22)
+	status_label.position = Vector2(20, 16)
 	status_label.add_theme_font_size_override("font_size", 20)
 	status_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.84))
 	status_label.text = "Explore the forest"
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(status_label)
 	player.hud_label = status_label
 
 	objective_label = Label.new()
-	objective_label.position = Vector2(24, 52)
+	objective_label.position = Vector2(20, 48)
 	objective_label.add_theme_font_size_override("font_size", 16)
 	objective_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
 	objective_label.text = "Objective: inspect the two strange traces"
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(objective_label)
 
 	var help := Label.new()
-	help.text = "WASD / left stick: move     Right mouse / right-side drag: look     E: inspect"
+	help.name = "ControlHint"
+	help.text = "Left side: move     Right side: look     INSPECT: interact"
 	help.anchor_left = 0.0
 	help.anchor_top = 1.0
 	help.anchor_right = 1.0
 	help.anchor_bottom = 1.0
 	help.offset_left = 20
-	help.offset_top = -42
+	help.offset_top = -34
 	help.offset_right = -20
-	help.offset_bottom = -12
+	help.offset_bottom = -8
+	help.add_theme_font_size_override("font_size", 14)
 	help.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
 	layer.add_child(help)
 
 	view_mode_button = Button.new()
 	view_mode_button.text = "TPP"
-	view_mode_button.tooltip_text = "Switch first-person / third-person view (V)"
-	view_mode_button.custom_minimum_size = Vector2(58, 48)
-	view_mode_button.anchor_left = 1.0
-	view_mode_button.anchor_right = 1.0
-	view_mode_button.offset_left = -154
-	view_mode_button.offset_top = 20
-	view_mode_button.offset_right = -96
-	view_mode_button.offset_bottom = 68
+	view_mode_button.tooltip_text = "Switch first-person / third-person view"
+	view_mode_button.custom_minimum_size = Vector2(64, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
 
-	var inspect_button := Button.new()
+	inspect_button = Button.new()
 	inspect_button.text = "INSPECT"
-	inspect_button.custom_minimum_size = Vector2(132, 54)
-	inspect_button.anchor_left = 1.0
-	inspect_button.anchor_top = 1.0
-	inspect_button.anchor_right = 1.0
-	inspect_button.anchor_bottom = 1.0
-	inspect_button.offset_left = -158
-	inspect_button.offset_top = -104
-	inspect_button.offset_right = -24
-	inspect_button.offset_bottom = -48
+	inspect_button.custom_minimum_size = Vector2(144, 60)
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
 
 	pause_button = Button.new()
 	pause_button.text = "Ⅱ"
 	pause_button.tooltip_text = "Pause"
-	pause_button.custom_minimum_size = Vector2(58, 48)
-	pause_button.anchor_left = 1.0
-	pause_button.anchor_right = 1.0
-	pause_button.offset_left = -82
-	pause_button.offset_top = 20
-	pause_button.offset_right = -24
-	pause_button.offset_bottom = 68
+	pause_button.custom_minimum_size = Vector2(64, 56)
 	pause_button.pressed.connect(_toggle_pause)
 	layer.add_child(pause_button)
 	_build_pause_menu(layer)
+
+func _layout_hud() -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var width := viewport_size.x
+	var height := viewport_size.y
+	var text_width := maxf(160.0, width - 190.0)
+	if status_label:
+		status_label.position = Vector2(20, 16)
+		status_label.size = Vector2(text_width, 30)
+	if objective_label:
+		objective_label.position = Vector2(20, 48)
+		objective_label.size = Vector2(text_width, 48)
+	if view_mode_button:
+		view_mode_button.position = Vector2(width - 148.0, 16)
+		view_mode_button.size = Vector2(64, 56)
+	if pause_button:
+		pause_button.position = Vector2(width - 76.0, 16)
+		pause_button.size = Vector2(64, 56)
+	if inspect_button:
+		inspect_button.position = Vector2(width - 168.0, height - 84.0)
+		inspect_button.size = Vector2(144, 60)
+	if pause_panel:
+		var panel_width := minf(380.0, width - 32.0)
+		var panel_height := minf(380.0, height - 32.0)
+		pause_panel.offset_left = -panel_width * 0.5
+		pause_panel.offset_right = panel_width * 0.5
+		pause_panel.offset_top = -panel_height * 0.5
+		pause_panel.offset_bottom = panel_height * 0.5
 
 func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_overlay = Control.new()
@@ -768,21 +784,17 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	pause_overlay.add_child(shade)
 
-	var panel := PanelContainer.new()
-	panel.anchor_left = 0.5
-	panel.anchor_top = 0.5
-	panel.anchor_right = 0.5
-	panel.anchor_bottom = 0.5
-	panel.offset_left = -190
-	panel.offset_top = -190
-	panel.offset_right = 190
-	panel.offset_bottom = 190
-	panel.custom_minimum_size = Vector2(380, 380)
-	pause_overlay.add_child(panel)
+	pause_panel = PanelContainer.new()
+	pause_panel.anchor_left = 0.5
+	pause_panel.anchor_top = 0.5
+	pause_panel.anchor_right = 0.5
+	pause_panel.anchor_bottom = 0.5
+	pause_panel.custom_minimum_size = Vector2(280, 300)
+	pause_overlay.add_child(pause_panel)
 
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 14)
-	panel.add_child(layout)
+	pause_panel.add_child(layout)
 
 	var heading := Label.new()
 	heading.text = "PAUSED"
