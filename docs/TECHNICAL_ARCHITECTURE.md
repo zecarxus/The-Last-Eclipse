@@ -181,7 +181,8 @@ A file committed to GitHub is not proof that the project imports, runs, exports 
 ### Implemented in source (runtime unverified)
 
 The feature branch `prototype/forest-slice-polish` currently contains:
-- A procedural forest blockout with a watchtower landmark and simple tree-trunk collision.
+- A procedural forest blockout with a watchtower landmark, simple tree-trunk collision and low-amplitude wind response on tree visuals.
+- Subtle movement camera bob driven by grounded horizontal player speed.
 - A third-person placeholder player with keyboard movement and camera look.
 - A touchscreen virtual joystick, right-side camera drag and an INSPECT button.
 - A reusable interactable script and two inspectable story clues.
