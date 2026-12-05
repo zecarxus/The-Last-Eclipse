@@ -472,3 +472,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** Movement key bindings are now added only when the matching physical key is not already present in the InputMap. Godot's InputMap persists across scene reloads, so repeatedly restarting the forest slice no longer appends duplicate WASD/arrow-key events.
 
 **Verification:** Reviewed the exact input setup block and applied a targeted replacement. GitHub accepted the source update. GDScript parsing, repeated restart behaviour and desktop/Android input remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Android application-focus input reset
+
+**Status:** SOURCE UPDATED — lifecycle/runtime verification pending.
+
+**Change:** MobileControls now clears active movement/look touches on both Godot's desktop window-focus-out notification and its application-focus-out notification. These are separate lifecycle events; Android app backgrounding should not rely solely on a desktop window notification.
+
+**Verification:** Targeted source replacement succeeded and the acceptance checklist now explicitly records application-focus reset. This remains source-reviewed only: confirm exact notification delivery and touch recovery on an Android export and desktop editor/runtime.
