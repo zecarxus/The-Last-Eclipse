@@ -88,6 +88,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] Adjust camera sensitivity; camera look responds to the new value.
 - [ ] Restart the slice; the scene returns to its initial state.
 - [ ] Press Escape to pause and unpause on desktop.
+- [ ] Confirm the HUD repositions after a viewport resize and top-left text does not overlap the view/pause buttons.
+- [ ] Confirm the INSPECT button remains reachable and does not overlap the touch-look region.
 - [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
 - [ ] Confirm all pause controls remain reachable without scrolling or clipping.
 
