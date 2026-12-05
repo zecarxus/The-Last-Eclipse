@@ -123,6 +123,19 @@ if "HOST PRIVATE SESSION" not in main_script or "JOIN SESSION" not in main_scrip
 network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
 if 'NetworkSession="*res://scripts/network_session.gd"' not in project:
     errors.append("project.godot: NetworkSession autoload is missing")
+if "signal transform_received(peer_id: int, world_position: Vector3, yaw: float)" not in network_script:
+    errors.append("scripts/network_session.gd: replicated player transform signal is missing")
+if "func send_player_transform(world_position: Vector3, yaw: float) -> void:" not in network_script:
+    errors.append("scripts/network_session.gd: local player transform sender is missing")
+if "func _submit_player_transform(world_position: Vector3, yaw: float) -> void:" not in network_script:
+    errors.append("scripts/network_session.gd: host transform receiver is missing")
+if "func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) -> void:" not in network_script:
+    errors.append("scripts/network_session.gd: host transform relay is missing")
+if "func _sync_remote_player_roster(roster: Dictionary) -> void:" not in main_script or "func _create_remote_player(peer_id: int, display_name: String) -> void:" not in main_script:
+    errors.append("scripts/main.gd: remote player presence proxies are missing")
+if "func _on_remote_transform_received(peer_id: int, world_position: Vector3, yaw: float) -> void:" not in main_script:
+    errors.append("scripts/main.gd: remote player transform handler is missing")
+
 if "const MAX_PLAYERS: int = 6" not in network_script:
     errors.append("scripts/network_session.gd: private session limit must remain six")
 if "candidate.create_server(port, MAX_PLAYERS - 1)" not in network_script:
