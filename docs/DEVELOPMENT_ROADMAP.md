@@ -46,7 +46,9 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Basic pause/settings interface (source implemented: pause/resume, restart and in-session camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Automated gate added:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. A green workflow is a useful parser/startup gate, not a substitute for visual, input, collision or device acceptance.\n\n**Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
+**Automated gate added:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. A green workflow is a useful parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+
+**Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 
 ## Stage 2 — Opening sequence
 
