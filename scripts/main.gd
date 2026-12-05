@@ -37,6 +37,8 @@ var network_port_input: SpinBox
 var wind_clock: float = 0.0
 var wind_sway_nodes: Array[Node3D] = []
 var ambient_mote_nodes: Array[Node3D] = []
+var remote_players: Dictionary = {}
+var network_send_clock: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -76,6 +78,12 @@ func _process(delta: float) -> void:
 		var strength := float(tree_visual.get_meta("wind_strength", 0.012))
 		tree_visual.rotation.z = sin(wind_clock * 0.72 + phase) * strength
 		tree_visual.rotation.x = cos(wind_clock * 0.53 + phase) * strength * 0.45
+	_update_remote_player_smoothing(delta)
+	if NetworkSession.state == NetworkSession.SessionState.HOSTING or NetworkSession.state == NetworkSession.SessionState.CLIENT:
+		network_send_clock += delta
+		if network_send_clock >= 0.08:
+			network_send_clock = 0.0
+			NetworkSession.send_player_transform(player.global_position, player.rotation.y)
 	for mote in ambient_mote_nodes:
 		if not is_instance_valid(mote):
 			continue
@@ -821,6 +829,7 @@ func _build_hud() -> void:
 	_build_network_panel(layer)
 	NetworkSession.session_state_changed.connect(_on_network_state_changed)
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
+	NetworkSession.transform_received.connect(_on_remote_transform_received)
 	_on_network_roster_changed(NetworkSession.players)
 
 func _layout_hud() -> void:
@@ -1062,11 +1071,14 @@ func _on_leave_session_pressed() -> void:
 
 
 func _on_network_state_changed(state_name: String, detail: String) -> void:
+	if state_name == "hosting" or state_name == "connected":
+		_on_network_roster_changed(NetworkSession.players)
 	if network_status_label:
 		network_status_label.text = "%s — %s" % [state_name.to_upper(), detail]
 
 
 func _on_network_roster_changed(roster: Dictionary) -> void:
+	_sync_remote_player_roster(roster)
 	if not network_roster_label:
 		return
 	var names: Array[String] = []
@@ -1076,6 +1088,67 @@ func _on_network_roster_changed(roster: Dictionary) -> void:
 	network_roster_label.text = "CREW  %d/%d\n%s" % [roster.size(), NetworkSession.MAX_PLAYERS, "\n".join(names) if not names.is_empty() else "No one connected yet."]
 
 
+
+
+func _sync_remote_player_roster(roster: Dictionary) -> void:
+	var local_peer_id := multiplayer.get_unique_id() if NetworkSession.state != NetworkSession.SessionState.OFFLINE else 1
+	for peer_id_variant in roster:
+		var peer_id := int(peer_id_variant)
+		if peer_id == local_peer_id or remote_players.has(peer_id):
+			continue
+		_create_remote_player(peer_id, str(roster[peer_id_variant]))
+	for peer_id_variant in remote_players.keys():
+		var peer_id := int(peer_id_variant)
+		if not roster.has(peer_id):
+			var old_proxy: Node3D = remote_players[peer_id]
+			if is_instance_valid(old_proxy):
+				old_proxy.queue_free()
+			remote_players.erase(peer_id)
+
+func _create_remote_player(peer_id: int, display_name: String) -> void:
+	var proxy := Node3D.new()
+	proxy.name = "RemotePlayer_%d" % peer_id
+	proxy.position = Vector3(0, 1.0, 5.0)
+	var body := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.38
+	capsule.height = 1.7
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.36, 0.48, 0.58)
+	material.roughness = 0.88
+	capsule.material = material
+	body.mesh = capsule
+	proxy.add_child(body)
+	var name_tag := Label3D.new()
+	name_tag.name = "PlayerName"
+	name_tag.text = display_name
+	name_tag.position.y = 1.35
+	name_tag.font_size = 24
+	name_tag.modulate = Color(0.78, 0.86, 0.94)
+	proxy.add_child(name_tag)
+	proxy.set_meta("target_position", proxy.position)
+	proxy.set_meta("target_yaw", 0.0)
+	add_child(proxy)
+	remote_players[peer_id] = proxy
+
+func _on_remote_transform_received(peer_id: int, world_position: Vector3, yaw: float) -> void:
+	if not remote_players.has(peer_id):
+		return
+	var proxy: Node3D = remote_players[peer_id]
+	if is_instance_valid(proxy):
+		proxy.set_meta("target_position", world_position)
+		proxy.set_meta("target_yaw", yaw)
+
+func _update_remote_player_smoothing(delta: float) -> void:
+	for peer_id in remote_players:
+		var proxy: Node3D = remote_players[peer_id]
+		if not is_instance_valid(proxy):
+			continue
+		var target_position: Vector3 = proxy.get_meta("target_position", proxy.position)
+		var target_yaw: float = float(proxy.get_meta("target_yaw", proxy.rotation.y))
+		var blend := minf(delta * 12.0, 1.0)
+		proxy.position = proxy.position.lerp(target_position, blend)
+		proxy.rotation.y = lerp_angle(proxy.rotation.y, target_yaw, blend)
 
 func _toggle_pause() -> void:
 	_set_paused(not get_tree().paused)
