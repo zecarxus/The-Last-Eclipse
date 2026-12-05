@@ -55,7 +55,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] On-screen view button switches from TPP to FPP and updates its label.
 - [ ] On-screen view button switches back from FPP to TPP.
 - [ ] Desktop V key switches modes without moving or resetting the player.
-- [ ] FPP camera sits at a comfortable eye height without clipping into the placeholder body.
+- [ ] FPP camera sits at approximately eye height (not above the character's head) without clipping into the placeholder body.
 - [ ] Placeholder character is hidden in FPP and visible again in TPP.
 - [ ] Camera look, movement, inspection and pause controls continue working in both modes.
 - [ ] First-person movement bob is subtle and comfortable.
