@@ -140,7 +140,7 @@ The interface should show readable feedback: heading, altitude, speed, fuel rese
 The pilot station should look complicated, but the actual handling must be approachable on a phone. The challenge comes from reading the situation and making a few meaningful corrections, not from demanding simulator-level precision.
 
 - Use a small set of primary controls during flight: thrust, lift, steering and stabilisation. Keep rotor tuning, lantern output and reserve routing as secondary adjustments that can be made when there is breathing room.
-- Give every control a clear label, a short plain-language hint and immediate feedback. If a setting is unsafe, explain what is happening instead of silently punishing the player.
+- Keep the flight demanding but genuinely drivable: thrust, lift, steering and stabilisation are the four primary controls. Rotor balance, trim and lantern output are secondary adjustments, not constant chores. Give every control a clear label, a short plain-language hint and immediate feedback. If a setting is unsafe, explain what is happening instead of silently punishing the player.
 - Let the pilot make several small mistakes and recover. Avoid instant failure from one missed input, narrow timing window or accidental touch.
 - Include a short, calm familiarisation stretch before conditions worsen. A crew member can explain one control at a time, while the player tries it safely.
 - Make the handling forgiving: moderate input ranges, visible heading drift, gentle correction windows and no requirement to hold multiple controls simultaneously.
@@ -148,6 +148,8 @@ The pilot station should look complicated, but the actual handling must be appro
 - Reward good flying with a steadier ride, more time to prepare the gliders, fewer crew injuries in the fictional aftermath, and clearer control over where the group lands. Do not let good flying cancel the story's eventual loss of the vessel.
 
 **Fuel is the unavoidable story clock.** The lighthouse begins the journey with less usable reserve than the crew believes. Even if the pilot handles every control well, the reserve eventually becomes insufficient to sustain the flight. Careful flying can reduce waste and delay the warning threshold, but cannot create fuel or prevent the final emergency. Poor control, excessive thrust, overusing stabilisation or leaving the lantern at full output can accelerate the shortage.
+
+The pilot should never be set up to fail by an overloaded cockpit. A player who learns the main controls and flies carefully should be able to keep the lighthouse stable and make sensible corrections. The unavoidable fuel shortage is a story constraint, not a punishment for poor play. The pilot's skill determines how much warning time and preparation the crew earns, not whether the vessel magically has enough fuel to finish the journey.
 
 The sequence therefore has two distinct outcomes:
 1. **Pilot performance changes the quality and timing of the emergency.** A steady pilot buys time, keeps the vessel more level and gives the crew a better-prepared escape.
