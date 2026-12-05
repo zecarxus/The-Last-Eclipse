@@ -93,13 +93,19 @@ func _ensure_input_actions() -> void:
 	for action_name in actions:
 		if not InputMap.has_action(action_name):
 			InputMap.add_action(action_name)
-		var key_event := InputEventKey.new()
-		key_event.physical_keycode = actions[action_name]
-		InputMap.action_add_event(action_name, key_event)
+		_add_key_binding_once(action_name, actions[action_name])
 	for pair in [[ "move_left", KEY_LEFT ], [ "move_right", KEY_RIGHT ], [ "move_forward", KEY_UP ], [ "move_back", KEY_DOWN ]]:
-		var arrow_event := InputEventKey.new()
-		arrow_event.physical_keycode = pair[1]
-		InputMap.action_add_event(pair[0], arrow_event)
+		_add_key_binding_once(pair[0], pair[1])
+
+func _add_key_binding_once(action_name: StringName, keycode: int) -> void:
+	# InputMap survives scene reloads. Avoid accumulating duplicate bindings
+	# whenever the forest slice is restarted from its pause menu.
+	for existing_event in InputMap.action_get_events(action_name):
+		if existing_event is InputEventKey and existing_event.physical_keycode == keycode:
+			return
+	var key_event := InputEventKey.new()
+	key_event.physical_keycode = keycode
+	InputMap.action_add_event(action_name, key_event)
 
 func _build_environment() -> void:
 	var environment := Environment.new()
