@@ -83,3 +83,8 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 Import and run this branch in Godot 4, fix any parser/runtime issues, then validate the procedural character presentation, touch controls and surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
 
+
+
+## Separated crew discovery
+
+The five companions now begin hidden at the camp. Five marked search points are placed through the forest; inspecting each point reveals one companion at camp and updates the status counter. This is a lightweight discovery/reveal prototype, not companion pathfinding, dialogue, or a cinematic reunion. All five can be found in one exploration session. The campfire reflection remains optional and does not advance the main clue chain.
