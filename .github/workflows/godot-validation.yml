@@ -28,6 +28,9 @@ jobs:
       - name: Report Godot version
         run: godot --version
 
+      - name: Check repository references and Markdown
+        run: python3 tools/validate_project.py
+
       - name: Import project and parse scripts
         run: godot --headless --editor --path . --quit
 
