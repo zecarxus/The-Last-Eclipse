@@ -492,3 +492,21 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Reason:** Avoid needless repeated UI property writes while the player stands near a clue. This is a code-path cleanup, not a measured frame-rate claim.
 
 **Verification:** Confirmed all nearby-clue and direct-interaction HUD writes now use the shared setter. Godot parsing and visual/runtime behaviour remain untested.
+
+
+
+## ChatGPT — 2026-12-05 — Automated Godot validation gate
+
+**Status:** CI workflow and acceptance documentation committed; first half of the remaining forest-slice verification work completed.
+
+**Branch:** `prototype/character-presence`.
+
+**Added:**
+- Added `.github/workflows/godot-validation.yml`.
+- GitHub Actions now checks out the project, reports the pinned Godot 4.4.1 container version, imports/parses the project in headless editor mode, and launches the main scene briefly in headless mode.
+- Added the automated gate to the forest testing checklist and clarified that CI does not replace Android visual/input/performance acceptance.
+- Updated the Stage 1 roadmap exit criteria to require both automated validation and manual target-device acceptance.
+
+**Verification:** GitHub accepted the workflow and documentation commits. The workflow has not yet been observed running, so no CI pass is claimed. No local Godot executable is available in this environment; parser, runtime and Android behaviour remain unverified.
+
+**Next half:** Inspect the first CI run and fix any errors it reports, then complete manual Godot editor/desktop checks and Android export/device acceptance on the Samsung A04s. The forest milestone is not complete until those checks pass.
