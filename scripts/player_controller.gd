@@ -19,7 +19,7 @@ var hud_label: Label
 var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
 var camera_home: Vector3 = Vector3(0, 1.1, 5.2)
-var first_person_camera_home: Vector3 = Vector3(0, 1.1, 0.02)
+var first_person_camera_home: Vector3 = Vector3(0, -0.02, 0.02)
 var is_first_person: bool = false
 var character_presentation: Node3D
 var camera: Camera3D
