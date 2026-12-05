@@ -91,7 +91,16 @@ Record exact error text and the script/line number for every failure.
 - [ ] The joystick and buttons remain reachable in portrait/landscape changes if rotation is enabled.
 - [ ] Repeat on a narrow and a wide aspect ratio if available.
 
-## 6. Performance and stability
+## 6. Atmosphere and visual comfort
+
+- [ ] Fog creates depth without hiding navigation or interactable clues.
+- [ ] Ambient lighting preserves a calm, readable forest floor and character silhouette.
+- [ ] The warm waylight is visible as a subtle point of comfort without washing out nearby materials.
+- [ ] Drifting motes are subtle, slow and do not look like quest markers.
+- [ ] The atmosphere remains comfortable to explore for several minutes; it does not feel like constant horror lighting.
+- [ ] Check the atmosphere on the minimum target Android device for readability and frame pacing.
+
+## 7. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
