@@ -9,6 +9,7 @@ var companions: Array[Node3D] = []
 
 func _ready() -> void:
 	_build_firepit()
+	_build_camp_supplies()
 	_build_companions()
 
 func _process(delta: float) -> void:
@@ -83,6 +84,78 @@ func _build_firepit() -> void:
 	fire_glow.omni_range = 7.0
 	fire_glow.shadow_enabled = false
 	add_child(fire_glow)
+
+
+func _build_camp_supplies() -> void:
+	# A few practical traces make this read as a camp the crew prepared,
+	# rather than five figures arranged around a decorative fire.
+	var bedroll_materials: Array[StandardMaterial3D] = []
+	for tint in [Color(0.19, 0.22, 0.25), Color(0.25, 0.19, 0.13)]:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		material.roughness = 1.0
+		bedroll_materials.append(material)
+
+	for i in range(3):
+		var angle := TAU * float(i) / 3.0 + 0.28
+		var bedroll := MeshInstance3D.new()
+		bedroll.name = "Bedroll_%02d" % (i + 1)
+		var roll_mesh := BoxMesh.new()
+		roll_mesh.size = Vector3(0.72, 0.12, 1.28)
+		roll_mesh.material = bedroll_materials[i % bedroll_materials.size()]
+		bedroll.mesh = roll_mesh
+		bedroll.position = Vector3(cos(angle) * 4.15, 0.08, sin(angle) * 4.15)
+		bedroll.rotation.y = -angle
+		add_child(bedroll)
+
+	var supply_material := StandardMaterial3D.new()
+	supply_material.albedo_color = Color(0.20, 0.15, 0.095)
+	supply_material.roughness = 1.0
+	for i in range(2):
+		var supply := MeshInstance3D.new()
+		supply.name = "SupplyBundle_%02d" % (i + 1)
+		var bundle_mesh := SphereMesh.new()
+		bundle_mesh.radius = 0.34
+		bundle_mesh.height = 0.58
+		bundle_mesh.radial_segments = 7
+		bundle_mesh.rings = 4
+		bundle_mesh.material = supply_material
+		supply.mesh = bundle_mesh
+		supply.position = Vector3(-2.2 + float(i) * 4.4, 0.28, 1.9)
+		supply.scale = Vector3(1.0, 0.82, 1.15)
+		add_child(supply)
+
+	var lantern_post := MeshInstance3D.new()
+	lantern_post.name = "CampLanternPost"
+	var post_mesh := CylinderMesh.new()
+	post_mesh.top_radius = 0.045
+	post_mesh.bottom_radius = 0.065
+	post_mesh.height = 1.65
+	post_mesh.radial_segments = 6
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.16, 0.11, 0.075)
+	wood.roughness = 1.0
+	post_mesh.material = wood
+	lantern_post.mesh = post_mesh
+	lantern_post.position = Vector3(-4.1, 0.82, -0.5)
+	add_child(lantern_post)
+
+	var lantern := MeshInstance3D.new()
+	lantern.name = "CampLantern"
+	var lantern_mesh := SphereMesh.new()
+	lantern_mesh.radius = 0.16
+	lantern_mesh.height = 0.32
+	lantern_mesh.radial_segments = 7
+	lantern_mesh.rings = 4
+	var lantern_material := StandardMaterial3D.new()
+	lantern_material.albedo_color = Color(0.92, 0.62, 0.30)
+	lantern_material.emission_enabled = true
+	lantern_material.emission = Color(0.42, 0.20, 0.07)
+	lantern_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lantern_mesh.material = lantern_material
+	lantern.mesh = lantern_mesh
+	lantern.position = Vector3(-4.1, 1.65, -0.5)
+	add_child(lantern)
 
 func _build_companions() -> void:
 	# Five companions plus the player make the six-person crew. This is a
