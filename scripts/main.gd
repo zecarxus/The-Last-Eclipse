@@ -20,26 +20,45 @@ var pause_button: Button
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
 var wind_clock: float = 0.0
+var wind_sway_nodes: Array[Node3D] = []
+var ambient_mote_nodes: Array[Node3D] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_input_actions()
 	_build_environment()
+	_cache_atmosphere_nodes()
 	_build_player()
 	_build_hud()
 	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The New Eclipse — Forest Exploration Slice loaded.")
 
+func _cache_atmosphere_nodes() -> void:
+	# These groups are static after scene construction. Cache them once rather
+	# than querying the SceneTree every frame on the target mobile hardware.
+	wind_sway_nodes.clear()
+	ambient_mote_nodes.clear()
+	for node in get_tree().get_nodes_in_group("wind_sway"):
+		if node is Node3D:
+			wind_sway_nodes.append(node)
+	for node in get_tree().get_nodes_in_group("ambient_motes"):
+		if node is Node3D:
+			ambient_mote_nodes.append(node)
+
 func _process(delta: float) -> void:
+	# The main scene processes while paused so the pause UI remains responsive;
+	# freeze environmental motion as well to avoid movement behind the menu.
+	if get_tree().paused:
+		return
 	wind_clock += delta
-	for tree_visual in get_tree().get_nodes_in_group("wind_sway"):
+	for tree_visual in wind_sway_nodes:
 		if not is_instance_valid(tree_visual):
 			continue
 		var phase := float(tree_visual.get_meta("wind_phase", 0.0))
 		var strength := float(tree_visual.get_meta("wind_strength", 0.012))
 		tree_visual.rotation.z = sin(wind_clock * 0.72 + phase) * strength
 		tree_visual.rotation.x = cos(wind_clock * 0.53 + phase) * strength * 0.45
-	for mote in get_tree().get_nodes_in_group("ambient_motes"):
+	for mote in ambient_mote_nodes:
 		if not is_instance_valid(mote):
 			continue
 		var phase := float(mote.get_meta("mote_phase", 0.0))
