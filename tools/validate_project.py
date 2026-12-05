@@ -46,6 +46,14 @@ if "_build_reunion_camp()" not in main_script:
     errors.append("scripts/main.gd: reunion camp is not added to the forest scene")
 if not (ROOT / "scripts" / "reunion_camp.gd").is_file():
     errors.append("scripts/reunion_camp.gd: missing reunion camp implementation")
+else:
+    camp_script = (ROOT / "scripts" / "reunion_camp.gd").read_text(encoding="utf-8")
+    if "for i in range(5):" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp must stage five companions beside the player")
+    if 'companion.call("update_motion", delta, Vector3.ZERO, 3.5, true)' not in camp_script:
+        errors.append("scripts/reunion_camp.gd: companions must remain in the idle animation state")
+    if "CampfireLight" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: campfire lighting is missing")
 
 # Persisted camera sensitivity must reject non-finite values before clamping.
 if "if is_finite(parsed_sensitivity):" not in main_script:
