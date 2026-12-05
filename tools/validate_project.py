@@ -129,14 +129,3 @@ if errors:
     sys.exit(1)
 
 print("Repository integrity checks passed.")
-
-# Multiplayer session foundation must remain registered and bounded to six players.
-network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
-if 'NetworkSession="*res://scripts/network_session.gd"' not in project:
-    errors.append("project.godot: NetworkSession autoload is missing")
-if "const MAX_PLAYERS: int = 6" not in network_script:
-    errors.append("scripts/network_session.gd: private session limit must remain six")
-if "candidate.create_server(port, MAX_PLAYERS - 1)" not in network_script:
-    errors.append("scripts/network_session.gd: host must reserve five remote slots")
-if '@rpc("any_peer", "call_remote", "reliable")' not in network_script:
-    errors.append("scripts/network_session.gd: client join registration RPC is missing")
