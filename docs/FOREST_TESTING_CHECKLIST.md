@@ -32,8 +32,8 @@ Record exact error text and the script/line number for every failure.
 
 ## 3. Reunion camp staging
 
-- [ ] Five companions are visible around the campfire, representing the other members of the six-person crew.
-- [ ] Companions face toward the campfire and show subtle idle breathing without unintended walking.
+- [ ] No companion placeholders are visible at the camp before being discovered.
+- [ ] Each discovered companion appears at the camp, faces toward the fire and shows subtle idle breathing without unintended walking.
 - [ ] Individual travel-pack accents are visible but do not clip through the placeholder bodies.
 - [ ] Campfire glow and light remain subtle and do not cause distracting flicker or a large bright patch.
 - [ ] Camp does not block the player spawn, first movement path or nearby interactables.
@@ -49,6 +49,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] A found marker changes to a check and cannot reveal the same companion twice.
 - [ ] The campfire reflection correctly describes the crew as still scattered before 5/5.
 - [ ] At 5/5, all five companion placeholders are visible around the campfire.
+- [ ] Inspect the campfire before 5/5; its reflection says the others are still scattered.
+- [ ] Inspect the campfire after 5/5; its reflection acknowledges that all six are together.
 
 ## 5. Desktop movement and camera
 
