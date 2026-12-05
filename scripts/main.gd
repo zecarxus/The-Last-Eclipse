@@ -19,6 +19,7 @@ var pause_overlay: Control
 var pause_button: Button
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
+var wind_clock: float = 0.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -28,6 +29,16 @@ func _ready() -> void:
 	_build_hud()
 	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The New Eclipse — Forest Exploration Slice loaded.")
+
+func _process(delta: float) -> void:
+	wind_clock += delta
+	for tree_visual in get_tree().get_nodes_in_group("wind_sway"):
+		if not is_instance_valid(tree_visual):
+			continue
+		var phase := float(tree_visual.get_meta("wind_phase", 0.0))
+		var strength := float(tree_visual.get_meta("wind_strength", 0.012))
+		tree_visual.rotation.z = sin(wind_clock * 0.72 + phase) * strength
+		tree_visual.rotation.x = cos(wind_clock * 0.53 + phase) * strength * 0.45
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
@@ -123,6 +134,12 @@ func _build_tree_line() -> void:
 		trunk_collision.position.y = tree_height * 0.5
 		trunk_body.add_child(trunk_collision)
 		add_child(trunk_body)
+		var tree_visual := Node3D.new()
+		tree_visual.name = "WindSwayTree"
+		tree_visual.position = Vector3(x, 0, z)
+		tree_visual.set_meta("wind_phase", rng.randf_range(0.0, TAU))
+		tree_visual.set_meta("wind_strength", rng.randf_range(0.008, 0.018))
+		tree_visual.add_to_group("wind_sway")
 		var trunk := MeshInstance3D.new()
 		var trunk_mesh := CylinderMesh.new()
 		trunk_mesh.top_radius = 0.22
@@ -132,8 +149,8 @@ func _build_tree_line() -> void:
 		bark.albedo_color = Color(0.16, 0.12, 0.095)
 		trunk_mesh.material = bark
 		trunk.mesh = trunk_mesh
-		trunk.position = Vector3(x, trunk_mesh.height * 0.5, z)
-		add_child(trunk)
+		trunk.position.y = trunk_mesh.height * 0.5
+		tree_visual.add_child(trunk)
 
 		var crown := MeshInstance3D.new()
 		var crown_mesh := SphereMesh.new()
@@ -144,8 +161,9 @@ func _build_tree_line() -> void:
 		leaves.roughness = 1.0
 		crown_mesh.material = leaves
 		crown.mesh = crown_mesh
-		crown.position = Vector3(x, trunk_mesh.height + 0.7, z)
-		add_child(crown)
+		crown.position.y = tree_height + 0.7
+		tree_visual.add_child(crown)
+		add_child(tree_visual)
 
 func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
