@@ -77,8 +77,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Initial ENet host/join session lifecycle and six-player membership cap (source implemented; network runtime testing pending).
 - [x] Initial host/join panel with player name, address, port, session status and roster (source implemented; mobile layout/runtime testing pending).
 - [ ] Invite-code flow and internet relay usability.
-- [ ] Remote player spawn and identity handling (display-name roster foundation exists; character spawning is not implemented).
-- [ ] Movement synchronisation.
+- [x] Basic remote player presence and display-name proxies (source implemented; network runtime testing pending).
+- [x] Basic host-relayed player position and facing snapshots with client-side smoothing (source implemented; network runtime testing pending).
 - [ ] Disconnect and reconnect behaviour.
 - [ ] Host departure/session closure behaviour.
 - [ ] Shared interaction and checkpoint state.
