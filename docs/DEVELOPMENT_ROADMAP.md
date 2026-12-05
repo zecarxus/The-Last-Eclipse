@@ -17,6 +17,18 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Exit criteria:** The project opens in the chosen Godot version and a reproducible build can be produced.
 
+## Stage 1A — World and narrative foundations
+
+**Goal:** Establish the complete world structure and the campaign's central mystery before expanding into additional regions.
+
+- [x] Add a working world atlas draft (`docs/WORLD_ATLAS.md`).
+- [x] Add a main-story framework proposal (`docs/MAIN_STORY_FRAMEWORK.md`).
+- [ ] Review and lock the neighbouring kingdom, Edrath's geography and capital layout with the project owner.
+- [ ] Convert the approved atlas into a region connection map and production blockout plan.
+- [ ] Decide the opening mercenary contract and the first Edrath contact.
+
+**Exit criteria:** The world has a coherent geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
+
 ## Stage 1 — First playable forest slice
 
 **Goal:** Prove the basic feel of exploration on one Android device.
