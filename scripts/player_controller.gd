@@ -13,6 +13,7 @@ var camera_pitch: float = -0.18
 signal interactable_inspected(target: Node3D)
 
 var nearby_interactable: Node3D
+var _interactable_nodes: Array[Node3D] = []
 var hud_label: Label
 var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
@@ -38,6 +39,16 @@ func _ready() -> void:
 	add_child(character_presentation)
 	camera = camera_pivot.get_node("Camera3D") as Camera3D
 	_apply_view_mode()
+	refresh_interactables()
+
+func refresh_interactables() -> void:
+	# The forest slice builds its interactables before the player enters the
+	# tree. Cache them once instead of allocating a group-query array every
+	# physics frame. Call this again if a future system spawns new interactables.
+	_interactable_nodes.clear()
+	for node in get_tree().get_nodes_in_group("interactables"):
+		if node is Node3D:
+			_interactable_nodes.append(node)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
@@ -103,7 +114,7 @@ func _physics_process(delta: float) -> void:
 func _update_nearby_clue() -> void:
 	var closest: Node3D
 	var closest_distance := 2.8
-	for clue in get_tree().get_nodes_in_group("interactables"):
+	for clue in _interactable_nodes:
 		if not is_instance_valid(clue):
 			continue
 		if not bool(clue.get("interaction_enabled")):
