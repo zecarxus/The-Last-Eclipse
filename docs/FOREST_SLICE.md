@@ -6,7 +6,7 @@
 ## Included
 
 - Compact forest clearing assembled from primitive geometry.
-- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, with bedrolls, supply bundles and a small lantern to suggest the crew has settled in for a rest. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
+- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, with bedrolls, supply bundles and a small lantern to suggest the crew has settled in for a rest. The campfire can be inspected for a short optional reflection; this is not yet a reunion cutscene or companion dialogue system. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
