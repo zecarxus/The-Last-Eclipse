@@ -363,7 +363,14 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 - No gameplay map geometry was changed in this pass. The work is design/production documentation only.
 - Multiplayer feature expansion remains paused; the existing ENet and remote-proxy source stays in place.
 
-## 16. How to update this handoff
+## 16. Forest blockout source audit — 2026-12-05
+
+- Inspected `scripts/main.gd` on `main` and recorded the actual player spawn, camp, clue, watchtower, stairwell, caravan and five crew-search coordinates in `docs/WORLD_ATLAS.md`.
+- Recorded the 90 × 90 prototype ground footprint and provisional local convention (X east, negative Z north).
+- Identified a blockout shortcut: the underground chamber is reached by scripted teleport to a separate underground coordinate, not a physically traversable stairwell. The return is also a teleport. This must be handled deliberately during the authored forest blockout.
+- No source code changed; this was source inspection and map documentation only.
+
+## 17. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.

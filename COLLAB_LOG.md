@@ -573,3 +573,21 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** Latest prior GitHub Actions run #155 for commit `6b071769` passed repository/Markdown validation and Godot 4.4.1 headless import/main-scene smoke test. This documentation-only commit will trigger a new workflow. No gameplay map scene or geometry was changed; no Android or multiplayer runtime testing was performed.
 
 **Next action:** Owner review of the provisional geography, then Atlas B: translate the existing forest locations into a player-scale layout with routes, path widths, elevations, sightlines and travel pacing; design the northern approach and gate connection. Do not start new multiplayer features before this map milestone.
+
+
+## ChatGPT — 2026-12-05 — Forest prototype coordinate audit
+
+**Status:** SOURCE INSPECTED; atlas updated — no gameplay code changed.
+
+**Files inspected:** `scripts/main.gd` on current `main`.
+
+**Recorded in `docs/WORLD_ATLAS.md`:**
+- Exact current prototype coordinates for player spawn, reunion camp, survey clue, watchtower, stairwell, footprints clue, caravan wreck and all five separated-crew search markers.
+- Existing ground footprint (90 × 90 units) and a local top-down coordinate sketch.
+- The current chamber transition is a scripted teleport to an underground coordinate, with a second teleport back near the watchtower. There is no physical staircase connection in the current blockout.
+
+**Reason:** The atlas must describe the actual source geometry accurately before the forest layout is expanded.
+
+**Verification:** Source inspection only. No code was modified; no Godot runtime, visual or device test was performed.
+
+**Next action:** Build a player-scale Forest Atlas B: define trail corridors, sightlines, terrain/elevation zones, search loops and the transition to the northern approach. Then decide the chamber's final scene/physical transition design.

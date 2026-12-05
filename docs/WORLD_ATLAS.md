@@ -351,3 +351,64 @@ The Presence, the extra footprints, the distant silhouette, the missing village 
 **Atlas D — wider realm:**
 - Add only routes and regions required by later chapters.
 - Keep border, trade and travel logic consistent with this atlas.
+
+
+## 12. Existing forest prototype — source-coordinate audit
+
+These are **actual current prototype coordinates** read from `scripts/main.gd`, not final world geography.
+
+### Coordinate convention
+- X increases east; negative Z is provisionally north (the default camera sits on positive Z and looks toward negative Z); Y is vertical.
+- Ground collider: 90 × 90 units centred at origin, approximately X/Z -45 to +45.
+- Player spawn: `(0, 1, 5)`; reunion camp root: `(0, 0, 0.6)`.
+
+### Surface landmarks
+
+| Element | Current coordinate | Notes |
+|---|---:|---|
+| Player spawn | (0, 1, 5) | South side of camp clearing |
+| Reunion camp | (0, 0, 0.6) | Shared gathering point |
+| Broken Survey Marker | (4, 0, -5) | First clue |
+| Old Watchtower | (0, 0, -12) | North of camp |
+| Sealed Stairwell | (4.5, 0, -16) | Near watchtower |
+| Unfamiliar Footprints | (-7, 0, -15) | Second clue |
+| Caravan wreck | (-5.5, 0, -28) | Further north along old trail |
+| Crew search 1 | (-13, 0, -4) | West/northwest |
+| Crew search 2 | (14, 0, -9) | East/northeast |
+| Crew search 3 | (-18, 0, -20) | Outer west/northwest |
+| Crew search 4 | (16, 0, -27) | Outer east/northeast |
+| Crew search 5 | (1, 0, -35) | Far north |
+
+### Local top-down sketch (not to scale)
+
+```text
+                              NORTH (-Z)
+                                  ^
+         WEST (-X)                |                 EAST (+X)
+      Crew 3                      |           Crew 4
+     (-18,-20)                    |          (16,-27)
+          Footprints              |      Caravan wreck
+            (-7,-15)              |        (-5.5,-28)
+                  Watchtower      |  Crew 5 (1,-35)
+                   (0,-12)        |
+            Stairwell (4.5,-16)   |
+ Crew 1 (-13,-4)  Survey marker   |      Crew 2 (14,-9)
+                    (4,-5)        |
+                    CAMP (0,0.6)  |
+                    SPAWN (0,5)   |
+                                  v
+                              SOUTH (+Z)
+```
+
+The current seeded tree scatter is not yet arranged around designed trails; this sketch is a coordinate aid, not a finished path plan.
+
+### Underground chamber transition — important shortcut
+
+The current prototype does **not** physically connect the surface stairwell to the underground room. The interaction handler teleports the player to approximately `(0, -6, -45)`; the chamber geometry is centred around `(0, -7.5, -45)`. Its exit teleports the player back to `(4.5, 1, -11)`, near the watchtower.
+
+This is a source-observed implementation shortcut, not the intended final spatial architecture. During the authored blockout, choose either a true traversable stair/shaft or a separately loaded interior with a deliberate transition. Preserve the story sequence and chamber's relationship to the watchtower.
+
+### Source audit notes
+- The five crew markers are separate from the player's sixth starting landing.
+- The chamber's separate Y/Z coordinates and scripted teleport are recorded so nobody mistakes them for a continuous cave tunnel.
+- The 90 × 90 ground is a prototype footprint, not an approved final forest size.

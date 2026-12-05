@@ -25,6 +25,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add a main-story framework proposal (`docs/MAIN_STORY_FRAMEWORK.md`).
 - [x] Define a provisional north-up spatial layout, relative region anchors, landform/water logic, region adjacency and travel graph (`docs/WORLD_ATLAS.md`; not locked canon).
 - [x] Define Chapter One's forest-to-northern-gate route and authored-region boundaries at planning level.
+- [x] Audit the current procedural forest's source coordinates and record the surface landmark/search layout plus the underground-chamber teleport shortcut in the atlas.
 - [ ] Review and lock the neighbouring kingdom, Edrath's geography and capital layout with the project owner.
 - [ ] Convert the approved atlas into a scale-tested region connection map and production blockout plan.
 - [ ] Build the Chapter One forest and northern-approach geography blockout from the approved spatial plan.
