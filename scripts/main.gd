@@ -17,6 +17,8 @@ var chamber_inscription: Node3D
 var chamber_exit: Node3D
 var caravan_wreck: Node3D
 var reunion_camp_memory: Node3D
+var reunion_camp: Node3D
+var reunion_search_markers: Array[Node3D] = []
 var pause_overlay: Control
 var pause_button: Button
 var view_mode_button: Button
@@ -164,6 +166,7 @@ func _build_environment() -> void:
 	_build_tree_line()
 	_build_atmosphere_details()
 	_build_reunion_camp()
+	_build_reunion_search()
 	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
 	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
@@ -178,6 +181,48 @@ func _build_reunion_camp() -> void:
 	camp.position = Vector3(0, 0, 0.6)
 	add_child(camp)
 	reunion_camp_memory = camp.get_node_or_null("CampfireRest")
+	reunion_camp = camp
+
+
+func _build_reunion_search() -> void:
+	# The five crew members begin separated after the crash. Each marker is a
+	# simple, optional discovery point; finding one reveals that crew member at camp.
+	var search_points: Array[Vector3] = [
+		Vector3(-13.0, 0.0, -4.0),
+		Vector3(14.0, 0.0, -9.0),
+		Vector3(-18.0, 0.0, -20.0),
+		Vector3(16.0, 0.0, -27.0),
+		Vector3(1.0, 0.0, -35.0)
+	]
+	for index in range(search_points.size()):
+		var marker := Node3D.new()
+		marker.name = "SeparatedCrew_%02d" % (index + 1)
+		marker.position = search_points[index]
+		marker.set_script(INTERACTABLE_SCRIPT)
+		marker.set("display_name", "A Crew Member")
+		marker.set("description", "A familiar voice answers from beyond the trees. One of the others made it down safely and can find the way back to camp.")
+		marker.set_meta("companion_index", index)
+		marker.add_to_group("interactables")
+		var beacon := MeshInstance3D.new()
+		var beacon_mesh := SphereMesh.new()
+		beacon_mesh.radius = 0.18
+		beacon_mesh.height = 0.36
+		var beacon_material := StandardMaterial3D.new()
+		beacon_material.albedo_color = Color(0.35, 0.62, 0.78)
+		beacon_material.emission_enabled = true
+		beacon_material.emission = Color(0.12, 0.32, 0.48)
+		beacon_mesh.material = beacon_material
+		beacon.mesh = beacon_mesh
+		beacon.position.y = 0.55
+		marker.add_child(beacon)
+		var marker_label := Label3D.new()
+		marker_label.text = "?"
+		marker_label.position.y = 1.05
+		marker_label.font_size = 32
+		marker_label.modulate = Color(0.62, 0.82, 0.9)
+		marker.add_child(marker_label)
+		add_child(marker)
+		reunion_search_markers.append(marker)
 
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
@@ -911,7 +956,24 @@ func _on_sensitivity_changed(value: float) -> void:
 
 func _on_interactable_inspected(target: Node3D) -> void:
 	if target == reunion_camp_memory:
-		status_label.text = "A rare quiet moment beneath the trees"
+		if reunion_camp and int(reunion_camp.call("get_found_companion_count")) < 5:
+			status_label.text = "The camp is waiting for the others to return"
+		else:
+			status_label.text = "A rare quiet moment beneath the trees"
+		return
+	if target.has_meta("companion_index"):
+		var companion_index := int(target.get_meta("companion_index"))
+		var found := bool(reunion_camp.call("reveal_companion", companion_index)) if reunion_camp else false
+		if found:
+			var count := int(reunion_camp.call("get_found_companion_count"))
+			target.set("display_name", "Crew Member Found")
+			var marker_label := target.get_node_or_null("MarkerLabel") as Label3D
+			if marker_label:
+				marker_label.text = "✓"
+				marker_label.modulate = Color(0.45, 0.85, 0.65)
+			status_label.text = "One of the crew made it back to camp (%d/5)" % count
+			if count == 5:
+				status_label.text = "All five have returned. The crew is together again."
 		return
 	if target == watchtower:
 		stairwell.set("interaction_enabled", true)
