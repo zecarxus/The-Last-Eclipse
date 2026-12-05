@@ -10,7 +10,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Record engine and language direction.
 - [x] Record game concept and initial multiplayer goals.
 - [x] Add design, story and technical documentation.
-- [ ] Import project in Godot 4 and resolve any import/configuration errors.
+- [x] Automated headless Godot 4.4.1 import, script parse and brief main-scene smoke test pass in GitHub Actions; manual editor review remains pending.
 - [ ] Establish a repeatable Android export process.
 - [x] Add a repeatable forest-slice manual verification checklist (`docs/FOREST_TESTING_CHECKLIST.md`).
 - [ ] Record minimum target device specifications.
@@ -40,13 +40,13 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
 - [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
-- [x] Mobile touch controls (source implemented; runtime validation pending).
+- [x] Mobile touch controls (source implemented, including analog joystick strength and separate two-finger camera look; runtime validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
 - [x] Two inspectable story clues (source implemented; runtime validation pending).
-- [x] Basic pause/settings interface (source implemented: pause/resume, restart and in-session camera sensitivity; runtime and device checks pending).
+- [x] Basic pause/settings interface (source implemented: pause/resume, restart and locally persisted camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Automated gate added:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. A green workflow is a useful parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Runs #48–#52 passed on the current development branch. A green workflow is a useful parser/startup gate, not a substitute for visual, input, collision or device acceptance.
 
 **Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 
