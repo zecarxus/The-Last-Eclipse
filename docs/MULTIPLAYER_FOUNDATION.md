@@ -27,3 +27,18 @@ The first connection test should use two devices on the same Wi-Fi network. Dire
 5. Test two devices on LAN, then scale to six and exercise disconnect cases.
 
 A green headless import/smoke check does not prove network behaviour. Network acceptance requires multiple running game instances and, ultimately, physical Android devices.
+
+
+## Remote player presence and movement — first implementation
+
+The forest scene now creates a lightweight remote character proxy for each other peer in the current roster. The proxy displays the peer's current crew name and receives position/facing snapshots through the host. Clients send their own snapshots to the host; the host relays accepted snapshots to the other clients. Remote proxies interpolate toward the latest received position to reduce visible snapping.
+
+This is intentionally a small first pass:
+- The local player remains the normal locally controlled character.
+- Remote proxies are visual placeholders, not full player-controller instances.
+- Snapshot replication is host-relayed and currently sends position plus yaw only.
+- No prediction, reconciliation, lag compensation, authoritative collision simulation, or anti-cheat movement validation is implemented.
+- Shared interactions, companion discovery, clue state, checkpoint state, reconnect and host migration remain future work.
+- LAN testing on two devices is still required; source presence and a passing headless import are not proof of working network play.
+
+The next network milestone is to test two devices on the same Wi-Fi, correct any real runtime issues, then move shared interaction/checkpoint state behind host authority.
