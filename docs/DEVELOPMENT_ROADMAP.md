@@ -21,10 +21,10 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Prove the basic feel of exploration on one Android device.
 
-**Prototype source status:** The source-only forest implementation and polish pass are on `prototype/forest-exploration-slice` and `prototype/forest-slice-polish`. See `docs/FOREST_SLICE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision and a short objective; runtime acceptance checks remain unchecked until imported and tested in Godot.
+**Prototype source status:** The forest implementation and polish pass are extended on `prototype/character-presence`, based on `prototype/forest-slice-polish`. See `docs/FOREST_SLICE.md` and `docs/CHARACTER_PRESENCE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision, the forest-to-chamber-to-caravan story path, and a procedural humanoid presentation with simple movement-driven limb animation. Runtime acceptance checks remain unchecked until imported and tested in Godot.
 
 - [x] Compact forest test environment with clear landmarks (source implemented; runtime validation pending).
-- [x] Basic third-person player movement (source implemented; runtime validation pending).
+- [x] Basic third-person player movement (source implemented; runtime validation pending).\n- [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
 - [x] Mobile touch controls (source implemented; runtime validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
