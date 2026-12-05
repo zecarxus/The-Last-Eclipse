@@ -37,6 +37,9 @@ Record exact error text and the script/line number for every failure.
 - [ ] Individual travel-pack accents are visible but do not clip through the placeholder bodies.
 - [ ] Campfire glow and light remain subtle and do not cause distracting flicker or a large bright patch.
 - [ ] Camp does not block the player spawn, first movement path or nearby interactables.
+- [ ] Three bedrolls, two supply bundles and the lantern read as useful camp equipment without visual clutter.
+- [ ] Approach the campfire and confirm the HUD offers the optional camp interaction.
+- [ ] Inspect the campfire; confirm the short reflection appears and the main story clue count/objective does not advance.
 
 ## 4. Desktop movement and camera
 
