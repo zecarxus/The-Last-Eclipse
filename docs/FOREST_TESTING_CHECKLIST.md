@@ -41,7 +41,16 @@ Record exact error text and the script/line number for every failure.
 - [ ] Approach the campfire and confirm the HUD offers the optional camp interaction.
 - [ ] Inspect the campfire; confirm the short reflection appears and the main story clue count/objective does not advance.
 
-## 4. Desktop movement and camera
+## 4. Separated crew reunion
+
+- [ ] Five crew discovery markers appear at distinct forest locations.
+- [ ] Inspecting a marker reveals exactly one previously hidden companion at camp.
+- [ ] The status count advances once per companion and reaches 5/5.
+- [ ] A found marker changes to a check and cannot reveal the same companion twice.
+- [ ] The campfire reflection correctly describes the crew as still scattered before 5/5.
+- [ ] At 5/5, all five companion placeholders are visible around the campfire.
+
+## 5. Desktop movement and camera
 
 - [ ] WASD movement works in all four directions.
 - [ ] Arrow-key movement works.
