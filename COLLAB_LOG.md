@@ -342,3 +342,28 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** GitHub accepted the source and documentation commits. A local environment check found no Godot executable installed, so parser/import, desktop runtime, visual alignment, animation, collision, Android export, touch behaviour and device performance remain untested. The updated checklist records the required manual checks.
 
 **Next action:** Import PR #3's branch in Godot 4, fix any parse/runtime issues, and validate character proportions and movement before adding further animation complexity. Do not mark the milestone complete until runtime/device checks pass.
+
+
+## ChatGPT — 2026-12-05 — First-pass forest atmosphere direction
+
+**Status:** SOURCE IMPLEMENTED — visual/runtime/performance verification pending.
+
+**Design intent supplied by project owner:** the environment should feel dark, soothing, uncanny and comfortable. The aim is a world players want to remain in, with gentle unease rather than constant horror. This is visual direction, not new story canon.
+
+**Source changes:**
+- Updated `scripts/main.gd` with lower-density cool grey-green fog, a deeper blue-green sky/ground palette and softer cool ambient lighting.
+- Reduced and desaturated the directional light to keep the scene subdued.
+- Added one low-energy warm waylight near the watchtower approach as a restrained visual comfort point.
+- Added 18 tiny emissive motes with slow deterministic drift. They use unshaded meshes and no individual lights to limit mobile cost.
+- Added a new `docs/VISUAL_DIRECTION.md` art-direction guide.
+- Updated `docs/GAME_DESIGN.md`, `docs/FOREST_SLICE.md`, `docs/FOREST_TESTING_CHECKLIST.md` and `README.md`.
+
+**Guardrails:**
+- No story facts, clue meanings, character identities or Presence explanations were added.
+- The forest should remain navigable and comfortable; fog must not hide paths or clues.
+- Edrath remains a functioning kingdom with inhabited and warm spaces, not a uniformly ruined wasteland.
+- The atmosphere is explicitly provisional until the project owner's forthcoming environment video is reviewed.
+
+**Verification:** GitHub source/documentation writes succeeded. Godot parser/import, visual appearance, Android compatibility, frame pacing and comfort/readability have not been tested in runtime.
+
+**Next action:** Review the project owner's video, then tune fog distance, camera scale, tree silhouettes, light placement and material palette against the actual intended look before creating or integrating Blender assets.
