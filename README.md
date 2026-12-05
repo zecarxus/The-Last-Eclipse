@@ -10,7 +10,8 @@ The repository is the shared source of truth for human and AI contributors.
 - [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
-- [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.\n- [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
+- [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
+- [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
 - [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — editor, desktop, Android and performance checks.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
 - [COLLAB.md](COLLAB.md) — quick-start instructions for any AI or human joining the shared workspace.
