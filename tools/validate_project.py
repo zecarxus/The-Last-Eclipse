@@ -28,10 +28,21 @@ for scene in (ROOT / "scenes").glob("*.tscn"):
     for path in re.findall(r'path="res://([^"]+)"', content):
         require_file(path, str(scene.relative_to(ROOT)))
 
-for relative in ("README.md", "docs/FOREST_TESTING_CHECKLIST.md"):
-    content = (ROOT / relative).read_text(encoding="utf-8")
-    if r"\n" in content:
-        errors.append(f"{relative}: contains a literal escaped newline; use a real line break")
+# Validate local Markdown links and reject accidental escaped line breaks.
+for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
+    content = markdown.read_text(encoding="utf-8")
+    relative_markdown = markdown.relative_to(ROOT)
+    if r"\\n" in content:
+        errors.append(f"{relative_markdown}: contains a literal escaped newline; use a real line break")
+    for target in re.findall(r"\\[[^\\]]*\\]\\(([^)]+)\\)", content):
+        target = target.strip().split("#", 1)[0]
+        if not target or target.startswith(("https://", "http://", "mailto:")):
+            continue
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1]
+        linked_path = (markdown.parent / target).resolve()
+        if not linked_path.exists():
+            errors.append(f"{relative_markdown}: broken local Markdown link {target}")
 
 if errors:
     print("Repository integrity checks failed:")
