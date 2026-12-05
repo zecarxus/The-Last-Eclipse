@@ -92,6 +92,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Tap the top-right pause button; gameplay and camera movement stop.
 - [ ] Tap RESUME; gameplay continues.
 - [ ] Adjust camera sensitivity; camera look responds to the new value.
+- [ ] Fully close and relaunch the app; confirm the saved camera sensitivity is restored.
 - [ ] Restart the slice; the scene returns to its initial state.
 - [ ] Press Escape to pause and unpause on desktop.
 - [ ] Use Android system Back to open the pause menu; confirm the game remains paused until RESUME is selected.
