@@ -6,7 +6,7 @@
 ## Included
 
 - Compact forest clearing assembled from primitive geometry.
-- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, with bedrolls, supply bundles and a small lantern to suggest the crew has settled in for a rest. The campfire can be inspected for a short optional reflection; this is not yet a reunion cutscene or companion dialogue system. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
+- A reunion camp at the clearing: the campfire, bedrolls, supply bundles and lantern are present from the start, while five companion placeholders remain hidden until the player finds them at separate forest discovery points. Each discovery reveals one companion at camp. The companions use the existing procedural humanoid rig with subtle idle breathing; this is a lightweight discovery/reveal prototype, not companion pathfinding, dialogue or final character design. The optional campfire reflection changes once the full crew has returned.
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
@@ -45,7 +45,8 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 ## Acceptance checks
 
 - [x] Headless project import and script parse pass in the automated Godot 4.4.1 workflow; confirm again in the editor before visual acceptance.
-- [ ] Reunion camp reads clearly as a temporary resting place; all five companions, bedrolls, supply bundles and lantern are visible without obstructing the player spawn or navigation.
+- [ ] Reunion camp reads clearly as a temporary resting place; bedrolls, supply bundles and lantern are visible without obstructing the player spawn or navigation.
+- [ ] Companions remain hidden at the camp until their discovery points are inspected.
 - [ ] Campfire glow remains restrained and does not wash out nearby materials.
 - [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
 - [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
