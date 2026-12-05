@@ -111,6 +111,14 @@ if errors:
 
 print("Repository integrity checks passed.")
 
+# Private session lobby controls must remain connected to the session manager.
+if "func _build_network_panel(layer: CanvasLayer) -> void:" not in main_script:
+    errors.append("scripts/main.gd: private session panel builder is missing")
+if "NetworkSession.session_state_changed.connect(_on_network_state_changed)" not in main_script:
+    errors.append("scripts/main.gd: network status signal is not connected")
+if "HOST PRIVATE SESSION" not in main_script or "JOIN SESSION" not in main_script:
+    errors.append("scripts/main.gd: host/join lobby actions are missing")
+
 # Multiplayer session foundation must remain registered and bounded to six players.
 network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
 if 'NetworkSession="*res://scripts/network_session.gd"' not in project:
