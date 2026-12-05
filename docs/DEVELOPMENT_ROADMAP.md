@@ -27,6 +27,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Basic third-person player movement (source implemented; runtime validation pending).
 - [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
+- [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
 - [x] Mobile touch controls (source implemented; runtime validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
 - [x] Two inspectable story clues (source implemented; runtime validation pending).
