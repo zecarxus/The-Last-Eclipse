@@ -14,7 +14,7 @@
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
 - Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
-- First-pass atmosphere experiment: cool blue-green ambient palette, low-density distance fog, a single restrained warm waylight near the watchtower approach, and a small set of softly emissive drifting motes. See `docs/VISUAL_DIRECTION.md`.
+- First-pass atmosphere experiment: moonlit cobalt / blue-grey night palette, low-density distance fog, a single restrained warm waylight near the watchtower approach, and a small set of softly emissive drifting motes. The palette is a provisional response to the supplied visual-reference clip; see `docs/VISUAL_DIRECTION.md`.
 - A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
 - The abandoned caravan's loose cargo crates use rigid-body physics and can be nudged by the moving player; damping helps them settle instead of sliding forever.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
@@ -43,7 +43,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 - [ ] Project imports without parse/resource errors.
 - [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
-- [ ] Cool ambient palette remains readable on the target phone.
+- [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
 - [ ] Warm waylight feels like a subtle comfort point rather than a bright beacon.
 - [ ] Ambient motes remain subtle, do not resemble objective markers and do not distract from clues.
 - [ ] Main scene starts and displays the forest.
@@ -69,7 +69,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 - Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The six protagonists do not yet have individual visual designs.
 - Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
-- Atmospheric fog, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
+- Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
 - The code has not yet been imported or executed in Godot in this workflow.
