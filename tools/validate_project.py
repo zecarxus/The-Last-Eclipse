@@ -103,14 +103,6 @@ for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
         if not linked_path.exists():
             errors.append(f"{relative_markdown}: broken local Markdown link {target}")
 
-if errors:
-    print("Repository integrity checks failed:")
-    for error in errors:
-        print(f" - {error}")
-    sys.exit(1)
-
-print("Repository integrity checks passed.")
-
 # Private session lobby controls must remain connected to the session manager.
 if "func _build_network_panel(layer: CanvasLayer) -> void:" not in main_script:
     errors.append("scripts/main.gd: private session panel builder is missing")
@@ -142,6 +134,15 @@ if "candidate.create_server(port, MAX_PLAYERS - 1)" not in network_script:
     errors.append("scripts/network_session.gd: host must reserve five remote slots")
 if '@rpc("any_peer", "call_remote", "reliable")' not in network_script:
     errors.append("scripts/network_session.gd: client join registration RPC is missing")
+
+
+if errors:
+    print("Repository integrity checks failed:")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+
+print("Repository integrity checks passed.")
 
 if errors:
     print("Repository integrity checks failed:")
