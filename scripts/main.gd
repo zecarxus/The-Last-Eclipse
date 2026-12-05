@@ -28,6 +28,12 @@ var help_label: Label
 var pause_panel: PanelContainer
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
+var network_panel: PanelContainer
+var network_status_label: Label
+var network_roster_label: Label
+var network_name_input: LineEdit
+var network_address_input: LineEdit
+var network_port_input: SpinBox
 var wind_clock: float = 0.0
 var wind_sway_nodes: Array[Node3D] = []
 var ambient_mote_nodes: Array[Node3D] = []
@@ -812,6 +818,10 @@ func _build_hud() -> void:
 	pause_button.pressed.connect(_toggle_pause)
 	layer.add_child(pause_button)
 	_build_pause_menu(layer)
+	_build_network_panel(layer)
+	NetworkSession.session_state_changed.connect(_on_network_state_changed)
+	NetworkSession.roster_changed.connect(_on_network_roster_changed)
+	_on_network_roster_changed(NetworkSession.players)
 
 func _layout_hud() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
@@ -846,6 +856,13 @@ func _layout_hud() -> void:
 		pause_panel.offset_right = panel_width * 0.5
 		pause_panel.offset_top = -panel_height * 0.5
 		pause_panel.offset_bottom = panel_height * 0.5
+	if network_panel:
+		var network_width := minf(420.0, width - 28.0)
+		var network_height := minf(520.0, height - 28.0)
+		network_panel.offset_left = -network_width * 0.5
+		network_panel.offset_right = network_width * 0.5
+		network_panel.offset_top = -network_height * 0.5
+		network_panel.offset_bottom = network_height * 0.5
 
 func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_overlay = Control.new()
@@ -904,6 +921,12 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	resume.pressed.connect(_resume_game)
 	layout.add_child(resume)
 
+	var multiplayer_button := Button.new()
+	multiplayer_button.text = "PRIVATE CREW SESSION"
+	multiplayer_button.custom_minimum_size.y = 48
+	multiplayer_button.pressed.connect(_open_network_panel)
+	layout.add_child(multiplayer_button)
+
 	var restart := Button.new()
 	restart.text = "RESTART FOREST SLICE"
 	restart.custom_minimum_size.y = 48
@@ -915,6 +938,139 @@ func _build_pause_menu(layer: CanvasLayer) -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(note)
+
+
+func _build_network_panel(layer: CanvasLayer) -> void:
+	network_panel = PanelContainer.new()
+	network_panel.name = "PrivateSessionPanel"
+	network_panel.anchor_left = 0.5
+	network_panel.anchor_top = 0.5
+	network_panel.anchor_right = 0.5
+	network_panel.anchor_bottom = 0.5
+	network_panel.custom_minimum_size = Vector2(300, 420)
+	network_panel.visible = false
+	network_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	pause_overlay.add_child(network_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	network_panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "PRIVATE CREW SESSION"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	layout.add_child(heading)
+
+	var explanation := Label.new()
+	explanation.text = "Host on this device, or join a host on the same Wi-Fi network."
+	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(explanation)
+
+	var name_title := Label.new()
+	name_title.text = "Crew name"
+	layout.add_child(name_title)
+	network_name_input = LineEdit.new()
+	network_name_input.placeholder_text = "Your player name"
+	network_name_input.text = NetworkSession.local_player_name
+	network_name_input.max_length = 20
+	layout.add_child(network_name_input)
+
+	var address_title := Label.new()
+	address_title.text = "Host address (for joining)"
+	layout.add_child(address_title)
+	network_address_input = LineEdit.new()
+	network_address_input.placeholder_text = "Example: 192.168.1.10"
+	network_address_input.text = "127.0.0.1"
+	layout.add_child(network_address_input)
+
+	var port_title := Label.new()
+	port_title.text = "UDP port"
+	layout.add_child(port_title)
+	network_port_input = SpinBox.new()
+	network_port_input.min_value = NetworkSession.MIN_PORT
+	network_port_input.max_value = NetworkSession.MAX_PORT
+	network_port_input.step = 1
+	network_port_input.value = NetworkSession.DEFAULT_PORT
+	layout.add_child(network_port_input)
+
+	var host_button := Button.new()
+	host_button.text = "HOST PRIVATE SESSION"
+	host_button.custom_minimum_size.y = 44
+	host_button.pressed.connect(_on_host_session_pressed)
+	layout.add_child(host_button)
+
+	var join_button := Button.new()
+	join_button.text = "JOIN SESSION"
+	join_button.custom_minimum_size.y = 44
+	join_button.pressed.connect(_on_join_session_pressed)
+	layout.add_child(join_button)
+
+	var leave_button := Button.new()
+	leave_button.text = "LEAVE SESSION"
+	leave_button.custom_minimum_size.y = 40
+	leave_button.pressed.connect(_on_leave_session_pressed)
+	layout.add_child(leave_button)
+
+	network_status_label = Label.new()
+	network_status_label.text = "Offline — no session"
+	network_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(network_status_label)
+
+	network_roster_label = Label.new()
+	network_roster_label.text = "CREW  0/6"
+	network_roster_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(network_roster_label)
+
+	var close_button := Button.new()
+	close_button.text = "BACK"
+	close_button.custom_minimum_size.y = 40
+	close_button.pressed.connect(_close_network_panel)
+	layout.add_child(close_button)
+
+
+func _open_network_panel() -> void:
+	network_panel.visible = true
+	pause_panel.visible = false
+	_on_network_roster_changed(NetworkSession.players)
+
+
+func _close_network_panel() -> void:
+	network_panel.visible = false
+	pause_panel.visible = true
+
+
+func _on_host_session_pressed() -> void:
+	var result: Error = NetworkSession.create_host(int(network_port_input.value), network_name_input.text)
+	if result != OK:
+		_on_network_state_changed("offline", "Host could not start (error %d)." % result)
+
+
+func _on_join_session_pressed() -> void:
+	var result: Error = NetworkSession.join_session(network_address_input.text, int(network_port_input.value), network_name_input.text)
+	if result != OK:
+		_on_network_state_changed("offline", "Join could not start (error %d)." % result)
+
+
+func _on_leave_session_pressed() -> void:
+	NetworkSession.leave_session()
+
+
+func _on_network_state_changed(state_name: String, detail: String) -> void:
+	if network_status_label:
+		network_status_label.text = "%s — %s" % [state_name.to_upper(), detail]
+
+
+func _on_network_roster_changed(roster: Dictionary) -> void:
+	if not network_roster_label:
+		return
+	var names: Array[String] = []
+	for peer_id in roster:
+		names.append("%s  [%s]" % [str(roster[peer_id]), str(peer_id)])
+	names.sort()
+	network_roster_label.text = "CREW  %d/%d\n%s" % [roster.size(), NetworkSession.MAX_PLAYERS, "\n".join(names) if not names.is_empty() else "No one connected yet."]
+
+
 
 func _toggle_pause() -> void:
 	_set_paused(not get_tree().paused)
