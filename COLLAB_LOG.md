@@ -432,3 +432,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Limitations:** No first-person hands/arms, camera collision handling, saved preference or multiplayer camera ownership yet. These are intentionally deferred until the core perspective switch is verified.
 
 **Verification:** Source and documentation commits accepted by GitHub. Godot parsing, in-engine camera placement, touch layout, camera comfort and Android performance remain untested because no Godot runtime/export environment is available in this workflow.
+
+
+## 2026-12-05 — Android navigation and HUD safe-area pass
+
+- Added an Android system Back handler that routes the request into the in-game pause/resume flow.
+- Reworked the bottom control hint into a bounded bottom-left label so it does not sit underneath the bottom-right inspection control.
+- Added explicit Android Back and hint-overlap checks to the forest verification checklist.
+- Updated the mobile-first development contract with the new behaviour.
+- Source-only review completed; Godot parsing, Android export, and device behaviour remain unverified.
