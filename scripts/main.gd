@@ -975,6 +975,8 @@ func _on_interactable_inspected(target: Node3D) -> void:
 			status_label.text = "One of the crew made it back to camp (%d/5)" % count
 			if count == 5:
 				status_label.text = "All five have returned. The crew is together again."
+				if reunion_camp_memory:
+					reunion_camp_memory.set("description", "The five others have made it back. Packs are gathered, bedrolls are unrolled, and the fire gives the six of you a rare moment to breathe. For a little while, the forest can wait.")
 		return
 	if target == watchtower:
 		stairwell.set("interaction_enabled", true)
