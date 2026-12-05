@@ -32,9 +32,9 @@ for scene in (ROOT / "scenes").glob("*.tscn"):
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
     relative_markdown = markdown.relative_to(ROOT)
-    if r"\\n" in content:
+    if r"\n" in content:
         errors.append(f"{relative_markdown}: contains a literal escaped newline; use a real line break")
-    for target in re.findall(r"\\[[^\\]]*\\]\\(([^)]+)\\)", content):
+    for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", content):
         target = target.strip().split("#", 1)[0]
         if not target or target.startswith(("https://", "http://", "mailto:")):
             continue
