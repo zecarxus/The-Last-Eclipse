@@ -14,6 +14,7 @@ signal interactable_inspected(target: Node3D)
 
 var nearby_interactable: Node3D
 var _interactable_nodes: Array[Node3D] = []
+var _last_hud_text: String = ""
 var hud_label: Label
 var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
@@ -124,21 +125,26 @@ func _update_nearby_clue() -> void:
 			closest_distance = distance
 			closest = clue
 	nearby_interactable = closest
-	if hud_label:
-		if nearby_interactable:
-			if nearby_interactable.get("inspected"):
-				hud_label.text = str(nearby_interactable.get("description"))
-			else:
-				hud_label.text = "E / INSPECT  ·  " + str(nearby_interactable.get("display_name"))
+	if nearby_interactable:
+		if nearby_interactable.get("inspected"):
+			_set_hud_text(str(nearby_interactable.get("description")))
 		else:
-			hud_label.text = "Explore the forest"
+			_set_hud_text("E / INSPECT  ·  " + str(nearby_interactable.get("display_name")))
+	else:
+		_set_hud_text("Explore the forest")
+
+func _set_hud_text(value: String) -> void:
+	# Avoid assigning the same label text every physics frame while the
+	# player remains near one clue; only update the UI when it actually changes.
+	if hud_label and value != _last_hud_text:
+		hud_label.text = value
+		_last_hud_text = value
 
 func interact() -> void:
 	if nearby_interactable and is_instance_valid(nearby_interactable):
 		if nearby_interactable.has_method("interact") and bool(nearby_interactable.get("interaction_enabled")) and not bool(nearby_interactable.get("inspected")):
 			var message: String = str(nearby_interactable.call("interact"))
-			if hud_label:
-				hud_label.text = message
+			_set_hud_text(message)
 			interactable_inspected.emit(nearby_interactable)
 
 func _push_rigid_bodies(delta: float) -> void:
