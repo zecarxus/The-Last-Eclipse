@@ -103,6 +103,45 @@ No faction should possess the complete truth. Each should contain sincere people
 ### Chapter One — The Journey
 Preserve the owner's existing opening: flying lighthouse, crew companionship, interruption, glider escape, scattered forest landings, reunion, wilderness discoveries and northern gates.
 
+
+### The flying-lighthouse flight — new owner-requested opening sequence
+
+The flying lighthouse is not merely a vehicle shown in an opening cinematic. The six experience its flight from inside the vessel, and one of the six is assigned to pilot it. The pilot is a friend and mercenary, not an experienced professional aviator. The other five are aboard as crew and passengers, able to watch instruments, assist with unfamiliar systems and react to the changing conditions.
+
+**The control room should feel like an unfamiliar machine, not a modern aircraft cockpit.** Its controls can be numerous and slightly intimidating, with engraved symbols, mechanical levers, pressure gauges, illuminated runes and warning lamps. The player should learn by trying things, reading labels and asking the others for help.
+
+Proposed interactive controls (exact names and layout remain open):
+- **Thrust lever:** increases or reduces forward drive.
+- **Lift / buoyancy control:** adjusts the vessel's upward support.
+- **Pitch control:** raises or lowers the nose.
+- **Roll control:** banks the vessel left or right.
+- **Yaw wheel:** turns the nose without banking as sharply.
+- **Rotor synchronisation:** balances the four visible rotor-like mechanisms; uneven settings make the craft harder to control.
+- **Stabiliser:** damps unwanted movement but consumes additional power.
+- **Trim wheel:** makes small corrections so the pilot does not have to hold every control constantly.
+- **Lantern output:** powers the great top lantern and some of the flight systems; reducing it may conserve reserves but changes visibility and the vessel's behaviour.
+- **Fuel / reserve feed:** shows remaining usable supply and lets the pilot choose how aggressively to draw from it.
+- **Instrument selector:** cycles between heading, altitude, pressure, wind and system readings.
+- **Emergency glider release:** a guarded, deliberate control that prepares the six gliding boats beneath the platform. It is not a magic crash-avoidance button.
+
+The interface should show readable feedback: heading, altitude, speed, fuel reserve, rotor balance, lantern output, wind direction and warning indicators. On mobile, use large touch targets and separate primary controls from secondary adjustments. Avoid requiring the player to hold six controls at once; meaningful choices and timing matter more than finger gymnastics.
+
+**Flight sequence structure:**
+1. **Departure and familiarisation:** the vessel lifts away from its departure point. The pilot is asked to keep a heading while the others point out controls and read labels. This is the safe period for experimenting.
+2. **Small correction:** wind begins pushing the vessel off course. The pilot learns pitch, roll, yaw and trim through gentle corrections. The crew can call out readings, sometimes disagreeing because they are looking at different instruments.
+3. **System strain:** the copied or imperfect flight system begins drawing more reserve than expected. The fuel gauge becomes important; the lantern and stabiliser compete for available power.
+4. **Weather pressure:** wind shear, turbulence, cloud and poor visibility make the vessel harder to hold steady. Rotor synchronisation and stabilisation become more demanding.
+5. **The unexplained interruption:** the lantern or instruments register something that ordinary weather and mechanical failure do not fully explain. Do not identify the Presence or confirm a supernatural cause.
+6. **The decision to abandon ship:** the pilot and crew prepare the gliding boats. The escape is a coordinated sequence with a short, tense window—not an arbitrary cut to the forest.
+7. **Scattered landings:** the six glide down separately, beginning the existing forest reunion chapter.
+
+**Failure should be layered, not predetermined by one joke or one button.** Poor piloting can make the situation worse, but even a careful pilot can be overwhelmed by depleted reserves, weather and the unexplained interruption. If the player flies well, the crash should still arise from circumstances the controls cannot fully solve. If the player flies badly, the crew should acknowledge the mistakes without turning the pilot into a cartoon or making the player feel that the entire story was decided by a single missed input.
+
+The exact cause of the final loss of flight remains deliberately unresolved. Fuel shortage, natural conditions, system failure and the unexplained event can all contribute. Do not reveal which one was ultimately decisive during the opening.
+
+**Tone:** begin with excitement and friendly teasing. Let the pilot's unfamiliarity create a few funny moments, then let the instruments and crew's reactions gradually turn the flight serious. The lighthouse should feel majestic and lived-in before it becomes vulnerable.
+
+
 ### Reunion and shared camp — new owner-requested story beat
 
 After the six have found one another in the forest, do not send them straight onward. Give the group a proper stretch of time to feel like friends who have survived a frightening separation.
