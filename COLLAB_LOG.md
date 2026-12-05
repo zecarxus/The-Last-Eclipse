@@ -449,3 +449,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the pause transition to clear mobile input before changing the paused state. This prevents a finger held during the pause-button interaction from leaving stale movement or camera input after resume.
 - Extended the forest checklist with pause/resume while moving, pause/resume while looking, and Android system Back checks.
 - Source changes are committed; Godot import/runtime and physical Android verification remain pending because the implementation environment has no Godot executable.
+
+
+## ChatGPT — 2026-12-05 — Player interaction lookup optimisation
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:**
+- Added `refresh_interactables()` to the player controller and cache the forest's interactable nodes once during player setup.
+- Replaced the per-physics-frame SceneTree group query with iteration over the cached list.
+- Kept an explicit refresh method for future systems that spawn interactables dynamically.
+
+**Reason:** The current forest's interactables are all constructed before the player is added to the scene. Re-querying the group every physics frame was unnecessary recurring work and allocated a fresh result array each time.
+
+**Verification:** Confirmed the main scene builds the environment and its interactables before adding the player. GitHub accepted the player-controller source change. No Godot parser/runtime or Android performance test is available here; the optimisation is source-reviewed, not runtime-measured.
