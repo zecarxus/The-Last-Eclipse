@@ -37,7 +37,7 @@ Warm light should feel like a small invitation inside a cool environment, not a 
 
 ## Environment design
 
-- Trees should have varied silhouettes, spacing and canopy shapes rather than repeating identical spheres.
+- Trees should have varied silhouettes, spacing and canopy shapes rather than repeating identical spheres. The current prototype now varies canopy proportions, tilt, height and muted leaf tone per tree without adding extra canopy draw calls.
 - Landmarks should be readable from a distance but reveal detail as the player approaches.
 - Use ancient stone, weathered timber, worn paths and practical objects to imply history.
 - Environmental movement should be slow and varied: wind in foliage, drifting motes, subtle cloth or hanging objects.
