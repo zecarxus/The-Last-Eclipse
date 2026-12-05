@@ -378,3 +378,24 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** Updated `scripts/main.gd` so each existing canopy varies in radius, vertical proportion, scale, tilt, height offset and muted blue-green leaf tone. Kept one canopy mesh per tree to avoid multiplying canopy draw calls. No new lore-bearing props, symbols or story facts were added.
 
 **Verification:** Commit accepted by GitHub. No Godot runtime, visual or Android performance test has been performed. Review the actual silhouette and scale against the owner's forthcoming video before expanding into roots, ground clutter, rocks or Blender-authored assets.
+
+
+## ChatGPT — 2026-12-05 — Moonlit cobalt reference pass
+
+**Status:** SOURCE UPDATED — Godot runtime, visual and Android verification pending.
+
+**Reference reviewed:** A 15-second user-supplied video montage showing saturated cobalt night scenes, moonlit gothic architecture, enormous dark trees, luminous blue water / accents, and small warm-lit spaces. The clip informs mood and colour only; its specific assets and compositions are not being copied.
+
+**Source changes:**
+- Shifted the forest sky and ground horizon toward deeper blue / blue-violet night values.
+- Changed fog toward blue-grey and slightly reduced its density to protect visibility.
+- Shifted ambient illumination and directional moonlight toward cool cobalt while reducing directional intensity.
+- Changed one mote tint toward blue; retained the warm mote and warm watchtower waylight as contrast.
+- Adjusted the procedural canopy base tone toward a deeper blue-green.
+- Updated `docs/VISUAL_DIRECTION.md` and `docs/FOREST_SLICE.md` to record the reference and the provisional nature of this palette experiment.
+
+**Guardrails:** No water feature, castle, creature, new prop, story clue or lore was added based solely on the montage. The current forest blockout remains intact. No copyrighted song was extracted or added; music licensing remains a separate release requirement.
+
+**Verification:** GitHub accepted the source and documentation commits. Godot parsing, in-engine appearance, shadow readability, Android performance and comfort have not been tested.
+
+**Next action:** Compare an actual in-engine capture against the supplied reference once the project can be run. Tune colour intensity and visibility before adding authored Blender assets or more expensive lighting.
