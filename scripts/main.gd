@@ -211,14 +211,18 @@ func _build_tree_line() -> void:
 
 		var crown := MeshInstance3D.new()
 		var crown_mesh := SphereMesh.new()
-		crown_mesh.radius = rng.randf_range(1.2, 1.8)
-		crown_mesh.height = crown_mesh.radius * 1.8
+		crown_mesh.radius = rng.randf_range(1.15, 1.75)
+		crown_mesh.height = crown_mesh.radius * rng.randf_range(1.45, 2.0)
 		var leaves := StandardMaterial3D.new()
-		leaves.albedo_color = Color(0.075 + rng.randf() * 0.04, 0.13 + rng.randf() * 0.06, 0.105)
+		var leaf_tone := rng.randf_range(-0.012, 0.018)
+		leaves.albedo_color = Color(0.065 + leaf_tone, 0.115 + leaf_tone, 0.092 + leaf_tone * 0.5)
 		leaves.roughness = 1.0
 		crown_mesh.material = leaves
 		crown.mesh = crown_mesh
-		crown.position.y = tree_height + 0.7
+		# Break the repeated ball-like silhouette without adding extra draw calls.
+		crown.scale = Vector3(rng.randf_range(0.78, 1.22), rng.randf_range(0.82, 1.28), rng.randf_range(0.78, 1.18))
+		crown.rotation = Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
+		crown.position = Vector3(rng.randf_range(-0.22, 0.22), tree_height + rng.randf_range(0.45, 0.95), rng.randf_range(-0.22, 0.22))
 		tree_visual.add_child(crown)
 		add_child(tree_visual)
 
