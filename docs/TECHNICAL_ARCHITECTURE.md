@@ -199,4 +199,4 @@ GitHub Actions has passed a headless Godot 4.4.1 editor import/script-parse step
 
 ### Not yet implemented
 
-Multiplayer sessions, shared persistent state, text chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain future milestones. Do not describe them as implemented until code and acceptance tests exist.
+A first ENet session lifecycle and six-player roster foundation now exist in `scripts/network_session.gd`; the lobby UI, remote player spawning, movement replication, shared persistent state, text chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain future milestones. Do not describe them as implemented until code and acceptance tests exist.
