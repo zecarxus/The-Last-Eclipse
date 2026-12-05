@@ -1,0 +1,35 @@
+name: Godot validation
+
+on:
+  pull_request:
+    branches:
+      - prototype/forest-slice-polish
+      - prototype/character-presence
+  push:
+    branches:
+      - prototype/character-presence
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-smoke-test:
+    name: Import project and smoke-test main scene
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    env:
+      GODOT_SILENCE_ROOT_WARNING: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Report Godot version
+        run: godot --version
+
+      - name: Import project and parse scripts
+        run: godot --headless --editor --path . --quit
+
+      - name: Launch main scene briefly
+        run: godot --headless --path . --quit-after 5
