@@ -13,6 +13,7 @@
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
+- Deterministic, flattened stone ground accents rendered through one MultiMesh instance, with clear zones around the spawn area, approach and clue locations.
 - Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
 - First-pass atmosphere experiment: moonlit cobalt / blue-grey night palette, low-density distance fog, a single restrained warm waylight near the watchtower approach, and a small set of softly emissive drifting motes. The palette is a provisional response to the supplied visual-reference clip; see `docs/VISUAL_DIRECTION.md`.
 - Atmosphere animation caches the static wind-sway and mote node groups after scene construction instead of querying the SceneTree every frame; environmental motion pauses with the game.
@@ -69,7 +70,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 ## Known limitations
 
 - Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The six protagonists do not yet have individual visual designs.
-- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
+- Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Small decorative ground stones are non-colliding and batched in one MultiMesh. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
 - Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
