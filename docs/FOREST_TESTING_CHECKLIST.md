@@ -35,6 +35,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] WASD movement works in all four directions.
 - [ ] Arrow-key movement works.
 - [ ] Diagonal movement is not faster than straight movement.
+- [ ] Virtual joystick supports gradual speed from a light thumb drag to full-speed movement.
 - [ ] Player remains grounded on the forest floor.
 - [ ] The visible capsule is hidden and the procedural humanoid is visible.
 - [ ] Character feet meet the ground without obvious floating or penetration.
