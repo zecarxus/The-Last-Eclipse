@@ -216,6 +216,7 @@ func _build_reunion_search() -> void:
 		beacon.position.y = 0.55
 		marker.add_child(beacon)
 		var marker_label := Label3D.new()
+		marker_label.name = "MarkerLabel"
 		marker_label.text = "?"
 		marker_label.position.y = 1.05
 		marker_label.font_size = 32
