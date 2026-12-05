@@ -56,6 +56,8 @@ else:
         errors.append("scripts/reunion_camp.gd: campfire lighting is missing")
     if "Bedroll_" not in camp_script or "SupplyBundle_" not in camp_script:
         errors.append("scripts/reunion_camp.gd: camp resting supplies are missing")
+    if "is_instance_valid(companion) and companion.visible" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: hidden companions should not receive idle updates")
     if "func reveal_companion(index: int) -> bool:" not in camp_script:
         errors.append("scripts/reunion_camp.gd: companion discovery reveal method is missing")
     if "companion.visible = false" not in camp_script:
@@ -68,6 +70,8 @@ if "reunion_camp_memory = camp.get_node_or_null(\"CampfireRest\")" not in main_s
     errors.append("scripts/main.gd: campfire interaction is not connected to the forest scene")
 if "_build_reunion_search()" not in main_script or "func _build_reunion_search() -> void:" not in main_script:
     errors.append("scripts/main.gd: separated crew discovery points are missing")
+if "reunion_camp_memory.set" not in main_script:
+    errors.append("scripts/main.gd: camp reflection is not updated after full reunion")
 if "target.has_meta(\"companion_index\")" not in main_script:
     errors.append("scripts/main.gd: crew discovery interaction is not connected")
 if "if target == reunion_camp_memory:" not in main_script:
