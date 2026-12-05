@@ -314,3 +314,31 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Design rule:** Use a small number of meaningful physical interactions before expanding the simulation. Objects should react predictably and settle; avoid adding physics to every decorative mesh.
 
 **Verification:** GitHub source writes succeeded. The push feel, rigid-body stability, wind animation, parser validity, runtime and Android performance are not yet tested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Solo character-presence implementation
+
+**Status:** SOURCE IMPLEMENTED — Godot runtime and Android verification pending.
+
+**Working mode:** The project owner asked ChatGPT to continue implementation independently. No external AI review or collaboration is a prerequisite for this work. The project owner remains the creative director and final decision-maker.
+
+**Branch:** `prototype/character-presence`, based on `prototype/forest-slice-polish`.  
+**Pull request:** #3 — draft, targeting `prototype/forest-slice-polish` so it follows the existing forest-slice PR.
+
+**Files added/changed:**
+- Added `scripts/player_presentation.gd` for a lightweight procedural humanoid placeholder.
+- Updated `scripts/player_controller.gd` to hide the old visible capsule while retaining its collision shape, create the presentation rig and pass movement state into it.
+- Added `docs/CHARACTER_PRESENCE.md`.
+- Updated `docs/FOREST_SLICE.md`, `docs/FOREST_TESTING_CHECKLIST.md`, `docs/DEVELOPMENT_ROADMAP.md` and `README.md`.
+
+**Included in source:**
+- Humanoid placeholder assembled from primitive meshes.
+- Smooth facing toward horizontal movement direction.
+- Opposing arm/leg swing scaled by movement speed.
+- Subtle idle breathing and body response.
+- Camera remains independent from the character's facing direction.
+- No protagonist-specific identity, appearance, faction insignia or new story canon was introduced.
+
+**Verification:** GitHub accepted the source and documentation commits. A local environment check found no Godot executable installed, so parser/import, desktop runtime, visual alignment, animation, collision, Android export, touch behaviour and device performance remain untested. The updated checklist records the required manual checks.
+
+**Next action:** Import PR #3's branch in Godot 4, fix any parse/runtime issues, and validate character proportions and movement before adding further animation complexity. Do not mark the milestone complete until runtime/device checks pass.
