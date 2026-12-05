@@ -25,7 +25,7 @@ Android is the primary platform for The New Eclipse. Desktop input remains usefu
 
 ## Not yet verified
 
-- No Godot editor import or Android export has been run in this environment.
+- The project passes headless Godot 4.4.1 import/script parsing and a brief main-scene launch in GitHub Actions; no Android export has been produced.
 - No phone frame-time, memory, thermal or battery measurements exist yet.
 - HUD sizing and pause-panel fit still require real-device review across aspect ratios.
 - HUD controls now reposition on viewport resize; top-left text is constrained to avoid the right-side buttons, and the pause panel adapts to available viewport dimensions.
