@@ -16,6 +16,7 @@ var chamber_monument: Node3D
 var chamber_inscription: Node3D
 var chamber_exit: Node3D
 var caravan_wreck: Node3D
+var reunion_camp_memory: Node3D
 var pause_overlay: Control
 var pause_button: Button
 var view_mode_button: Button
@@ -176,6 +177,7 @@ func _build_reunion_camp() -> void:
 	camp.set_script(REUNION_CAMP_SCRIPT)
 	camp.position = Vector3(0, 0, 0.6)
 	add_child(camp)
+	reunion_camp_memory = camp.get_node_or_null("CampfireRest")
 
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
@@ -908,6 +910,9 @@ func _on_sensitivity_changed(value: float) -> void:
 	_save_settings()
 
 func _on_interactable_inspected(target: Node3D) -> void:
+	if target == reunion_camp_memory:
+		status_label.text = "A rare quiet moment beneath the trees"
+		return
 	if target == watchtower:
 		stairwell.set("interaction_enabled", true)
 		objective_label.text = "Objective: investigate the newly revealed stairwell"
