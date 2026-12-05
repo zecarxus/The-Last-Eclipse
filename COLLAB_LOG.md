@@ -481,3 +481,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** MobileControls now clears active movement/look touches on both Godot's desktop window-focus-out notification and its application-focus-out notification. These are separate lifecycle events; Android app backgrounding should not rely solely on a desktop window notification.
 
 **Verification:** Targeted source replacement succeeded and the acceptance checklist now explicitly records application-focus reset. This remains source-reviewed only: confirm exact notification delivery and touch recovery on an Android export and desktop editor/runtime.
+
+
+## ChatGPT — 2026-12-05 — Interaction HUD update efficiency
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Change:** Added a small HUD text cache to the player controller. The nearby-interactable scan still runs at physics frequency, but the Label is now assigned only when its displayed text changes. Interaction messages pass through the same setter so the cache remains consistent.
+
+**Reason:** Avoid needless repeated UI property writes while the player stands near a clue. This is a code-path cleanup, not a measured frame-rate claim.
+
+**Verification:** Confirmed all nearby-clue and direct-interaction HUD writes now use the shared setter. Godot parsing and visual/runtime behaviour remain untested.
