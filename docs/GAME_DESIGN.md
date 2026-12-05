@@ -136,10 +136,13 @@ These are references/placeholders only. No recording is included in the reposito
 
 ## 11. Visual direction
 
-- Dark-fantasy atmosphere without making every location uniformly bleak.
+- Dark-fantasy atmosphere that feels dark, soothing, uncanny and comfortable rather than relentlessly frightening.
+- Quiet beauty, visual rest, warm accents and ordinary inhabited spaces should contrast with subtle supernatural unease.
 - Ancient stone, weathered timber, practical objects, warm inhabited interiors and controlled supernatural anomalies.
 - Strong silhouettes and readable landmarks.
+- Prefer cool forest tones, soft mist, selective warm practical light and restrained environmental motion; avoid constant jump-scare framing, excessive bloom and saturated neon.
 - Lighting, fog and particles should support mood but remain scalable on mobile.
+- See `docs/VISUAL_DIRECTION.md` for the current art-direction guide.
 - The flying lighthouse must read as a lighthouse first: lantern above, four rotor-like mechanisms, gliding boats attached below.
 - Avoid relying on expensive effects to create visual quality. Composition, materials, animation, sound and art direction matter as much as polygon count.
 
