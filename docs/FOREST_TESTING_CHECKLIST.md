@@ -13,7 +13,7 @@ Fill these in when testing:
 - Date:
 - Tester:
 
-## 1. Editor import
+## 1. Automated project gate\n\n- [ ] GitHub Actions workflow `Godot validation` completes successfully for the current branch/PR.\n- [ ] Confirm the workflow's Godot version is the intended project version before treating the result as authoritative.\n- [ ] Review the import and smoke-test logs; do not treat a green workflow as proof of correct visuals, touch behaviour or device performance.\n\n## 2. Editor import
 
 - [ ] Open the repository at branch prototype/character-presence.
 - [ ] Confirm the project opens in Godot 4 without configuration warnings.
@@ -24,7 +24,7 @@ Fill these in when testing:
 
 Record exact error text and the script/line number for every failure.
 
-## 2. Desktop movement and camera
+## 3. Desktop movement and camera
 
 - [ ] WASD movement works in all four directions.
 - [ ] Arrow-key movement works.
@@ -44,7 +44,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Camera movement has a subtle step rhythm while walking and settles when standing still.
 - [ ] Tree visuals sway gently at different phases while their trunk collision remains stable.
 
-## 3. First-person / third-person camera modes
+## 4. First-person / third-person camera modes
 
 - [ ] On-screen view button switches from TPP to FPP and updates its label.
 - [ ] On-screen view button switches back from FPP to TPP.
@@ -55,7 +55,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] First-person movement bob is subtle and comfortable.
 - [ ] View button does not overlap pause or inspection controls on phone aspect ratios.
 
-## 4. Interaction and objective
+## 5. Interaction and objective
 
 - [ ] Approach the Broken Survey Marker; the HUD shows its name.
 - [ ] Press E; the description appears.
@@ -81,7 +81,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from ? to a green check.
 
-## 5. Pause menu and settings
+## 6. Pause menu and settings
 
 - [ ] Tap the top-right pause button; gameplay and camera movement stop.
 - [ ] Tap RESUME; gameplay continues.
@@ -94,7 +94,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
 - [ ] Confirm all pause controls remain reachable without scrolling or clipping.
 
-## 6. Android touch controls
+## 7. Android touch controls
 
 - [ ] Export/install a debug build on the target phone.
 - [ ] Left-side touch drag moves the player.
@@ -112,7 +112,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Test both FPP and TPP for at least five minutes each.
 - [ ] Check accidental touches near screen edges and Android gesture areas.
 
-## 7. Atmosphere and visual comfort
+## 8. Atmosphere and visual comfort
 
 - [ ] Fog creates depth without hiding navigation or interactable clues.
 - [ ] Ambient lighting preserves a calm, readable forest floor and character silhouette.
@@ -121,7 +121,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] The atmosphere remains comfortable to explore for several minutes; it does not feel like constant horror lighting.
 - [ ] Check the atmosphere on the minimum target Android device for readability and frame pacing.
 
-## 8. Performance and stability
+## 9. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
