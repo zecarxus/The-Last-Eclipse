@@ -184,14 +184,14 @@ The feature branch `prototype/forest-slice-polish` currently contains:
 - A procedural forest blockout with a watchtower landmark, simple tree-trunk collision and low-amplitude wind response on tree visuals.
 - Subtle movement camera bob driven by grounded horizontal player speed.
 - Loose caravan cargo crates use damped rigid-body physics; the player applies a small time-scaled impulse on contact.
-- A third-person placeholder player with keyboard movement and camera look.
+- A third-person player with keyboard movement and camera look, plus a separate procedural humanoid placeholder that turns toward movement and uses a simple speed-driven arm/leg cycle (runtime unverified).
 - A touchscreen virtual joystick, right-side camera drag and an INSPECT button.
 - A reusable interactable script and two inspectable story clues.
 - A gated objective sequence: inspect both clues to unlock the Old Watchtower map case; inspect the map to reveal a sealed stairwell; inspect the entrance to enter the underground chamber; inspect the lighthouse monument to unlock the return route.
 - A simple inspected-state visual on clue markers (question mark becomes a green check).
 - A manual verification checklist in `docs/FOREST_TESTING_CHECKLIST.md`.
 
-The prototype is still a bootstrap implementation: `scripts/main.gd` creates the environment, player and HUD procedurally. Split these into authored scenes when the current slice has passed runtime validation; avoid a premature architecture rewrite.
+The prototype is still a bootstrap implementation: `scripts/main.gd` creates the environment, player and HUD procedurally. The player presentation is now separated into `scripts/player_presentation.gd`, while movement remains in `scripts/player_controller.gd`. Split more systems into authored scenes when the current slice has passed runtime validation; avoid a premature architecture rewrite.
 
 ### Not yet verified
 
