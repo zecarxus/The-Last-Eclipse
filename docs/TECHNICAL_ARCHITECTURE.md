@@ -195,7 +195,7 @@ The prototype is still a bootstrap implementation: `scripts/main.gd` creates the
 
 ### Not yet verified
 
-No Godot executable/editor is available in the implementation environment. Project import, GDScript parsing, runtime behaviour, Android export, touch behaviour on a physical device and performance have not been tested. All such acceptance checks remain pending. Source inspection is not a substitute for running the project.
+GitHub Actions has passed a headless Godot 4.4.1 editor import/script-parse step and a brief main-scene launch. Visual behaviour in the editor, Android export, touch behaviour on a physical device and performance have not been tested. These acceptance checks remain pending. A CI smoke test is not a substitute for running the project on the target phone.
 
 ### Not yet implemented
 
