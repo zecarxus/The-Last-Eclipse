@@ -11,7 +11,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Record game concept and initial multiplayer goals.
 - [x] Add design, story and technical documentation.
 - [x] Automated headless Godot 4.4.1 import, script parse and brief main-scene smoke test pass in GitHub Actions; manual editor review remains pending.
-- [ ] Establish a repeatable Android export process.
+- [ ] Establish a repeatable Android export process (requirements and blockers tracked in `docs/ANDROID_EXPORT.md`).
 - [x] Add a repeatable forest-slice manual verification checklist (`docs/FOREST_TESTING_CHECKLIST.md`).
 - [ ] Record minimum target device specifications.
 
