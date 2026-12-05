@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	if fire_glow:
 		fire_glow.light_energy = 0.62 + pulse * 0.22
 	for companion in companions:
-		if is_instance_valid(companion):
+		if is_instance_valid(companion) and companion.visible:
 			companion.call("update_motion", delta, Vector3.ZERO, 3.5, true)
 
 
