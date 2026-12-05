@@ -1094,7 +1094,13 @@ func _sync_remote_player_roster(roster: Dictionary) -> void:
 	var local_peer_id := multiplayer.get_unique_id() if NetworkSession.state != NetworkSession.SessionState.OFFLINE else 1
 	for peer_id_variant in roster:
 		var peer_id := int(peer_id_variant)
-		if peer_id == local_peer_id or remote_players.has(peer_id):
+		if peer_id == local_peer_id:
+			continue
+		if remote_players.has(peer_id):
+			var existing_proxy: Node3D = remote_players[peer_id]
+			var existing_tag := existing_proxy.get_node_or_null("PlayerName") as Label3D
+			if existing_tag:
+				existing_tag.text = str(roster[peer_id_variant])
 			continue
 		_create_remote_player(peer_id, str(roster[peer_id_variant]))
 	for peer_id_variant in remote_players.keys():
