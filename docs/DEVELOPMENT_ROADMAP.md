@@ -33,7 +33,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Prove the basic feel of exploration on one Android device.
 
-**Prototype source status:** The forest implementation and polish pass are extended on `prototype/character-presence`, based on `prototype/forest-slice-polish`. See `docs/FOREST_SLICE.md` and `docs/CHARACTER_PRESENCE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision, the forest-to-chamber-to-caravan story path, and a procedural humanoid presentation with simple movement-driven limb animation. Runtime acceptance checks remain unchecked until imported and tested in Godot.
+**Prototype source status:** The forest implementation is now present on `main`. See `docs/FOREST_SLICE.md` and `docs/CHARACTER_PRESENCE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision, the forest-to-chamber-to-caravan story path, and a procedural humanoid presentation with simple movement-driven limb animation. Runtime acceptance checks remain unchecked until visually and manually tested in Godot.
 
 - [x] Compact forest test environment with clear landmarks (source implemented; runtime validation pending).
 - [x] Basic third-person player movement (source implemented; runtime validation pending).
@@ -56,12 +56,13 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Turn the first chapter into a short playable introduction.
 
-- [ ] Flying lighthouse establishing scene with an interactive pilot station and multi-system flight tutorial.
+- [ ] Flying lighthouse establishing scene with an interactive pilot station and multi-system flight tutorial (design includes a forgiving familiarisation phase and a clear primary/secondary control split).
 - [ ] Four rotor-like mechanisms and top lantern represented clearly.
 - [ ] Gliding boats visible beneath the vessel.
 - [ ] Opening narration and subtitle support.
 - [ ] Crew dialogue sequence.
-- [ ] Layered flight failure/escape sequence (pilot input, fuel reserve, weather and unexplained instrument event all contribute; final cause remains unresolved).
+- [x] Flight difficulty rules documented: approachable touch controls, recoverable pilot mistakes, visible fuel warnings and an unavoidable reserve shortage; weather and the unexplained event compound the emergency (playable sequence still pending).
+- [ ] Layered flight failure/escape sequence implemented in-game (pilot input, fuel reserve, weather and unexplained instrument event all contribute; final cause remains unresolved).
 - [ ] Scattered forest landings and reunion.
 - [ ] Watchtower, caravan, monument and underground clue spaces (watchtower, gated stairwell, chamber blockout, lighthouse monument and gated prophecy inscription now exist in source; runtime validation pending).
 - [x] Abandoned caravan blockout and uncharted-village route ledger (source implemented; runtime validation pending).
