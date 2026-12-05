@@ -877,11 +877,18 @@ func _load_settings() -> void:
 		return
 	var saved_sensitivity: Variant = settings.get_value("controls", "look_sensitivity", player.look_sensitivity)
 	if saved_sensitivity is float or saved_sensitivity is int:
-		player.look_sensitivity = clampf(float(saved_sensitivity), 0.001, 0.006)
+		var parsed_sensitivity := float(saved_sensitivity)
+		# Config files can be edited or corrupted outside the game. Reject NaN
+		# and infinity before clamping so camera input always stays predictable.
+		if is_finite(parsed_sensitivity):
+			player.look_sensitivity = clampf(parsed_sensitivity, 0.001, 0.006)
 
 func _save_settings() -> void:
+	if not is_finite(player.look_sensitivity):
+		push_warning("Skipped saving invalid camera sensitivity.")
+		return
 	var settings := ConfigFile.new()
-	settings.set_value("controls", "look_sensitivity", player.look_sensitivity)
+	settings.set_value("controls", "look_sensitivity", clampf(player.look_sensitivity, 0.001, 0.006))
 	var error := settings.save("user://settings.cfg")
 	if error != OK:
 		push_warning("Could not save player settings: %s" % error)
