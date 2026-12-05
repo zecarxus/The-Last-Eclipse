@@ -6,6 +6,7 @@
 ## Included
 
 - Compact forest clearing assembled from primitive geometry.
+- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, completing the six-person crew visually. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
@@ -44,6 +45,8 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 ## Acceptance checks
 
 - [x] Headless project import and script parse pass in the automated Godot 4.4.1 workflow; confirm again in the editor before visual acceptance.
+- [ ] Reunion camp reads clearly as a temporary resting place; all five companions are visible, face inward toward the fire and do not obstruct the player spawn or navigation.
+- [ ] Campfire glow remains restrained and does not wash out nearby materials.
 - [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
 - [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
 - [ ] Warm waylight feels like a subtle comfort point rather than a bright beacon.
@@ -69,7 +72,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 ## Known limitations
 
-- Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The six protagonists do not yet have individual visual designs.
+- Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The five camp companions reuse the same neutral rig with only small gear/scale differences; the six protagonists do not yet have individual visual designs, dialogue, reunion triggers or companion AI.
 - Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Small decorative ground stones are non-colliding and batched in one MultiMesh. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
 - Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
