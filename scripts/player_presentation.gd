@@ -57,7 +57,7 @@ func _build_character() -> void:
 	add_child(body)
 
 	_add_capsule(body, "Tunic", 0.235, 0.72, Vector3(0, -0.015, 0), coat)
-	_add_capsule(body, "ShoulderMantle", 0.255, 0.22, Vector3(0, 0.205, 0), coat_light)
+	_add_capsule(body, "ShoulderMantle", 0.255, 0.56, Vector3(0, 0.205, 0), coat_light)
 	_add_capsule(body, "Neck", 0.085, 0.19, Vector3(0, 0.405, 0), skin)
 	_add_sphere(body, "Head", 0.165, Vector3(0, 0.535, -0.015), skin)
 	_add_sphere(body, "TravelHood", 0.176, Vector3(0, 0.59, 0.035), hood)
@@ -90,7 +90,7 @@ func _make_arm(side: float, sleeve_material: Material, leather_material: Materia
 func _make_leg(side: float, leg_material: Material, boot_material: Material) -> Node3D:
 	var hip := Node3D.new()
 	hip.name = "LeftLeg" if side < 0.0 else "RightLeg"
-	hip.position = Vector3(side * 0.125, 0.56, 0.0)
+	hip.position = Vector3(side * 0.125, 0.86, 0.0)
 	_add_capsule(hip, "Thigh", 0.112, 0.46, Vector3(0, -0.20, 0), leg_material)
 	var knee := Node3D.new()
 	knee.name = "Knee"
