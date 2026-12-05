@@ -74,21 +74,21 @@ func _build_environment() -> void:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.fog_enabled = true
-	environment.fog_light_color = Color(0.29, 0.36, 0.38)
-	environment.fog_density = 0.009
+	environment.fog_light_color = Color(0.12, 0.18, 0.31)
+	environment.fog_density = 0.008
 	environment.fog_sun_scatter = 0.08
 	environment.fog_aerial_perspective = 0.28
 	var sky := Sky.new()
 	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color(0.025, 0.045, 0.065)
-	sky_material.sky_horizon_color = Color(0.16, 0.20, 0.21)
-	sky_material.ground_bottom_color = Color(0.018, 0.027, 0.026)
-	sky_material.ground_horizon_color = Color(0.085, 0.12, 0.115)
+	sky_material.sky_top_color = Color(0.012, 0.024, 0.075)
+	sky_material.sky_horizon_color = Color(0.075, 0.11, 0.22)
+	sky_material.ground_bottom_color = Color(0.008, 0.014, 0.034)
+	sky_material.ground_horizon_color = Color(0.038, 0.064, 0.12)
 	sky.sky_material = sky_material
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.34, 0.42, 0.43)
-	environment.ambient_light_energy = 0.72
+	environment.ambient_light_color = Color(0.27, 0.34, 0.54)
+	environment.ambient_light_energy = 0.76
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	var world_environment := WorldEnvironment.new()
 	world_environment.environment = environment
@@ -96,8 +96,8 @@ func _build_environment() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 0.48
-	sun.light_color = Color(0.72, 0.78, 0.76)
+	sun.light_energy = 0.38
+	sun.light_color = Color(0.48, 0.59, 0.92)
 	sun.shadow_enabled = true
 	add_child(sun)
 
@@ -133,7 +133,7 @@ func _build_atmosphere_details() -> void:
 	# Small emissive motes provide a quiet sense of depth without costly
 	# per-particle lights or a heavy post-processing effect on mobile.
 	var mote_materials: Array[StandardMaterial3D] = []
-	for tint in [Color(0.48, 0.62, 0.56), Color(0.72, 0.55, 0.34)]:
+	for tint in [Color(0.30, 0.48, 0.92), Color(0.72, 0.55, 0.34)]:
 		var material := StandardMaterial3D.new()
 		material.albedo_color = tint
 		material.emission_enabled = true
@@ -215,7 +215,7 @@ func _build_tree_line() -> void:
 		crown_mesh.height = crown_mesh.radius * rng.randf_range(1.45, 2.0)
 		var leaves := StandardMaterial3D.new()
 		var leaf_tone := rng.randf_range(-0.012, 0.018)
-		leaves.albedo_color = Color(0.065 + leaf_tone, 0.115 + leaf_tone, 0.092 + leaf_tone * 0.5)
+		leaves.albedo_color = Color(0.045 + leaf_tone, 0.082 + leaf_tone, 0.135 + leaf_tone * 0.5)
 		leaves.roughness = 1.0
 		crown_mesh.material = leaves
 		crown.mesh = crown_mesh
