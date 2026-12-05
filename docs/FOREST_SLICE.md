@@ -13,6 +13,7 @@
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
+- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
 - A compact underground stone chamber entered by inspecting the stairwell, with collision walls/floor, a soft overhead light, a lighthouse-symbol monument, six visible stone impressions arranged around it, a gated prophecy inscription and a return interaction.
