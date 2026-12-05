@@ -39,6 +39,13 @@ func _process(delta: float) -> void:
 		var strength := float(tree_visual.get_meta("wind_strength", 0.012))
 		tree_visual.rotation.z = sin(wind_clock * 0.72 + phase) * strength
 		tree_visual.rotation.x = cos(wind_clock * 0.53 + phase) * strength * 0.45
+	for mote in get_tree().get_nodes_in_group("ambient_motes"):
+		if not is_instance_valid(mote):
+			continue
+		var phase := float(mote.get_meta("mote_phase", 0.0))
+		var drift := float(mote.get_meta("mote_drift", 0.12))
+		var home: Vector3 = mote.get_meta("mote_home", mote.position)
+		mote.position = home + Vector3(sin(wind_clock * 0.24 + phase) * drift, sin(wind_clock * 0.42 + phase) * 0.12, cos(wind_clock * 0.19 + phase) * drift)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
@@ -66,17 +73,22 @@ func _ensure_input_actions() -> void:
 func _build_environment() -> void:
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
+	environment.fog_enabled = true
+	environment.fog_light_color = Color(0.29, 0.36, 0.38)
+	environment.fog_density = 0.009
+	environment.fog_sun_scatter = 0.08
+	environment.fog_aerial_perspective = 0.28
 	var sky := Sky.new()
 	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color(0.035, 0.055, 0.085)
-	sky_material.sky_horizon_color = Color(0.20, 0.24, 0.25)
-	sky_material.ground_bottom_color = Color(0.025, 0.035, 0.03)
-	sky_material.ground_horizon_color = Color(0.12, 0.15, 0.13)
+	sky_material.sky_top_color = Color(0.025, 0.045, 0.065)
+	sky_material.sky_horizon_color = Color(0.16, 0.20, 0.21)
+	sky_material.ground_bottom_color = Color(0.018, 0.027, 0.026)
+	sky_material.ground_horizon_color = Color(0.085, 0.12, 0.115)
 	sky.sky_material = sky_material
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.43, 0.48, 0.50)
-	environment.ambient_light_energy = 0.65
+	environment.ambient_light_color = Color(0.34, 0.42, 0.43)
+	environment.ambient_light_energy = 0.72
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	var world_environment := WorldEnvironment.new()
 	world_environment.environment = environment
@@ -84,7 +96,8 @@ func _build_environment() -> void:
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48, -32, 0)
-	sun.light_energy = 0.75
+	sun.light_energy = 0.48
+	sun.light_color = Color(0.72, 0.78, 0.76)
 	sun.shadow_enabled = true
 	add_child(sun)
 
@@ -94,7 +107,7 @@ func _build_environment() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(90, 90)
 	var ground_material := StandardMaterial3D.new()
-	ground_material.albedo_color = Color(0.12, 0.16, 0.12)
+	ground_material.albedo_color = Color(0.075, 0.105, 0.09)
 	ground_material.roughness = 1.0
 	plane.material = ground_material
 	ground_mesh.mesh = plane
@@ -108,12 +121,56 @@ func _build_environment() -> void:
 	add_child(ground)
 
 	_build_tree_line()
+	_build_atmosphere_details()
 	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
 	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
 	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
+
+func _build_atmosphere_details() -> void:
+	# Small emissive motes provide a quiet sense of depth without costly
+	# per-particle lights or a heavy post-processing effect on mobile.
+	var mote_materials: Array[StandardMaterial3D] = []
+	for tint in [Color(0.48, 0.62, 0.56), Color(0.72, 0.55, 0.34)]:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		material.emission_enabled = true
+		material.emission = tint * 0.42
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mote_materials.append(material)
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 90217
+	for i in range(18):
+		var mote := MeshInstance3D.new()
+		mote.name = "AmbientMote"
+		var mesh := SphereMesh.new()
+		mesh.radius = rng.randf_range(0.018, 0.032)
+		mesh.height = mesh.radius * 2.0
+		mesh.radial_segments = 6
+		mesh.rings = 4
+		mesh.material = mote_materials[i % mote_materials.size()]
+		mote.mesh = mesh
+		var home := Vector3(rng.randf_range(-17.0, 17.0), rng.randf_range(0.35, 2.8), rng.randf_range(-27.0, 5.0))
+		mote.position = home
+		mote.set_meta("mote_home", home)
+		mote.set_meta("mote_phase", rng.randf_range(0.0, TAU))
+		mote.set_meta("mote_drift", rng.randf_range(0.08, 0.28))
+		mote.add_to_group("ambient_motes")
+		add_child(mote)
+
+	# A single low-energy warm light gives the watchtower approach a calm
+	# visual anchor against the cool forest palette. It is not an interactable.
+	var waylight := OmniLight3D.new()
+	waylight.name = "DistantWaylight"
+	waylight.position = Vector3(1.8, 1.15, -10.2)
+	waylight.light_color = Color(0.82, 0.57, 0.34)
+	waylight.light_energy = 0.32
+	waylight.omni_range = 5.5
+	waylight.shadow_enabled = false
+	add_child(waylight)
 
 func _build_tree_line() -> void:
 	var rng := RandomNumberGenerator.new()
