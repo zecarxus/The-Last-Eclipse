@@ -19,6 +19,7 @@ var pause_overlay: Control
 var pause_button: Button
 var view_mode_button: Button
 var inspect_button: Button
+var help_label: Label
 var pause_panel: PanelContainer
 var sensitivity_slider: HSlider
 var sensitivity_value_label: Label
@@ -75,6 +76,12 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	# Android's system Back action should open the in-game pause menu rather
+	# than immediately backgrounding/exiting the exploration slice.
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_toggle_pause()
 
 func _ensure_input_actions() -> void:
 	var actions := {
@@ -705,20 +712,12 @@ func _build_hud() -> void:
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(objective_label)
 
-	var help := Label.new()
-	help.name = "ControlHint"
-	help.text = "Left side: move     Right side: look     INSPECT: interact"
-	help.anchor_left = 0.0
-	help.anchor_top = 1.0
-	help.anchor_right = 1.0
-	help.anchor_bottom = 1.0
-	help.offset_left = 20
-	help.offset_top = -34
-	help.offset_right = -20
-	help.offset_bottom = -8
-	help.add_theme_font_size_override("font_size", 14)
-	help.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
-	layer.add_child(help)
+	help_label = Label.new()
+	help_label.name = "ControlHint"
+	help_label.text = "LEFT: MOVE   •   RIGHT: LOOK"
+	help_label.add_theme_font_size_override("font_size", 14)
+	help_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
+	layer.add_child(help_label)
 
 	view_mode_button = Button.new()
 	view_mode_button.text = "TPP"
@@ -752,6 +751,9 @@ func _layout_hud() -> void:
 	if objective_label:
 		objective_label.position = Vector2(20, 48)
 		objective_label.size = Vector2(text_width, 48)
+	if help_label:
+		help_label.position = Vector2(20, height - 34.0)
+		help_label.size = Vector2(maxf(140.0, width - 220.0), 26.0)
 	if view_mode_button:
 		view_mode_button.position = Vector2(width - 148.0, 16)
 		view_mode_button.size = Vector2(64, 56)
