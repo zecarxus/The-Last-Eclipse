@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name ForestPlayer
 
+const PRESENTATION_SCRIPT := preload("res://scripts/player_presentation.gd")
+
 @export var move_speed: float = 4.2
 @export var acceleration: float = 18.0
 @export var gravity: float = 18.0
@@ -15,11 +17,22 @@ var hud_label: Label
 var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
 var camera_home: Vector3 = Vector3(0, 1.1, 5.2)
+var character_presentation: Node3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# Replace the old capsule visual with a lightweight procedural humanoid.
+	# Keep the existing capsule collision shape unchanged.
+	for child in get_children():
+		if child is MeshInstance3D:
+			child.visible = false
+	character_presentation = Node3D.new()
+	character_presentation.name = "CharacterVisual"
+	character_presentation.set_script(PRESENTATION_SCRIPT)
+	character_presentation.position = Vector3(0.0, -0.85, 0.0)
+	add_child(character_presentation)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
@@ -61,12 +74,17 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 	move_and_slide()
 	_push_rigid_bodies(delta)
+
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	if character_presentation:
+		character_presentation.call("update_motion", delta, Vector3(velocity.x, 0.0, velocity.z), move_speed, is_on_floor())
 	if is_on_floor() and horizontal_speed > 0.25:
 		walk_cycle += delta * clampf(horizontal_speed * 2.2, 2.0, 10.0)
 		var bob_strength := clampf(horizontal_speed / maxf(move_speed, 0.1), 0.0, 1.0)
-		camera_pivot.get_child(0).position.y = camera_home.y + absf(sin(walk_cycle)) * 0.035 * bob_strength
-		camera_pivot.get_child(0).position.x = camera_home.x + sin(walk_cycle * 0.5) * 0.018 * bob_strength
+		var camera := camera_pivot.get_child(0) as Camera3D
+		if camera:
+			camera.position.y = camera_home.y + absf(sin(walk_cycle)) * 0.035 * bob_strength
+			camera.position.x = camera_home.x + sin(walk_cycle * 0.5) * 0.018 * bob_strength
 	else:
 		walk_cycle = 0.0
 		var camera := camera_pivot.get_child(0) as Camera3D
