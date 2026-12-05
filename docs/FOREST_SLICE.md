@@ -15,6 +15,7 @@
 - Collision on generated tree trunks.
 - Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
 - First-pass atmosphere experiment: moonlit cobalt / blue-grey night palette, low-density distance fog, a single restrained warm waylight near the watchtower approach, and a small set of softly emissive drifting motes. The palette is a provisional response to the supplied visual-reference clip; see `docs/VISUAL_DIRECTION.md`.
+- Atmosphere animation caches the static wind-sway and mote node groups after scene construction instead of querying the SceneTree every frame; environmental motion pauses with the game.
 - A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
 - The abandoned caravan's loose cargo crates use rigid-body physics and can be nudged by the moving player; damping helps them settle instead of sliding forever.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
