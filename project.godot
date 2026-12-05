@@ -13,6 +13,9 @@ window/handheld/orientation=0
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[autoload]
+NetworkSession="*res://scripts/network_session.gd"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
