@@ -6,7 +6,7 @@
 ## Included
 
 - Compact forest clearing assembled from primitive geometry.
-- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, completing the six-person crew visually. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
+- A quiet reunion-camp tableau at the clearing: five placeholder companions around a low campfire, with bedrolls, supply bundles and a small lantern to suggest the crew has settled in for a rest. The companions use the existing procedural humanoid rig with subtle idle breathing; this is staging only, not yet a playable reunion sequence or final character design.
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
@@ -45,7 +45,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 ## Acceptance checks
 
 - [x] Headless project import and script parse pass in the automated Godot 4.4.1 workflow; confirm again in the editor before visual acceptance.
-- [ ] Reunion camp reads clearly as a temporary resting place; all five companions are visible, face inward toward the fire and do not obstruct the player spawn or navigation.
+- [ ] Reunion camp reads clearly as a temporary resting place; all five companions, bedrolls, supply bundles and lantern are visible without obstructing the player spawn or navigation.
 - [ ] Campfire glow remains restrained and does not wash out nearby materials.
 - [ ] Fog creates distance and mood without obscuring the path, landmarks or clues.
 - [ ] Moonlit cobalt palette remains readable on the target phone without crushing shadows or washing out materials.
