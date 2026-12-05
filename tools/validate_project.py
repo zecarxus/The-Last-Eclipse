@@ -35,6 +35,15 @@ if "var input_strength := clampf(input_vector.length(), 0.0, 1.0)" not in player
 if "direction = direction.normalized() * input_strength" not in player_controller:
     errors.append("scripts/player_controller.gd: movement heading does not preserve joystick strength")
 
+
+# Reunion camp staging must remain wired into the main scene.
+if 'const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")' not in main_script:
+    errors.append("scripts/main.gd: reunion camp script is not preloaded")
+if "_build_reunion_camp()" not in main_script:
+    errors.append("scripts/main.gd: reunion camp is not added to the forest scene")
+if not (ROOT / "scripts" / "reunion_camp.gd").is_file():
+    errors.append("scripts/reunion_camp.gd: missing reunion camp implementation")
+
 # Persisted camera sensitivity must reject non-finite values before clamping.
 main_script = (ROOT / "scripts" / "main.gd").read_text(encoding="utf-8")
 if "if is_finite(parsed_sensitivity):" not in main_script:
