@@ -510,3 +510,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** GitHub accepted the workflow and documentation commits. The workflow has not yet been observed running, so no CI pass is claimed. No local Godot executable is available in this environment; parser, runtime and Android behaviour remain unverified.
 
 **Next half:** Inspect the first CI run and fix any errors it reports, then complete manual Godot editor/desktop checks and Android export/device acceptance on the Samsung A04s. The forest milestone is not complete until those checks pass.
+
+
+## ChatGPT — 2026-12-05 — Reunion camp and barbecue story beat
+
+**Status:** Added at the owner's request to the provisional Chapter One framework; story framework remains a proposal, not locked canon.
+
+**Added:** After the six reunite in the forest, they spend meaningful time together, unpack one shared camp setup from the glider bag, make a barbecue, talk and relax, optionally explore/keep watch/check the map, then agree to continue toward Edrath on foot. The decision is practical: reach the kingdom, find help, report the vessel's situation, replenish supplies and look for a task or mercenary work. The exact contract and any supernatural explanation remain undecided.
+
+**Tone:** Friendship, humour, warmth, teamwork and a calm adventurous pause. Optional discoveries add texture without forcing new lore or a combat encounter.
+
