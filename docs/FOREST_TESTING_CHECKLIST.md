@@ -55,7 +55,9 @@ Record exact error text and the script/line number for every failure.
 - [ ] Inspect the monument; confirm the inscription becomes available and the objective updates.
 - [ ] Inspect the inscription; confirm the return marker becomes available and the objective updates.
 - [ ] Confirm the return marker cannot be inspected before the inscription is read.
-- [ ] Inspect the return marker; the player returns to the forest near the watchtower.
+- [ ] Inspect the return marker; the player returns to the forest near the watchtower and the caravan objective appears.
+- [ ] Confirm the caravan cannot be inspected before returning from the chamber.
+- [ ] Inspect the broken caravan; its route ledger reveals a village absent from the map and updates the trail checkpoint.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from `?` to a green check.
 
