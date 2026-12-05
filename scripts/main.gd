@@ -33,6 +33,7 @@ func _ready() -> void:
 	_build_environment()
 	_cache_atmosphere_nodes()
 	_build_player()
+	_load_settings()
 	_build_hud()
 	get_viewport().size_changed.connect(_layout_hud)
 	_layout_hud()
@@ -867,9 +868,28 @@ func _restart_slice() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
+func _load_settings() -> void:
+	# Keep player preferences across app restarts without treating them as
+	# campaign progress or requiring an account/cloud save system.
+	var settings := ConfigFile.new()
+	var error := settings.load("user://settings.cfg")
+	if error != OK:
+		return
+	var saved_sensitivity: Variant = settings.get_value("controls", "look_sensitivity", player.look_sensitivity)
+	if saved_sensitivity is float or saved_sensitivity is int:
+		player.look_sensitivity = clampf(float(saved_sensitivity), 0.001, 0.006)
+
+func _save_settings() -> void:
+	var settings := ConfigFile.new()
+	settings.set_value("controls", "look_sensitivity", player.look_sensitivity)
+	var error := settings.save("user://settings.cfg")
+	if error != OK:
+		push_warning("Could not save player settings: %s" % error)
+
 func _on_sensitivity_changed(value: float) -> void:
 	player.look_sensitivity = value
 	sensitivity_value_label.text = "%.4f" % value
+	_save_settings()
 
 func _on_interactable_inspected(target: Node3D) -> void:
 	if target == watchtower:
