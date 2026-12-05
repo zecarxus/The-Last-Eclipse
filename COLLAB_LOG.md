@@ -299,3 +299,18 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Design direction:** Build systemic world response in layers: movement and camera feedback, reactive environmental objects, loose-prop physics, then richer character animation and authored interaction animations. Do not equate detail with expensive geometry or uncontrolled physics.
 
 **Verification:** Source changes and documentation were committed through GitHub. Godot parsing, runtime camera behaviour, visual sway, performance and Android touch/device behaviour remain untested.
+
+## ChatGPT — 2026-12-05 — Reactive world detail pass
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**World response changes:**
+- Replaced static caravan cargo blocks with damped rigid-body crates, each with a matching box collision shape.
+- Added a small, physics-step-scaled push impulse when the player moves into a rigid body, so loose cargo can shift under contact.
+- Retained the low-amplitude wind response and grounded camera step-bob from the first feel pass.
+
+**Design rule:** Use a small number of meaningful physical interactions before expanding the simulation. Objects should react predictably and settle; avoid adding physics to every decorative mesh.
+
+**Verification:** GitHub source writes succeeded. The push feel, rigid-body stability, wind animation, parser validity, runtime and Android performance are not yet tested in Godot.
