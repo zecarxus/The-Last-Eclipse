@@ -367,3 +367,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** GitHub source/documentation writes succeeded. Godot parser/import, visual appearance, Android compatibility, frame pacing and comfort/readability have not been tested in runtime.
 
 **Next action:** Review the project owner's video, then tune fog distance, camera scale, tree silhouettes, light placement and material palette against the actual intended look before creating or integrating Blender assets.
+
+
+## ChatGPT — 2026-12-05 — Procedural canopy variation pass
+
+**Status:** SOURCE COMMITTED — Godot runtime and Android verification pending.
+
+**Reason:** The current tree line used nearly identical spherical crowns, which made the forest read as a repeated primitive blockout rather than a calm, layered natural space. Until the project owner's reference video is available, the pass stays deliberately conservative.
+
+**Change:** Updated `scripts/main.gd` so each existing canopy varies in radius, vertical proportion, scale, tilt, height offset and muted blue-green leaf tone. Kept one canopy mesh per tree to avoid multiplying canopy draw calls. No new lore-bearing props, symbols or story facts were added.
+
+**Verification:** Commit accepted by GitHub. No Godot runtime, visual or Android performance test has been performed. Review the actual silhouette and scale against the owner's forthcoming video before expanding into roots, ground clutter, rocks or Blender-authored assets.
