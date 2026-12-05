@@ -54,6 +54,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if mobile_controls:
+		# Keep the mobile look control tied to the same sensitivity setting as desktop.
+		mobile_controls.look_sensitivity = look_sensitivity
 		var look := mobile_controls.consume_look_delta()
 		camera_yaw -= look.x
 		camera_pitch = clampf(camera_pitch - look.y, -0.85, 0.35)
@@ -140,7 +142,6 @@ func _push_rigid_bodies(delta: float) -> void:
 			var impact_strength := clampf(horizontal_motion.length() * 2.0 * delta, 0.0, 0.12)
 			body.apply_central_impulse(push_direction * impact_strength)
 
-
 func toggle_view_mode() -> void:
 	set_first_person(not is_first_person)
 
@@ -155,6 +156,6 @@ func _apply_view_mode() -> void:
 	if camera:
 		camera.position = camera_home
 	if character_presentation:
-		# Hide the full placeholder body in FPP to prevent the head/torso clipping
-		# into the camera. First-person hands can be authored as a separate rig later.
+		# Hide the full placeholder body in FPP to prevent head/torso clipping.
+		# First-person hands can be authored as a separate rig later.
 		character_presentation.visible = not is_first_person
