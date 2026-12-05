@@ -13,7 +13,7 @@ The repository is the shared source of truth for human and AI contributors.
 - [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
 - [Visual Direction](docs/VISUAL_DIRECTION.md) — dark, soothing, uncanny and comfortable art-direction guidance.
 - [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
-- [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — editor, desktop, Android and performance checks.
+- [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — automated CI, editor, desktop, Android and performance checks.\n- [Godot validation workflow](.github/workflows/godot-validation.yml) — headless project import and main-scene smoke test.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
 - [COLLAB.md](COLLAB.md) — quick-start instructions for any AI or human joining the shared workspace.
 - [COLLAB_LOG.md](COLLAB_LOG.md) — append-only handoff log for review requests, findings and next actions.
