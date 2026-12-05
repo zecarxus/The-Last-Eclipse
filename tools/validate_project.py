@@ -66,7 +66,7 @@ else:
         errors.append("scripts/reunion_camp.gd: camp lantern is missing")
     if "CampfireRest" not in camp_script or "interactable" not in camp_script:
         errors.append("scripts/reunion_camp.gd: optional campfire interaction is missing")
-if "reunion_camp_memory = camp.get_node_or_null(\"CampfireRest\")" not in main_script:
+if "reunion_camp_memory = camp.get_node_or_null("CampfireRest")" not in main_script:
     errors.append("scripts/main.gd: campfire interaction is not connected to the forest scene")
 if "_build_reunion_search()" not in main_script or "func _build_reunion_search() -> void:" not in main_script:
     errors.append("scripts/main.gd: separated crew discovery points are missing")
@@ -76,7 +76,7 @@ if "crew_progress_label = Label.new()" not in main_script or "CREW REUNITED  0/5
     errors.append("scripts/main.gd: persistent crew reunion progress HUD is missing")
 if 'crew_progress_label.text = "CREW REUNITED  %d/5" % count' not in main_script:
     errors.append("scripts/main.gd: crew reunion HUD does not update on discovery")
-if "target.has_meta(\"companion_index\")" not in main_script:
+if "target.has_meta("companion_index")" not in main_script:
     errors.append("scripts/main.gd: crew discovery interaction is not connected")
 if "if target == reunion_camp_memory:" not in main_script:
     errors.append("scripts/main.gd: campfire interaction must not count as a story trace")
