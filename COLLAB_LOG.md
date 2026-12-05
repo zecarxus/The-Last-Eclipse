@@ -284,3 +284,18 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the forest guide, acceptance checklist and Chapter One roadmap.
 
 **Verification:** The source was fetched before editing and the implementation/documentation commits were accepted by GitHub. Runtime behaviour, mesh appearance, interaction distance, GDScript parsing, Android export and device performance remain untested because no Godot executable is available in this workflow.
+
+## ChatGPT — 2026-12-05 — First world-feel pass
+
+**Status:** SOURCE UPDATED — runtime verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Player/environment feel:**
+- Reworked generated tree visuals under individual pivots so trunks and crowns receive slightly different wind phases and strengths; their separate trunk collision bodies remain static.
+- Added a restrained camera step-bob driven by grounded horizontal player speed, with a smooth return to the resting camera position when movement stops.
+- Kept the effect deliberately subtle for the current placeholder character and mobile performance budget.
+
+**Design direction:** Build systemic world response in layers: movement and camera feedback, reactive environmental objects, loose-prop physics, then richer character animation and authored interaction animations. Do not equate detail with expensive geometry or uncontrolled physics.
+
+**Verification:** Source changes and documentation were committed through GitHub. Godot parsing, runtime camera behaviour, visual sway, performance and Android touch/device behaviour remain untested.
