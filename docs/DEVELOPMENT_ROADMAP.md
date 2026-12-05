@@ -41,12 +41,13 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
 - [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
 - [x] Mobile touch controls (source implemented, including analog joystick strength and separate two-finger camera look; runtime validation pending).
+- [x] Six-person reunion-camp visual staging with five idle companion placeholders and a restrained campfire (source implemented; visual/performance validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
 - [x] Two inspectable story clues (source implemented; runtime validation pending).
 - [x] Basic pause/settings interface (source implemented: pause/resume, restart and locally persisted camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Push run #56 and pull-request run #57 both passed on commit `cc9b8aa`. Earlier PR runs failed because an older head revision contained a literal escaped newline in the roadmap; the current head and its PR merge validation now pass. A green workflow is a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Push run #62 and pull-request run #63 both passed on commit `70636ee`. Earlier PR runs failed because an older head revision contained a literal escaped newline in the roadmap; the current head and its PR merge validation now pass. A green workflow is a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
 
 **Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 
