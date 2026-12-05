@@ -43,9 +43,10 @@ Record exact error text and the script/line number for every failure.
 
 ## 4. Separated crew reunion
 
+- [ ] The persistent HUD counter begins at CREW REUNITED 0/5.
 - [ ] Five crew discovery markers appear at distinct forest locations.
 - [ ] Inspecting a marker reveals exactly one previously hidden companion at camp.
-- [ ] The status count advances once per companion and reaches 5/5.
+- [ ] The persistent HUD counter advances once per companion and reaches 5/5, even after other status messages appear.
 - [ ] A found marker changes to a check and cannot reveal the same companion twice.
 - [ ] The campfire reflection correctly describes the crew as still scattered before 5/5.
 - [ ] At 5/5, all five companion placeholders are visible around the campfire.
