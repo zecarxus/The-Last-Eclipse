@@ -3,6 +3,7 @@ extends Node3D
 const PLAYER_SCRIPT := preload("res://scripts/player_controller.gd")
 const MOBILE_SCRIPT := preload("res://scripts/mobile_controls.gd")
 const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
+const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -161,12 +162,20 @@ func _build_environment() -> void:
 
 	_build_tree_line()
 	_build_atmosphere_details()
+	_build_reunion_camp()
 	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
 	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
 	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
+
+func _build_reunion_camp() -> void:
+	var camp := Node3D.new()
+	camp.name = "ReunionCamp"
+	camp.set_script(REUNION_CAMP_SCRIPT)
+	camp.position = Vector3(0, 0, 0.6)
+	add_child(camp)
 
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
