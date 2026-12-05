@@ -138,6 +138,7 @@ func _build_environment() -> void:
 	ground_collision.position.y = -0.15
 	ground.add_child(ground_collision)
 	add_child(ground)
+	_build_ground_accents()
 
 	_build_tree_line()
 	_build_atmosphere_details()
@@ -147,6 +148,57 @@ func _build_environment() -> void:
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
 	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
+
+func _build_ground_accents() -> void:
+	# A single MultiMesh keeps the small ground stones to one mesh instance,
+	# adding foreground scale cues without dozens of separate draw calls.
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radius = 0.5
+	stone_mesh.height = 1.0
+	stone_mesh.radial_segments = 7
+	stone_mesh.rings = 4
+	var stone_material := StandardMaterial3D.new()
+	stone_material.albedo_color = Color(0.105, 0.13, 0.19)
+	stone_material.roughness = 1.0
+	stone_mesh.material = stone_material
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.mesh = stone_mesh
+	multimesh.instance_count = 54
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 61309
+	var placed := 0
+	var attempts := 0
+	while placed < multimesh.instance_count and attempts < 240:
+		attempts += 1
+		var x := rng.randf_range(-34.0, 34.0)
+		var z := rng.randf_range(-34.0, 5.0)
+		var point := Vector2(x, z)
+		# Keep the spawn clearing, main approach and known clue locations clear.
+		if point.length() < 7.0:
+			continue
+		if absf(x) < 2.8 and z < -3.0 and z > -23.0:
+			continue
+		if point.distance_to(Vector2(4.0, -5.0)) < 2.4:
+			continue
+		if point.distance_to(Vector2(-7.0, -15.0)) < 2.4:
+			continue
+		var scale := Vector3(rng.randf_range(0.18, 0.42), rng.randf_range(0.035, 0.075), rng.randf_range(0.14, 0.34))
+		var rotation := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
+		var basis := Basis.from_euler(rotation).scaled(scale)
+		multimesh.set_instance_transform(placed, Transform3D(basis, Vector3(x, scale.y * 0.45, z)))
+		var shade := rng.randf_range(0.82, 1.12)
+		multimesh.set_instance_color(placed, Color(shade, shade, shade * rng.randf_range(1.0, 1.12), 1.0))
+		placed += 1
+
+	multimesh.instance_count = placed
+	var accents := MultiMeshInstance3D.new()
+	accents.name = "GroundStoneAccents"
+	accents.multimesh = multimesh
+	add_child(accents)
 
 func _build_atmosphere_details() -> void:
 	# Small emissive motes provide a quiet sense of depth without costly
