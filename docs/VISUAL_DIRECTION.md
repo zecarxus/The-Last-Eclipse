@@ -19,8 +19,8 @@ The uncanny quality should usually be subtle. Avoid turning every tree, sound, p
 
 ## Forest palette
 
-- Deep pine and blue-green foliage.
-- Muted slate, mist grey and cool stone.
+- Deep pine foliage with a stronger moonlit cobalt / blue-violet influence in the night atmosphere.
+- Cool slate, blue-grey mist and moonlit stone; keep local materials distinct rather than tinting everything the same blue.
 - Weathered brown timber and dark earth.
 - Sparse, restrained amber light for visual warmth.
 - Occasional pale green-grey emissive accents, used sparingly.
@@ -33,7 +33,7 @@ Warm light should feel like a small invitation inside a cool environment, not a 
 - Use fog to create depth and soften distant silhouettes; do not obscure the path or important clues.
 - Keep the brightest elements intentional: a landmark, a safe point, a readable clue or a meaningful light source.
 - Shadows should create composition and depth, not make navigation frustrating.
-- Avoid excessive bloom, saturated neon, hard colour grading and constant high-contrast horror lighting.
+- The supplied visual reference uses saturated cobalt moonlight and luminous blue accents. Borrow its night-time colour contrast, but avoid excessive bloom, neon surfaces, hard colour grading and constant high-contrast horror lighting.
 
 ## Environment design
 
@@ -56,8 +56,8 @@ Edrath is a functioning kingdom. Its visual identity must include inhabited, mai
 
 ## Current prototype application
 
-The forest source now experiments with cool ambient colour, low-density fog, a restrained warm waylight and a small number of low-cost emissive drifting motes. These are first-pass placeholders, not a final visual target. Their density, visibility and performance require Godot runtime and Android testing.
+After reviewing the supplied short visual-reference clip, the forest source now shifts its night atmosphere toward deeper cobalt sky tones, blue-grey fog, cooler ambient illumination and a restrained blue mote tint. The warm waylight remains as a comfort contrast. This is a small palette experiment, not a final grade or a literal recreation of the reference. Density, readability and performance require Godot runtime and Android testing.
 
 ## Approval rule
 
-The project owner's forthcoming gameplay/environment video is the next visual reference for judging scale, comfort, colour balance, camera height and environmental density. Do not lock final art assets or aggressively alter the palette before reviewing that reference.
+The supplied reference clip informs colour and mood only; it does not establish final world assets, architecture, camera scale or scene layout. Review the owner's forthcoming gameplay/environment capture before locking final art assets or making large-scale visual changes.
