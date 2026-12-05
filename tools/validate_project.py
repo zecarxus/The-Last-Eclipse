@@ -54,6 +54,10 @@ else:
         errors.append("scripts/reunion_camp.gd: companions must remain in the idle animation state")
     if "CampfireLight" not in camp_script:
         errors.append("scripts/reunion_camp.gd: campfire lighting is missing")
+    if "Bedroll_" not in camp_script or "SupplyBundle_" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp resting supplies are missing")
+    if "CampLantern" not in camp_script:
+        errors.append("scripts/reunion_camp.gd: camp lantern is missing")
 
 # Persisted camera sensitivity must reject non-finite values before clamping.
 if "if is_finite(parsed_sensitivity):" not in main_script:
