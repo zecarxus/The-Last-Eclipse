@@ -270,3 +270,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the forest guide, test checklist and roadmap to reflect the new progression.
 
 **Verification:** Source-level assertions only. Godot import, parser, scene layout, interaction distance, Android export and physical-device testing remain pending.
+
+## ChatGPT — 2026-12-05 — Abandoned caravan and uncharted route
+
+**Status:** SOURCE IMPLEMENTED — runtime and Android verification pending.
+
+**Branch:** `prototype/forest-slice-polish`.
+
+**Gameplay changes:**
+- Added a broken merchant caravan blockout on the forest trail, using simple cart-bed, wheel and crate geometry.
+- The caravan is initially locked as an interactable and becomes available only after the player completes the underground chamber sequence and returns to the forest.
+- Inspecting the caravan reveals a damp route ledger marking a village absent from the watchtower map, with six notches beside its name.
+- Updated the forest guide, acceptance checklist and Chapter One roadmap.
+
+**Verification:** The source was fetched before editing and the implementation/documentation commits were accepted by GitHub. Runtime behaviour, mesh appearance, interaction distance, GDScript parsing, Android export and device performance remain untested because no Godot executable is available in this workflow.
