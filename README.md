@@ -11,6 +11,7 @@ The repository is the shared source of truth for human and AI contributors.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
 - [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
+- [Visual Direction](docs/VISUAL_DIRECTION.md) — dark, soothing, uncanny and comfortable art-direction guidance.
 - [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
 - [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — editor, desktop, Android and performance checks.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor roles, review rules and handoff guidance.
@@ -56,7 +57,7 @@ See [the full roadmap](docs/DEVELOPMENT_ROADMAP.md). The high-level sequence is:
 
 ## Current status
 
-**Source prototype implemented; runtime validation pending.** The current solo-development branch `prototype/character-presence` builds on `prototype/forest-slice-polish`. It contains a procedural forest blockout, desktop and touch controls, a procedural humanoid player presentation with movement-driven limb animation, two inspectable clues, tree-trunk collision, an underground chamber and the abandoned caravan / missing-village ledger sequence.
+**Source prototype implemented; runtime validation pending.** The current solo-development branch `prototype/character-presence` builds on `prototype/forest-slice-polish`. It contains a procedural forest blockout, desktop and touch controls, a procedural humanoid player presentation with movement-driven limb animation, a first-pass fog-and-light atmosphere experiment, two inspectable clues, tree-trunk collision, an underground chamber and the abandoned caravan / missing-village ledger sequence.
 
 The implementation remains on feature branches and has not been merged into the default branch. The project has not yet been imported or run in the Godot editor in this workflow, and no Android export or device test has been performed. The source should be treated as an unverified prototype, not a tested playable build. See `docs/FOREST_SLICE.md`, `docs/CHARACTER_PRESENCE.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
 
