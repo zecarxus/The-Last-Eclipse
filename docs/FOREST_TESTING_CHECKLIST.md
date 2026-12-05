@@ -29,7 +29,13 @@ Record exact error text and the script/line number for every failure.
 - [ ] WASD movement works in all four directions.
 - [ ] Arrow-key movement works.
 - [ ] Diagonal movement is not faster than straight movement.
-- [ ] Player remains grounded on the forest floor.\n- [ ] The visible capsule is hidden and the procedural humanoid is visible.\n- [ ] Character feet meet the ground without obvious floating or penetration.\n- [ ] Character smoothly faces its movement direction while the camera remains independently controlled.\n- [ ] Arms and legs swing in opposition while walking.\n- [ ] Limbs settle smoothly after movement stops.\n- [ ] Character remains visually stable while entering and returning from the underground chamber.
+- [ ] Player remains grounded on the forest floor.
+- [ ] The visible capsule is hidden and the procedural humanoid is visible.
+- [ ] Character feet meet the ground without obvious floating or penetration.
+- [ ] Character smoothly faces its movement direction while the camera remains independently controlled.
+- [ ] Arms and legs swing in opposition while walking.
+- [ ] Limbs settle smoothly after movement stops.
+- [ ] Character remains visually stable while entering and returning from the underground chamber.
 - [ ] Player cannot pass through tree trunks or the watchtower.
 - [ ] Hold right mouse and move to rotate the camera.
 - [ ] Releasing right mouse releases capture.
@@ -76,7 +82,8 @@ Record exact error text and the script/line number for every failure.
 ## 5. Android touch controls
 
 - [ ] Export/install a debug build on the target phone.
-- [ ] Left-side touch drag moves the player.\n- [ ] Character facing and limb animation respond correctly to touch movement.
+- [ ] Left-side touch drag moves the player.
+- [ ] Character facing and limb animation respond correctly to touch movement.
 - [ ] Releasing the movement finger stops movement.
 - [ ] A second finger on the right side rotates the camera.
 - [ ] Releasing the look finger stops camera input.
