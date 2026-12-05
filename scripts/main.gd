@@ -8,6 +8,7 @@ const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 var player: ForestPlayer
 var status_label: Label
 var objective_label: Label
+var crew_progress_label: Label
 var objective_complete: bool = false
 var inspected_trace_count: int = 0
 var watchtower: StaticBody3D
@@ -776,6 +777,14 @@ func _build_hud() -> void:
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(objective_label)
 
+	crew_progress_label = Label.new()
+	crew_progress_label.name = "CrewProgress"
+	crew_progress_label.position = Vector2(20, 96)
+	crew_progress_label.add_theme_font_size_override("font_size", 14)
+	crew_progress_label.add_theme_color_override("font_color", Color(0.48, 0.72, 0.78))
+	crew_progress_label.text = "CREW REUNITED  0/5"
+	layer.add_child(crew_progress_label)
+
 	help_label = Label.new()
 	help_label.name = "ControlHint"
 	help_label.text = "LEFT: MOVE   •   RIGHT: LOOK"
@@ -815,6 +824,9 @@ func _layout_hud() -> void:
 	if objective_label:
 		objective_label.position = Vector2(20, 48)
 		objective_label.size = Vector2(text_width, 48)
+	if crew_progress_label:
+		crew_progress_label.position = Vector2(20, 98)
+		crew_progress_label.size = Vector2(text_width, 24)
 	if help_label:
 		help_label.position = Vector2(20, height - 34.0)
 		help_label.size = Vector2(maxf(140.0, width - 220.0), 26.0)
@@ -973,6 +985,9 @@ func _on_interactable_inspected(target: Node3D) -> void:
 				marker_label.text = "✓"
 				marker_label.modulate = Color(0.45, 0.85, 0.65)
 			status_label.text = "One of the crew made it back to camp (%d/5)" % count
+			if crew_progress_label:
+				crew_progress_label.text = "CREW REUNITED  %d/5" % count
+				crew_progress_label.add_theme_color_override("font_color", Color(0.48, 0.72, 0.78) if count < 5 else Color(0.58, 0.84, 0.66))
 			if count == 5:
 				status_label.text = "All five have returned. The crew is together again."
 				if reunion_camp_memory:
