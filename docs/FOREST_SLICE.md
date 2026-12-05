@@ -1,19 +1,19 @@
 # Forest Exploration Slice — Prototype 01
 
-**Branch:** `prototype/forest-slice-polish` (based on `prototype/forest-exploration-slice`)  
-**Status:** Source committed; Godot import/runtime and Android tests not yet run.
+**Branch:** `prototype/character-presence` (based on `prototype/forest-slice-polish`)  
+**Status:** Character presentation source added; Godot import/runtime and Android tests not yet run.
 
 ## Included
 
 - Compact forest clearing assembled from primitive geometry.
 - Watchtower landmark for orientation.
-- Third-person placeholder player with collision and camera follow.
+- Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
 - Touchscreen left-side virtual joystick and right-side camera drag.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
-- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.
+- Subtle, individually phased wind sway on tree trunks and crowns, plus a light camera step-bob while walking to make movement feel less static.\n- A lightweight procedural humanoid placeholder that turns toward movement, swings arms and legs in opposition, and has subtle idle breathing. The visible capsule is hidden; its collision shape remains unchanged.
 - The abandoned caravan's loose cargo crates use rigid-body physics and can be nudged by the moving player; damping helps them settle instead of sliding forever.
 - A reusable `interactable.gd` component for world objects, with an interaction result and inspected state.
 - A gated objective sequence: inspect both traces, unlock the Old Watchtower map case, then reveal the sealed stairwell.
@@ -41,7 +41,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 - [ ] Project imports without parse/resource errors.
 - [ ] Main scene starts and displays the forest.
-- [ ] Player remains grounded and collides with the floor and watchtower.
+- [ ] Player remains grounded and collides with the floor and watchtower.\n- [ ] Procedural humanoid appears in place of the visible capsule.\n- [ ] Character faces its direction of travel without rotating the camera.\n- [ ] Arms and legs swing naturally while moving and settle when stopping.\n- [ ] Character feet visually meet the ground without obvious penetration or floating.
 - [ ] Keyboard movement and camera look work.
 - [ ] Touch joystick and camera drag work on Android.
 - [ ] INSPECT button and E key display clue text when close to either clue.
@@ -57,7 +57,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 ## Known limitations
 
-- Placeholder geometry only; no production character model, animation, authored foliage or sound.
+- Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The six protagonists do not yet have individual visual designs.
 - Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision.
 - No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
@@ -65,5 +65,5 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 
 ## Next milestone
 
-Import and run this slice in Godot 4, fix any parser/runtime issues, then test touch controls and the surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
+Import and run this branch in Godot 4, fix any parser/runtime issues, then validate the procedural character presentation, touch controls and surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
 
