@@ -58,9 +58,9 @@ See [the full roadmap](docs/DEVELOPMENT_ROADMAP.md). The high-level sequence is:
 
 ## Current status
 
-**Source prototype implemented; runtime validation pending.** The current solo-development branch `prototype/character-presence` builds on `prototype/forest-slice-polish`. It contains a procedural forest blockout, desktop and touch controls, a procedural humanoid player presentation with movement-driven limb animation, a first-pass fog-and-light atmosphere experiment, two inspectable clues, tree-trunk collision, an underground chamber and the abandoned caravan / missing-village ledger sequence.
+**Source prototype implemented; automated headless validation passed.** The current solo-development branch `prototype/character-presence` builds on `prototype/forest-slice-polish`. It contains a procedural forest blockout, desktop and touch controls, a procedural humanoid player presentation with movement-driven limb animation, a first-pass fog-and-light atmosphere experiment, two inspectable clues, tree-trunk collision, an underground chamber and the abandoned caravan / missing-village ledger sequence.
 
-The implementation remains on feature branches and has not been merged into the default branch. The project has not yet been imported or run in the Godot editor in this workflow, and no Android export or device test has been performed. The source should be treated as an unverified prototype, not a tested playable build. See `docs/FOREST_SLICE.md`, `docs/CHARACTER_PRESENCE.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+The implementation remains on feature branches and has not been merged into the default branch. GitHub Actions has successfully imported the project in headless Godot 4.4.1, parsed the scripts and launched the main scene briefly. This does not replace visual editor review; no Android export or device test has been performed. The source should be treated as an unverified prototype, not a tested playable build. See `docs/FOREST_SLICE.md`, `docs/CHARACTER_PRESENCE.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
 
 Multiplayer, chat, voice, the flying-lighthouse opening sequence and the Edrath hub remain planned; they are not implemented in the current slice.
 
