@@ -13,7 +13,9 @@ Fill these in when testing:
 - Date:
 - Tester:
 
-## 1. Automated project gate\n\n- [ ] GitHub Actions workflow `Godot validation` completes successfully for the current branch/PR.\n- [ ] Confirm the workflow's Godot version is the intended project version before treating the result as authoritative.\n- [ ] Review the import and smoke-test logs; do not treat a green workflow as proof of correct visuals, touch behaviour or device performance.\n\n## 2. Editor import
+## 1. Automated project gate
+
+- [ ] GitHub Actions workflow `Godot validation` completes successfully for the current branch/PR.\n- [ ] Confirm the workflow's Godot version is the intended project version before treating the result as authoritative.\n- [ ] Review the import and smoke-test logs; do not treat a green workflow as proof of correct visuals, touch behaviour or device performance.\n\n## 2. Editor import
 
 - [ ] Open the repository at branch prototype/character-presence.
 - [ ] Confirm the project opens in Godot 4 without configuration warnings.
