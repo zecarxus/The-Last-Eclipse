@@ -482,13 +482,24 @@ func _build_caravan_wreck(at: Vector3) -> void:
 		wheel.rotation_degrees.z = 90
 		wheel.position = Vector3(side * 1.0, 0.52, 0.88)
 		caravan_wreck.add_child(wheel)
-	for offset in [Vector3(-0.9, 1.25, -0.45), Vector3(0.85, 1.2, -0.45), Vector3(-0.2, 1.25, 0.45)]:
-		var crate := MeshInstance3D.new()
+	for offset in [Vector3(-0.9, 1.35, -0.45), Vector3(0.85, 1.35, -0.45), Vector3(-0.2, 1.35, 0.45)]:
+		var crate := RigidBody3D.new()
+		crate.name = "LooseCargoCrate"
+		crate.mass = 1.8
+		crate.linear_damp = 2.0
+		crate.angular_damp = 3.0
+		crate.position = offset
+		var crate_mesh_instance := MeshInstance3D.new()
 		var crate_mesh := BoxMesh.new()
 		crate_mesh.size = Vector3(0.8, 0.65, 0.7)
 		crate_mesh.material = timber
-		crate.mesh = crate_mesh
-		crate.position = offset
+		crate_mesh_instance.mesh = crate_mesh
+		crate.add_child(crate_mesh_instance)
+		var crate_collision := CollisionShape3D.new()
+		var crate_shape := BoxShape3D.new()
+		crate_shape.size = Vector3(0.8, 0.65, 0.7)
+		crate_collision.shape = crate_shape
+		crate.add_child(crate_collision)
 		caravan_wreck.add_child(crate)
 	var marker := Label3D.new()
 	marker.name = "MarkerLabel"
