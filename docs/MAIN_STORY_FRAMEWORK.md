@@ -103,6 +103,52 @@ No faction should possess the complete truth. Each should contain sincere people
 ### Chapter One — The Journey
 Preserve the owner's existing opening: flying lighthouse, crew companionship, interruption, glider escape, scattered forest landings, reunion, wilderness discoveries and northern gates.
 
+### Reunion and shared camp — new owner-requested story beat
+
+After the six have found one another in the forest, do not send them straight onward. Give the group a proper stretch of time to feel like friends who have survived a frightening separation.
+
+**1. The reunion settles**
+
+- Let the reunion happen in stages: counting heads, checking that everyone is present, comparing where each person landed and what they saw, then finally relaxing enough to joke about it.
+- Each mercenary can contribute one small detail from their route: a strange landmark, a difficult crossing, a glimpse of the watchtower, or simply how they managed to find the others.
+- Allow different reactions. One person may be eager to move; another may insist that nobody goes anywhere until everyone has rested and checked their supplies.
+- The group's familiar rhythm returns through banter, gentle teasing and practical teamwork rather than a long exposition scene.
+
+**2. The glider-bag camp kit**
+
+- The group remembers the shared camp kit packed into the glider bag: one compact camp setup intended for all six, not six separate personal tents.
+- They choose a sheltered clearing that feels comfortable and gives them a view of the nearby approach. The place should feel like a temporary refuge, not a permanent base.
+- Make setting up camp a cooperative character moment. People sort the shared gear, arrange sleeping places, gather what they need, and make the clearing feel lived-in.
+- Keep the single shared shelter visually distinctive and believable as something designed to travel with the flying-lighthouse crew.
+
+**3. A proper barbecue and a little breathing room**
+
+- They make a simple barbecue from the food and provisions they still have. This is a warm, unhurried scene: food being prepared, people taking turns, stories overlapping, jokes returning and the group enjoying being together.
+- Let the conversation wander naturally. They can compare memories of the flight, argue lightly about who had the worst landing, talk about what they miss from home, or speculate about what Edrath will be like.
+- Give quieter characters room too: someone tending the food while listening, someone repairing a small piece of kit, someone sitting just outside the lantern light, someone making the others laugh.
+- The scene should have optional small activities rather than one forced conversation: checking the map, looking over recovered equipment, exploring the immediate clearing together, or taking a short turn keeping watch.
+- Let the player spend enough in-game time here to feel the contrast between the frightening forest and the comfort of the reunited group. The mood is adventurous, intimate in the sense of friendship, and relaxed — not romantic and not relentlessly ominous.
+
+**4. The practical decision to continue on foot**
+
+- Once everyone has eaten and rested, the group lays out what they know: the flying lighthouse cannot take them onward, they are in unfamiliar woodland, and Edrath is still the destination.
+- They discuss whether to wait, search farther for a safer route, or continue toward the kingdom. The shared decision is to travel on foot, keep together, and reach Edrath.
+- Their immediate purpose can remain practical and flexible: find help, report what happened to the vessel, replenish supplies and look for mercenary work or a task once they reach the kingdom. Do not force a grand destiny or decide the exact contract here.
+- Before leaving, they pack the shared camp kit back into the glider bag, check the map and supplies, agree on a route and a simple group travel order.
+- End the beat with the six leaving the little camp together. The camp should feel like the first place they reclaimed as a group after the crash.
+
+**5. Adventure details to make the forest feel explored**
+
+Use these as optional playable moments, not mandatory chores:
+- A short group walk to a nearby rise to get a better view of the forest and locate the direction of the old road.
+- A quiet stream or landmark that helps them orient themselves and gives the environment a peaceful pause.
+- A small optional discovery near camp — an old trail marker, a weathered boundary stone or a forgotten sign — that adds texture without explaining the central mystery.
+- A light teamwork moment where one person spots the route while another compares it with the map.
+- A brief night-time watch sequence in which the forest ambience changes and distant sounds make the world feel alive. Keep it subtle; do not confirm a supernatural explanation or force an attack.
+- A morning departure scene with packing, a last shared look at the camp and a bit of teasing about who has to carry the heavier part of the kit.
+
+**Pacing and tone:** This is a deliberate breathing space between the crash/reunion and the journey to Edrath. Let the barbecue and camp scene last long enough to build attachment to the six as a group. It should make the later forest exploration and arrival at the kingdom feel like a shared adventure rather than six characters being moved between plot points.
+
 ### Chapter Two — The Living Kingdom
 Explore Edrath. Establish ordinary life, the delivery problem, the missing vessel and the four factions. Let players choose whom to approach first.
 
