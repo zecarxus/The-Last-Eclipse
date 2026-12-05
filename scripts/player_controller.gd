@@ -17,7 +17,10 @@ var hud_label: Label
 var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
 var camera_home: Vector3 = Vector3(0, 1.1, 5.2)
+var first_person_camera_home: Vector3 = Vector3(0, 1.1, 0.02)
+var is_first_person: bool = false
 var character_presentation: Node3D
+var camera: Camera3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	character_presentation.set_script(PRESENTATION_SCRIPT)
 	character_presentation.position = Vector3(0.0, -0.85, 0.0)
 	add_child(character_presentation)
+	camera = camera_pivot.get_node("Camera3D") as Camera3D
+	_apply_view_mode()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
@@ -42,8 +47,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if event.pressed else Input.MOUSE_MODE_VISIBLE
-	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		interact()
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		toggle_view_mode()
 
 func _physics_process(delta: float) -> void:
 	if mobile_controls:
@@ -81,13 +88,12 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor() and horizontal_speed > 0.25:
 		walk_cycle += delta * clampf(horizontal_speed * 2.2, 2.0, 10.0)
 		var bob_strength := clampf(horizontal_speed / maxf(move_speed, 0.1), 0.0, 1.0)
-		var camera := camera_pivot.get_child(0) as Camera3D
 		if camera:
-			camera.position.y = camera_home.y + absf(sin(walk_cycle)) * 0.035 * bob_strength
-			camera.position.x = camera_home.x + sin(walk_cycle * 0.5) * 0.018 * bob_strength
+			var bob_scale := 0.35 if is_first_person else 1.0
+			camera.position.y = camera_home.y + absf(sin(walk_cycle)) * 0.035 * bob_strength * bob_scale
+			camera.position.x = camera_home.x + sin(walk_cycle * 0.5) * 0.018 * bob_strength * bob_scale
 	else:
 		walk_cycle = 0.0
-		var camera := camera_pivot.get_child(0) as Camera3D
 		if camera:
 			camera.position = camera.position.lerp(camera_home, minf(delta * 7.0, 1.0))
 	_update_nearby_clue()
@@ -133,3 +139,22 @@ func _push_rigid_bodies(delta: float) -> void:
 			var push_direction := horizontal_motion.normalized()
 			var impact_strength := clampf(horizontal_motion.length() * 2.0 * delta, 0.0, 0.12)
 			body.apply_central_impulse(push_direction * impact_strength)
+
+
+func toggle_view_mode() -> void:
+	set_first_person(not is_first_person)
+
+func set_first_person(enabled: bool) -> void:
+	if is_first_person == enabled:
+		return
+	is_first_person = enabled
+	_apply_view_mode()
+
+func _apply_view_mode() -> void:
+	camera_home = first_person_camera_home if is_first_person else Vector3(0, 1.1, 5.2)
+	if camera:
+		camera.position = camera_home
+	if character_presentation:
+		# Hide the full placeholder body in FPP to prevent the head/torso clipping
+		# into the camera. First-person hands can be authored as a separate rig later.
+		character_presentation.visible = not is_first_person
