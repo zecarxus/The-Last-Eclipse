@@ -25,7 +25,7 @@
 - The return interaction begins locked; inspecting the monument unlocks it and updates the objective, then returning brings the player back to the forest surface.
 - Returning from the chamber unlocks a broken merchant caravan on the trail; inspecting its route ledger reveals an uncharted village marked with six notches.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
-- A mobile-friendly pause overlay is available from the top-right pause button or Escape, with resume, restart and an in-session camera-sensitivity slider.
+- A mobile-friendly pause overlay is available from the top-right pause button or Escape, with resume, restart and a locally persisted camera-sensitivity slider.
 - Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
 
 ## Verification guide
