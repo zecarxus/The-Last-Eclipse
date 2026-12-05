@@ -84,7 +84,14 @@ func _physics_process(delta: float) -> void:
 	var right := camera_basis.x
 	var direction := right * input_vector.x + forward * -input_vector.y
 	direction.y = 0.0
-	direction = direction.normalized()
+	# Preserve joystick magnitude so gentle thumb movement produces a slow walk.
+	# Normalize only the heading; normalizing the whole vector here would turn
+	# every non-zero touch input into full-speed movement.
+	var input_strength := clampf(input_vector.length(), 0.0, 1.0)
+	if input_strength > 0.05:
+		direction = direction.normalized() * input_strength
+	else:
+		direction = Vector3.ZERO
 
 	var target_velocity := direction * move_speed
 	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
