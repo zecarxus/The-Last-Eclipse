@@ -1,6 +1,7 @@
 extends Node3D
 
 const PRESENTATION_SCRIPT := preload("res://scripts/player_presentation.gd")
+const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
 
 var fire_core: MeshInstance3D
 var fire_glow: OmniLight3D
@@ -9,6 +10,7 @@ var companions: Array[Node3D] = []
 
 func _ready() -> void:
 	_build_firepit()
+	_build_camp_memory()
 	_build_camp_supplies()
 	_build_companions()
 
@@ -23,6 +25,19 @@ func _process(delta: float) -> void:
 	for companion in companions:
 		if is_instance_valid(companion):
 			companion.call("update_motion", delta, Vector3.ZERO, 3.5, true)
+
+
+func _build_camp_memory() -> void:
+	# A quiet optional interaction gives the player a reason to approach the
+	# fire without turning this staging scene into an unapproved cutscene.
+	var memory := Node3D.new()
+	memory.name = "CampfireRest"
+	memory.set_script(INTERACTABLE_SCRIPT)
+	memory.set("display_name", "The Crew's Camp")
+	memory.set("description", "The fire has settled into a steady glow. Packs are set down, bedrolls are unrolled, and the five others have gathered close enough to share the warmth. For a little while, the forest can wait.")
+	memory.position = Vector3(0, 0, 0)
+	memory.add_to_group("interactables")
+	add_child(memory)
 
 func _build_firepit() -> void:
 	var stone_material := StandardMaterial3D.new()
