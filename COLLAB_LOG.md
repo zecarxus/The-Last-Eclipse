@@ -421,3 +421,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Design constraints:** These are non-interactive, non-colliding environmental details. They do not represent clues, symbols or new story information. The pass adds a little foreground scale variation without introducing authored assets or a large number of draw calls.
 
 **Verification:** GitHub accepted the source and documentation updates. Actual distribution, ground contact, visual density, GDScript parsing and Android rendering/performance remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — First-person / third-person camera mode
+
+**Status:** SOURCE IMPLEMENTED — Godot runtime and Android verification pending.
+
+**Change:** Added a shared camera-mode switch to the forest player controller. Third-person remains the default. First-person moves the camera to eye height and hides the neutral placeholder body to avoid camera clipping. The on-screen view button switches modes on touch devices; the V key switches modes on desktop. First-person camera bob is reduced for comfort. Switching perspective does not reset player position or movement.
+
+**Limitations:** No first-person hands/arms, camera collision handling, saved preference or multiplayer camera ownership yet. These are intentionally deferred until the core perspective switch is verified.
+
+**Verification:** Source and documentation commits accepted by GitHub. Godot parsing, in-engine camera placement, touch layout, camera comfort and Android performance remain untested because no Godot runtime/export environment is available in this workflow.
