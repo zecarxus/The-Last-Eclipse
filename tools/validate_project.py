@@ -72,6 +72,10 @@ if "_build_reunion_search()" not in main_script or "func _build_reunion_search()
     errors.append("scripts/main.gd: separated crew discovery points are missing")
 if "reunion_camp_memory.set" not in main_script:
     errors.append("scripts/main.gd: camp reflection is not updated after full reunion")
+if \"crew_progress_label = Label.new()\" not in main_script or \"CREW REUNITED  0/5\" not in main_script:
+    errors.append("scripts/main.gd: persistent crew reunion progress HUD is missing")
+if \"crew_progress_label.text = \\\"CREW REUNITED  %d/5\\\" % count\" not in main_script:
+    errors.append("scripts/main.gd: crew reunion HUD does not update on discovery")
 if "target.has_meta(\"companion_index\")" not in main_script:
     errors.append("scripts/main.gd: crew discovery interaction is not connected")
 if "if target == reunion_camp_memory:" not in main_script:
