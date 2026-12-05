@@ -3,6 +3,7 @@ class_name MobileControls
 
 var move_vector: Vector2 = Vector2.ZERO
 var look_delta: Vector2 = Vector2.ZERO
+var touch_block_rects: Array[Rect2] = []
 var _move_finger: int = -1
 var _look_finger: int = -1
 var _move_origin: Vector2 = Vector2.ZERO
@@ -18,10 +19,23 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
+	elif what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_reset_touch_state()
+
+func set_touch_block_rects(rects: Array[Rect2]) -> void:
+	touch_block_rects = rects
+
+func _is_touch_blocked(point: Vector2) -> bool:
+	for blocked_rect in touch_block_rects:
+		if blocked_rect.has_point(point):
+			return true
+	return false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
+			if _is_touch_blocked(event.position):
+				return
 			if event.position.x < size.x * 0.45 and _move_finger == -1:
 				_move_finger = event.index
 				_move_origin = event.position
@@ -42,6 +56,13 @@ func _input(event: InputEvent) -> void:
 			_update_move()
 		elif event.index == _look_finger:
 			look_delta += event.screen_relative * _look_sensitivity
+
+func _reset_touch_state() -> void:
+	_move_finger = -1
+	_look_finger = -1
+	move_vector = Vector2.ZERO
+	look_delta = Vector2.ZERO
+	queue_redraw()
 
 func consume_look_delta() -> Vector2:
 	var result := look_delta
