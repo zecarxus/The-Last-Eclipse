@@ -520,3 +520,9 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 **Tone:** Friendship, humour, warmth, teamwork and a calm adventurous pause. Optional discoveries add texture without forcing new lore or a combat encounter.
 
+## ChatGPT — 2026-12-05 — Repository integrity checks
+
+**Changes:** Corrected two Markdown files that contained literal escaped newline sequences, which caused headings and links to render incorrectly. Added `tools/validate_project.py` to verify the configured main scene, script preload/resource paths, scene resource paths and selected Markdown formatting. Added this check to the Godot validation workflow before engine import.
+
+**Verification:** Source-level review only at commit time. The workflow will run the new Python check and then Godot 4.4.1 import/startup validation. A passing CI run still does not establish Android touch behaviour or device performance.
+
