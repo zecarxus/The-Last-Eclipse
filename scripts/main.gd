@@ -947,14 +947,19 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	network_panel.anchor_top = 0.5
 	network_panel.anchor_right = 0.5
 	network_panel.anchor_bottom = 0.5
-	network_panel.custom_minimum_size = Vector2(300, 420)
+	network_panel.custom_minimum_size = Vector2(300, 460)
 	network_panel.visible = false
 	network_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_overlay.add_child(network_panel)
 
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	network_panel.add_child(scroll)
+
 	var layout := VBoxContainer.new()
+	layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	layout.add_theme_constant_override("separation", 10)
-	network_panel.add_child(layout)
+	scroll.add_child(layout)
 
 	var heading := Label.new()
 	heading.text = "PRIVATE CREW SESSION"
@@ -981,7 +986,7 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	layout.add_child(address_title)
 	network_address_input = LineEdit.new()
 	network_address_input.placeholder_text = "Example: 192.168.1.10"
-	network_address_input.text = "127.0.0.1"
+	network_address_input.text = ""
 	layout.add_child(network_address_input)
 
 	var port_title := Label.new()
