@@ -13,6 +13,8 @@ signal interactable_inspected(target: Node3D)
 var nearby_interactable: Node3D
 var hud_label: Label
 var mobile_controls: MobileControls
+var walk_cycle: float = 0.0
+var camera_home: Vector3 = Vector3(0, 1.1, 5.2)
 
 @onready var camera_pivot: Node3D = $CameraPivot
 
@@ -58,6 +60,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
+	if is_on_floor() and horizontal_speed > 0.25:
+		walk_cycle += delta * clampf(horizontal_speed * 2.2, 2.0, 10.0)
+		var bob_strength := clampf(horizontal_speed / maxf(move_speed, 0.1), 0.0, 1.0)
+		camera_pivot.get_child(0).position.y = camera_home.y + absf(sin(walk_cycle)) * 0.035 * bob_strength
+		camera_pivot.get_child(0).position.x = camera_home.x + sin(walk_cycle * 0.5) * 0.018 * bob_strength
+	else:
+		walk_cycle = 0.0
+		var camera := camera_pivot.get_child(0) as Camera3D
+		if camera:
+			camera.position = camera.position.lerp(camera_home, minf(delta * 7.0, 1.0))
 	_update_nearby_clue()
 
 func _update_nearby_clue() -> void:
