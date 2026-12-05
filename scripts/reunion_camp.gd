@@ -35,7 +35,7 @@ func _build_camp_memory() -> void:
 	memory.name = "CampfireRest"
 	memory.set_script(INTERACTABLE_SCRIPT)
 	memory.set("display_name", "The Crew's Camp")
-	memory.set("description", "The fire has settled into a steady glow. Packs are set down, bedrolls are unrolled, and the five others have gathered close enough to share the warmth. For a little while, the forest can wait.")
+	memory.set("description", "The fire has settled into a steady glow. Packs are set down and bedrolls are unrolled, but the others are still scattered somewhere in the forest. The camp is ready when they find their way back.")
 	memory.position = Vector3(0, 0, 0)
 	memory.add_to_group("interactables")
 	add_child(memory)
