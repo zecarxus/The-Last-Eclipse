@@ -19,15 +19,18 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 ## Stage 1A — World and narrative foundations
 
-**Goal:** Establish the complete world structure and the campaign's central mystery before expanding into additional regions.
+**Goal:** Establish the connected world structure and campaign mystery before expanding into additional regions. The current active priority is the world atlas; further multiplayer feature expansion is paused until the map milestone is complete.
 
 - [x] Add a working world atlas draft (`docs/WORLD_ATLAS.md`).
 - [x] Add a main-story framework proposal (`docs/MAIN_STORY_FRAMEWORK.md`).
+- [x] Define a provisional north-up spatial layout, relative region anchors, landform/water logic, region adjacency and travel graph (`docs/WORLD_ATLAS.md`; not locked canon).
+- [x] Define Chapter One's forest-to-northern-gate route and authored-region boundaries at planning level.
 - [ ] Review and lock the neighbouring kingdom, Edrath's geography and capital layout with the project owner.
-- [ ] Convert the approved atlas into a region connection map and production blockout plan.
+- [ ] Convert the approved atlas into a scale-tested region connection map and production blockout plan.
+- [ ] Build the Chapter One forest and northern-approach geography blockout from the approved spatial plan.
 - [ ] Decide the opening mercenary contract and the first Edrath contact.
 
-**Exit criteria:** The world has a coherent geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
+**Exit criteria:** The world has a coherent, owner-reviewed geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
 
 ## Stage 1 — First playable forest slice
 

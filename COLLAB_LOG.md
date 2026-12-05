@@ -553,3 +553,23 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Accuracy notes:** The handoff records the last inspected main commit as `21728a86`. At creation, GitHub Actions run #154 was still recorded as in progress and must be checked again. No APK exists; no Android device or live multiplayer test has been performed. Old documentation contains stale branch/status notes and should be reconciled as encountered.
 
 **Next action:** Check current Actions status, then continue Stage A world atlas work. Update this handoff after the next meaningful change.
+
+
+---
+
+## ChatGPT — 2026-12-05 — Stage A spatial atlas pass
+
+**Status:** DOCUMENTATION / WORLD DESIGN UPDATED — owner review and playable blockout pending.
+
+**Owner direction:** Continue work with the map as the immediate priority. The owner may move to a new chat at any time, so keep the master handoff current after meaningful progress.
+
+**Changes:**
+- Expanded `docs/WORLD_ATLAS.md` from a regional inventory into a north-up spatial layout with provisional relative anchors, landform and river logic, six region definitions, region adjacency, a Mermaid travel graph, Chapter One route logic and authored-region streaming boundaries.
+- Established a provisional first-campaign arrangement: neighbouring kingdom west/southwest; broad flight corridor toward Edrath; forest landing region north/northwest of Edrath; southern/southeastern forest exit leading to the northern approach and Edrath's north gate; capital in a river valley.
+- Kept coordinates normalized and explicitly non-canonical. Names, exact borders, river course, distances, crash point, missing village and all Presence-related mysteries remain unresolved.
+- Updated `docs/DEVELOPMENT_ROADMAP.md` to make the spatial atlas the active map-first milestone and record what is complete versus pending.
+- Updated `docs/MASTER_HANDOFF.md` with the new status, completed planning work and next actions.
+
+**Verification:** Latest prior GitHub Actions run #155 for commit `6b071769` passed repository/Markdown validation and Godot 4.4.1 headless import/main-scene smoke test. This documentation-only commit will trigger a new workflow. No gameplay map scene or geometry was changed; no Android or multiplayer runtime testing was performed.
+
+**Next action:** Owner review of the provisional geography, then Atlas B: translate the existing forest locations into a player-scale layout with routes, path widths, elevations, sightlines and travel pacing; design the northern approach and gate connection. Do not start new multiplayer features before this map milestone.

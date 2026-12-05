@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-New-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-05  
-**Last inspected main commit:** `21728a86dfbfb69ad2d78122d1389fa3a72fd9ed`  
+**Last refreshed:** 2026-12-05 — map atlas spatial pass  
+**Last inspected main commit:** `6b071769890cfb2723a89254b68dc2e9328c80f1` (handoff creation); map spatial pass is the next commit.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -355,7 +355,15 @@ Owner supplied music references for mood/timed placeholders:
 
 These are inspiration/reference markers only. Do not bundle or reproduce copyrighted recordings. Use original/licensed alternatives or timed placeholders such as “[track placeholder] at [location/time] for [duration] seconds.” Complete a licence audit before distribution.
 
-## 15. How to update this handoff
+## 15. Latest map-first progress — 2026-12-05
+
+- GitHub Actions run #155 for handoff commit `6b071769` completed successfully: repository/Markdown validation passed and Godot 4.4.1 headless import plus main-scene smoke test passed.
+- `docs/WORLD_ATLAS.md` has now been expanded from a regional outline into a provisional spatial atlas: north-up schematic, relative coordinate anchors, Northwall ridge, eastern uplands, river-valley logic, six connected regions, travel graph, Chapter One route and authored-region streaming boundaries.
+- `docs/DEVELOPMENT_ROADMAP.md` now marks the spatial atlas work as completed at planning level and map-first as the active priority. Owner review and scale-tested blockout remain pending.
+- No gameplay map geometry was changed in this pass. The work is design/production documentation only.
+- Multiplayer feature expansion remains paused; the existing ENet and remote-proxy source stays in place.
+
+## 16. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
