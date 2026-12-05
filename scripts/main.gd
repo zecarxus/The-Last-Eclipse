@@ -14,6 +14,7 @@ var stairwell: StaticBody3D
 var chamber_monument: Node3D
 var chamber_inscription: Node3D
 var chamber_exit: Node3D
+var caravan_wreck: Node3D
 var pause_overlay: Control
 var pause_button: Button
 var sensitivity_slider: HSlider
@@ -101,6 +102,7 @@ func _build_environment() -> void:
 	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
 	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
+	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
 
 func _build_tree_line() -> void:
 	var rng := RandomNumberGenerator.new()
@@ -425,9 +427,59 @@ func _enter_underground_chamber() -> void:
 func _return_to_forest() -> void:
 	player.global_position = Vector3(4.5, 1, -11)
 	player.velocity = Vector3.ZERO
-	objective_label.text = "Objective: find the route beyond the forest"
+	caravan_wreck.set("interaction_enabled", true)
+	objective_label.text = "Objective: inspect the abandoned caravan on the trail"
 	status_label.text = "Forest surface"
 
+func _build_caravan_wreck(at: Vector3) -> void:
+	caravan_wreck = Node3D.new()
+	caravan_wreck.name = "AbandonedCaravan"
+	caravan_wreck.position = at
+	caravan_wreck.set_script(INTERACTABLE_SCRIPT)
+	caravan_wreck.set("display_name", "The Abandoned Caravan")
+	caravan_wreck.set("description", "A merchant cart lies broken across the trail. Its cargo has been searched, but there are no bodies and no clear signs of a struggle. A damp route ledger is pinned beneath a wheel: it marks a village absent from the watchtower map. Six small notches have been cut into the page beside the village name.")
+	caravan_wreck.set("interaction_enabled", false)
+	caravan_wreck.add_to_group("interactables")
+	var timber := StandardMaterial3D.new()
+	timber.albedo_color = Color(0.25, 0.16, 0.105)
+	timber.roughness = 1.0
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.16, 0.17, 0.16)
+	iron.metallic = 0.35
+	var bed := MeshInstance3D.new()
+	var bed_mesh := BoxMesh.new()
+	bed_mesh.size = Vector3(2.8, 0.22, 1.65)
+	bed_mesh.material = timber
+	bed.mesh = bed_mesh
+	bed.position = Vector3(0, 0.82, 0)
+	caravan_wreck.add_child(bed)
+	for side in [-1.0, 1.0]:
+		var wheel := MeshInstance3D.new()
+		var wheel_mesh := CylinderMesh.new()
+		wheel_mesh.top_radius = 0.48
+		wheel_mesh.bottom_radius = 0.48
+		wheel_mesh.height = 0.18
+		wheel_mesh.material = timber
+		wheel.mesh = wheel_mesh
+		wheel.rotation_degrees.z = 90
+		wheel.position = Vector3(side * 1.0, 0.52, 0.88)
+		caravan_wreck.add_child(wheel)
+	for offset in [Vector3(-0.9, 1.25, -0.45), Vector3(0.85, 1.2, -0.45), Vector3(-0.2, 1.25, 0.45)]:
+		var crate := MeshInstance3D.new()
+		var crate_mesh := BoxMesh.new()
+		crate_mesh.size = Vector3(0.8, 0.65, 0.7)
+		crate_mesh.material = timber
+		crate.mesh = crate_mesh
+		crate.position = offset
+		caravan_wreck.add_child(crate)
+	var marker := Label3D.new()
+	marker.name = "MarkerLabel"
+	marker.text = "?"
+	marker.position = Vector3(0, 2.5, 0)
+	marker.font_size = 42
+	marker.modulate = Color(0.92, 0.78, 0.48)
+	caravan_wreck.add_child(marker)
+	add_child(caravan_wreck)
 func _build_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Player"
@@ -639,6 +691,11 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		return
 	if target == chamber_exit:
 		_return_to_forest()
+		return
+	if target == caravan_wreck:
+		objective_complete = true
+		objective_label.text = "Forest trail discovered — an uncharted village is marked in the ledger"
+		status_label.text = "A village missing from the map"
 		return
 
 	inspected_trace_count += 1
