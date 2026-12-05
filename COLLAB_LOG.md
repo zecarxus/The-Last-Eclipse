@@ -399,3 +399,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** GitHub accepted the source and documentation commits. Godot parsing, in-engine appearance, shadow readability, Android performance and comfort have not been tested.
 
 **Next action:** Compare an actual in-engine capture against the supplied reference once the project can be run. Tune colour intensity and visibility before adding authored Blender assets or more expensive lighting.
+
+
+## ChatGPT — 2026-12-05 — Atmosphere update-loop optimisation
+
+**Status:** SOURCE UPDATED — runtime and profiling pending.
+
+**Change:** Added one-time caching for the forest's static wind-sway and ambient-mote node groups after environment construction. The frame update now iterates cached references rather than querying the SceneTree groups every frame. Environmental animation also stops while the pause menu is active, matching the paused game state.
+
+**Reason:** Keep recurring scene-management work out of the per-frame path and avoid visual motion continuing behind the pause overlay. This is a small, low-risk optimisation; it is not a measured performance claim.
+
+**Verification:** GitHub accepted the source update. GDScript parsing, pause behaviour, frame pacing and Android performance remain untested in Godot.
