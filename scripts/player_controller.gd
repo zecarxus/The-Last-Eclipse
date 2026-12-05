@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
-	_push_rigid_bodies()
+	_push_rigid_bodies(delta)
 	var horizontal_speed := Vector2(velocity.x, velocity.z).length()
 	if is_on_floor() and horizontal_speed > 0.25:
 		walk_cycle += delta * clampf(horizontal_speed * 2.2, 2.0, 10.0)
@@ -104,7 +104,7 @@ func interact() -> void:
 				hud_label.text = message
 			interactable_inspected.emit(nearby_interactable)
 
-func _push_rigid_bodies() -> void:
+func _push_rigid_bodies(delta: float) -> void:
 	var horizontal_motion := Vector3(velocity.x, 0.0, velocity.z)
 	if horizontal_motion.length_squared() < 0.04:
 		return
@@ -113,5 +113,5 @@ func _push_rigid_bodies() -> void:
 		var body := collision.get_collider()
 		if body is RigidBody3D:
 			var push_direction := horizontal_motion.normalized()
-			var impact_strength := clampf(horizontal_motion.length() * 0.22, 0.0, 1.2)
+			var impact_strength := clampf(horizontal_motion.length() * 2.0 * delta, 0.0, 0.12)
 			body.apply_central_impulse(push_direction * impact_strength)
