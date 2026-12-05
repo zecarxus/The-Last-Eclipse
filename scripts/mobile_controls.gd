@@ -56,12 +56,17 @@ func _input(event: InputEvent) -> void:
 		elif event.index == _look_finger:
 			look_delta += event.screen_relative * look_sensitivity
 
-func _reset_touch_state() -> void:
+func reset_input_state() -> void:
+	# Public reset hook used when gameplay is paused or the app loses focus.
+	# Prevent a held finger from leaving movement/camera input stuck on resume.
 	_move_finger = -1
 	_look_finger = -1
 	move_vector = Vector2.ZERO
 	look_delta = Vector2.ZERO
 	queue_redraw()
+
+func _reset_touch_state() -> void:
+	reset_input_state()
 
 func consume_look_delta() -> Vector2:
 	var result := look_delta
