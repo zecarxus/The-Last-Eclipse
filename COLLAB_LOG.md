@@ -410,3 +410,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Reason:** Keep recurring scene-management work out of the per-frame path and avoid visual motion continuing behind the pause overlay. This is a small, low-risk optimisation; it is not a measured performance claim.
 
 **Verification:** GitHub accepted the source update. GDScript parsing, pause behaviour, frame pacing and Android performance remain untested in Godot.
+
+
+## ChatGPT — 2026-12-05 — Low-cost forest floor detail
+
+**Status:** SOURCE UPDATED — visual and runtime verification pending.
+
+**Change:** Added 54 deterministic flattened stone accents using one `MultiMeshInstance3D` rather than 54 independent scene nodes. Placement uses a fixed random seed and excludes the spawn clearing, the central approach corridor and the two clue interaction areas.
+
+**Design constraints:** These are non-interactive, non-colliding environmental details. They do not represent clues, symbols or new story information. The pass adds a little foreground scale variation without introducing authored assets or a large number of draw calls.
+
+**Verification:** GitHub accepted the source and documentation updates. Actual distribution, ground contact, visual density, GDScript parsing and Android rendering/performance remain untested in Godot.
