@@ -30,7 +30,15 @@ Fill these in when testing:
 
 Record exact error text and the script/line number for every failure.
 
-## 3. Desktop movement and camera
+## 3. Reunion camp staging
+
+- [ ] Five companions are visible around the campfire, representing the other members of the six-person crew.
+- [ ] Companions face toward the campfire and show subtle idle breathing without unintended walking.
+- [ ] Individual travel-pack accents are visible but do not clip through the placeholder bodies.
+- [ ] Campfire glow and light remain subtle and do not cause distracting flicker or a large bright patch.
+- [ ] Camp does not block the player spawn, first movement path or nearby interactables.
+
+## 4. Desktop movement and camera
 
 - [ ] WASD movement works in all four directions.
 - [ ] Arrow-key movement works.
@@ -51,7 +59,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Camera movement has a subtle step rhythm while walking and settles when standing still.
 - [ ] Tree visuals sway gently at different phases while their trunk collision remains stable.
 
-## 4. First-person / third-person camera modes
+## 5. First-person / third-person camera modes
 
 - [ ] On-screen view button switches from TPP to FPP and updates its label.
 - [ ] On-screen view button switches back from FPP to TPP.
@@ -62,7 +70,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] First-person movement bob is subtle and comfortable.
 - [ ] View button does not overlap pause or inspection controls on phone aspect ratios.
 
-## 5. Interaction and objective
+## 6. Interaction and objective
 
 - [ ] Approach the Broken Survey Marker; the HUD shows its name.
 - [ ] Press E; the description appears.
@@ -88,7 +96,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Repeated inspection does not count the same clue twice.
 - [ ] An inspected clue changes its floating marker from ? to a green check.
 
-## 6. Pause menu and settings
+## 7. Pause menu and settings
 
 - [ ] Tap the top-right pause button; gameplay and camera movement stop.
 - [ ] Tap RESUME; gameplay continues.
@@ -103,7 +111,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
 - [ ] Confirm all pause controls remain reachable without scrolling or clipping.
 
-## 7. Android touch controls
+## 8. Android touch controls
 
 - [ ] Export/install a debug build on the target phone.
 - [ ] Left-side touch drag moves the player.
@@ -121,7 +129,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Test both FPP and TPP for at least five minutes each.
 - [ ] Check accidental touches near screen edges and Android gesture areas.
 
-## 8. Atmosphere and visual comfort
+## 9. Atmosphere and visual comfort
 
 - [ ] Fog creates depth without hiding navigation or interactable clues.
 - [ ] Ambient lighting preserves a calm, readable forest floor and character silhouette.
@@ -130,7 +138,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] The atmosphere remains comfortable to explore for several minutes; it does not feel like constant horror lighting.
 - [ ] Check the atmosphere on the minimum target Android device for readability and frame pacing.
 
-## 9. Performance and stability
+## 10. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
