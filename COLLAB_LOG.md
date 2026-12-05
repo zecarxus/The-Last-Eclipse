@@ -526,3 +526,9 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 **Verification:** Source-level review only at commit time. The workflow will run the new Python check and then Godot 4.4.1 import/startup validation. A passing CI run still does not establish Android touch behaviour or device performance.
 
+## ChatGPT — 2026-12-05 — Persistent camera preference
+
+**Code change:** The forest prototype now loads the saved camera-look sensitivity from `user://settings.cfg` at startup and clamps the value to the supported slider range. Moving the sensitivity slider saves the updated preference. This stores only a local control preference; it does not imply cloud saves or campaign progression.
+
+**Verification:** Added a manual relaunch check to the forest acceptance checklist. Godot parser/CI validation is pending for the latest commit; Android persistence must still be confirmed on the target phone.
+
