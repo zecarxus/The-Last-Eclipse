@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 		fire_glow.light_energy = 0.62 + pulse * 0.22
 	for companion in companions:
 		if is_instance_valid(companion):
-			companion.update_motion(delta, Vector3.ZERO, 3.5, true)
+			companion.call("update_motion", delta, Vector3.ZERO, 3.5, true)
 
 func _build_firepit() -> void:
 	var stone_material := StandardMaterial3D.new()
