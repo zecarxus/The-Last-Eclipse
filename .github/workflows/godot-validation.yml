@@ -5,9 +5,11 @@ on:
     branches:
       - prototype/forest-slice-polish
       - prototype/character-presence
+      - main
   push:
     branches:
       - prototype/character-presence
+      - main
   workflow_dispatch:
 
 permissions:
