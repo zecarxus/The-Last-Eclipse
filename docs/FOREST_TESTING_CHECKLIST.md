@@ -104,7 +104,8 @@ Record exact error text and the script/line number for every failure.
 - [ ] Releasing the look finger stops camera input.
 - [ ] Touching INSPECT does not start camera-look input.
 - [ ] Touching the view-mode or pause buttons does not rotate the camera.
-- [ ] Switching apps and returning does not leave movement or camera input stuck.
+- [ ] Switching apps and returning does not leave movement or camera input stuck (application focus-out reset).
+- [ ] Losing desktop window focus also clears active touch state in the editor/simulator.
 - [ ] While moving with the virtual joystick, open pause; after resuming, the player remains still until a fresh movement touch begins.
 - [ ] While rotating the camera with a touch drag, open pause; after resuming, the camera does not jump from stale touch input.
 - [ ] Controls remain reachable on narrow and wide aspect ratios.
