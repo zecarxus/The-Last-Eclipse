@@ -1794,11 +1794,11 @@ func _on_network_chat_send_pressed() -> void:
 func _on_network_chat_message_received(_peer_id: int, player_name: String, message: String) -> void:
 	if not network_chat_log:
 		return
-	var lines := network_chat_log.text.split("\\n", false)
+	var lines := network_chat_log.text.split("\n", false)
 	lines.append("%s: %s" % [player_name, message])
 	while lines.size() > 6:
 		lines.pop_front()
-	network_chat_log.text = "\\n".join(lines)
+	network_chat_log.text = "\n".join(lines)
 
 
 func _open_network_panel() -> void:
