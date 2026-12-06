@@ -420,8 +420,8 @@ func _build_atmosphere_details() -> void:
 
 func _build_forest_trails() -> void:
 	# Authored route ribbons establish a readable old-road spine and short
-	# discovery spurs. They are visual blockout geometry over the flat prototype
-	# ground; final terrain elevation and path collision are a later pass.
+	# discovery spurs. Each route span is split into short pieces so the surface
+	# follows the same height field as the terrain instead of bridging ridges.
 	forest_trail_segments.clear()
 	var routes: Array = [
 		[Vector2(0.0, 2.0), Vector2(0.8, -3.0), Vector2(-1.2, -7.0), Vector2(-2.0, -10.0), Vector2(-2.7, -15.0), Vector2(-4.2, -21.0), Vector2(-5.5, -28.0), Vector2(-4.0, -38.0)],
@@ -452,17 +452,26 @@ func _build_forest_trails() -> void:
 			var segment_length := delta.length()
 			if segment_length < 0.1:
 				continue
+			# Keep the full authored span for efficient tree/prop clearance tests.
 			forest_trail_segments.append(Vector4(start.x, start.y, finish.x, finish.y))
-
-			var segment := MeshInstance3D.new()
-			segment.name = "Trail_%02d_%02d" % [route_index, point_index]
-			var strip := BoxMesh.new()
-			strip.size = Vector3(route_width, 0.045, segment_length + 0.12)
-			strip.material = road_material if route_index == 0 else side_material
-			segment.mesh = strip
-			segment.position = Vector3((start.x + finish.x) * 0.5, _terrain_height((start.x + finish.x) * 0.5, (start.y + finish.y) * 0.5) + 0.045, (start.y + finish.y) * 0.5)
-			segment.rotation.y = atan2(delta.x, delta.y)
-			trail_root.add_child(segment)
+			var pieces := maxi(1, int(ceil(segment_length / 1.5)))
+			for piece_index in range(pieces):
+				var t0 := float(piece_index) / float(pieces)
+				var t1 := float(piece_index + 1) / float(pieces)
+				var piece_start := start.lerp(finish, t0)
+				var piece_finish := start.lerp(finish, t1)
+				var piece_delta := piece_finish - piece_start
+				var piece_length := piece_delta.length()
+				var midpoint := (piece_start + piece_finish) * 0.5
+				var segment := MeshInstance3D.new()
+				segment.name = "Trail_%02d_%02d_%02d" % [route_index, point_index, piece_index]
+				var strip := BoxMesh.new()
+				strip.size = Vector3(route_width, 0.045, piece_length + 0.10)
+				strip.material = road_material if route_index == 0 else side_material
+				segment.mesh = strip
+				segment.position = Vector3(midpoint.x, _terrain_height(midpoint.x, midpoint.y) + 0.045, midpoint.y)
+				segment.rotation.y = atan2(piece_delta.x, piece_delta.y)
+				trail_root.add_child(segment)
 
 func _is_near_forest_route(point: Vector2, clearance: float) -> bool:
 	for segment in forest_trail_segments:
