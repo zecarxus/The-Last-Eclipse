@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — first connected opening-flight controller added  
+**Last refreshed:** 2026-12-06 — interactive pilot familiarisation steps added  
 **Last inspected main commit:** `52c81a3461502ddab3e52d73b8dcef8f5c675869` — Actions run #209 passed on the previous commit, including Godot 4.4.1 import/script parse and main-scene startup. The workflow now additionally launches the flying-lighthouse preview; its new run must be checked before claiming that preview smoke test passed.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -555,3 +555,13 @@ After meaningful work:
 **Important limitations:** This is a first deterministic arcade prototype. It is not yet the final challenging flight tutorial. Steering is currently yaw-only; no independent pitch/roll controls, terrain, collision, real wind forces, rotor failure, story events, emergency release, crew role split, multiplayer sync or Android test is present. The fuel model is a prototype tuning constant, not final mission timing.
 
 **Next:** fix any CI parser/runtime issues; then add pilot-friendly roll/pitch control without overloading mobile touch, tune the vessel's response, and implement the first tutorial objective before layering in weather and the unexplained interruption.
+
+
+### 28. Pilot familiarisation tutorial (2026-12-06)
+
+- Added contextual instruction text to the pilot station via `set_instruction`.
+- The flight controller now advances through player-driven steps: raise thrust above 50%, raise lift and climb, steer gently to starboard then return to centre, and briefly disable/re-enable stabilisation.
+- Steps are input/state based, not timed. This avoids rushing the pilot and gives the controls an immediate purpose.
+- Repository validation checks the tutorial method/state markers.
+- The integrated prototype's latest CI result is still pending; editor and Android touch usability remain unverified.
+- Next: validate the prototype, add gentle wind correction feedback and warnings, then develop weather and anomaly phases. Keep the unavoidable fuel shortage separate from pilot performance.
