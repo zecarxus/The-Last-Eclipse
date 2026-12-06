@@ -833,3 +833,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Shared low-poly geometry/materials; no dynamic point lights added.
 - Added repository-integrity checks for the marker posts and emissive glow.
 - Their brightness and camera visibility still require visual inspection in Godot; no device test has occurred.
+
+
+## ChatGPT — 2026-12-06 — Bridge stone-surface pass
+
+- Added seven worn stone pavers over the continuous bridge deck.
+- Used one MultiMesh with per-instance colour variation to keep the detail lightweight.
+- Extended repository validation for the paver surface.
+- Collision remains on the solid deck below; visual seams and camera readability need editor review.
