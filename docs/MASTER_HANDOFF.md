@@ -841,3 +841,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Historical correction recorded: Brutus was defeated at Philippi in 42 BCE; Mark Antony was among the opposing victors; Strato assisted Brutus at the end rather than killing him as an enemy. The proposed playable rescue is explicitly alternate history and will not depict Brutus's death.
 - Voice direction: original fictional interpretation only; no authentic recording of Brutus exists. Dialogue/subtitles first, then synthetic voice assets if a suitable service is connected. No live TTS dependency at runtime.
 - **Implementation status:** design proposal only. No quest code, voice files, or historical character assets have been added. See the new design document for implementation order and open decisions.
+
+
+### 2026-12-06 — Historical Echoes voice casting and quest seeds
+
+- Expanded `docs/HISTORICAL_ECHOES.md` with the owner's direction for Shakespeare-inspired / Elizabethan-register dialogue and distinct original synthetic voices for every NPC who actually speaks in **The Last Witness**.
+- Provisional cast: Brutus, Antony's field commander, and two individually voiced Roman soldiers. Antony himself is not automatically added as a speaker. Final cast depends on the approved script.
+- HeyGen is now connected and exposes voice discovery and TTS. No voice has been selected or audio generated yet: dialogue and voice choices must be approved first, and generation quota should not be spent on unapproved alternatives.
+- Added two explicitly provisional optional quest seeds: **The Bell That Rang Twice** (an uncanny bellkeeper/second signal) and **A Name Left Out** (an archivist pressured to erase a name). Both echo the wider theme of memory and forgetting without revealing the central mystery.
+- Design goal: three different crew members can have rare experiences, but any eligible crew member may discover any echo; no role or inventory hard-locks the content. Nearby companions may join; distant players are not teleported.
+- **Status:** narrative design only. No quest code, NPC dialogue implementation, voice assets or generated audio have been added.
