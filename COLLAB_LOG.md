@@ -866,3 +866,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - No APK exists. User has not tested the game. Samsung Galaxy A04s test remains blocked on Android export setup and a real debug APK.
 - Map remains incomplete greybox: next priority is southern forest exit, then distinct northern approach and Edrath geography. Bridge still needs actual player traversal/visual inspection.
 - Next session must read the handoff, roadmap, Android export contract and forest testing checklist before making changes; verify latest main/CI, then continue map-first and keep all three project records current.
+
+## ChatGPT — 2026-12-06 — Crew inventory, communicators and reunion barbecue
+
+**Status:** Source and documentation committed to `main`; latest Godot validation is pending.
+
+- Added six distinct character loadouts: organiser, pilot, negotiator, veteran, researcher and unpredictable crew member. Each has four role-flavoured items and one Whisper-link communicator.
+- Added a read-only PACK inventory panel to the forest HUD, with a selector for all six crew profiles. It can be opened with the HUD button or I key.
+- Added a visible low-poly communicator and small indicator to the shared placeholder character presentation, covering the player and all five companion placeholders.
+- Added a low-poly barbecue grill at the reunion camp. The Crew Barbecue interaction remains disabled until all five separated companions have returned, then unlocks and updates the reunion objective when inspected.
+- Extended `tools/validate_project.py` to check the six loadouts, six communicator entries, inventory viewer, communicator prop and barbecue unlock.
+- Added `docs/CAMPAIGN_STRUCTURE.md` and `docs/CREW_INVENTORIES.md`; updated the handoff, roadmap, story bible, game design, main story framework and forest testing checklist.
+- Campaign direction: 2–6 human players; at least two hours for the main route and 2–6 hours with optional content; ritual discovery, photograph, pursuit, original co-op puzzles, abandoned castle, and a sequel cliffhanger where at least one crew member cannot leave Edrath.
+- Not implemented: item use/pickups/transfers/saves, working voice chat, full multiplayer roster/puzzle synchronisation, Edrath, ritual/pursuit/castle content or the measured campaign duration.
+- No Android APK, editor visual inspection or Samsung A04s test is available yet.
+
+**Next:** Verify the latest Godot 4.4.1 CI run, fix any failures, then test the barbecue and inventory UI visually before expanding the forest route.
