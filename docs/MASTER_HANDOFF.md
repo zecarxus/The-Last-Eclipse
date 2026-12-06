@@ -928,3 +928,10 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Extended tools/validate_project.py to require both builders, interaction registration, descriptions and collision hooks.
 - These are static greybox props, not functional inventory, crafting, repair or quest systems.
 - Next: check CI, then continue with distinct architectural silhouettes and a small set of meaningful public-space interactions. Visual and Samsung A04s testing remain outstanding.
+
+
+## 2026-12-06 — Blender asset pipeline added
+
+- Added tools/blender/generate_edrath_kit.py, an original Blender Python generator for a low-poly Registry facade module, petition chest and Lanternwright workbench. It exports a GLB to assets/generated/edrath_north_ward_kit.glb when run in Blender.
+- Added docs/BLENDER_ASSET_PIPELINE.md with requirements, commands, import boundaries and mobile-budget guidance.
+- The current assistant container does not include Blender, so the script has not generated a .blend or .glb here. The generated asset is not yet integrated into Godot. Keep greybox source in place until Blender output is generated, imported, visually inspected and device-tested.
