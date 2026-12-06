@@ -244,6 +244,7 @@ func _update_tutorial() -> void:
 			if not stabilisation:
 				saw_stabilisation_off = true
 			if saw_stabilisation_off and stabilisation:
+				drift_stability_time = 0.0
 				tutorial_step = 4
 		4:
 			station.call("set_instruction", "CROSSWIND — Open SECONDARY SYSTEMS. Adjust ROTOR BALANCE until drift reads STABLE, then hold it there.")
