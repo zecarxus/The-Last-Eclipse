@@ -356,9 +356,9 @@ func _build_forest_stream() -> void:
 		# sample the terrain independently so the banks sit on the channel edges.
 		var bank_normal := Vector2(delta.y, -delta.x).normalized()
 		for bank_side in [-1.0, 1.0]:
-			var bank_offset := bank_normal * bank_side * 0.86
-			var bank_x := mid_x + bank_offset.x
-			var bank_z := mid_z + bank_offset.y
+			var bank_offset: Vector2 = bank_normal * bank_side * 0.86
+			var bank_x: float = mid_x + bank_offset.x
+			var bank_z: float = mid_z + bank_offset.y
 			var bank := MeshInstance3D.new()
 			bank.name = "StreamBank_%02d_%s" % [segment_index, "L" if bank_side < 0.0 else "R"]
 			var bank_mesh := BoxMesh.new()
@@ -1797,7 +1797,7 @@ func _on_network_chat_message_received(_peer_id: int, player_name: String, messa
 	var lines := network_chat_log.text.split("\n", false)
 	lines.append("%s: %s" % [player_name, message])
 	while lines.size() > 6:
-		lines.pop_front()
+		lines.remove_at(0)
 	network_chat_log.text = "\n".join(lines)
 
 
