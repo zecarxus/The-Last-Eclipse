@@ -126,23 +126,22 @@ Record exact error text and the script/line number for every failure.
 - [ ] Confirm the pause panel fits the viewport in both landscape and portrait.
 - [ ] Confirm all pause controls remain reachable without scrolling or clipping.
 
-## 8. Android touch controls
+## 8. Android twin-stick controller
 
 - [ ] Export/install a debug build on the target phone.
-- [ ] Left-side touch drag moves the player.
-- [ ] Character facing and limb animation respond correctly to touch movement.
+- [ ] The left virtual stick is visible at rest and its knob follows the thumb within the circular base.
+- [ ] The right virtual stick is visible at rest and its knob follows the thumb within the circular base.
+- [ ] Left stick supports gradual movement speed; diagonal movement is not faster than straight movement.
+- [ ] Right stick rotates yaw and pitch smoothly while held; releasing it stops camera motion immediately.
+- [ ] Move and look simultaneously with two fingers without either input stealing the other's touch.
 - [ ] Releasing the movement finger stops movement.
-- [ ] A second finger on the right side rotates the camera at the same time as movement.
-- [ ] Releasing the look finger stops camera input.
-- [ ] Touching INSPECT does not start camera-look input.
-- [ ] Touching the view-mode or pause buttons does not rotate the camera.
-- [ ] Switching apps and returning does not leave movement or camera input stuck (application focus-out reset).
+- [ ] The A / INSPECT button remains reachable above the right stick and does not trigger camera input.
+- [ ] Touching PACK, NOTES, TPP or pause does not start movement or camera input.
+- [ ] Switching apps and returning does not leave either stick active (application focus-out reset).
 - [ ] Losing desktop window focus also clears active touch state in the editor/simulator.
-- [ ] While moving with the virtual joystick, open pause; after resuming, the player remains still until a fresh movement touch begins.
-- [ ] While rotating the camera with a touch drag, open pause; after resuming, the camera does not jump from stale touch input.
-- [ ] Controls remain reachable on narrow and wide aspect ratios.
+- [ ] While holding either stick, open pause; after resuming, both sticks remain neutral until fresh touches begin.
+- [ ] Controls remain reachable on narrow and wide landscape aspect ratios and avoid Android gesture areas.
 - [ ] Test both FPP and TPP for at least five minutes each.
-- [ ] Check accidental touches near screen edges and Android gesture areas.
 
 ## 9. Atmosphere and visual comfort
 
