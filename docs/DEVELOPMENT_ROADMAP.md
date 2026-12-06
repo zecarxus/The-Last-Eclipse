@@ -30,7 +30,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Translate the existing forest prototype anchors into a player-scale Chapter One blockout specification (`docs/CHAPTER_ONE_BLOCKOUT.md`; design only, not implemented geometry).
 - [ ] Owner review of the provisional forest route hierarchy and chamber-transition recommendation.
 - [ ] Convert the reviewed blockout into a scale-tested region connection map and production greybox plan.
-- [ ] Build the Chapter One forest and northern-approach geography blockout from the reviewed spatial plan.
+- [x] Add the first authored forest trail-ribbon network and keep procedural trees out of its corridors (source implemented; visual/runtime validation pending).\n- [ ] Add gentle terrain elevation, stream geometry, final path collision and the northern-approach transition.
 - [ ] Decide the opening mercenary contract and the first Edrath contact.
 
 **Exit criteria:** The world has a coherent, owner-reviewed geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
@@ -41,7 +41,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Prototype source status:** The forest implementation is now present on `main`. See `docs/FOREST_SLICE.md` and `docs/CHARACTER_PRESENCE.md`. Code exists for movement, touch controls, reusable clue interaction, tree-trunk collision, the forest-to-chamber-to-caravan story path, and a procedural humanoid presentation with simple movement-driven limb animation. Runtime acceptance checks remain unchecked until visually and manually tested in Godot.
 
-- [x] Compact forest test environment with clear landmarks (source implemented; runtime validation pending).
+- [x] Compact forest test environment with clear landmarks and a first authored trail network (source implemented; runtime validation pending).
 - [x] Basic third-person player movement (source implemented; runtime validation pending).
 - [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
