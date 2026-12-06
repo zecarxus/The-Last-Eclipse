@@ -825,3 +825,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added a source contract checking the intended bridge elevation.
 - This is a geometry-based adjustment only; player capsule traversal and appearance still need runtime/editor inspection.
 - Fresh CI run required for this refinement.
+
+
+## ChatGPT — 2026-12-06 — Bridge night-readability markers
+
+- Added four small warm emissive lantern markers around the stream bridge approaches.
+- Shared low-poly geometry/materials; no dynamic point lights added.
+- Added repository-integrity checks for the marker posts and emissive glow.
+- Their brightness and camera visibility still require visual inspection in Godot; no device test has occurred.
