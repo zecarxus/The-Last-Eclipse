@@ -290,3 +290,17 @@ This is still a low-cost greybox treatment: no water simulation, wading, crossin
 Added a separate route from the camp-side clearing toward the southern edge of the forest. This reconciles the local blockout with the world atlas: the northbound trail still serves the watchtower and caravan exploration loop, while the southbound corridor points toward the northern approach and Edrath's northern gate.
 
 The route currently ends near the southern edge of the 90 × 90 prototype terrain. It does not yet load or connect to a separate northern-approach region, and its final shape remains provisional until in-editor navigation review.
+
+
+## 14. Northern approach region preview — 2026-12-06
+
+A separate preview scene now provides the first spatial greybox for the region beyond the forest:
+- A gently rolling terrain field with collision, bounded to a distinct region rather than extending the forest's 90 × 90 patch.
+- A southbound road that begins as a rough old track and reads as more maintained toward Edrath.
+- Three provisional roadside buildings to suggest farms/hamlets and ordinary life.
+- A patrol shelter/checkpoint placed beside the road, not as an impassable barrier.
+- A distant, deliberately simple north-gate silhouette to give the road a destination and establish a long sightline.
+
+**Files:** `scenes/northern_approach_preview.tscn`, `scripts/northern_approach_preview.gd`.
+
+**Not yet implemented:** transition from the forest, party-preserving spawn/arrival, NPCs, patrol routines, interiors, interactables, final settlement placement, final gate architecture, or visual/manual navigation review. This is a separate greybox preview and must not be described as a connected playable region yet.
