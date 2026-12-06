@@ -646,3 +646,11 @@ After meaningful work:
 - Posts and glow spheres reuse shared meshes/materials within the bridge builder. No real-time point lights are added, keeping this a low-cost visual cue for mobile.
 - Added a validator contract for the marker geometry and emissive material.
 - Visual brightness and placement still require inspection from the player camera. This is a visual landmark improvement, not an interactable lantern system.
+
+
+### 35. Bridge stone-surface pass (2026-12-06)
+
+- Added seven worn stone pavers over the bridge's continuous collision deck.
+- Pavers use one MultiMesh with per-instance colour variation, avoiding a separate draw call per slab.
+- Added a validator contract for the paver surface.
+- The solid deck remains the actual collision surface; the pavers are visual-only. Seams, scale and brightness still require player-camera inspection.
