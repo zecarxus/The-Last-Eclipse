@@ -473,6 +473,44 @@ else:
     except SyntaxError as exc:
         errors.append(f"Blender pipeline: generator has Python syntax error at line {exc.lineno}: {exc.msg}")
 
+# Android private-test export must stay reproducible and ARM64-only for the
+# Samsung Galaxy A04s. Signing credentials are injected by CI, never committed.
+android_preset_path = ROOT / "export_presets.cfg"
+android_workflow_path = ROOT / ".github" / "workflows" / "android-debug-export.yml"
+if not android_preset_path.is_file():
+    errors.append("Android export: export_presets.cfg is missing")
+else:
+    android_preset = android_preset_path.read_text(encoding="utf-8")
+    for required in [
+        'name="Android"',
+        'platform="Android"',
+        'package/unique_name="com.zecarxus.thelasteclipse"',
+        'architectures/arm64-v8a=true',
+        'permissions/internet=true',
+        'gradle_build/use_gradle_build=false',
+    ]:
+        if required not in android_preset:
+            errors.append(f"Android export: preset missing {required}")
+    if "keystore/" in android_preset or "password" in android_preset.lower():
+        errors.append("Android export: signing credentials must not be committed in export_presets.cfg")
+if not android_workflow_path.is_file():
+    errors.append("Android export: dedicated debug APK workflow is missing")
+else:
+    android_workflow = android_workflow_path.read_text(encoding="utf-8")
+    for required in [
+        "workflow_dispatch:",
+        "GODOT_VERSION: 4.4.1",
+        '"ndk;23.2.8568313"',
+        '"cmake;3.10.2.4988404"',
+        "Godot_v",
+        "android_debug.apk",
+        '--export-debug "Android"',
+        "lib/arm64-v8a/",
+        "actions/upload-artifact@v4",
+    ]:
+        if required not in android_workflow:
+            errors.append(f"Android export: workflow missing {required}")
+
 if errors:
     print("Repository integrity checks failed:")
     for error in errors:
