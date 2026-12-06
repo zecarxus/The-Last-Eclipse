@@ -258,3 +258,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Continue the southbound forest exit into a distinct northern-approach region and connect that route to Edrath.
 
 **Scope note:** The bridge is a first physical map landmark, not completion of the forest map. The stream itself remains visual-only, and the route/bridge have not yet been inspected in the editor or on Android.
+
+
+### Stream bridge approach-height refinement — 2026-12-06
+
+- [x] Lower the bridge deck to reduce the step between the raised crossing and the natural stream-bank approaches.
+- [x] Extend repository validation to guard the intended bridge elevation.
+- [ ] Confirm the player's capsule can walk onto and off the bridge from both banks without snagging.
+- [ ] Inspect the deck silhouette and support clearance in the Godot editor; tune if the terrain slope requires a slight deck grade.
+
+**Scope note:** The elevation adjustment is a source-level refinement based on the terrain height function. It is not a substitute for player-collision testing in the running scene.
