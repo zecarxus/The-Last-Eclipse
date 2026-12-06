@@ -311,3 +311,10 @@ A separate preview scene now provides the first spatial greybox for the region b
 The patrol shelter is now an inspectable landmark using the same `interactable.gd` script and A-button / nearby prompt flow as forest clues. Its noticeboard establishes that the maintained road is regulated by the Crown, the old western track is officially closed, and travellers should remain on the marked route after dusk. A small handwritten warning introduces unease without forcing the player down a specific route.
 
 The interaction is source-wired because the northern region is instantiated before the player is created and the player caches the shared `interactables` group on startup. It is not yet visually reviewed in Godot or on Android. The shelter geometry and noticeboard remain greybox art; do not treat this as a finished checkpoint, NPC scene or gate interaction.
+
+
+## 11. Northern approach wayfinding — signpost
+
+A physical timber signpost now stands beside the roadhead, pointing toward Edrath and the old western track. The old-track direction has a crossed-out warning in its inspect text, while a fresh instruction repeats: keep to the lanterns. It is registered with the same shared interactable system as the patrol noticeboard and forest clues.
+
+The sign is a low-cost greybox landmark with 3D labels, not final art. Its source and validator checks are committed, but its readability, orientation in the live camera, and interaction range have not yet been manually reviewed in Godot or on Android.
