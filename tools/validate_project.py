@@ -295,6 +295,20 @@ if presentation_path.is_file():
     if '"FieldCommunicator"' not in presentation_script or '"CommunicatorIndicator"' not in presentation_script:
         errors.append("scripts/player_presentation.gd: visible crew communicator prop is missing")
 
+
+# The Researcher's plate camera records a first piece of crew evidence in the
+# underground chamber. Evidence is shown in a lightweight in-game journal.
+if "func _build_evidence_panel(layer: CanvasLayer) -> void:" not in main_script:
+    errors.append("scripts/main.gd: crew evidence panel is missing")
+if "func _record_evidence(title: String, description: String) -> void:" not in main_script:
+    errors.append("scripts/main.gd: evidence recording function is missing")
+if 'Plate 01 — The Sixfold Inscription' not in main_script:
+    errors.append("scripts/main.gd: first camera evidence entry is missing")
+if "func _toggle_evidence_panel() -> void:" not in main_script:
+    errors.append("scripts/main.gd: evidence journal toggle is missing")
+if "evidence_button.visible = true" not in main_script:
+    errors.append("scripts/main.gd: evidence button does not unlock after discovery")
+
 if errors:
     print("Repository integrity checks failed:")
     for error in errors:
