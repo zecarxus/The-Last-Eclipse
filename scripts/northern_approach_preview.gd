@@ -1,4 +1,6 @@
 extends Node3D
+
+const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
 ## Provisional greybox for Region D — the northern approach to Edrath.
 ## Can run as a standalone preview or be embedded beyond the forest's southern edge.
 
@@ -167,6 +169,10 @@ func _build_patrol_shelter() -> void:
 	var shelter := Node3D.new()
 	shelter.name = "RoadPatrolShelter"
 	shelter.position = Vector3(6.0, _terrain_height(6.0, 29.0), 29.0)
+	shelter.set_script(INTERACTABLE_SCRIPT)
+	shelter.set("display_name", "Northern Road Patrol Noticeboard")
+	shelter.set("description", "A rain-darkened patrol notice is pinned beneath the Edrath seal. The road is open to licensed merchants and sworn company escorts. Travellers are advised to keep to the marked road after dusk; the old western track is closed by order of the Crown. A smaller note, written in a different hand, warns: If the lanterns along the road are dark, do not follow anyone who calls from the fields.")
+	shelter.add_to_group("interactables")
 	add_child(shelter)
 	for x in [-3.2, 3.2]:
 		for z in [-2.4, 2.4]:
