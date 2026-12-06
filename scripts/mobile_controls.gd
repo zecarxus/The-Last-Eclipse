@@ -101,8 +101,9 @@ func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -
 	var knob_center := center + value * _stick_radius
 	draw_circle(knob_center, _stick_radius * 0.34, Color(0.68, 0.75, 0.82, 0.78 if active else 0.46))
 	draw_arc(knob_center, _stick_radius * 0.34, 0.0, TAU, 32, Color(0.92, 0.94, 0.96, 0.72), 1.6)
-	if OS.has_feature("android") or OS.has_feature("ios") or active:
-		draw_string(ThemeDB.fallback_font, center + Vector2(-20.0, _stick_radius + 22.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color(0.86, 0.89, 0.92, 0.66))
+	if (OS.has_feature("android") or OS.has_feature("ios")) and not active:
+		# Keep the pad label inside its base so it does not collide with the HUD hint.
+		draw_string(ThemeDB.fallback_font, center + Vector2(-20.0, _stick_radius * 0.72), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color(0.86, 0.89, 0.92, 0.66))
 
 func _draw() -> void:
 	if OS.has_feature("android") or OS.has_feature("ios") or _move_finger != -1 or _look_finger != -1:
