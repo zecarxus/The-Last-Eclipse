@@ -1,34 +1,41 @@
 extends Control
 class_name MobileControls
 
+# Fixed twin-stick touch layout: left for movement, right for camera.
 var move_vector: Vector2 = Vector2.ZERO
-var look_delta: Vector2 = Vector2.ZERO
-var look_sensitivity: float = 0.006
+var look_vector: Vector2 = Vector2.ZERO
 var _move_finger: int = -1
 var _look_finger: int = -1
-var _move_origin: Vector2 = Vector2.ZERO
 var _move_current: Vector2 = Vector2.ZERO
-var _stick_radius: float = 78.0
+var _look_current: Vector2 = Vector2.ZERO
+var _stick_radius: float = 72.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_update_stick_radius()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
-		_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 96.0)
+		_update_stick_radius()
 	elif what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		# Desktop window focus and Android application focus are distinct
-		# lifecycle notifications. Clear both touch slots for either case.
 		_reset_touch_state()
 
+func _update_stick_radius() -> void:
+	_stick_radius = clampf(minf(size.x, size.y) * 0.12, 54.0, 78.0)
+	queue_redraw()
+
+func _left_stick_center() -> Vector2:
+	return Vector2(112.0, size.y - 116.0)
+
+func _right_stick_center() -> Vector2:
+	return Vector2(size.x - 112.0, size.y - 116.0)
+
 func _is_touch_blocked(point: Vector2) -> bool:
-	# Keep the top-right camera/pause controls and bottom-right inspection area
-	# out of the look zone, even if a user begins a drag directly on them.
-	if point.x >= size.x - 190.0 and point.y <= 96.0:
+	# Reserve the upper-right HUD row and the A / INSPECT action button.
+	if point.x >= size.x - 310.0 and point.y <= 96.0:
 		return true
-	if point.x >= size.x - 190.0 and point.y >= size.y - 140.0:
+	if point.x >= size.x - 220.0 and point.y >= size.y - 286.0 and point.y <= size.y - 204.0:
 		return true
 	return false
 
@@ -37,13 +44,14 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			if _is_touch_blocked(event.position):
 				return
-			if event.position.x < size.x * 0.45 and _move_finger == -1:
+			if event.position.x <= size.x * 0.48 and event.position.y >= size.y * 0.48 and _move_finger == -1:
 				_move_finger = event.index
-				_move_origin = event.position
 				_move_current = event.position
 				_update_move()
-			elif event.position.x >= size.x * 0.45 and event.position.y < size.y - 140.0 and _look_finger == -1:
+			elif event.position.x >= size.x * 0.52 and event.position.y >= size.y * 0.48 and _look_finger == -1:
 				_look_finger = event.index
+				_look_current = event.position
+				_update_look()
 		else:
 			if event.index == _move_finger:
 				_move_finger = -1
@@ -51,37 +59,52 @@ func _input(event: InputEvent) -> void:
 				queue_redraw()
 			if event.index == _look_finger:
 				_look_finger = -1
+				look_vector = Vector2.ZERO
+				queue_redraw()
 	elif event is InputEventScreenDrag:
 		if event.index == _move_finger:
 			_move_current = event.position
 			_update_move()
 		elif event.index == _look_finger:
-			look_delta += event.screen_relative * look_sensitivity
+			_look_current = event.position
+			_update_look()
 
 func reset_input_state() -> void:
-	# Public reset hook used when gameplay is paused or the app loses focus.
-	# Prevent a held finger from leaving movement/camera input stuck on resume.
+	_reset_touch_state()
+
+func _reset_touch_state() -> void:
 	_move_finger = -1
 	_look_finger = -1
 	move_vector = Vector2.ZERO
-	look_delta = Vector2.ZERO
+	look_vector = Vector2.ZERO
 	queue_redraw()
-
-func _reset_touch_state() -> void:
-	reset_input_state()
-
-func consume_look_delta() -> Vector2:
-	var result := look_delta
-	look_delta = Vector2.ZERO
-	return result
 
 func _update_move() -> void:
-	var offset := _move_current - _move_origin
-	move_vector = Vector2(offset.x, offset.y).limit_length(_stick_radius) / _stick_radius
+	var offset := _move_current - _left_stick_center()
+	move_vector = offset.limit_length(_stick_radius) / _stick_radius
 	queue_redraw()
 
+func _update_look() -> void:
+	var offset := _look_current - _right_stick_center()
+	look_vector = offset.limit_length(_stick_radius) / _stick_radius
+	if look_vector.length() < 0.12:
+		look_vector = Vector2.ZERO
+	queue_redraw()
+
+func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -> void:
+	var base_alpha := 0.42 if active else 0.24
+	draw_circle(center, _stick_radius, Color(0.025, 0.035, 0.05, base_alpha))
+	draw_arc(center, _stick_radius, 0.0, TAU, 48, Color(0.78, 0.82, 0.86, 0.62 if active else 0.34), 2.5)
+	draw_arc(center, _stick_radius * 0.56, 0.0, TAU, 40, Color(0.72, 0.77, 0.82, 0.20), 1.2)
+	draw_line(center - Vector2(_stick_radius * 0.72, 0.0), center + Vector2(_stick_radius * 0.72, 0.0), Color(0.72, 0.77, 0.82, 0.12), 1.0)
+	draw_line(center - Vector2(0.0, _stick_radius * 0.72), center + Vector2(0.0, _stick_radius * 0.72), Color(0.72, 0.77, 0.82, 0.12), 1.0)
+	var knob_center := center + value * _stick_radius
+	draw_circle(knob_center, _stick_radius * 0.34, Color(0.68, 0.75, 0.82, 0.78 if active else 0.46))
+	draw_arc(knob_center, _stick_radius * 0.34, 0.0, TAU, 32, Color(0.92, 0.94, 0.96, 0.72), 1.6)
+	if OS.has_feature("android") or OS.has_feature("ios") or active:
+		draw_string(ThemeDB.fallback_font, center + Vector2(-20.0, _stick_radius + 22.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, Color(0.86, 0.89, 0.92, 0.66))
+
 func _draw() -> void:
-	if _move_finger != -1:
-		draw_circle(_move_origin, _stick_radius, Color(0.08, 0.10, 0.13, 0.34))
-		draw_arc(_move_origin, _stick_radius, 0.0, TAU, 48, Color(0.75, 0.78, 0.82, 0.7), 3.0)
-		draw_circle(_move_origin + move_vector * _stick_radius, 25.0, Color(0.82, 0.84, 0.86, 0.75))
+	if OS.has_feature("android") or OS.has_feature("ios") or _move_finger != -1 or _look_finger != -1:
+		_draw_stick(_left_stick_center(), move_vector, _move_finger != -1, "MOVE")
+		_draw_stick(_right_stick_center(), look_vector, _look_finger != -1, "LOOK")
