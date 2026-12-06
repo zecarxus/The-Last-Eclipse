@@ -14,6 +14,7 @@ signal reserve_routing_changed(value: float)
 var telemetry_labels: Dictionary = {}
 var secondary_panel: PanelContainer
 var secondary_toggle: Button
+var stabilisation_button: Button
 var instruction_label: Label
 
 
@@ -101,14 +102,14 @@ func _build_interface() -> void:
 	_add_control_slider(primary_grid, "LIFT", 0.0, 1.0, 0.01, 0.55, lift_changed)
 	_add_control_slider(primary_grid, "STEERING", -1.0, 1.0, 0.01, 0.0, steering_changed)
 
-	var stabilise := Button.new()
-	stabilise.text = "STABILISATION  ON"
-	stabilise.toggle_mode = true
-	stabilise.button_pressed = true
-	stabilise.custom_minimum_size = Vector2(0, 76)
-	stabilise.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stabilise.toggled.connect(_on_stabilisation_toggled)
-	primary_grid.add_child(stabilise)
+	stabilisation_button = Button.new()
+	stabilisation_button.text = "STABILISATION  ON"
+	stabilisation_button.toggle_mode = true
+	stabilisation_button.button_pressed = true
+	stabilisation_button.custom_minimum_size = Vector2(0, 76)
+	stabilisation_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stabilisation_button.toggled.connect(_on_stabilisation_toggled)
+	primary_grid.add_child(stabilisation_button)
 
 	secondary_panel = _panel()
 	secondary_panel.custom_minimum_size.x = 310
@@ -135,6 +136,7 @@ func _toggle_secondary() -> void:
 
 
 func _on_stabilisation_toggled(enabled: bool) -> void:
+	stabilisation_button.text = "STABILISATION  ON" if enabled else "STABILISATION  OFF"
 	stabilisation_changed.emit(enabled)
 
 
