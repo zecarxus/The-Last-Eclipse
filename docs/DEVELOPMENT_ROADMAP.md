@@ -33,10 +33,19 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add the first authored forest trail-ribbon network and keep procedural trees out of its corridors (source implemented; visual/runtime validation pending).
 - [x] Add a subtle watchtower ridge, camp-side bowl, western drainage hollow and static terrain collision (source implemented; runtime/mobile validation pending).
 - [x] Add a visual western tributary ribbon aligned to the drainage hollow (source implemented; water interaction remains pending).
-- [ ] Conform trail geometry to the terrain surface and add bank/stream crossing details, then build the northern-approach transition.
+- [x] Subdivide trail ribbons into short terrain-sampled pieces (source implemented; visual/runtime validation pending).
+- [ ] Add readable stream-bank detail/crossing gameplay, then build the southern exit and northern-approach transition.
 - [ ] Decide the opening mercenary contract and the first Edrath contact.
 
 **Exit criteria:** The world has a coherent, owner-reviewed geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
+
+
+
+### Latest terrain refinement — 2026-12-06
+
+- [x] Split forest trail ribbons into short pieces that sample the terrain height field independently (source implemented; visual/editor validation pending).
+- [ ] Add stream-bank shaping and decide whether the old road needs a stepping-stone crossing.
+- [ ] Build the southern forest threshold and first northern-approach greybox.
 
 ## Stage 1 — First playable forest slice
 
