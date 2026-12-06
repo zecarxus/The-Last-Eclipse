@@ -698,3 +698,37 @@ After meaningful work:
 5. Keep Android export work explicit and honest. Build a reproducible debug APK only after the Godot 4.4.1 preset, templates and SDK toolchain are verified. Notify the user only when an actual APK artifact exists and is ready to install on the Samsung A04s.
 
 **User context:** The user is excited to test the game but has not tested any build yet. They use an Android phone and have no laptop. Do not ask them to test source code or claim they can test before an APK exists. Preserve continuity; do not make them restate the project concept or progress.
+
+## 2026-12-06 — Owner-approved campaign expansion and crew systems
+
+### New owner-approved direction
+
+The owner approved the following additions while preserving the existing flying-lighthouse, forest, Edrath and Presence canon:
+
+- After all six crew members reunite in the forest, they share a barbecue beside the campfire. This is a calm social beat after the scattered landings and should include skippable dialogue/banter in a later pass.
+- Each of the six protagonists has a distinct starting inventory. Every member also carries a Whisper-link communicator. The device is visible and part of the fiction; voice functionality is intentionally deferred until a voice-chat system is selected and integrated.
+- The group later discovers a ritual underway and briefly sees a being hidden by intense light. They photograph it. The ritual participants notice the crew and pursue them before the evidence can be shared.
+- The escape sequence uses original cooperative environmental puzzles, observation, mechanisms and route decisions. The design may take broad inspiration from cooperative survival-adventure pacing, but must not copy exact puzzle layouts, dialogue, characters or assets from existing games.
+- The first campaign targets 2–6 human players and at least two hours of main-story play, with optional content extending a thorough run toward 2–6 hours.
+- The first game builds toward an abandoned castle in Edrath. At least one of the six must be unable to leave Edrath by the ending; identity and circumstances should be driven by meaningful player decisions and campaign state, not random selection. This is the hook for The Last Eclipse 2.
+
+### Source changes made in this continuation
+
+- Added `scripts/crew_loadouts.gd`: six profiles with four role-flavoured starting items and one Whisper-link communicator each.
+- Added a read-only inventory roster panel to `scripts/main.gd`, accessible from the PACK HUD button or I key. This is an inspection UI, not a functional item-management system.
+- Added a low-poly communicator prop to `scripts/player_presentation.gd`, so the player and companion placeholders visibly carry one.
+- Added a low-poly grill and `CrewBarbecue` interaction to `scripts/reunion_camp.gd`. It is locked until all five separated companions return, then unlocks in `scripts/main.gd`.
+- Added repository-integrity checks for the six profiles, communicator props, inventory UI and barbecue unlock.
+- Added `docs/CAMPAIGN_STRUCTURE.md` and `docs/CREW_INVENTORIES.md`; updated the story, design, roadmap and forest testing records.
+
+### Honest implementation boundary
+
+The latest source writes are awaiting the newest GitHub Actions run. The previous baseline run #296 passed before these changes. No Godot editor visual inspection or Samsung A04s test has been performed. The inventory items cannot yet be picked up, used, transferred or saved. Whisper-link devices do not transmit voice. Edrath, the ritual, pursuit, castle, co-op puzzles and sequel ending are design targets only. The existing ENet foundation is not proof of a playable 2–6 player campaign.
+
+### Next work after validation
+
+1. Confirm the latest GitHub Actions run passes on the current main SHA; fix any parser or integrity failures before adding features.
+2. Refine the reunion scene visually and author the six-person barbecue dialogue moment.
+3. Add a small number of inventory-driven interactions that demonstrate the loadouts without creating multiplayer softlocks.
+4. Continue the forest-to-northern-approach geography, then build Edrath as a distinct inhabited hub.
+5. Keep campaign structure, crew inventory data, this handoff and the roadmap synchronised after each meaningful milestone.
