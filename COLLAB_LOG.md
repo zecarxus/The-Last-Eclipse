@@ -900,6 +900,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Inspecting the underground chamber inscription records Plate 01 — The Sixfold Inscription, tying the Researcher's fold-out plate camera to an actual story interaction.
 - Added repository validator checks for the panel, record function, evidence entry and unlock behaviour.
 - The evidence entry is authored text held only in runtime memory. No real photo capture, save persistence or multiplayer synchronisation yet. The ritual photograph remains planned for the later campaign.
-- GitHub Actions #325 and #326 were in progress at the time of this entry.
+- GitHub Actions #326 subsequently completed successfully, including repository validation, Godot import/script parsing and all configured headless scene smoke launches.
 
 **Next:** Verify Godot validation, then add a small shared clue-board interaction and evidence persistence design before extending the world.
+
+
+## ChatGPT — 2026-12-06 — Field evidence validation result
+
+- Confirmed GitHub Actions run #326 completed successfully on code commit `74437da0536796769aeb4021cf7944cdf41415e0`.
+- The updated integrity validator passed, Godot 4.4.1 imported the project and parsed scripts, and the main forest scene plus flying lighthouse, pilot station and opening-flight smoke launches completed successfully.
+- Documentation-only commits after the code checkpoint are being validated separately. No visual editor review or Samsung A04s runtime test has been performed.
+- Next development priority: add one or two more evidence records and design a shared clue board, then address persistence and multiplayer authority before relying on evidence in co-op puzzles.
