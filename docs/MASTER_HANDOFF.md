@@ -909,3 +909,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 3. Add a small set of meaningful interactions to the registry, lanternwright hall and residential quarter; keep them data-driven and avoid premature NPC crowd simulation.
 4. Runtime-walk the forest-to-gate-to-north-ward route and correct terrain seams, collision and interaction range when an Android/Godot runtime is available.
 5. Keep proximity voice on the core requirements list, but do not add an unverified native voice dependency to the main project.
+
+
+### Edrath building interaction/facade pass — 2026-12-06
+
+- Updated scripts/northern_approach_preview.gd so every named house shell uses INTERACTABLE_SCRIPT, joins the interactables group, and receives a location-specific description from _house_description(label).
+- Added distinct descriptions for North Gate Inn, Crown Road Workshop, Edrath Storehouse, Crown Registry, Lanternwright Hall, North Quarter Residence, Mason's Residence, North Road Farm, Roadside Cottage and Wayfarer Store.
+- Enriched the shared house shell with roof ridge, door frame/handle, window lintels, entry step, chimney and a billboard building nameplate. Added collision to the entry step and chimney.
+- tools/validate_project.py now checks the shared building inspection contract and facade/collision features.
+- Latest CI for the source update: repository validation passed; Godot import/smoke-test job was still running at last check. Do not claim full CI until it completes.
+- Still blockout only: house shells are not enterable; inspection descriptions are not dialogue/quest systems; runtime visibility, collision and mobile performance remain untested.
