@@ -1311,7 +1311,10 @@ func _refresh_inventory_panel(index: int) -> void:
 		lines.append("  %s" % str(item.get("description", "")))
 		lines.append("")
 	lines.append("The whisper-link communicator is a physical prop and story device. Party voice communication is not connected in this prototype.")
-	inventory_content.text = "\n".join(lines)
+	var inventory_text := ""
+	for line in lines:
+		inventory_text += line + "\n"
+	inventory_content.text = inventory_text.strip_edges()
 
 
 func _build_pause_menu(layer: CanvasLayer) -> void:
