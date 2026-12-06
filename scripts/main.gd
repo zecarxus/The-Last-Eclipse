@@ -175,6 +175,7 @@ func _build_environment() -> void:
 	add_child(ground)
 	_build_forest_trails()
 	_build_forest_stream()
+	_build_stream_crossing()
 	_build_ground_accents()
 
 	_build_tree_line()
@@ -327,6 +328,68 @@ func _build_forest_stream() -> void:
 			stream_root.add_child(bank)
 
 
+func _build_stream_crossing() -> void:
+	# A low, walkable stone-and-timber bridge gives the western search route
+	# a physical crossing instead of leaving the stream as disconnected scenery.
+	var stream_center_x := -24.0 + sin((-20.0 + 18.0) * 0.12) * 3.0
+	var bridge_y := _terrain_height(stream_center_x, -20.0) + 0.34
+	var bridge := StaticBody3D.new()
+	bridge.name = "OldStoneStreamBridge"
+	bridge.position = Vector3(stream_center_x, bridge_y, -20.0)
+	add_child(bridge)
+
+	var stone_material := StandardMaterial3D.new()
+	stone_material.albedo_color = Color(0.105, 0.12, 0.13)
+	stone_material.roughness = 0.96
+	var timber_material := StandardMaterial3D.new()
+	timber_material.albedo_color = Color(0.16, 0.115, 0.075)
+	timber_material.roughness = 0.92
+	var deck_mesh := BoxMesh.new()
+	deck_mesh.size = Vector3(10.4, 0.24, 2.45)
+	deck_mesh.material = stone_material
+	var deck := MeshInstance3D.new()
+	deck.name = "BridgeDeck"
+	deck.mesh = deck_mesh
+	bridge.add_child(deck)
+	var deck_collision := CollisionShape3D.new()
+	deck_collision.name = "BridgeWalkableCollision"
+	var deck_shape := BoxShape3D.new()
+	deck_shape.size = deck_mesh.size
+	deck_collision.shape = deck_shape
+	bridge.add_child(deck_collision)
+
+	var rail_mesh := BoxMesh.new()
+	rail_mesh.size = Vector3(10.1, 0.13, 0.16)
+	rail_mesh.material = timber_material
+	for side in [-1.0, 1.0]:
+		var rail := MeshInstance3D.new()
+		rail.name = "BridgeRail_%s" % ("West" if side < 0.0 else "East")
+		rail.mesh = rail_mesh
+		rail.position = Vector3(0.0, 0.72, side * 1.08)
+		bridge.add_child(rail)
+
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(0.18, 0.78, 0.18)
+	post_mesh.material = timber_material
+	for post_x in [-4.65, -1.55, 1.55, 4.65]:
+		for side in [-1.0, 1.0]:
+			var post := MeshInstance3D.new()
+			post.name = "BridgePost_%s_%s" % [str(post_x), "W" if side < 0.0 else "E"]
+			post.mesh = post_mesh
+			post.position = Vector3(post_x, 0.38, side * 1.08)
+			bridge.add_child(post)
+
+	var pier_mesh := BoxMesh.new()
+	pier_mesh.size = Vector3(0.72, 0.82, 1.95)
+	pier_mesh.material = stone_material
+	for pier_x in [-3.2, 3.2]:
+		var pier := MeshInstance3D.new()
+		pier.name = "BridgeSupport_%s" % str(pier_x)
+		pier.mesh = pier_mesh
+		pier.position = Vector3(pier_x, -0.49, 0.0)
+		bridge.add_child(pier)
+
+
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
 	# adding foreground scale cues without dozens of separate draw calls.
@@ -437,6 +500,8 @@ func _build_forest_trails() -> void:
 		[Vector2(-1.0, -20.0), Vector2(6.0, -23.5), Vector2(11.0, -25.0), Vector2(16.0, -27.0)],
 		[Vector2(-2.0, -30.0), Vector2(-0.5, -33.0), Vector2(1.0, -35.0)],
 		[Vector2(0.0, 1.0), Vector2(-5.0, -1.5), Vector2(-9.0, -2.5), Vector2(-13.0, -4.0)],
+		# Western trace route now reaches a deliberate crossing over the stream.
+		[Vector2(-18.0, -20.0), Vector2(-20.5, -20.0), Vector2(-24.7, -20.0), Vector2(-29.0, -20.0), Vector2(-33.0, -17.0)],
 		# Separate southbound route toward the forest's eventual Edrath-side exit.
 		[Vector2(0.0, 2.0), Vector2(1.2, 7.0), Vector2(3.4, 13.0), Vector2(4.8, 20.0), Vector2(3.6, 27.0), Vector2(1.5, 34.0), Vector2(0.0, 41.0)]
 	]
