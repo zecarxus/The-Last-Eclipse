@@ -41,7 +41,7 @@ The repository is the shared source of truth. The handoff is updated after meani
 
 ## Current implementation status
 
-The `main` branch contains a procedural forest prototype, mobile/desktop controls, story clue progression, reunion camp and companion reveal placeholders, a chamber/caravan sequence, ENet host/join foundation and first-pass remote player transform proxies. These are source implementations; visual/editor/device and multiplayer runtime acceptance remain pending.
+The `main` branch contains a procedural forest prototype with an authored first-pass trail network, mobile/desktop controls, story clue progression, reunion camp and companion reveal placeholders, a chamber/caravan sequence, ENet host/join foundation and first-pass remote player transform proxies. These are source implementations; visual/editor/device and multiplayer runtime acceptance remain pending.
 
 GitHub Actions performs headless Godot 4.4.1 project import and a brief main-scene smoke test plus repository checks. This does not prove visual correctness, Android performance, touch ergonomics or network behaviour.
 
