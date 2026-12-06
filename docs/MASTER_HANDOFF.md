@@ -630,3 +630,11 @@ After meaningful work:
 **Map status:** This advances the forest greybox with its first intended physical stream crossing. It does not finish the map. The forest still needs visual polish, path/collision verification, the southern exit transition, a separate northern-approach region and Edrath's gate/capital geography.
 
 **Next:** Confirm CI, then continue the connected Chapter One map route rather than expanding multiplayer systems.
+
+
+### 33. Stream bridge approach-height refinement (2026-12-06)
+
+- Lowered the bridge origin offset from the initial high blockout position so the deck top sits closer to the natural bank elevations.
+- Added a repository-integrity check for the intended deck elevation.
+- This reduces the likely step height at the banks but does not prove smooth player traversal. The capsule must still be tested in Godot, and the deck may need a slight grade to account for the sloping western shelf.
+- Latest prior map workflow #266 passed after the bridge and route validator correction. This height refinement needs its own fresh CI run.
