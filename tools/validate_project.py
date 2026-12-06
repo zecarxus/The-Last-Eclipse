@@ -156,6 +156,7 @@ else:
         "func _build_terrain() -> void:",
         "func _build_road() -> void:",
         "func _build_roadside_hamlets() -> void:",
+        "func _build_route_signpost() -> void:",
         "func _build_patrol_shelter() -> void:",
         "func _build_distant_gate() -> void:",
         "EdrathNorthernGateSilhouette",
@@ -170,6 +171,8 @@ else:
         errors.append("northern approach: patrol noticeboard is not registered as an inspectable clue")
     if "old western track is closed by order of the Crown" not in approach_script or "do not follow anyone who calls from the fields" not in approach_script:
         errors.append("northern approach: patrol noticeboard lore text is incomplete")
+    if 'signpost.set("display_name", "Edrath Road Sign")' not in approach_script or 'signpost.add_to_group("interactables")' not in approach_script or "KEEP TO THE LANTERNS" not in approach_script:
+        errors.append("northern approach: physical route signpost is not registered or its warning is missing")
     if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
         errors.append("northern approach: preview scene is not connected to its script")
 
