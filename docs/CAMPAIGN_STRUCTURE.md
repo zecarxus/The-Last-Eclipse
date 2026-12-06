@@ -134,3 +134,10 @@ Not implemented:
 - A measured 2–6-hour playthrough.
 
 All duration and later-act details remain targets until built and tested.
+
+
+## 8. First field-evidence interaction — implementation update
+
+The Researcher's fold-out plate camera now has its first prototype use in the forest: inspecting the underground chamber inscription records **Plate 01 — The Sixfold Inscription** in the crew's field evidence journal. The entry describes the six carved impressions and an oddly washed-out centre. Players can open the NOTES panel (or press J) after the first evidence item is recorded.
+
+This is a scripted narrative record, not a real screenshot or image file. Evidence is currently held in runtime memory only; it is not saved across sessions or synchronised across network peers. The later Presence photograph should build on this system, not be confused with this first forest clue.
