@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — first terrain and stream blockout  
-**Last inspected main commit:** pending latest forest-trail implementation commit and Actions result.  
+**Last refreshed:** 2026-12-06 — terrain-following trails and visual-reference handoff  
+**Last inspected main commit:** source refinement 3b69cd4; follow-up validator and documentation commits recorded below. Latest Actions run must be checked before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -419,7 +419,34 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 
 **Next action:** Verify import/startup and inspect parser/runtime warnings. If stable, improve trail conformity and stream-bank readability before adding the southern forest exit and northern approach.
 
-## 21. How to update this handoff
+
+
+## 21. Owner environment-video and music-reference handoff — 2026-12-06
+
+The owner clarified that a short environment test video had been shared as a visual example. Prior conversation notes identify it as an approximately 15-second mood reference: deep cobalt/moonlit blue, luminous water and lanterns, enormous old trees, mossy gothic architecture, bright moonlight balanced with warm firelight. The target is **dark, soothing, uncanny and comfortable**—soft mist, muted cool surroundings, drifting motes and peaceful exploration, not constant horror. The clip informs mood and palette only; do not copy its assets or shot composition.
+
+Music references already supplied by the owner:
+- “Brutus” — Buttress
+- “Hide” — Dorian Concept
+- “Around the World” — ATC
+- “Resident Evil Drive” — Capcom
+
+Keep these as mood/timing references only. No recordings have been bundled or cleared for use. Use original/licensed music or timed placeholders until licensing is resolved. docs/VISUAL_DIRECTION.md now carries the durable reference.
+
+## 22. Terrain-following trail refinement — 2026-12-06
+
+- Refined scripts/main.gd: each authored trail span is split into pieces targeting no more than 1.5 world units, each sampling _terrain_height() at its own midpoint. This reduces long ribbons bridging the gentle ridge and hollows.
+- Kept original route spans in forest_trail_segments, so existing tree/prop corridor exclusion remains unchanged.
+- Added a repository-integrity guard to ensure trail subdivision remains connected.
+- Updated the Chapter One blockout, roadmap and visual-direction document.
+- Source commit: 3b69cd4 — “Conform forest trail ribbons to terrain”.
+- Follow-up validator and documentation commits are created sequentially; check current main SHA and latest Actions run before reporting final validation.
+- The prior terrain/stream run #175 passed both Godot 4.4.1 headless import/main-scene smoke test and repository integrity. This does not validate the new trail refinement until the latest commit's workflow passes.
+- Trails remain visual-only with no path collision. Stream remains visual-only. No editor visual inspection, Android export or Samsung A04s test has occurred.
+
+**Next action:** Check Actions for the latest main commit. If green, build stream-bank readability and the southern forest exit / northern-approach threshold. Preserve the owner-supplied moonlit cobalt and warm-light mood; do not add expensive effects before mobile profiling.
+
+## 23. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
