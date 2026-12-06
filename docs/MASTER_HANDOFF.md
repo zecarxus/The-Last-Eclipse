@@ -935,3 +935,24 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added tools/blender/generate_edrath_kit.py, an original Blender Python generator for a low-poly Registry facade module, petition chest and Lanternwright workbench. It exports a GLB to assets/generated/edrath_north_ward_kit.glb when run in Blender.
 - Added docs/BLENDER_ASSET_PIPELINE.md with requirements, commands, import boundaries and mobile-budget guidance.
 - The current assistant container does not include Blender, so the script has not generated a .blend or .glb here. The generated asset is not yet integrated into Godot. Keep greybox source in place until Blender output is generated, imported, visually inspected and device-tested.
+
+
+## Continuation checkpoint — 2026-12-06 (latest verified state)
+
+**Current main HEAD:** `902d632695f97b65036587a5f2ded1548f463516` — Blender asset pipeline foundation.  
+**Latest main-HEAD CI:** Actions run [#47660971025](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47660971025) completed successfully. Both jobs passed: repository references/Markdown validation and Godot 4.4.1 import/script parsing plus headless launches of the main scene, northern approach, flying-lighthouse preview, pilot-station preview and opening-flight prototype.
+
+### What the most recent work actually completed
+- The Edrath north-ward source now includes the Crown Registry Petition Chest and Lanternwright Workbench. Both are inspectable through the shared interaction system and have static collision; they are descriptive greybox props, not functioning petition, crafting, repair or quest systems.
+- The repository now contains `tools/blender/generate_edrath_kit.py`, a Blender Python generator for a low-poly Registry facade module, petition chest and Lanternwright workbench, plus `docs/BLENDER_ASSET_PIPELINE.md`.
+- The project validator checks the Blender generator's presence, required builders/export target and Python syntax without importing Blender's `bpy` module.
+- The generator has **not** been executed in this environment because Blender is not installed here. No generated `.blend` or `.glb` exists yet, and Godot still renders the procedural greybox builders. The asset pipeline is prepared, not yet visually delivered.
+
+### Immediate next actions for the next chat
+1. Read this handoff, `README.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/WORLD_ATLAS.md` and `docs/BLENDER_ASSET_PIPELINE.md`; then inspect current source and Actions before editing.
+2. Continue Edrath's architectural variety and street life, but keep the central road corridor clear and avoid claiming the whole capital is built.
+3. Run the Blender generator in an environment with Blender 3.6+; inspect its GLB, import it into Godot, and replace greybox pieces one at a time only after checking scale, materials, origins, collision and mobile cost. If Blender cannot be run, keep improving the generator/source and do not claim generated assets exist.
+4. Keep the next code batch small enough for CI and update this handoff, roadmap, world atlas and collaboration log after meaningful changes.
+5. No APK, editor visual inspection, multiplayer device test or Samsung Galaxy A04s runtime test has been completed. Do not ask the owner to test until a real Android build is ready.
+
+**Important distinction:** the latest green CI validates source/import and configured headless scene startup. It does not validate visual quality, collision feel, mobile performance, Blender output or Android export.
