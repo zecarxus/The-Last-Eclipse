@@ -318,3 +318,22 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 **Current device status:** No APK exists; the user has not yet tested the game. Do not request device testing until a real APK artifact has been generated and checked. See `docs/ANDROID_EXPORT.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
 
 **Next development priority:** Continue the map-first forest geography and route/collision work. Do not expand multiplayer scope ahead of a complete, testable single-player route.
+
+## Stage 1 — Forest reunion and crew systems expansion (2026-12-06)
+
+**Owner-approved direction:** 2–6 human players, a main-story target of at least two hours, and 2–6 hours including optional exploration. See `docs/CAMPAIGN_STRUCTURE.md`.
+
+- [x] Add six distinct character starting loadouts to `scripts/crew_loadouts.gd` (data only).
+- [x] Add a read-only crew inventory viewer to the forest HUD (source implemented; visual/mobile validation pending).
+- [x] Add a visible Whisper-link communicator prop to player and companion placeholders (source implemented; visual validation pending).
+- [x] Add a barbecue prop and an interaction unlocked after the five separated companions return (source implemented; runtime validation pending).
+- [ ] Add authored crew banter and a skippable barbecue story moment.
+- [ ] Build functional inventory item use, pickups, transfer and shared storage.
+- [ ] Implement the Whisper-link as an in-world communication UI and connect optional party voice only after provider/platform review.
+- [ ] Implement the full 2–6 player roster model, AI companions for unfilled slots, synchronised inventory and shared puzzle state.
+- [ ] Build Edrath as a living hub, then the Presence trail, ritual site, pursuit route and abandoned castle.
+- [ ] Design original co-op puzzles that work with two players and scale naturally to six.
+- [ ] Build a consequential first-game ending in which at least one crew member cannot leave Edrath; preserve sequel continuity.
+- [ ] Measure the main route and optional content to reach a genuine 2–6-hour playthrough without filler.
+
+**Scope warning:** These are campaign targets, not implemented features. The current project remains a forest prototype with initial networking foundations; no APK or Samsung A04s acceptance test exists yet.
