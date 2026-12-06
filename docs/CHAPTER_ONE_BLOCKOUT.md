@@ -1,6 +1,6 @@
 # Chapter One — Forest Region Blockout Plan
 
-**Status:** Partially implemented blockout — authored trail ribbons and vegetation clearance are now in source; elevation, terrain shaping and final collision remain pending.  
+**Status:** Partially implemented blockout — authored trail ribbons, vegetation clearance, subtle terrain height field and static terrain collision are in source; final terrain shaping and path conformity remain pending.  
 **Parent geography:** `docs/WORLD_ATLAS.md` (regional Atlas A).  
 **Source reference:** Current procedural layout in `scripts/main.gd` on main, audited 2026-12-05.  
 **Coordinate convention:** Local Godot X/Z plane; +X east, -X west, -Z north, +Z south. Y is elevation.  
@@ -39,7 +39,7 @@ The atmosphere is cold, moonlit and quietly uncanny, but the camp and some fores
 | Crew search 4 | (+16, 0, -27) | Outer east search |
 | Crew search 5 | (+1, 0, -35) | Far north search |
 
-The present ground plane is 90 × 90 units. The current tree scatter uses 42 deterministic random placements across a broad area and only avoids a radius around the origin. It does not yet protect the clue, camp, trail, sightline or landing clearings. That must be fixed when the terrain blockout is authored; otherwise trees can obstruct or overlap important spaces.
+The terrain footprint remains 90 × 90 units. Tree scatter uses deterministic placement with route-corridor and story-anchor clearance. The first terrain pass adds a low ridge around the watchtower and a shallow western stream hollow; the stream is a visual blockout, not a navigable water simulation.
 
 ## 3. Top-down spatial reading
 
@@ -201,7 +201,16 @@ Trail ribbons are low-profile visual blockout strips. Tree placement now rejects
 
 **Still not implemented:** real terrain elevation, stream geometry, path-edge dressing, final path collision, authored landing clearings, and the southern forest-to-northern-approach transition. The prototype ground remains flat. These strips are a route-readability pass, not final art.
 
-## 9. Navigation and group movement acceptance
+
+## 9. Terrain and western stream pass — 2026-12-06
+
+The flat ground plane has been replaced by a generated 90 × 90 terrain mesh with static triangle collision. The first height field is deliberately subtle: a broad low ridge supports the watchtower area, a shallow bowl keeps the reunion camp readable, and a western drainage hollow provides a natural route for a narrow tributary.
+
+A low-profile visual stream ribbon follows the western hollow. Existing trails, tree trunks, ground accents, the camp, crew-search markers, clue anchors, watchtower, stairwell, caravan and player spawn now sample the same height function so they sit on the shaped ground rather than remaining at the old flat Y level.
+
+**Limitations:** the stream is visual-only (no water physics or crossing gameplay); terrain resolution is a first-pass grid; trail strips are not yet conformed point-by-point to the terrain; there is no sculpted bank detail, bridge or terrain LOD. Automated Godot import/startup validation and mobile performance testing are still required.
+
+## 10. Navigation and group movement acceptance
 
 Before adding final art, the blockout should pass these tests:
 
