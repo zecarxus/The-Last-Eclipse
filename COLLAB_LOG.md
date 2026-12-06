@@ -774,3 +774,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Extended repository-integrity validation for the crosswind state, force calculation and HUD feedback.
 - The model remains a simple arcade approximation. The response has not been visually tuned, editor-tested or tested on Android.
 - Previous baseline: run #239 passed on commit `9ab5a799`; this does not validate the new crosswind commit.
+
+
+## ChatGPT — 2026-12-06 — Crosswind tutorial and cloud corridor
+
+**Status:** SOURCE UPDATED — awaiting fresh Godot CI validation.
+
+- Added a dedicated crosswind correction tutorial step. Completion requires the drift to remain inside a stable threshold for 1.5 seconds after rotor-balance adjustment.
+- Added eight distant low-poly cloud bands along the flight corridor. Mesh and material are shared; shadow casting is disabled for mobile-conscious scene cost.
+- Added validator contracts for cloud construction and tutorial hold logic.
+- Previous run #245 passed the preceding crosswind source state; it does not validate this new update.
+- Clouds are static scenic blockout geometry; no editor visual inspection or Android test has occurred.
