@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — right-side swipe-look added alongside fixed twin-sticks; Actions #364–#366 are running for source changes; Android/device tests pending  
+**Last refreshed:** 2026-12-06 — right-side swipe-look added alongside fixed twin-sticks; Actions #364–#368 exposed stale validator expectations after the swipe-look change; Godot scene smoke tests passed, and the validator contract has been corrected in commit `cd238241`. Run #374 is queued; Android/device tests pending  
 **Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -728,7 +728,7 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 
 ### Next work after validation
 
-1. Confirm GitHub Actions passes for the twin-stick plus right-side swipe-look source changes; fix parser or integrity failures before adding features.
+1. Confirm Actions run #374 passes after the validator correction; inspect both repository-integrity and Godot smoke-test jobs before adding features.
 2. When an Android debug APK is available, test left-stick movement, right-stick camera control, right-side swipe-look, simultaneous two-finger input, action-button hit regions, sensitivity and pause/focus recovery on the Samsung Galaxy A04s.
 3. Add a small number of inventory-driven interactions that demonstrate the loadouts without creating multiplayer softlocks.
 4. Continue the forest-to-northern-approach geography, then build Edrath as a distinct inhabited hub.
@@ -771,4 +771,4 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Swipe displacement is accumulated from touch-drag events and consumed by the player controller once per physics frame. The existing sensitivity setting applies to both swipe and stick camera input.
 - The left movement stick remains independent, so two-finger move-and-look is supported in the input design. The right-stick mode remains available for players who prefer a fixed pad.
 - Updated the on-screen hint, validator contract, forest slice guide, roadmap and Android touch checklist.
-- This is source-level implementation only. Godot CI is running for the new commits; no Android export, visual editor review or Samsung A04s touch test has been completed.
+- This is source-level implementation only. The first CI attempts failed in the repository-integrity guard because it still expected the old always-active right-stick draw expression and old HUD hint; Godot import/scene smoke tests passed. The validator has been aligned with swipe mode in `cd238241`, and run #374 is queued. No Android export, visual editor review or Samsung A04s touch test has been completed.
