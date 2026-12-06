@@ -5,6 +5,7 @@ const MOBILE_SCRIPT := preload("res://scripts/mobile_controls.gd")
 const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
 const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
+const NORTHERN_APPROACH_SCENE := preload("res://scenes/northern_approach_preview.tscn")
 
 var player: ForestPlayer
 var status_label: Label
@@ -211,6 +212,21 @@ func _build_environment() -> void:
 	_build_clue(Vector3(-7, _terrain_height(-7.0, -15.0), -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
 	_build_caravan_wreck(Vector3(-5.5, _terrain_height(-5.5, -28.0), -28.0))
+	_integrate_northern_approach()
+
+
+func _integrate_northern_approach() -> void:
+	# The forest ends at Z +45. The approach road begins at local Z -58;
+	# offsetting its region root by +100 aligns the roadhead with the forest's
+	# southern trail while keeping the new terrain beyond the forest boundary.
+	var approach := NORTHERN_APPROACH_SCENE.instantiate() as Node3D
+	if approach == null:
+		push_error("Could not instantiate the northern approach region.")
+		return
+	approach.name = "NorthernApproachRegion"
+	approach.set_meta("embedded_region", true)
+	approach.position = Vector3(0.0, 0.0, 100.0)
+	add_child(approach)
 
 func _build_reunion_camp() -> void:
 	var camp := Node3D.new()
