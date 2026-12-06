@@ -403,3 +403,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Replace the procedural shells with authored architectural kits, then add enterable interiors and NPC schedules.
 
 **Validation boundary:** source and repository assertions have been updated; the Godot CI run for these changes must pass before calling the code parser-validated. Visual/runtime and Samsung A04s performance remain untested.
+
+
+### North ward interaction and architecture pass — 2026-12-06
+
+- [x] Register each named roadside/ward building as an inspectable interactable.
+- [x] Give the inn, workshop, storehouse, registry, lanternwright hall, residences and hamlet buildings distinct inspection text.
+- [x] Enrich the shared house greybox with roof ridge, doorway frame/handle, window lintels, entry step, chimney and building nameplate.
+- [x] Add collision to entry steps and chimneys.
+- [ ] Runtime-check building inspection reach, nameplate readability, collision and mobile draw cost.
+- [ ] Build distinct silhouettes for civic/craft/residential buildings instead of relying on one shared shell.
