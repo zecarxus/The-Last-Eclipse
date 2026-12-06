@@ -642,3 +642,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Corrected the repository URL and current commit in the master handoff, and corrected the roadmap's stale project title.
 - Corrected the main scene's startup log to use the canonical game title.
 - No gameplay geometry was changed in this maintenance pass. Next implementation remains the authored forest trail/terrain greybox.
+
+
+## ChatGPT — 2026-12-06 — First authored forest trail blockout
+
+**Status:** SOURCE COMMITTED TO MAIN — latest Godot validation run pending.
+
+- Added a deterministic northbound old-road spine and smaller routes toward the survey marker, footprints, and separated-crew search areas.
+- Added a shared corridor-distance check so ground accents and procedural tree placement leave the intended routes open.
+- Tree generation now uses bounded resampling to retain up to 42 trees after route and story-anchor exclusions.
+- Updated the Chapter One blockout, roadmap and master handoff to label this as a visual blockout pass, not finished terrain.
+- Trail ribbons currently sit on the flat prototype ground. Elevation, streams, final collision, authored clearing shapes and the southern approach are still pending.
+- Automated validation for the final source commit is pending; visual and Samsung A04s checks have not been performed.
