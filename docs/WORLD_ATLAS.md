@@ -426,3 +426,10 @@ A first separate Godot preview now exists for Region D:
 - Coordinates are local to this preview and are not the atlas's normalized world coordinates. They are greybox metres for a future connection pass.
 
 This makes the northern approach more than a paper concept, but does not complete the connected Chapter One map. The next integration step must align the forest's southbound exit at its local Z +41 edge with the approach's northern entry, then establish an explicit party-safe region transition.
+
+
+## 13. Forest-to-approach connection — 2026-12-06
+
+The northern-approach scene can now run in two modes. Standalone mode is retained for its own camera/environment preview. The main forest scene instantiates it in embedded mode, with the region root offset +100 units on Z. The forest's southern trail ends at approximately Z +41; the approach roadhead begins at approximately Z +42. Embedded terrain begins at world Z +46 so the two terrain meshes meet at the forest's existing +45 boundary without a broad overlap.
+
+The connection is currently a continuous greybox in one scene, not a streamed region transition. Party-safe scene handoff, boundary polish, NPCs and the final gate approach remain open work.
