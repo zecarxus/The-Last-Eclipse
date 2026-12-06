@@ -710,3 +710,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added repository-integrity checks for the scene, preview and defining vehicle features.
 - Updated the visual direction, roadmap and master handoff.
 - This is visual-only. The interactive pilot station, flight controls, fuel/wind model, crew interaction and escape sequence are not implemented. The main scene still starts in the forest.
+
+
+## ChatGPT — 2026-12-06 — Lighthouse preview added to Godot CI
+
+**Status:** WORKFLOW COMMITTED TO MAIN — new run pending.
+
+- Confirmed prior Actions run #209 passed repository integrity, Godot 4.4.1 import/script parsing and brief main-scene startup.
+- Extended `.github/workflows/godot-validation.yml` with a separate headless launch of `res://scenes/flying_lighthouse_preview.tscn`, so CI exercises the standalone vessel preview and its procedural construction code.
+- Workflow commit: `52c81a3461502ddab3e52d73b8dcef8f5c675869`.
+- Visual inspection, flight controls, mobile performance and Android export remain outstanding.
