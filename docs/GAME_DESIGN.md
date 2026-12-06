@@ -1,8 +1,9 @@
-# The New Eclipse — Game Design Document
+# The Last Eclipse — Game Design Document
 
 **Document status:** Living design brief  
 **Genre:** Dark-fantasy cooperative adventure / exploration RPG  
-**Players:** Six friends in private co-op sessions  
+**Players:** 2–6 players in private co-op sessions; unselected protagonists are planned as story companions  
+**Target campaign length:** At least 2 hours for the main route; 2–6 hours with optional exploration and side content
 **Primary platform:** Android  
 **Design principle:** Build a coherent, atmospheric, playable experience in small tested slices. Do not confuse planned features with implemented features.
 
@@ -156,3 +157,15 @@ The first vertical slice should prove:
 - Stable frame pacing on target Android hardware.
 
 Only then expand to six-player networking, persistent world state, chat and voice in deliberate stages. A feature is not complete because code exists; it is complete when it has been run and tested on target devices.
+
+## 11. Character-specific inventories and communicators
+
+Each of the six protagonists has a distinct starting field kit that reflects their narrative role. All six also carry a Whisper-link communicator tuned to the crew's expedition band. The devices are visible in the current placeholder character models and appear in the inventory registry. They are not yet connected to voice chat.
+
+The current forest HUD includes a read-only roster inventory viewer. Item pickup, use, transfer, shared storage, saving and network synchronisation remain future systems. See `docs/CREW_INVENTORIES.md`.
+
+## 12. Campaign duration and sequel structure
+
+The campaign target is 2–6 hours: a 2–3.5-hour main route, extended by optional exploration, conversations, contracts and alternate puzzle solutions. It should support 2–6 human players; critical puzzles must remain solvable with two players and must not require all six human players to be online simultaneously.
+
+The first game builds toward a ritual encounter in which the crew glimpses a being hidden by light, photographs it and is pursued. The escape route leads to an abandoned castle. At least one of the six is unable to leave Edrath by the ending, setting up The Last Eclipse 2. This is a narrative target, not an implemented campaign.
