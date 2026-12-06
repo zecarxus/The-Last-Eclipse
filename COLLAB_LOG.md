@@ -968,3 +968,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added a separate Godot preview scene for the northern approach to Edrath, with rolling terrain and static collision, a southbound road, three roadside building blockouts, a patrol shelter/checkpoint and distant north-gate silhouette.
 - Added repository-integrity checks and a dedicated Godot headless scene-launch step.
 - Updated the world atlas, Chapter One blockout, roadmap and master handoff. The preview is intentionally not connected to the forest exit yet; no NPC behaviour, dialogue, interiors or party-safe transition is claimed.
+
+
+## ChatGPT — 2026-12-06 — Connect forest to northern approach
+
+- Embedded the northern-approach scene into the main forest scene, aligning the roadhead with the southern forest trail and trimming the approach terrain start to meet the forest edge.
+- Kept standalone preview mode intact by making environment and preview camera conditional on embedded metadata.
+- Added repository validator assertions and updated forest slice, world atlas and master handoff.
+- Manual seam/collision and Android checks remain pending.
