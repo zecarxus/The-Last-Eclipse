@@ -675,7 +675,7 @@ After meaningful work:
 
 **Repository:** `zecarxus/The-Last-Eclipse`, branch `main`  
 **Canonical game title:** The Last Eclipse  
-**Latest verified commit:** `3dcdb364f13307fdc8550331acdd3faf90b76526` — “Document project title consistency”  
+**Latest code commit covered by full successful CI:** `3dcdb364f13307fdc8550331acdd3faf90b76526` — “Document project title consistency”. Later commits `2ddb734d877e615b5c039d89ebd469a2de32251b`, `55a91e44b01a566c963f577fcd1205504993fa84`, `853e2b09f6db78e1b2b8e2919a746f58d0971720` and the current documentation refresh only update project records; their CI runs must be checked before treating the current HEAD as fully validated.  
 **Latest full CI:** [Run #291](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47633382345), completed **success**. Both jobs passed: repository-integrity validation and Godot 4.4.1 import/parse plus smoke launches of the main scene, lighthouse preview, pilot-station preview and opening-flight prototype.
 
 ### Work completed in this continuation
