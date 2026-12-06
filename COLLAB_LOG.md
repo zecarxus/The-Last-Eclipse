@@ -630,3 +630,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** Compared the documentation with current `main` source and the latest roadmap/handoff. No Godot runtime or Android test was performed.
 
 **Next action:** Continue from the Chapter One blockout plan; after map review, greybox the forest trails and northern approach.
+
+
+## ChatGPT — 2026-12-06 — Continuity audit and validator cleanup
+
+**Status:** COMMITTED TO MAIN — automated validation pending for this commit.
+
+- Re-read the current handoff, README, roadmap, validator and key gameplay/network scripts at the latest `main` commit.
+- Confirmed draft PR #2 is still open and based on an older prototype branch; it was deliberately not merged.
+- Removed duplicated final reporting in `tools/validate_project.py`; the single remaining error gate executes after every validation section, including multiplayer checks.
+- Corrected the repository URL and current commit in the master handoff, and corrected the roadmap's stale project title.
+- Corrected the main scene's startup log to use the canonical game title.
+- No gameplay geometry was changed in this maintenance pass. Next implementation remains the authored forest trail/terrain greybox.
