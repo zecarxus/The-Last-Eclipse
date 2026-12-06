@@ -60,7 +60,7 @@ const CREW: Array[Dictionary] = [
 			{"name": "Hand lens", "quantity": 1, "description": "For inspecting fine marks, inscriptions and unusual materials."},
 			{"name": "Rubbing paper", "quantity": 6, "description": "Thin sheets for copying carved symbols without damaging them."},
 			{"name": "Graphite sticks", "quantity": 2, "description": "For notes, sketches and transferring impressions."},
-			{"name": "Specimen vials", "quantity": 3, "description": "Small sealed glass containers for harmless samples."},
+			{"name": "Fold-out plate camera", "quantity": 1, "description": "A compact field camera with a small supply of glass plates for recording discoveries."},
 			{"name": "Whisper-link communicator", "quantity": 1, "description": "A personal crew handset tuned to the shared expedition band. Voice functions are not connected yet."}
 		]
 	},
