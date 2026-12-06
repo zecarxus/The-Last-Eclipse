@@ -939,7 +939,7 @@ After validating the twin-stick source, prepare an Android debug export and test
 
 ## Continuation checkpoint — 2026-12-06 (latest verified state)
 
-**Current main HEAD:** `902d632695f97b65036587a5f2ded1548f463516` — Blender asset pipeline foundation.  
+**Latest implementation source baseline (before the documentation-only handoff commits):** `902d632695f97b65036587a5f2ded1548f463516` — Blender asset pipeline foundation.  
 **Latest main-HEAD CI:** Actions run [#47660971025](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47660971025) completed successfully. Both jobs passed: repository references/Markdown validation and Godot 4.4.1 import/script parsing plus headless launches of the main scene, northern approach, flying-lighthouse preview, pilot-station preview and opening-flight prototype.
 
 ### What the most recent work actually completed
