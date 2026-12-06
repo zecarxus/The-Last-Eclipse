@@ -66,11 +66,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if mobile_controls:
-		# Keep the mobile look control tied to the same sensitivity setting as desktop.
-		mobile_controls.look_sensitivity = look_sensitivity
-		var look := mobile_controls.consume_look_delta()
-		camera_yaw -= look.x
-		camera_pitch = clampf(camera_pitch - look.y, -0.85, 0.35)
+		# The right virtual stick is velocity-based, so camera speed is frame-rate independent.
+		var look := mobile_controls.look_vector
+		var sensitivity_scale := look_sensitivity / 0.0025
+		var look_rate := 2.8 * sensitivity_scale
+		camera_yaw -= look.x * look_rate * delta
+		camera_pitch = clampf(camera_pitch - look.y * look_rate * delta, -0.85, 0.35)
 	camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
 
 	var input_vector := Vector2.ZERO
