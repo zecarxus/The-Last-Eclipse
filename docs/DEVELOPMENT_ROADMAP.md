@@ -268,3 +268,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Inspect the deck silhouette and support clearance in the Godot editor; tune if the terrain slope requires a slight deck grade.
 
 **Scope note:** The elevation adjustment is a source-level refinement based on the terrain height function. It is not a substitute for player-collision testing in the running scene.
+
+
+### Bridge night-readability markers — 2026-12-06
+
+- [x] Add four small warm emissive marker lanterns at the bridge approaches.
+- [x] Reuse shared low-poly post and glow meshes/materials; avoid real-time point lights to keep the crossing inexpensive on mobile.
+- [x] Extend repository checks for the bridge lantern geometry and emissive material.
+- [ ] Inspect their visibility and silhouette from the normal player camera; adjust brightness/placement if they obscure the narrow deck.
+
+**Scope note:** These are emissive visual markers only, not dynamic lights or an interactable lighting system.
