@@ -37,6 +37,25 @@ if "var input_strength := clampf(input_vector.length(), 0.0, 1.0)" not in player
 if "direction = direction.normalized() * input_strength" not in player_controller:
     errors.append("scripts/player_controller.gd: movement heading does not preserve joystick strength")
 
+# The Android HUD must provide a visible, fixed twin-stick controller rather than
+# relying on an invisible right-side swipe region.
+mobile_controls = (ROOT / "scripts" / "mobile_controls.gd").read_text(encoding="utf-8")
+for required in [
+    "func _left_stick_center() -> Vector2:",
+    "func _right_stick_center() -> Vector2:",
+    "var move_vector: Vector2 = Vector2.ZERO",
+    "var look_vector: Vector2 = Vector2.ZERO",
+    "func _update_move() -> void:",
+    "func _update_look() -> void:",
+    "func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -> void:",
+    '_draw_stick(_left_stick_center(), move_vector, _move_finger != -1, "MOVE")',
+    '_draw_stick(_right_stick_center(), look_vector, _look_finger != -1, "LOOK")',
+]:
+    if required not in mobile_controls:
+        errors.append(f"scripts/mobile_controls.gd: missing twin-stick controller contract {required}")
+if "var look := mobile_controls.look_vector" not in player_controller or "var look_rate := 2.8 * sensitivity_scale" not in player_controller:
+    errors.append("scripts/player_controller.gd: camera is not driven by the right virtual stick")
+
 
 # Load the main script once for the mobile-settings and camp wiring guards.
 main_script = (ROOT / "scripts" / "main.gd").read_text(encoding="utf-8")
@@ -298,6 +317,11 @@ if presentation_path.is_file():
 
 # The Researcher's plate camera records a first piece of crew evidence in the
 # underground chamber. Evidence is shown in a lightweight in-game journal.
+if 'inspect_button.text = "A  INSPECT"' not in main_script or "Vector2(width - 188.0, height - 270.0)" not in main_script:
+    errors.append("scripts/main.gd: mobile A / INSPECT action is not placed above the right stick")
+if 'help_label.text = "L STICK / WASD: MOVE   •   R STICK / MOUSE: LOOK"' not in main_script:
+    errors.append("scripts/main.gd: controller movement and camera hints are missing")
+
 if "func _build_evidence_panel(layer: CanvasLayer) -> void:" not in main_script:
     errors.append("scripts/main.gd: crew evidence panel is missing")
 if "func _record_evidence(title: String, description: String) -> void:" not in main_script:
