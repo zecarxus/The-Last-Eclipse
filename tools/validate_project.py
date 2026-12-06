@@ -453,6 +453,26 @@ if "func _toggle_evidence_panel() -> void:" not in main_script:
 if "evidence_button.visible = true" not in main_script:
     errors.append("scripts/main.gd: evidence button does not unlock after discovery")
 
+# Blender asset generator must remain syntactically valid without importing bpy.
+blender_generator_path = ROOT / "tools" / "blender" / "generate_edrath_kit.py"
+if not blender_generator_path.is_file():
+    errors.append("Blender pipeline: Edrath asset generator is missing")
+else:
+    blender_generator = blender_generator_path.read_text(encoding="utf-8")
+    for required in [
+        "def build_registry_module(mats):",
+        "def build_petition_chest(mats):",
+        "def build_lanternwright_bench(mats):",
+        'export_format="GLB"',
+        "assets/generated/edrath_north_ward_kit.glb",
+    ]:
+        if required not in blender_generator:
+            errors.append(f"Blender pipeline: generator missing {required}")
+    try:
+        compile(blender_generator, str(blender_generator_path), "exec")
+    except SyntaxError as exc:
+        errors.append(f"Blender pipeline: generator has Python syntax error at line {exc.lineno}: {exc.msg}")
+
 if errors:
     print("Repository integrity checks failed:")
     for error in errors:
