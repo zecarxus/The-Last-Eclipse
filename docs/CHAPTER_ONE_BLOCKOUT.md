@@ -197,6 +197,10 @@ The source now builds a deterministic route network over the prototype ground:
 - Northern/eastern caravan-side crew-search spur.
 - A short western camp-side search spur.
 
+
+
+A separate southbound trail now leaves the camp-side clearing and runs toward the forest's southern boundary. It is deliberately distinct from the northbound watchtower/caravan spine: the northern route supports exploration and the caravan clue, while the southern route establishes the eventual exit toward the northern approach to Edrath. The trail is a provisional corridor, not a finished region transition.
+
 Trail ribbons are low-profile visual blockout strips. Each authored route span is subdivided into pieces no longer than approximately 1.5 world units, with each piece sampling the shared terrain height function. Tree placement rejects the trail corridors and keeps a buffer around existing story anchors; it continues sampling until it places up to 42 trees or reaches a bounded attempt limit.
 
 **Still not implemented:** real terrain elevation, stream geometry, path-edge dressing, final path collision, authored landing clearings, and the southern forest-to-northern-approach transition. The prototype ground remains flat. These strips are a route-readability pass, not final art.
@@ -279,3 +283,10 @@ This is still a visual blockout: no dedicated trail collision, edge dressing or 
 The single broad underlay beneath the water ribbon has been replaced with two narrower raised shoulder strips, one on either side of the stream. Each shoulder samples the shared terrain height function at its own offset position, keeping the water channel visually distinct from its banks as the stream bends.
 
 This is still a low-cost greybox treatment: no water simulation, wading, crossing interaction, bridge, shoreline collision or detailed erosion dressing is implemented.
+
+
+## 13. Southbound forest-exit corridor — 2026-12-06
+
+Added a separate route from the camp-side clearing toward the southern edge of the forest. This reconciles the local blockout with the world atlas: the northbound trail still serves the watchtower and caravan exploration loop, while the southbound corridor points toward the northern approach and Edrath's northern gate.
+
+The route currently ends near the southern edge of the 90 × 90 prototype terrain. It does not yet load or connect to a separate northern-approach region, and its final shape remains provisional until in-editor navigation review.
