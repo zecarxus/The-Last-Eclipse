@@ -304,3 +304,10 @@ A separate preview scene now provides the first spatial greybox for the region b
 **Files:** `scenes/northern_approach_preview.tscn`, `scripts/northern_approach_preview.gd`.
 
 **Not yet implemented:** transition from the forest, party-preserving spawn/arrival, NPCs, patrol routines, interiors, interactables, final settlement placement, final gate architecture, or visual/manual navigation review. This is a separate greybox preview and must not be described as a connected playable region yet.
+
+
+## 10. Northern approach checkpoint — current implementation
+
+The patrol shelter is now an inspectable landmark using the same `interactable.gd` script and A-button / nearby prompt flow as forest clues. Its noticeboard establishes that the maintained road is regulated by the Crown, the old western track is officially closed, and travellers should remain on the marked route after dusk. A small handwritten warning introduces unease without forcing the player down a specific route.
+
+The interaction is source-wired because the northern region is instantiated before the player is created and the player caches the shared `interactables` group on startup. It is not yet visually reviewed in Godot or on Android. The shelter geometry and noticeboard remain greybox art; do not treat this as a finished checkpoint, NPC scene or gate interaction.
