@@ -424,3 +424,15 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Later: connect registry petitions and lanternwright work orders to actual quest/service state; current props are descriptive only.
 
 **Validation boundary:** implementation is committed to source; automated CI result must be checked for the resulting commit. No visual editor review, Android export or Samsung Galaxy A04s test has been performed.
+
+
+## Art pipeline milestone — Blender generator (2026-12-06)
+
+- [x] Add a reusable Blender Python generator for an original Edrath Registry facade, petition chest and Lanternwright workbench kit.
+- [x] Document Blender execution, GLB output location and Godot import/performance checks.
+- [x] Add repository validation for generator presence, required asset builders and Python syntax (without importing Blender's bpy module).
+- [ ] Run the generator in Blender 3.6+ and inspect the resulting GLB.
+- [ ] Import the GLB into Godot, verify scale/materials/origins and replace one greybox asset at a time.
+- [ ] Profile draw calls, triangle count and frame pacing before expanding the asset kit.
+
+**Boundary:** only the generator source and instructions exist in the repository at this stage. No generated GLB, .blend file or Godot-imported asset has been produced in this environment.
