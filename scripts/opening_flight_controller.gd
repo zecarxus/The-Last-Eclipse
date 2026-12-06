@@ -13,7 +13,7 @@ const PILOT_STATION_SCENE: PackedScene = preload("res://scenes/pilot_station.tsc
 @export var fuel_burn_per_second := 0.22
 
 var vessel: Node3D
-var station: Control
+var station: Node
 var camera: Camera3D
 var thrust := 0.42
 var lift := 0.55
@@ -135,14 +135,14 @@ func _build_station() -> void:
 	add_child(layer)
 	station = PILOT_STATION_SCENE.instantiate()
 	layer.add_child(station)
-	station.thrust_changed.connect(_on_thrust_changed)
-	station.lift_changed.connect(_on_lift_changed)
-	station.steering_changed.connect(_on_steering_changed)
-	station.stabilisation_changed.connect(_on_stabilisation_changed)
-	station.rotor_balance_changed.connect(_on_rotor_balance_changed)
-	station.trim_changed.connect(_on_trim_changed)
-	station.lantern_output_changed.connect(_on_lantern_output_changed)
-	station.reserve_routing_changed.connect(_on_reserve_routing_changed)
+	station.connect("thrust_changed", Callable(self, "_on_thrust_changed"))
+	station.connect("lift_changed", Callable(self, "_on_lift_changed"))
+	station.connect("steering_changed", Callable(self, "_on_steering_changed"))
+	station.connect("stabilisation_changed", Callable(self, "_on_stabilisation_changed"))
+	station.connect("rotor_balance_changed", Callable(self, "_on_rotor_balance_changed"))
+	station.connect("trim_changed", Callable(self, "_on_trim_changed"))
+	station.connect("lantern_output_changed", Callable(self, "_on_lantern_output_changed"))
+	station.connect("reserve_routing_changed", Callable(self, "_on_reserve_routing_changed"))
 
 
 func _update_camera(delta: float) -> void:
@@ -160,7 +160,7 @@ func _update_telemetry() -> void:
 	var lantern_text := "STRAINED" if lantern_output < 0.3 else ("BRIGHT" if lantern_output > 0.82 else "Stable")
 	if fuel <= 0.0:
 		reserve_text = "DEPLETED"
-	station.update_telemetry({
+	station.call("update_telemetry", {
 		"heading": compass,
 		"altitude": "%d m" % roundi(840.0 + vessel.position.y * 10.0),
 		"speed": "%d m/s" % roundi(speed),
