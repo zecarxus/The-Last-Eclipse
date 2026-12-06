@@ -121,6 +121,33 @@ else:
     if 'preload("res://scenes/flying_lighthouse.tscn")' not in preview_script or "camera.current = true" not in preview_script:
         errors.append("scripts/flying_lighthouse_preview.gd: standalone preview does not instantiate the vessel and activate its camera")
 
+# The pilot station is a reusable UI prototype with explicit primary/secondary control signals.
+pilot_script_path = ROOT / "scripts" / "pilot_station.gd"
+pilot_scene_path = ROOT / "scenes" / "pilot_station.tscn"
+pilot_preview_path = ROOT / "scenes" / "pilot_station_preview.tscn"
+if not pilot_script_path.is_file() or not pilot_scene_path.is_file() or not pilot_preview_path.is_file():
+    errors.append("pilot station: reusable script, scene and preview scene must all exist")
+else:
+    pilot_script = pilot_script_path.read_text(encoding="utf-8")
+    for required in [
+        "signal thrust_changed(value: float)",
+        "signal lift_changed(value: float)",
+        "signal steering_changed(value: float)",
+        "signal stabilisation_changed(enabled: bool)",
+        "signal rotor_balance_changed(value: float)",
+        "signal trim_changed(value: float)",
+        "signal lantern_output_changed(value: float)",
+        "signal reserve_routing_changed(value: float)",
+        '"PRIMARY FLIGHT CONTROLS"',
+        '"SECONDARY SYSTEMS"',
+        "func update_telemetry(values: Dictionary) -> void:",
+    ]:
+        if required not in pilot_script:
+            errors.append(f"scripts/pilot_station.gd: missing pilot-station contract {required}")
+    pilot_preview = pilot_preview_path.read_text(encoding="utf-8")
+    if 'path="res://scenes/pilot_station.tscn"' not in pilot_preview:
+        errors.append("scenes/pilot_station_preview.tscn: reusable pilot station scene is not instanced")
+
 # Validate local Markdown links and reject accidental escaped line breaks.
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
