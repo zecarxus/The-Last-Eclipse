@@ -961,3 +961,10 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Initial Actions runs #364–#368 failed the repository-integrity job because its expected right-stick draw expression still described the old always-active stick, and an earlier run still expected the old HUD hint. The Godot import/scene smoke-test job passed on those runs.
 - Updated `tools/validate_project.py` to expect the right-stick visual to be inactive during swipe mode while preserving the visible pad at rest.
 - Validator correction commit: `cd238241eed4531c9903f9e32f6701b7e2880cd0`. Actions run #374 was queued at the time of this update; do not mark the full change validated until it completes successfully.
+
+
+## ChatGPT — 2026-12-06 — Northern approach greybox
+
+- Added a separate Godot preview scene for the northern approach to Edrath, with rolling terrain and static collision, a southbound road, three roadside building blockouts, a patrol shelter/checkpoint and distant north-gate silhouette.
+- Added repository-integrity checks and a dedicated Godot headless scene-launch step.
+- Updated the world atlas, Chapter One blockout, roadmap and master handoff. The preview is intentionally not connected to the forest exit yet; no NPC behaviour, dialogue, interiors or party-safe transition is claimed.
