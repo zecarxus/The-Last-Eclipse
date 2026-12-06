@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — lighthouse preview smoke-test added to CI  
+**Last refreshed:** 2026-12-06 — pilot-station UI prototype added  
 **Last inspected main commit:** `52c81a3461502ddab3e52d73b8dcef8f5c675869` — Actions run #209 passed on the previous commit, including Godot 4.4.1 import/script parse and main-scene startup. The workflow now additionally launches the flying-lighthouse preview; its new run must be checked before claiming that preview smoke test passed.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -519,3 +519,22 @@ After meaningful work:
 - Workflow change committed to `main` as `52c81a3461502ddab3e52d73b8dcef8f5c675869`. The run triggered by this commit is pending and must be inspected before reporting preview runtime success.
 - Headless startup still cannot assess the visual silhouette, lighting quality, rotor proportions, or mobile performance. Those remain editor/device checks.
 - Next implementation after the preview test: add the first interactive pilot-station prototype with clearly separated primary controls and secondary system readouts; do not pretend that a cockpit UI is equivalent to a working flight model.
+
+
+### 26. Pilot-station interface prototype (2026-12-06)
+
+**Committed source:**
+- `scripts/pilot_station.gd`
+- `scenes/pilot_station.tscn`
+- `scenes/pilot_station_preview.tscn`
+
+**Implemented:**
+- Mobile-first control layout with prominent primary thrust, lift and steering sliders plus a stabilisation toggle.
+- Collapsible secondary controls for rotor balance, trim, lantern output and reserve routing.
+- Telemetry update method for heading, altitude, speed, fuel reserve, wind and lantern status.
+- Signals for every pilot input, so a later flight controller can consume the controls without coupling UI to physics.
+- GitHub Actions now has separate headless launch steps for the flying-lighthouse preview and pilot-station preview; the current run must be checked before claiming either new preview passes.
+
+**Not implemented:** flight physics, automatic stabilisation behaviour, control-to-vessel wiring, fuel consumption, wind simulation, pilot co-op role handling, or emergency release. This is a UI prototype, not yet a playable flight system. Visual layout and touch-target sizing still require editor/device inspection.
+
+**Next:** verify both preview scenes in CI; fix any parser/runtime issues; then implement a small deterministic flight-state controller with forgiving limits and visible feedback before connecting multiplayer roles.
