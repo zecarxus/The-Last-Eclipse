@@ -1136,7 +1136,7 @@ func _build_hud() -> void:
 
 	help_label = Label.new()
 	help_label.name = "ControlHint"
-	help_label.text = "LEFT: MOVE   •   RIGHT: LOOK"
+	help_label.text = "L STICK / WASD: MOVE   •   R STICK / MOUSE: LOOK"
 	help_label.add_theme_font_size_override("font_size", 14)
 	help_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
 	layer.add_child(help_label)
@@ -1164,8 +1164,8 @@ func _build_hud() -> void:
 	layer.add_child(evidence_button)
 
 	inspect_button = Button.new()
-	inspect_button.text = "INSPECT"
-	inspect_button.custom_minimum_size = Vector2(144, 60)
+	inspect_button.text = "A  INSPECT"
+	inspect_button.custom_minimum_size = Vector2(168, 54)
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
 
@@ -1222,8 +1222,8 @@ func _layout_hud() -> void:
 		evidence_panel.offset_top = -evidence_height * 0.5
 		evidence_panel.offset_bottom = evidence_height * 0.5
 	if inspect_button:
-		inspect_button.position = Vector2(width - 168.0, height - 84.0)
-		inspect_button.size = Vector2(144, 60)
+		inspect_button.position = Vector2(width - 188.0, height - 270.0)
+		inspect_button.size = Vector2(168, 54)
 	if pause_panel:
 		var panel_width := minf(380.0, width - 32.0)
 		var panel_height := minf(380.0, height - 32.0)
