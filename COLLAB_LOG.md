@@ -931,3 +931,10 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Input safety:** Updated the right-stick touch exclusion rectangle to protect the ABXY cluster and pause button from accidental camera capture. The cluster is arranged left of the right stick to preserve a separate look zone.
 
 **Verification:** Source commits accepted by GitHub. The twin-stick foundation passed Actions run #338; the ABXY mapping and subsequent touch-exclusion changes require the latest Actions run to finish. In-editor layout inspection and Android device testing remain outstanding.
+
+
+## ChatGPT — 2026-12-06 — Circular face-button styling
+
+**Change:** Added a shared face-button styling helper to `scripts/main.gd`. A/B/X/Y are now muted circular controls with distinct low-saturation green, red, blue and amber accents, keeping the forest palette restrained. The B glyph remains stable after switching between first- and third-person view; the active view is communicated through its tooltip.
+
+**Verification:** The ABXY layout and touch exclusions passed Actions run #348; stable B-button behaviour passed runs #353 and #354. The circular style and its new validator guard are the latest changes and are awaiting Actions runs #355 and #356. No visual editor review or Android touch test has occurred.
