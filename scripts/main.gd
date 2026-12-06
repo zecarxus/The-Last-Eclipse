@@ -52,6 +52,8 @@ var network_roster_label: Label
 var network_name_input: LineEdit
 var network_address_input: LineEdit
 var network_port_input: SpinBox
+var network_chat_log: Label
+var network_chat_input: LineEdit
 var wind_clock: float = 0.0
 var forest_trail_segments: Array[Vector4] = []
 var wind_sway_nodes: Array[Node3D] = []
@@ -1204,6 +1206,7 @@ func _build_hud() -> void:
 	NetworkSession.session_state_changed.connect(_on_network_state_changed)
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
 	NetworkSession.transform_received.connect(_on_remote_transform_received)
+	NetworkSession.chat_message_received.connect(_on_network_chat_message_received)
 	_on_network_roster_changed(NetworkSession.players)
 
 func _style_face_button(button: Button, accent: Color) -> void:
@@ -1665,7 +1668,7 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	network_panel.anchor_top = 0.5
 	network_panel.anchor_right = 0.5
 	network_panel.anchor_bottom = 0.5
-	network_panel.custom_minimum_size = Vector2(300, 460)
+	network_panel.custom_minimum_size = Vector2(320, 560)
 	network_panel.visible = false
 	network_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_overlay.add_child(network_panel)
@@ -1745,11 +1748,57 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	network_roster_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(network_roster_label)
 
+	var chat_heading := Label.new()
+	chat_heading.text = "CREW TEXT CHAT"
+	chat_heading.add_theme_font_size_override("font_size", 16)
+	layout.add_child(chat_heading)
+
+	network_chat_log = Label.new()
+	network_chat_log.text = "Messages appear here when your crew connects."
+	network_chat_log.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	network_chat_log.custom_minimum_size = Vector2(0, 96)
+	layout.add_child(network_chat_log)
+
+	var chat_row := HBoxContainer.new()
+	layout.add_child(chat_row)
+	network_chat_input = LineEdit.new()
+	network_chat_input.placeholder_text = "Message your crew..."
+	network_chat_input.max_length = 180
+	network_chat_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	network_chat_input.text_submitted.connect(_on_network_chat_submitted)
+	chat_row.add_child(network_chat_input)
+
+	var chat_send_button := Button.new()
+	chat_send_button.text = "SEND"
+	chat_send_button.pressed.connect(_on_network_chat_send_pressed)
+	chat_row.add_child(chat_send_button)
+
 	var close_button := Button.new()
 	close_button.text = "BACK"
 	close_button.custom_minimum_size.y = 40
 	close_button.pressed.connect(_close_network_panel)
 	layout.add_child(close_button)
+
+
+func _on_network_chat_submitted(_text: String) -> void:
+	_on_network_chat_send_pressed()
+
+
+func _on_network_chat_send_pressed() -> void:
+	if not network_chat_input:
+		return
+	if NetworkSession.send_chat_message(network_chat_input.text):
+		network_chat_input.clear()
+
+
+func _on_network_chat_message_received(_peer_id: int, player_name: String, message: String) -> void:
+	if not network_chat_log:
+		return
+	var lines := network_chat_log.text.split("\\n", false)
+	lines.append("%s: %s" % [player_name, message])
+	while lines.size() > 6:
+		lines.pop_front()
+	network_chat_log.text = "\\n".join(lines)
 
 
 func _open_network_panel() -> void:
