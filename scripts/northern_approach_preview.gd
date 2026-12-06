@@ -165,6 +165,7 @@ func _build_house(origin: Vector3, yaw: float, scale_factor: float, label: Strin
 	house.scale = Vector3.ONE * scale_factor
 	add_child(house)
 	_add_box(house, "PlasterWalls", Vector3(0.0, 1.45, 0.0), Vector3(6.0, 2.9, 5.0), plaster_material)
+	_add_box_collision(house, "HouseCollision", Vector3(0.0, 1.45, 0.0), Vector3(6.0, 2.9, 5.0))
 	_add_box(house, "TimberFrame", Vector3(0.0, 2.75, 0.0), Vector3(6.25, 0.18, 5.25), timber_material)
 	_add_box(house, "Roof", Vector3(0.0, 3.25, 0.0), Vector3(6.8, 0.42, 5.8), roof_material)
 	_add_box(house, "Door", Vector3(0.0, 0.82, 2.54), Vector3(0.95, 1.65, 0.12), timber_material)
@@ -232,10 +233,14 @@ func _build_distant_gate() -> void:
 	add_child(gate)
 	for x in [-7.0, 7.0]:
 		_add_box(gate, "GateTower", Vector3(x, 7.0, 0.0), Vector3(4.2, 14.0, 4.2), stone_material)
+		_add_box_collision(gate, "GateTowerCollision", Vector3(x, 7.0, 0.0), Vector3(4.2, 14.0, 4.2))
 		_add_box(gate, "TowerCap", Vector3(x, 14.3, 0.0), Vector3(5.0, 0.7, 5.0), roof_material)
 	_add_box(gate, "GateLintel", Vector3(0.0, 10.5, 0.0), Vector3(11.0, 2.4, 3.8), stone_material)
+	_add_box_collision(gate, "GateLintelCollision", Vector3(0.0, 10.5, 0.0), Vector3(11.0, 2.4, 3.8))
 	_add_box(gate, "GateWallLeft", Vector3(-5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8), stone_material)
+	_add_box_collision(gate, "GateWallLeftCollision", Vector3(-5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8))
 	_add_box(gate, "GateWallRight", Vector3(5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8), stone_material)
+	_add_box_collision(gate, "GateWallRightCollision", Vector3(5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8))
 	var sign := Label3D.new()
 	sign.name = "GatePreviewLabel"
 	sign.text = "EDRATH  •  NORTH GATE"
@@ -262,6 +267,7 @@ func _build_market_stall() -> void:
 	stall.position = Vector3(-5.0, _terrain_height(-5.0, 91.0), 91.0)
 	add_child(stall)
 	_add_box(stall, "Counter", Vector3(0.0, 0.82, 0.0), Vector3(3.8, 1.45, 1.35), timber_material)
+	_add_box_collision(stall, "CounterCollision", Vector3(0.0, 0.82, 0.0), Vector3(3.8, 1.45, 1.35))
 	_add_box(stall, "Awning", Vector3(0.0, 2.05, 0.0), Vector3(4.4, 0.18, 2.4), roof_material)
 	for x in [-1.55, 1.55]:
 		_add_box(stall, "AwningPost", Vector3(x, 1.5, -0.78), Vector3(0.14, 3.0, 0.14), timber_material)
@@ -284,6 +290,17 @@ func _build_citizen(origin: Vector3, title: String, spoken_text: String, clothin
 	citizen.set("description", spoken_text)
 	citizen.add_to_group("interactables")
 	add_child(citizen)
+	var collision_body := StaticBody3D.new()
+	collision_body.name = "CitizenCollisionBody"
+	var collision := CollisionShape3D.new()
+	collision.name = "CitizenCollision"
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.32
+	capsule.height = 1.7
+	collision.shape = capsule
+	collision.position.y = 0.85
+	collision_body.add_child(collision)
+	citizen.add_child(collision_body)
 	var clothing := StandardMaterial3D.new()
 	clothing.albedo_color = clothing_color
 	clothing.roughness = 0.95
@@ -313,6 +330,17 @@ func _build_citizen(origin: Vector3, title: String, spoken_text: String, clothin
 	name_label.modulate = Color(0.84, 0.84, 0.78)
 	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	citizen.add_child(name_label)
+
+func _add_box_collision(parent: Node3D, body_name: String, local_position: Vector3, dimensions: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = body_name
+	body.position = local_position
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	collision.shape = shape
+	body.add_child(collision)
+	parent.add_child(body)
 
 func _add_box(parent: Node3D, node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
 	var mesh_instance := MeshInstance3D.new()
