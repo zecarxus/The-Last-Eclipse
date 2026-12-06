@@ -954,3 +954,10 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Preserved left-stick movement and independent two-finger move/look input; the pause and ABXY touch exclusions remain in place.
 - Updated the HUD hint, repository validator, forest slice guide, roadmap, handoff and Android testing checklist.
 - Source commits have been accepted by GitHub. Actions #364–#366 were running at the time of this log entry. No editor visual review, Android APK or Samsung A04s touch test has occurred.
+
+
+### CI follow-up — swipe-look validator correction
+
+- Initial Actions runs #364–#368 failed the repository-integrity job because its expected right-stick draw expression still described the old always-active stick, and an earlier run still expected the old HUD hint. The Godot import/scene smoke-test job passed on those runs.
+- Updated `tools/validate_project.py` to expect the right-stick visual to be inactive during swipe mode while preserving the visible pad at rest.
+- Validator correction commit: `cd238241eed4531c9903f9e32f6701b7e2880cd0`. Actions run #374 was queued at the time of this update; do not mark the full change validated until it completes successfully.
