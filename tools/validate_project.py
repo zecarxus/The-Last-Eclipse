@@ -319,6 +319,24 @@ if "NetworkSession.session_state_changed.connect(_on_network_state_changed)" not
 if "HOST PRIVATE SESSION" not in main_script or "JOIN SESSION" not in main_script:
     errors.append("scripts/main.gd: host/join lobby actions are missing")
 
+# Private crew text chat must use the existing host-authoritative session.
+if "signal chat_message_received(peer_id: int, player_name: String, message: String)" not in network_script:
+    errors.append("scripts/network_session.gd: crew chat message signal is missing")
+if "func send_chat_message(message: String) -> bool:" not in network_script:
+    errors.append("scripts/network_session.gd: crew chat sender is missing")
+if "func _submit_chat_message(message: String) -> void:" not in network_script:
+    errors.append("scripts/network_session.gd: client-to-host chat RPC is missing")
+if "func _receive_chat_message(peer_id: int, sender_name: String, message: String) -> void:" not in network_script:
+    errors.append("scripts/network_session.gd: host-to-client chat relay is missing")
+if 'cleaned = cleaned.substr(0, 180)' not in network_script:
+    errors.append("scripts/network_session.gd: chat message length bound is missing")
+if "NetworkSession.chat_message_received.connect(_on_network_chat_message_received)" not in main_script:
+    errors.append("scripts/main.gd: crew chat signal is not connected")
+if 'chat_heading.text = "CREW TEXT CHAT"' not in main_script or "chat_send_button.pressed.connect(_on_network_chat_send_pressed)" not in main_script:
+    errors.append("scripts/main.gd: crew chat UI controls are missing")
+if "func _on_network_chat_message_received(_peer_id: int, player_name: String, message: String) -> void:" not in main_script:
+    errors.append("scripts/main.gd: crew chat transcript handler is missing")
+
 # Multiplayer session foundation must remain registered and bounded to six players.
 network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
 if 'NetworkSession="*res://scripts/network_session.gd"' not in project:
