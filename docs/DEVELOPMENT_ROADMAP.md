@@ -230,3 +230,18 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 
 
 - [x] Reset the drift-hold timer when the pilot enters the crosswind lesson, so earlier stable moments cannot auto-complete the new objective.
+
+
+### Opening-flight weather escalation and instrument anomaly — 2026-12-06
+
+- [x] Add a calm-to-rising-wind-to-squall-to-afterstorm progression driven by elapsed flight time.
+- [x] Shift the prevailing wind direction during the squall so rotor-balance correction must respond to a changing condition.
+- [x] Darken the shared cloud material during the stronger weather phases without adding new cloud meshes or per-frame geometry.
+- [x] Add a brief, one-time instrument disturbance: compass and great-lantern telemetry become unreliable for 5.5 seconds.
+- [x] Keep player flight controls active during the anomaly; the event creates uncertainty without taking control away.
+- [x] Extend repository-integrity checks for the weather phases, cloud-material changes and anomaly feedback.
+- [ ] Confirm the new source state passes Godot CI.
+- [ ] Inspect the visual weather transition, telemetry readability and touch controls in the editor and on a landscape Android device.
+- [ ] Add crew emergency actions, glider release and the crash/forest transition as later integrated gameplay.
+
+**Scope note:** Weather and anomaly are still a timed prototype sequence. Clouds are darkened silhouettes, not volumetric weather; the anomaly is a HUD/telemetry effect, not a full supernatural event or simulated instrument hardware fault.
