@@ -32,10 +32,10 @@ func _right_stick_center() -> Vector2:
 	return Vector2(size.x - 112.0, size.y - 116.0)
 
 func _is_touch_blocked(point: Vector2) -> bool:
-	# Reserve the upper-right HUD row and the A / INSPECT action button.
-	if point.x >= size.x - 310.0 and point.y <= 96.0:
+	# Reserve the pause button and the virtual A/B/X/Y face-button diamond.
+	if point.x >= size.x - 90.0 and point.y <= 96.0:
 		return true
-	if point.x >= size.x - 220.0 and point.y >= size.y - 286.0 and point.y <= size.y - 204.0:
+	if point.x >= size.x - 420.0 and point.x <= size.x - 190.0 and point.y >= size.y - 280.0 and point.y <= size.y - 70.0:
 		return true
 	return false
 
