@@ -654,3 +654,11 @@ After meaningful work:
 - Pavers use one MultiMesh with per-instance colour variation, avoiding a separate draw call per slab.
 - Added a validator contract for the paver surface.
 - The solid deck remains the actual collision surface; the pavers are visual-only. Seams, scale and brightness still require player-camera inspection.
+
+
+### 36. Bridge rail collision pass (2026-12-06)
+
+- Added matching `CollisionShape3D` rails to the existing west/east visual handrails on `OldStoneStreamBridge`.
+- Collision dimensions and local positions are copied from the rail mesh, keeping the physical barrier aligned with the visible rail.
+- Extended `tools/validate_project.py` to guard the rail collision nodes.
+- This should prevent the player capsule from walking through the bridge's side rails. It still requires actual traversal testing; the rails are not a substitute for checking deck height, endpoints or snagging in Godot.
