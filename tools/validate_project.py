@@ -98,6 +98,8 @@ if "func _build_stream_crossing() -> void:" not in main_script or "_build_stream
     errors.append("scripts/main.gd: walkable western stream crossing is not connected")
 if "OldStoneStreamBridge" not in main_script or "BridgeWalkableCollision" not in main_script:
     errors.append("scripts/main.gd: stone bridge deck or player collision is missing")
+if "BridgeRailCollision_" not in main_script or "rail_shape.size = rail_mesh.size" not in main_script:
+    errors.append("scripts/main.gd: bridge side rails are missing player collision")
 if "var bridge_y := _terrain_height(stream_center_x, -20.0) + 0.10" not in main_script:
     errors.append("scripts/main.gd: stream bridge deck elevation is not aligned to its bank approaches")
 if "BridgeLanternPost_" not in main_script or "BridgeLanternGlow_" not in main_script or "lantern_glow_material.emission_enabled = true" not in main_script:
