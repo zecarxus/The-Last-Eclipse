@@ -788,3 +788,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 
 - Follow-up refinement: reset the drift-hold timer on entry to the crosswind lesson so the objective cannot pass using stability from earlier tutorial stages.
+
+
+## ChatGPT — 2026-12-06 — Opening-flight weather escalation and instrument anomaly
+
+**Status:** CONTROLLER AND VALIDATOR COMMITTED TO MAIN — fresh Godot CI run required.
+
+- Added a timed weather progression from calm conditions through rising wind, a direction-shifting squall and an easing afterstorm.
+- The cloud silhouettes darken by changing their shared material; no runtime cloud geometry is spawned.
+- Added a one-time 5.5-second instrument disturbance after the squall begins. Compass and great-lantern telemetry flicker as if the instruments cannot agree.
+- Kept steering and flight controls active throughout the event; the anomaly does not take control away from the player.
+- Extended `tools/validate_project.py` to check weather phases, cloud-material response and anomaly feedback.
+- No Godot editor visual inspection or Android test has been performed. Crew emergency preparation, glider release, crash/landing and forest transition remain future work.
+
+**Next:** Confirm the new workflow passes, then implement the crew's emergency-preparation phase and glider escape sequence.
