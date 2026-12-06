@@ -855,3 +855,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 - Updated `project.godot` so the application name matches the selected game title, The Last Eclipse.
 - Added a repository-integrity check to prevent the stale The New Eclipse label from returning.
+
+
+## ChatGPT — 2026-12-06 — Current-chat handoff checkpoint
+
+- Latest verified main commit: `3dcdb364f13307fdc8550331acdd3faf90b76526`.
+- Latest full CI: run #291 completed successfully. Repository integrity and Godot 4.4.1 import/parse plus main/lighthouse/pilot-station/opening-flight headless smoke tests all passed.
+- This continuation added bridge side-rail collision and corrected the Godot project display name to The Last Eclipse; both are guarded by `tools/validate_project.py`.
+- Updated `docs/MASTER_HANDOFF.md` and `docs/DEVELOPMENT_ROADMAP.md` with next-chat instructions and strict test-status boundaries.
+- No APK exists. User has not tested the game. Samsung Galaxy A04s test remains blocked on Android export setup and a real debug APK.
+- Map remains incomplete greybox: next priority is southern forest exit, then distinct northern approach and Edrath geography. Bridge still needs actual player traversal/visual inspection.
+- Next session must read the handoff, roadmap, Android export contract and forest testing checklist before making changes; verify latest main/CI, then continue map-first and keep all three project records current.
