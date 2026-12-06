@@ -255,7 +255,8 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Extend repository checks for the bridge builder, collision and route connection.
 - [ ] Verify player movement over the bridge in Godot and tune deck height/approach alignment.
 - [ ] Add stream interaction or stepping/wading gameplay only after the basic crossing is visually and physically confirmed.
-- [ ] Continue the southbound forest exit into a distinct northern-approach region and connect that route to Edrath.
+- [x] Create a separate northern-approach greybox preview with rolling terrain, southbound road, roadside buildings, patrol shelter and distant north-gate silhouette (source implemented; Godot validation pending).
+- [ ] Connect the forest southbound exit to the northern-approach region with a party-safe transition; add NPC life and manually review the route.
 
 **Scope note:** The bridge is a first physical map landmark, not completion of the forest map. The stream itself remains visual-only, and the route/bridge have not yet been inspected in the editor or on Android.
 
