@@ -4,6 +4,16 @@ on:
   push:
     branches:
       - build/android-debug-apk
+    paths:
+      - '.github/workflows/android-debug-export.yml'
+      - '.github/workflows/godot-validation.yml'
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - 'scripts/**'
+      - 'scenes/**'
+      - 'assets/**'
+      - 'addons/**'
+      - 'tools/validate_project.py'
   workflow_dispatch:
 
 permissions:
