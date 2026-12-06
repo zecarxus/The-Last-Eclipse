@@ -452,3 +452,10 @@ The connected approach now extends beyond the first entry street into a second p
 - Crown road lantern posts — repeated street fixtures with pole collision and emissive housings.
 
 These additions establish the beginning of a connected district rather than a complete city. All buildings remain simple greybox shells; there are no furnished interiors, working services, animated crowds or NPC schedules yet. The central road corridor is intentionally kept open. Check collision clearances, terrain alignment, road continuity and mobile performance in a Godot runtime walk-through before treating the blockout as accepted.
+
+
+### North ward building interaction and facade pass — 2026-12-06
+
+Every named roadside and north-ward building shell now registers with the shared interactables group and returns a location-specific inspection description. The descriptions establish ordinary civic functions and small world details for the inn, workshop, storehouse, registry annex, lanternwright hall, homes and roadside hamlet buildings. This is inspection/lore only; it does not yet create enterable interiors, services, inventories or quest state.
+
+The shared greybox house kit now includes a roof ridge, framed doorway, handle, window lintels, entry step, chimney and a visible building nameplate. The entry step and chimney have collision helpers in addition to the main house shell. These are still blockout-scale details and need a runtime collision/visual pass.
