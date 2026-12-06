@@ -82,6 +82,13 @@ if "if target == reunion_camp_memory:" not in main_script:
     errors.append("scripts/main.gd: campfire interaction must not count as a story trace")
 
 # Persisted camera sensitivity must reject non-finite values before clamping.
+if "func _build_forest_trails() -> void:" not in main_script or "_build_forest_trails()" not in main_script:
+    errors.append("scripts/main.gd: authored forest trail blockout is not connected")
+if "func _is_near_forest_route(point: Vector2, clearance: float) -> bool:" not in main_script:
+    errors.append("scripts/main.gd: procedural placement does not protect authored trail corridors")
+if "_is_near_forest_route(point, 3.2)" not in main_script:
+    errors.append("scripts/main.gd: tree placement is not excluded from trail corridors")
+
 if "if is_finite(parsed_sensitivity):" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
 if "clampf(parsed_sensitivity, 0.001, 0.006)" not in main_script:
