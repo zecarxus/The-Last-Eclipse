@@ -159,7 +159,7 @@ func _receive_chat_message(peer_id: int, sender_name: String, message: String) -
 
 
 func _clean_chat_message(message: String) -> String:
-	var cleaned := message.strip_edges().replace("\\n", " ").replace("\\r", " ")
+	var cleaned := message.strip_edges().replace("\n", " ").replace("\r", " ")
 	if cleaned.length() > 180:
 		cleaned = cleaned.substr(0, 180)
 	return cleaned
