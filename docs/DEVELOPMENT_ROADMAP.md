@@ -348,3 +348,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add evidence persistence to the save system.
 - [ ] Synchronise evidence state for co-op sessions and decide host authority.
 - [ ] Build a later camera interaction for the ritual encounter, including framing, capture feedback and a reviewable photograph asset or authored image.
+
+
+## Stage 1 — Northern approach checkpoint interaction (2026-12-06)
+
+- [x] Make the patrol shelter noticeboard inspectable through the shared forest interaction system (source implemented; visual/runtime feel pending).
+- [ ] Add a physical route marker before the checkpoint so players can orient themselves without relying only on HUD text.
+- [ ] Add a first gate-side interaction and a small inhabited Edrath street blockout; keep the city active and populated rather than ruined.
+
+**Validation:** Actions run #394 passed both repository checks and Godot import/scene smoke tests. The noticeboard change is queued for the next CI run; no Android build/device test has occurred.
