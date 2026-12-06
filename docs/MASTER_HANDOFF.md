@@ -1,10 +1,10 @@
 # THE LAST ECLIPSE — MASTER PROJECT HANDOFF
 
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
-**Repository:** https://github.com/zecarxus/The-New-Eclipse  
+**Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-05 — map atlas spatial pass  
-**Last inspected main commit:** `6b071769890cfb2723a89254b68dc2e9328c80f1` (handoff creation); map spatial pass is the next commit.  
+**Last refreshed:** 2026-12-06 — repository continuity audit and validator cleanup  
+**Last inspected main commit:** `b57d999d62ed76699a6540442e062fc7ab515336` (current `main` at audit).  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -381,7 +381,21 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 
 **Next action:** Review the forest route/zone plan and the chamber-transition recommendation; then build a greybox forest layout and northern approach. Keep the map-first priority; do not resume multiplayer feature expansion yet.
 
-## 18. How to update this handoff
+
+
+## 18. Repository continuity audit — 2026-12-06
+
+- Reconfirmed the canonical repository is `zecarxus/The-Last-Eclipse`; corrected the repository URL in this handoff. The game title remains **The Last Eclipse**.
+- Re-read the live README, roadmap, handoff, validator, main scene source and network-session source on `main` at `b57d999d62ed76699a6540442e062fc7ab515336`.
+- Confirmed the latest GitHub Actions run (#160, run ID `47611443253`) completed successfully for that exact commit. This remains a headless import/script-parse/startup and repository-integrity check, not an Android or device test.
+- Rechecked draft PR #2. It remains open, based on the older `prototype/forest-exploration-slice` branch, with 11 changed files and 96 commits. It was not merged; do not merge it blindly. Its historical forest-slice work must be compared selectively with current `main` if any specific changes are needed.
+- Corrected an outdated audit note: multiplayer validation does have a final error check. The actual issue in `tools/validate_project.py` was duplicated error/success reporting; the redundant early reporting block was removed so all checks flow through one final gate.
+- The roadmap title still used the obsolete working title “The New Eclipse”; corrected it to “The Last Eclipse”.
+- No Android APK was produced and no Samsung A04s test was performed.
+
+**Next action:** Continue the map-first implementation from `docs/CHAPTER_ONE_BLOCKOUT.md`: inspect the current forest generation and build the first authored trail/terrain pass without disturbing existing clue, camp, or interaction anchors. Re-run the Godot workflow after source changes.
+
+## 19. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
