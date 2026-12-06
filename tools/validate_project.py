@@ -106,6 +106,21 @@ if "if is_finite(parsed_sensitivity):" not in main_script:
 if "clampf(parsed_sensitivity, 0.001, 0.006)" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not clamped to the supported range")
 
+# The flying lighthouse must remain a reusable, previewable scene with its defining silhouette.
+lighthouse_script_path = ROOT / "scripts" / "flying_lighthouse.gd"
+lighthouse_scene_path = ROOT / "scenes" / "flying_lighthouse.tscn"
+lighthouse_preview_path = ROOT / "scenes" / "flying_lighthouse_preview.tscn"
+if not lighthouse_script_path.is_file() or not lighthouse_scene_path.is_file() or not lighthouse_preview_path.is_file():
+    errors.append("flying lighthouse: reusable scene, script and preview scene must all exist")
+else:
+    lighthouse_script = lighthouse_script_path.read_text(encoding="utf-8")
+    for required in ["func _build_rotor(", "FlightRotor_%02d", "GreatLanternGlow", "func _build_glider_boat(", "range(6)", "rotor_nodes"]:
+        if required not in lighthouse_script:
+            errors.append(f"scripts/flying_lighthouse.gd: missing defining vessel feature {required}")
+    preview_script = (ROOT / "scripts" / "flying_lighthouse_preview.gd").read_text(encoding="utf-8")
+    if 'preload("res://scenes/flying_lighthouse.tscn")' not in preview_script or "camera.current = true" not in preview_script:
+        errors.append("scripts/flying_lighthouse_preview.gd: standalone preview does not instantiate the vessel and activate its camera")
+
 # Validate local Markdown links and reject accidental escaped line breaks.
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
