@@ -2,7 +2,7 @@
 
 **Project engine:** Godot 4.4.1 stable  
 **Primary test device:** Samsung Galaxy A04s  
-**Current status:** NOT BUILD-READY — the repository does not yet contain a verified Android export preset, and no APK has been produced.
+**Current status:** Android ARM64 debug preset and CI export workflow are staged on `build/android-debug-apk`. The first CI export is the next verification gate; no APK is yet confirmed.
 
 ## What must exist before an APK can be called ready
 
@@ -29,10 +29,10 @@
 
 ## Current blockers
 
-- [ ] Generate and verify `export_presets.cfg` using Godot 4.4.1.
-- [ ] Confirm the exact Android SDK / NDK / CMake package set required by the selected 4.4.1 export route.
-- [ ] Add a dedicated manual-dispatch Android debug-export workflow.
-- [ ] Produce and inspect the first APK artifact.
+- [x] Add an Android ARM64 debug preset (`export_presets.cfg`); verify it with Godot 4.4.1 CI export.
+- [x] Pin the Godot 4.4.1 documented Android SDK / NDK / CMake package set in CI.
+- [x] Add a manual-dispatch Android debug-export workflow (also runs on pushes to its working branch).
+- [ ] Produce and inspect the first APK artifact; validate the workflow and artifact before requesting phone testing.
 - [ ] Install and launch it on the Samsung Galaxy A04s.
 - [ ] Record startup, touch input, visual readability, frame pacing and thermal observations.
 
