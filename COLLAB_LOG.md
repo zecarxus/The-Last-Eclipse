@@ -1013,3 +1013,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added capsule collision to the three citizen silhouettes so they occupy physical space rather than acting as pass-through markers.
 - Extended `tools/validate_project.py` to require the collision helper and its use on the street elements.
 - Source change committed to `main`; automated Godot import/scene validation must be checked on the resulting Actions run. Collision dimensions and traversal feel still require visual/runtime review, and no Android APK or Samsung A04s test exists.
+
+
+## ChatGPT — 2026-12-06 — Historical Echoes concept
+
+- Added `docs/HISTORICAL_ECHOES.md` for the optional historical-echo system and the first proposed Brutus encounter.
+- Designed a three-way player choice (intervene / observe / walk away), with the discovery initiated by one crew member and nearby companions able to join without pulling the whole party out of the forest.
+- Corrected the historical framing: Brutus was defeated at Philippi; Antony was among the opposing leaders; Strato assisted Brutus at the end. The playable rescue is therefore an explicitly alternate-history echo, not a claim about what happened.
+- The encounter is fourth-wall-adjacent but restrained: an echo may notice the outsider or address the viewpoint, without turning the whole game into a meta-comedy.
+- Voice assets should be original fictional interpretations with subtitles and documented usage rights. No Brutus voice is historically authentic, and no generated voice assets have been added.
+- Narrative design only; quest implementation remains future work pending a final decision on the event's exact historical placement and dialogue.
