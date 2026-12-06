@@ -21,7 +21,7 @@ Historical grounding:
 
 ### Speaking cast and voice direction
 
-The project owner wants every NPC who speaks in this scene to have a distinct original synthetic voice, with dialogue written in an **Elizabethan / Shakespeare-inspired register**. This means elevated rhythm, wit, rhetorical turns and selective archaic phrasing—not mechanically replacing every modern word with "thou" or copying Shakespeare's lines.
+The project owner has explicitly chosen a **full Shakespearean style** for the scene: elevated Elizabethan diction, verse-like rhythm where it suits the moment, rhetorical turns, wit, solemn speeches and period-flavoured insults. It must remain original writing; do not copy Shakespeare's existing lines. Every NPC who speaks receives a distinct original synthetic voice.
 
 Provisional speaking roles:
 - **Brutus:** measured, educated, dignified and controlled under pressure. His intelligence should come through in what he chooses not to say.
@@ -55,9 +55,9 @@ Brutus's voice is an original fictional interpretation. No one knows what he act
 
 The intervention should be a short stealth/rescue/extraction encounter, not a large battle simulation. Avoid making historical violence the reward. The emotional reward is being noticed by a person from another age and receiving a line that feels impossible in the present.
 
-## Two additional optional quest candidates
+## Future side-quest ideas — parked
 
-These are **brainstorming seeds, not approved canon or implementation tasks**. They should feel like separate, rare encounters, not three versions of the same rescue. The intent is for three different crew members to have the opportunity to experience something extraordinary; discovery should be flexible so the system does not permanently assign content to one specific player or role.
+The owner has chosen to include **The Last Witness only** for now. The following two concepts are retained solely as private brainstorming notes; they are not approved quests, are outside the current implementation scope, and must not be built unless the owner later chooses them. The owner will think about what the other two crew members might experience.
 
 ### Candidate 2: The Bell That Rang Twice
 
@@ -73,11 +73,11 @@ Possible reward: a short written fragment whose meaning changes depending on the
 
 ### Distribution across the crew
 
-- Any eligible crew member may discover any of the three echoes.
+- The Last Witness is not permanently locked to one character or inventory role. Any eligible crew member may discover it.
 - The game may gently vary which crew member first notices an echo, but never permanently lock an echo behind a character or inventory item.
 - Nearby companions can join; distant players are not forcibly moved.
 - Track each echo's discovery and outcome separately so one player's choice does not silently erase another player's opportunity.
-- Keep all three optional and independent of the main campaign's critical path.
+- Keep The Last Witness optional and independent of the main campaign's critical path.
 
 ## Return to the main story
 
@@ -89,7 +89,7 @@ When an echo ends, the forest returns to its ordinary state. The player's journa
 - Use restrained visual distortion: light, dust, silhouettes and environmental overlap. Do not make the scene look like a generic portal.
 - Historical dialogue should be original writing, not copied quotations from historical texts or modern adaptations.
 - Keep the encounter optional, concise, and respectful of the historical record while clearly labelling the interactive intervention as alternate history.
-- Shakespeare-inspired language should be character-specific and readable. Use archaic forms sparingly, and give each character a distinct rhetorical style.
+- Use the full Shakespearean / Elizabethan register requested by the owner, with distinct rhetorical styles for each character. Prioritise speakable rhythm and clear meaning over forced rhyme.
 
 ## Audio production
 
@@ -104,7 +104,7 @@ Use original synthetic character voices with documented usage rights and keep te
 5. Build a small greybox clearing and trigger volume, with a safe exit and no forced combat.
 6. Implement the three choices and local journal outcome.
 7. Test solo and with a small party before adding more historical echoes.
-8. Treat the two additional concepts as separate prototypes; only promote them to full quests after their tone and mechanics are approved.
+8. Do not develop the two parked ideas unless the owner explicitly brings them back into scope.
 
 ## Open design decisions
 
