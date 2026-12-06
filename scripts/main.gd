@@ -35,6 +35,7 @@ var network_name_input: LineEdit
 var network_address_input: LineEdit
 var network_port_input: SpinBox
 var wind_clock: float = 0.0
+var forest_trail_segments: Array[Vector4] = []
 var wind_sway_nodes: Array[Node3D] = []
 var ambient_mote_nodes: Array[Node3D] = []
 var remote_players: Dictionary = {}
@@ -177,6 +178,7 @@ func _build_environment() -> void:
 	ground.add_child(ground_collision)
 	add_child(ground)
 	_build_ground_accents()
+	_build_forest_trails()
 
 	_build_tree_line()
 	_build_atmosphere_details()
@@ -277,6 +279,8 @@ func _build_ground_accents() -> void:
 			continue
 		if point.distance_to(Vector2(-7.0, -15.0)) < 2.4:
 			continue
+		if _is_near_forest_route(point, 1.9):
+			continue
 		var scale := Vector3(rng.randf_range(0.18, 0.42), rng.randf_range(0.035, 0.075), rng.randf_range(0.14, 0.34))
 		var rotation := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
 		var basis := Basis.from_euler(rotation).scaled(scale)
@@ -334,13 +338,93 @@ func _build_atmosphere_details() -> void:
 	waylight.shadow_enabled = false
 	add_child(waylight)
 
+func _build_forest_trails() -> void:
+	# Authored route ribbons establish a readable old-road spine and short
+	# discovery spurs. They are visual blockout geometry over the flat prototype
+	# ground; final terrain elevation and path collision are a later pass.
+	forest_trail_segments.clear()
+	var routes: Array = [
+		[Vector2(0.0, 2.0), Vector2(0.8, -3.0), Vector2(-1.2, -7.0), Vector2(-2.0, -10.0), Vector2(-2.7, -15.0), Vector2(-4.2, -21.0), Vector2(-5.5, -28.0), Vector2(-4.0, -38.0)],
+		[Vector2(0.4, -1.5), Vector2(2.4, -3.2), Vector2(4.0, -5.0), Vector2(8.0, -6.8), Vector2(14.0, -9.0)],
+		[Vector2(-1.5, -9.0), Vector2(-4.5, -12.8), Vector2(-7.0, -15.0), Vector2(-12.0, -17.0), Vector2(-18.0, -20.0)],
+		[Vector2(-1.0, -20.0), Vector2(6.0, -23.5), Vector2(11.0, -25.0), Vector2(16.0, -27.0)],
+		[Vector2(-2.0, -30.0), Vector2(-0.5, -33.0), Vector2(1.0, -35.0)],
+		[Vector2(0.0, 1.0), Vector2(-5.0, -1.5), Vector2(-9.0, -2.5), Vector2(-13.0, -4.0)]
+	]
+	var trail_root := Node3D.new()
+	trail_root.name = "AuthoredForestTrails"
+	add_child(trail_root)
+
+	var road_material := StandardMaterial3D.new()
+	road_material.albedo_color = Color(0.105, 0.105, 0.105)
+	road_material.roughness = 1.0
+	var side_material := StandardMaterial3D.new()
+	side_material.albedo_color = Color(0.082, 0.105, 0.092)
+	side_material.roughness = 1.0
+
+	for route_index in range(routes.size()):
+		var route: Array = routes[route_index]
+		var route_width := 2.45 if route_index == 0 else 1.55
+		for point_index in range(route.size() - 1):
+			var start: Vector2 = route[point_index]
+			var finish: Vector2 = route[point_index + 1]
+			var delta := finish - start
+			var segment_length := delta.length()
+			if segment_length < 0.1:
+				continue
+			forest_trail_segments.append(Vector4(start.x, start.y, finish.x, finish.y))
+
+			var segment := MeshInstance3D.new()
+			segment.name = "Trail_%02d_%02d" % [route_index, point_index]
+			var strip := BoxMesh.new()
+			strip.size = Vector3(route_width, 0.045, segment_length + 0.12)
+			strip.material = road_material if route_index == 0 else side_material
+			segment.mesh = strip
+			segment.position = Vector3((start.x + finish.x) * 0.5, 0.026, (start.y + finish.y) * 0.5)
+			segment.rotation.y = atan2(delta.x, delta.y)
+			trail_root.add_child(segment)
+
+func _is_near_forest_route(point: Vector2, clearance: float) -> bool:
+	for segment in forest_trail_segments:
+		var start := Vector2(segment.x, segment.y)
+		var finish := Vector2(segment.z, segment.w)
+		var delta := finish - start
+		var length_squared := delta.length_squared()
+		if length_squared <= 0.0001:
+			continue
+		var t := clampf((point - start).dot(delta) / length_squared, 0.0, 1.0)
+		var closest := start + delta * t
+		if point.distance_to(closest) < clearance:
+			return true
+	return false
+
+
 func _build_tree_line() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41027
-	for i in range(42):
+	var placed := 0
+	var attempts := 0
+	while placed < 42 and attempts < 420:
+		attempts += 1
 		var x := rng.randf_range(-38.0, 38.0)
 		var z := rng.randf_range(-38.0, 38.0)
-		if Vector2(x, z).length() < 8.0:
+		var point := Vector2(x, z)
+		if point.length() < 8.0:
+			continue
+		if _is_near_forest_route(point, 3.2):
+			continue
+		var story_anchors: Array[Vector2] = [
+			Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
+			Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
+			Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
+			Vector2(1.0, -35.0)
+		]
+		var blocks_anchor := false
+		for anchor in story_anchors:
+			if point.distance_to(anchor) < 3.0:
+				blocks_anchor = true
+				break
+		if blocks_anchor:
 			continue
 		var tree_height := rng.randf_range(3.0, 4.5)
 		var trunk_body := StaticBody3D.new()
@@ -387,6 +471,7 @@ func _build_tree_line() -> void:
 		crown.position = Vector3(rng.randf_range(-0.22, 0.22), tree_height + rng.randf_range(0.45, 0.95), rng.randf_range(-0.22, 0.22))
 		tree_visual.add_child(crown)
 		add_child(tree_visual)
+		placed += 1
 
 func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
