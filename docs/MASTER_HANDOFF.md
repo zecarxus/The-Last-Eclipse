@@ -370,7 +370,18 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 - Identified a blockout shortcut: the underground chamber is reached by scripted teleport to a separate underground coordinate, not a physically traversable stairwell. The return is also a teleport. This must be handled deliberately during the authored forest blockout.
 - No source code changed; this was source inspection and map documentation only.
 
-## 17. How to update this handoff
+## 17. Chapter One forest blockout planning — 2026-12-06
+
+- Added `docs/CHAPTER_ONE_BLOCKOUT.md`, translating the actual forest source coordinates into a proposed route hierarchy, spatial zones, terrain/elevation plan, sightline rules and player-scale acceptance checklist.
+- The plan preserves the existing story sequence and distinguishes existing source anchors from proposed trails/terrain that are not implemented.
+- It records the random tree scatter's current limitation: 42 deterministic placements only avoid the camp-centre radius, not clue/path/landmark exclusion areas. Future blockout work must use designed clusters and protected corridors.
+- It records the chamber teleport as a prototype shortcut and recommends (not yet owner-approved) a controlled transition into a separately authored chamber rather than a large vertical cave excavation.
+- Updated the roadmap and README to link the blockout document and distinguish planning completion from implemented geometry.
+- This is documentation/planning only. No gameplay geometry or source code changed. Latest headless validation must be checked for this commit.
+
+**Next action:** Review the forest route/zone plan and the chamber-transition recommendation; then build a greybox forest layout and northern approach. Keep the map-first priority; do not resume multiplayer feature expansion yet.
+
+## 18. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.

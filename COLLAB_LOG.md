@@ -591,3 +591,26 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** Source inspection only. No code was modified; no Godot runtime, visual or device test was performed.
 
 **Next action:** Build a player-scale Forest Atlas B: define trail corridors, sightlines, terrain/elevation zones, search loops and the transition to the northern approach. Then decide the chamber's final scene/physical transition design.
+
+
+---
+
+## ChatGPT — 2026-12-06 — Chapter One forest blockout specification
+
+**Status:** DESIGN SPECIFICATION ADDED — no gameplay geometry changed.
+
+**Files added/updated:**
+- Added `docs/CHAPTER_ONE_BLOCKOUT.md`.
+- Updated `docs/DEVELOPMENT_ROADMAP.md` to mark the source-coordinate-based blockout specification complete at documentation level, with owner review and implementation still pending.
+- Updated `README.md` with the new blockout document.
+- Updated `docs/MASTER_HANDOFF.md` with current progress and next actions.
+
+**Work completed:**
+- Translated actual forest source anchors into a proposed route hierarchy: camp bowl, eastern survey spur, western trace hollow, watchtower ridge, northern old-road corridor and future southern exit.
+- Defined sightline, terrain/elevation, six-player gathering, mobile readability and navigation acceptance rules.
+- Identified that the current 42-tree random scatter does not protect paths, clues or landmarks; the greybox pass should replace it with designed clusters and explicit exclusion corridors.
+- Recorded the underground chamber's current teleport shortcut and a provisional recommendation for a controlled transition to a separate chamber scene.
+
+**Verification:** Inspected current `scripts/main.gd`, `docs/WORLD_ATLAS.md`, roadmap and forest guide. No Godot runtime or visual test was performed. No gameplay code was modified.
+
+**Next action:** Review the proposed route hierarchy and chamber transition, then implement the forest greybox and northern approach. Preserve unresolved story mysteries and keep multiplayer expansion paused until the map milestone advances.

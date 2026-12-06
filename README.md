@@ -13,7 +13,8 @@ The repository is the shared source of truth. The handoff is updated after meani
 - [Master Project Handoff](docs/MASTER_HANDOFF.md) — cross-chat memory, owner requests, decisions, current status and continuation instructions.
 - [Game Design Document](docs/GAME_DESIGN.md) — concept, player experience, gameplay loop, world, multiplayer and audio direction.
 - [Story Bible](docs/STORY_BIBLE.md) — Edrath, the Presence, factions, history, prophecy, Chapter One and quest concepts.
-- [World Atlas](docs/WORLD_ATLAS.md) — regional geography and world structure (working draft; see master handoff for current map-first priority).
+- [World Atlas](docs/WORLD_ATLAS.md) — regional geography, terrain logic and connected routes (provisional planning atlas).
+- [Chapter One Forest Blockout](docs/CHAPTER_ONE_BLOCKOUT.md) — source-coordinate-based forest routes, terrain zones, sightlines and blockout acceptance tests.
 - [Main Story Framework](docs/MAIN_STORY_FRAMEWORK.md) — continuing story proposal and flying-lighthouse controls.
 - [Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md) — Godot structure, rendering, networking, chat, voice, mobile and privacy constraints.
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.

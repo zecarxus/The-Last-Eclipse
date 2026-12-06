@@ -27,8 +27,10 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Define Chapter One's forest-to-northern-gate route and authored-region boundaries at planning level.
 - [x] Audit the current procedural forest's source coordinates and record the surface landmark/search layout plus the underground-chamber teleport shortcut in the atlas.
 - [ ] Review and lock the neighbouring kingdom, Edrath's geography and capital layout with the project owner.
-- [ ] Convert the approved atlas into a scale-tested region connection map and production blockout plan.
-- [ ] Build the Chapter One forest and northern-approach geography blockout from the approved spatial plan.
+- [x] Translate the existing forest prototype anchors into a player-scale Chapter One blockout specification (`docs/CHAPTER_ONE_BLOCKOUT.md`; design only, not implemented geometry).
+- [ ] Owner review of the provisional forest route hierarchy and chamber-transition recommendation.
+- [ ] Convert the reviewed blockout into a scale-tested region connection map and production greybox plan.
+- [ ] Build the Chapter One forest and northern-approach geography blockout from the reviewed spatial plan.
 - [ ] Decide the opening mercenary contract and the first Edrath contact.
 
 **Exit criteria:** The world has a coherent, owner-reviewed geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
