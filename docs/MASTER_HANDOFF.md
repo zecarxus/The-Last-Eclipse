@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — field evidence journal implemented and Godot CI passed  
-**Latest code state fully covered by CI:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Documentation-only commits follow through `df618daa9e05713b5824c428a69d035a71dcd12`; their CI runs are still processing.  
+**Last refreshed:** 2026-12-06 — fixed twin-stick mobile controller source integrated; validation pending  
+**Latest fully validated source state:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse and the configured headless scene smoke launches. **Newer source change awaiting validation:** `e517a12ce5c9036ab17bbc234b47bf019e80c09d` adds the fixed twin-stick controller and HUD integration; check the latest Actions run before treating it as validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -240,7 +240,7 @@ Files include `scripts/main.gd`, `scripts/player_controller.gd`, `scripts/mobile
 Source currently contains:
 - procedural forest blockout and watchtower landmark;
 - third-person player, camera and first-/third-person mode;
-- desktop movement and touchscreen joystick/camera drag;
+- desktop movement and a fixed mobile twin-stick controller (left movement pad, right camera pad);
 - HUD and inspect interaction;
 - reusable interactable component;
 - objective sequence: two traces → Old Watchtower map case → sealed stairwell → underground chamber → monument → return to surface → caravan ledger → uncharted village;
@@ -249,7 +249,8 @@ Source currently contains:
 - five hidden crew placeholders and five search markers; each discovery reveals one camp companion;
 - procedural humanoid presentation and basic movement-driven limb animation;
 - primitive tree collision, environmental sway, fog/lighting/motes and restrained moonlit palette experiment;
-- pause overlay, restart and locally saved camera sensitivity.
+- pause overlay, restart and locally saved camera sensitivity;
+- mobile A / INSPECT action button above the right look pad, with the existing PACK, NOTES, TPP and pause controls retained in the upper HUD row.
 
 Important limitations:
 - Procedural placeholder geometry/art; no final models, animations, environment assets or soundscape.
@@ -727,8 +728,8 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 
 ### Next work after validation
 
-1. Confirm the latest GitHub Actions run passes on the current main SHA; fix any parser or integrity failures before adding features.
-2. Refine the reunion scene visually and author the six-person barbecue dialogue moment.
+1. Confirm GitHub Actions passes for the twin-stick controller source change; fix parser or integrity failures before adding features.
+2. When an Android debug APK is available, test both sticks together, action-button hit regions, sensitivity and pause/focus recovery on the Samsung Galaxy A04s.
 3. Add a small number of inventory-driven interactions that demonstrate the loadouts without creating multiplayer softlocks.
 4. Continue the forest-to-northern-approach geography, then build Edrath as a distinct inhabited hub.
 5. Keep campaign structure, crew inventory data, this handoff and the roadmap synchronised after each meaningful milestone.
@@ -749,6 +750,16 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 - This is an authored evidence entry, not a captured screenshot or generated image. It is runtime-only and not yet saved or network-synchronised. The later ritual photograph remains a separate planned story beat.
 - Actions run #326 completed successfully. It passed the updated repository validator, Godot 4.4.1 import/parse and the configured headless scene smoke launches. Visual and Android device testing remain outstanding.
 
+
+
+### 2026-12-06 — Fixed twin-stick mobile controller
+
+- Replaced the old floating left joystick plus invisible right-side swipe zone with two fixed virtual sticks drawn on mobile: left movement and right camera yaw/pitch.
+- The right stick now supplies frame-rate-independent camera input with a small centre dead zone; releasing either finger immediately returns that stick to neutral.
+- Repositioned the existing INSPECT action as **A / INSPECT** above the right stick. PACK, NOTES, TPP and pause remain available in the upper HUD row.
+- Updated the mobile hint text, forest-slice guide, roadmap and Android acceptance checklist. Added validator contracts for the twin-stick code and HUD wiring.
+- This is a source implementation, not yet an Android-tested controller. The sticks' visual sizing, thumb comfort, button overlap and simultaneous two-finger behaviour still require an editor/device pass. The Android export is not ready and no Samsung A04s test has occurred.
+
 ### Next development step
 
-Next, add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
+After validating the twin-stick source, prepare an Android debug export and test the controller on the Samsung A04s. Then add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
