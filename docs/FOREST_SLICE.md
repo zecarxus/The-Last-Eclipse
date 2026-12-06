@@ -95,6 +95,7 @@ The five companions now begin hidden at the camp. Five marked search points are 
 Source additions now include:
 - A barbecue grill prop staged beside the reunion campfire.
 - A barbecue interaction that unlocks only after all five separated companions return.
+- A short, skippable seven-line reunion dialogue scene with all six narrative roles.
 - Six character-specific starting loadouts, each with four role-flavoured items and a Whisper-link communicator.
 - A read-only inventory roster panel accessible through the PACK HUD button or the I key.
 - A visible communicator prop on the player and all companion placeholder models.
