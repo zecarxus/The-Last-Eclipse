@@ -357,3 +357,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add a first gate-side interaction and a small inhabited Edrath street blockout; keep the city active and populated rather than ruined.
 
 **Validation:** Actions run #394 passed both repository checks and Godot import/scene smoke tests. The noticeboard change is queued for the next CI run; no Android build/device test has occurred.
+
+
+## Stage 1 — Northern approach wayfinding (2026-12-06)
+
+- [x] Add an inspectable physical route signpost near the roadhead (greybox source implemented; visual review pending).
+- [x] Make the patrol shelter noticeboard inspectable through the shared interaction system.
+- [ ] Start a compact, inhabited Edrath street blockout with a gate guard post and signs of ordinary civic life.
+
+**Validation:** Validator coverage now checks both approach interactables. CI for the latest signpost commit is pending. Earlier run #394 passed repository checks and Godot import/scene smoke tests. No Android build/device test has occurred.
