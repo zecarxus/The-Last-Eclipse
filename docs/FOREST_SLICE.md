@@ -10,7 +10,7 @@
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
-- Touchscreen left-side virtual joystick and right-side camera drag.
+- Android/iOS fixed twin-stick controller: visible left movement pad and right camera-look pad; the right pad now provides continuous yaw/pitch input while held.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
@@ -27,7 +27,7 @@
 - Returning from the chamber unlocks a broken merchant caravan on the trail; inspecting its route ledger reveals an uncharted village marked with six notches.
 - Mouse capture releases when the right mouse button is released or Escape is pressed.
 - A mobile-friendly pause overlay is available from the top-right pause button or Escape, with resume, restart and a locally persisted camera-sensitivity slider.
-- Touch camera-look input avoids the lower-right INSPECT button area and scales the virtual stick to the viewport.
+- The A / INSPECT action sits above the right look pad; touch capture excludes that button and the upper-right HUD row. Stick radius scales to the viewport.
 
 ## Verification guide
 
@@ -39,7 +39,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 2. Let the editor finish importing the project.
 3. Run the project with F5.
 4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
-5. Touchscreen: drag on the left side to move, drag in the upper/right area to look, tap INSPECT near a clue, and use the top-right pause control for pause/settings.
+5. Touchscreen: use the fixed left stick to move and fixed right stick to look; tap A / INSPECT near a clue. PACK, NOTES, TPP and pause remain in the upper HUD row.
 6. Pause menu: adjust camera sensitivity, resume, or restart the forest slice. Camera sensitivity is saved locally on the device and restored on the next launch; campaign progress is not saved.
 
 ## Acceptance checks
@@ -59,7 +59,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - [ ] Arms and legs swing naturally while moving and settle when stopping.
 - [ ] Character feet visually meet the ground without obvious penetration or floating.
 - [ ] Keyboard movement and camera look work.
-- [ ] Touch joystick and camera drag work on Android.
+- [ ] Fixed left movement stick and right camera stick work together on Android.
 - [ ] INSPECT button and E key display clue text when close to either clue.
 - [ ] Tree trunks block player movement.
 - [ ] Interactable component returns its description and marks the object inspected.
