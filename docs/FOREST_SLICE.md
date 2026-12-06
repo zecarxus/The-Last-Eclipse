@@ -11,7 +11,7 @@
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
 - Android/iOS fixed twin-stick controller: visible left movement pad and right camera-look pad; the right pad provides continuous yaw/pitch input while held.
-- Virtual ABXY diamond maps existing actions: A = inspect, B = switch view, X = crew pack, Y = field notes. Pause remains at the upper-right.
+- Virtual ABXY diamond maps existing actions: A = inspect, B = switch view, X = crew pack, Y = field notes. The four face buttons use muted circular styling; pause remains at the upper-right.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
 - Collision on generated tree trunks.
