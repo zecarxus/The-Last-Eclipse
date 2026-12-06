@@ -30,7 +30,7 @@ func update_telemetry(values: Dictionary) -> void:
 func _build_interface() -> void:
 	var backdrop := ColorRect.new()
 	backdrop.name = "DeckBackdrop"
-	backdrop.color = Color(0.025, 0.045, 0.075, 0.94)
+	backdrop.color = Color(0.025, 0.045, 0.075, 0.78)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(backdrop)
