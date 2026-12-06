@@ -459,3 +459,19 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] After the first device pass, decide whether to expand Edrath visuals or prioritise forest/flight playability fixes.
 
 **Boundary:** preset and workflow source are staged on `build/android-debug-apk`; no APK is produced until the workflow completes successfully. CI artifact validation is not a device acceptance test.
+
+
+## Android build milestone — first APK exported (2026-12-06)
+
+- [x] Fix Android export parse errors in stream-bank locals and chat transcript handling.
+- [x] Enable Android ETC2/ASTC texture import in project settings.
+- [x] Complete Godot 4.4.1 Android ARM64 debug export in Actions run #47667431915.
+- [x] Validate APK ZIP integrity and ARM64 native libraries; upload private-test artifact.
+- [ ] Install and launch on Samsung Galaxy A04s; record real device behaviour.
+- [ ] Address startup, rendering, touch layout, performance, stability and thermal issues from device feedback.
+- [ ] Build a repeatable signed debug pipeline after the first ephemeral-key artifact; retain release signing out of scope.
+- [ ] Continue Chapter One route integration and visual asset replacement after device baseline is known.
+
+**Artifact:** https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655  
+**Branch/commit:** `build/android-debug-apk` / `f210c2ab0b655d72cb16f4e546624c395aaa7481`  
+**Verification boundary:** CI package validation passed; physical-device acceptance remains outstanding.
