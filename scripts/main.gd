@@ -309,15 +309,22 @@ func _build_forest_stream() -> void:
 		water.position = Vector3(mid_x, _terrain_height(mid_x, mid_z) + 0.10, mid_z)
 		water.rotation.y = atan2(delta.x, delta.y)
 		stream_root.add_child(water)
-		var bank := MeshInstance3D.new()
-		bank.name = "StreamBank_%02d" % segment_index
-		var bank_mesh := BoxMesh.new()
-		bank_mesh.size = Vector3(1.65, 0.045, length + 0.2)
-		bank_mesh.material = banks_material
-		bank.mesh = bank_mesh
-		bank.position = Vector3(mid_x, _terrain_height(mid_x, mid_z) + 0.025, mid_z)
-		bank.rotation.y = atan2(delta.x, delta.y)
-		stream_root.add_child(bank)
+		# Two raised shoulders frame the narrow water ribbon. Their positions
+		# sample the terrain independently so the banks sit on the channel edges.
+		var bank_normal := Vector2(delta.y, -delta.x).normalized()
+		for bank_side in [-1.0, 1.0]:
+			var bank_offset := bank_normal * bank_side * 0.86
+			var bank_x := mid_x + bank_offset.x
+			var bank_z := mid_z + bank_offset.y
+			var bank := MeshInstance3D.new()
+			bank.name = "StreamBank_%02d_%s" % [segment_index, "L" if bank_side < 0.0 else "R"]
+			var bank_mesh := BoxMesh.new()
+			bank_mesh.size = Vector3(0.68, 0.075, length + 0.22)
+			bank_mesh.material = banks_material
+			bank.mesh = bank_mesh
+			bank.position = Vector3(bank_x, _terrain_height(bank_x, bank_z) + 0.025, bank_z)
+			bank.rotation.y = atan2(delta.x, delta.y)
+			stream_root.add_child(bank)
 
 
 func _build_ground_accents() -> void:
