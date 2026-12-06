@@ -100,6 +100,8 @@ if "OldStoneStreamBridge" not in main_script or "BridgeWalkableCollision" not in
     errors.append("scripts/main.gd: stone bridge deck or player collision is missing")
 if "var bridge_y := _terrain_height(stream_center_x, -20.0) + 0.10" not in main_script:
     errors.append("scripts/main.gd: stream bridge deck elevation is not aligned to its bank approaches")
+if "BridgeLanternPost_" not in main_script or "BridgeLanternGlow_" not in main_script or "lantern_glow_material.emission_enabled = true" not in main_script:
+    errors.append("scripts/main.gd: warm bridge marker lanterns are missing")
 if "Vector2(-24.7, -20.0)" not in main_script or "route_index >= 6" not in main_script:
     errors.append("scripts/main.gd: western crossing trail is not connected to the authored route network")
 if "var bank_normal := Vector2(delta.y, -delta.x).normalized()" not in main_script or '"StreamBank_%02d_%s"' not in main_script:
