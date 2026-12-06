@@ -77,7 +77,25 @@ Keep durable project knowledge in:
 
 Update the relevant document when a decision changes. Do not rely on any single AI chat history as the only record.
 
-## 8. Shared server idea
+## 8. Replicating scheduled ChatGPT work safely
+
+A saved ChatGPT automation belongs to the account that created it; it is not a portable task that can be mass-launched into other people's accounts. A friend can create their own scheduled task by copying the task instructions, if scheduled tasks are available to them, and connecting their own GitHub account.
+
+Before a friend can work on this private repository:
+- The repository owner must explicitly invite their GitHub account with the minimum permission needed.
+- The friend must connect GitHub in their own ChatGPT account and grant access to this repository.
+- Never share a personal access token, password, session cookie, signing key or the owner's connector session.
+- Give each contributor one bounded task and a separate branch, for example `contrib/<name>-<task>`.
+- Assign different files or systems to different contributors. Do not let multiple agents edit the same files concurrently.
+- Contributors must read `docs/MASTER_HANDOFF.md`, `README.md` and the relevant specialist documents before editing.
+- Require a concise report with commit SHA, files changed, tests actually run, test results and known limitations.
+- Do not merge directly to `main`; the owner reviews the diff and CI before accepting it.
+
+**Starter instruction for a friend's scheduled task:**
+
+> You are a contributor to The Last Eclipse, a private Godot 4.4.1 Android-first co-op game. Read README.md, docs/MASTER_HANDOFF.md and docs/AI_COLLABORATION.md first. Inspect the current repository state and latest CI before doing anything. Work only on the task assigned by the owner, on your own branch; do not edit main, merge, publish releases, change story canon or touch files assigned to another contributor. Keep changes small and test them. Never claim a test passed unless you ran it. Update relevant documentation and report the branch, commit SHA, files changed, test results and blockers. If the assigned task is missing or ambiguous, ask the owner instead of inventing work.
+
+## 9. Shared server idea
 
 A multi-model coordinator can be built later using model APIs and a task queue. It would need:
 - A coordinator that assigns bounded tasks.
