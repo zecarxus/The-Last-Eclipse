@@ -4,10 +4,12 @@ class_name MobileControls
 # Fixed twin-stick touch layout: left for movement, right for camera.
 var move_vector: Vector2 = Vector2.ZERO
 var look_vector: Vector2 = Vector2.ZERO
+var look_delta: Vector2 = Vector2.ZERO
 var _move_finger: int = -1
 var _look_finger: int = -1
 var _move_current: Vector2 = Vector2.ZERO
 var _look_current: Vector2 = Vector2.ZERO
+var _look_is_swipe: bool = false
 var _stick_radius: float = 72.0
 
 func _ready() -> void:
@@ -48,10 +50,17 @@ func _input(event: InputEvent) -> void:
 				_move_finger = event.index
 				_move_current = event.position
 				_update_move()
-			elif event.position.x >= size.x * 0.52 and event.position.y >= size.y * 0.48 and _look_finger == -1:
+			elif event.position.x >= size.x * 0.52 and _look_finger == -1:
 				_look_finger = event.index
 				_look_current = event.position
-				_update_look()
+				# Touches near the visible pad behave like a traditional stick.
+				# Any other clear area on the right accepts relative swipe-look.
+				_look_is_swipe = event.position.distance_to(_right_stick_center()) > _stick_radius * 1.35
+				look_delta = Vector2.ZERO
+				if _look_is_swipe:
+					look_vector = Vector2.ZERO
+				else:
+					_update_look()
 		else:
 			if event.index == _move_finger:
 				_move_finger = -1
@@ -60,6 +69,7 @@ func _input(event: InputEvent) -> void:
 			if event.index == _look_finger:
 				_look_finger = -1
 				look_vector = Vector2.ZERO
+				_look_is_swipe = false
 				queue_redraw()
 	elif event is InputEventScreenDrag:
 		if event.index == _move_finger:
@@ -67,7 +77,10 @@ func _input(event: InputEvent) -> void:
 			_update_move()
 		elif event.index == _look_finger:
 			_look_current = event.position
-			_update_look()
+			if _look_is_swipe:
+				look_delta += event.relative
+			else:
+				_update_look()
 
 func reset_input_state() -> void:
 	_reset_touch_state()
@@ -75,14 +88,22 @@ func reset_input_state() -> void:
 func _reset_touch_state() -> void:
 	_move_finger = -1
 	_look_finger = -1
+	_look_is_swipe = false
 	move_vector = Vector2.ZERO
 	look_vector = Vector2.ZERO
+	look_delta = Vector2.ZERO
 	queue_redraw()
 
 func _update_move() -> void:
 	var offset := _move_current - _left_stick_center()
 	move_vector = offset.limit_length(_stick_radius) / _stick_radius
 	queue_redraw()
+
+func consume_look_delta() -> Vector2:
+	# Swipe movement is accumulated by touch events and consumed once per physics frame.
+	var delta := look_delta
+	look_delta = Vector2.ZERO
+	return delta
 
 func _update_look() -> void:
 	var offset := _look_current - _right_stick_center()
@@ -108,4 +129,4 @@ func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -
 func _draw() -> void:
 	if OS.has_feature("android") or OS.has_feature("ios") or _move_finger != -1 or _look_finger != -1:
 		_draw_stick(_left_stick_center(), move_vector, _move_finger != -1, "MOVE")
-		_draw_stick(_right_stick_center(), look_vector, _look_finger != -1, "LOOK")
+		_draw_stick(_right_stick_center(), look_vector, _look_finger != -1 and not _look_is_swipe, "LOOK")
