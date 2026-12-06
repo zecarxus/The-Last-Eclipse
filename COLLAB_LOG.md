@@ -1125,3 +1125,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Artifact: [The-Last-Eclipse-Android-debug](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655), 26,846,238 bytes compressed; expiry 2026-12-20.
 - No physical-device install or launch has been performed. This is a private debug APK, not a release build.
 - Next: user tests on Samsung Galaxy A04s; capture runtime observations, then fix the highest-impact device issues.
+
+## 2026-12-06 — Android export, forest clue gating and collaboration workflow
+
+- Verified the Android ARM64 debug export pipeline on `build/android-debug-apk`. Latest source APK build at the time of this entry: Actions run #47669322051, artifact ID `15994994461` (26,846,258-byte compressed archive; expires 2026-12-20T15:51:46Z).
+- Added a branch-specific Godot validation trigger so `build/android-debug-apk` receives repository-integrity checks, Godot 4.4.1 import/parse and headless launches of the main scene, northern approach, flying lighthouse, pilot station and opening-flight prototype.
+- Fixed story progression so only the two authored forest evidence points count toward revealing the watchtower objective. Edrath citizens, buildings and props remain inspectable without accidentally advancing the forest clue chain.
+- Added validator guards for the explicit `story_trace` marker and updated README, Android export notes, roadmap and master handoff to distinguish CI success from physical-device acceptance.
+- Documented safe multi-agent contribution using separate accounts, repository invitations, isolated branches and owner review. A ChatGPT automation is account-specific; friends can recreate the task instructions in their own accounts but cannot inherit the owner's saved automation or connector.
+- **CI result:** the clue-fix source/validator commit `02de2dcc` passed Android export run #47669322051 and full Godot validation run #47669322019. Documentation-only commits after that point triggered fresh runs; check the latest Actions state before reporting current HEAD validation.
+- **Not yet done:** APK installation and play-test on Samsung Galaxy A04s; editor visual review; two-device multiplayer test; voice transport; Blender generator execution and GLB integration.
+- Next: ask the owner to test the latest APK, then prioritise any launch, input, collision, readability or performance issues found on-device.
