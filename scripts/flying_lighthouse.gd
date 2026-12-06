@@ -23,6 +23,15 @@ func _process(delta: float) -> void:
 			rotor.rotation.z += delta * rotor_speed * direction
 
 
+func set_rotor_speed(value: float) -> void:
+	rotor_speed = clampf(value, 0.1, 1.8)
+
+
+func set_lantern_output(value: float) -> void:
+	if is_instance_valid(lantern_light):
+		lantern_light.light_energy = lerpf(0.25, 3.0, clampf(value, 0.0, 1.0))
+
+
 func _build_vessel() -> void:
 	var dark_iron := _material(Color(0.105, 0.12, 0.16), 0.82, 0.35)
 	var old_stone := _material(Color(0.24, 0.25, 0.27), 0.94)
