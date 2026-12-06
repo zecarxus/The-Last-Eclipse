@@ -76,7 +76,7 @@ The barbecue is a quiet, optional interaction after the last companion is found.
 
 - The crew reaches a concealed site where a ritual is already underway.
 - At its centre, the group glimpses a being obscured by powerful light. The shape, face and physical nature remain unreadable.
-- The players take a photograph before the group is noticed.
+- The Researcher carries a fold-out plate camera and the players use it to take a photograph before the group is noticed.
 - The ritual participants discover the intruders and pursue them. Their reason may be fear, secrecy, protection, fanaticism or something else; do not label every participant as a simple villain.
 - The photograph is evidence, but it may be overexposed, incomplete or subtly different when reviewed later. Do not use this to invalidate player agency; give the players something concrete to discuss.
 
