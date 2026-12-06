@@ -325,3 +325,10 @@ The sign is a low-cost greybox landmark with 3D labels, not final art. Its sourc
 The approach terrain and road now continue beyond the northern gate. The gate's former full-width wall is split into two wings, leaving a central passage aligned with the road. Beyond it is a small first street containing an inn, workshop, storehouse and market stall. Three static citizen silhouettes can be inspected: a gate guard, a market seller and a workshop hand. Their descriptions establish ordinary civic activity and current road concerns.
 
 This is a deliberately small greybox, not the full Edrath city. The citizen placeholders are not animated, the buildings are not enterable, and most building geometry has no collision. The gate opening, street layout, terrain seam and interaction distances still require runtime inspection. No Android build/device test has occurred.
+
+
+## 15. Optional historical echoes — design proposal
+
+The forest may contain rare moments where another time briefly overlaps the present. The first candidate is an optional alternate-history encounter involving Marcus Junius Brutus. A single crew member can discover it; nearby companions may join, but the whole party is never forced into the scene. The player may intervene, observe, or walk away. Any rescue is clearly fictional and does not rewrite the campaign's historical timeline.
+
+See `docs/HISTORICAL_ECHOES.md` for historical framing, party rules, tone, audio direction and implementation order. This is currently narrative design only; no quest code or voice assets are implemented.
