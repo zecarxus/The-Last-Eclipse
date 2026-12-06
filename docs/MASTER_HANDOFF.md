@@ -831,3 +831,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added lightweight static collision to the gate towers/lintel/wings, building shells, market counter and citizen silhouettes so the player cannot simply walk through the main street blockout.
 - **Validation status:** the source and collision additions are checked by repository validation and Godot headless import/scene smoke tests when the latest Actions run passes. No visual walk-through or Android build/device test has occurred. Terrain/road seam, gate clearance, NPC interaction range and performance still need runtime review.
 - The city is intentionally only a first street blockout. Edrath remains a living kingdom in design; markets, homes, institutions, guards, merchants and workshops must continue to be developed rather than treating this small entry area as the whole city.
+
+
+### 2026-12-06 — Historical Echoes design direction
+
+- Added `docs/HISTORICAL_ECHOES.md` to capture the new optional historical-echo concept, with the first candidate focused on Marcus Junius Brutus and an alternate-history intervention.
+- The scene is optional and can be discovered by one crew member. Nearby companions may join, while distant party members are not teleported or forced to abandon exploration.
+- Choices: intervene, observe, or walk away. Intervention earns a brief acknowledgement from Brutus but does not rewrite the campaign's documented timeline.
+- Historical correction recorded: Brutus was defeated at Philippi in 42 BCE; Mark Antony was among the opposing victors; Strato assisted Brutus at the end rather than killing him as an enemy. The proposed playable rescue is explicitly alternate history and will not depict Brutus's death.
+- Voice direction: original fictional interpretation only; no authentic recording of Brutus exists. Dialogue/subtitles first, then synthetic voice assets if a suitable service is connected. No live TTS dependency at runtime.
+- **Implementation status:** design proposal only. No quest code, voice files, or historical character assets have been added. See the new design document for implementation order and open decisions.
