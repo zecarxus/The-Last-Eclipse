@@ -141,6 +141,7 @@ else:
         '"PRIMARY FLIGHT CONTROLS"',
         '"SECONDARY SYSTEMS"',
         "func update_telemetry(values: Dictionary) -> void:",
+        "func set_instruction(value: String) -> void:",
     ]:
         if required not in pilot_script:
             errors.append(f"scripts/pilot_station.gd: missing pilot-station contract {required}")
@@ -160,6 +161,9 @@ else:
         'preload("res://scenes/pilot_station.tscn")',
         "func _physics_process(delta: float) -> void:",
         "func _update_telemetry() -> void:",
+        "func _update_tutorial() -> void:",
+        "saw_starboard_turn",
+        "saw_stabilisation_off",
         "func _on_thrust_changed(value: float) -> void:",
         "func _on_lift_changed(value: float) -> void:",
         "func _on_steering_changed(value: float) -> void:",
