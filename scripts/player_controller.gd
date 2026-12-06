@@ -72,6 +72,11 @@ func _physics_process(delta: float) -> void:
 		var look_rate := 2.8 * sensitivity_scale
 		camera_yaw -= look.x * look_rate * delta
 		camera_pitch = clampf(camera_pitch - look.y * look_rate * delta, -0.85, 0.35)
+		# Right-side swipe look uses touch displacement, while the visible pad
+		# remains velocity-based. Both modes share the same sensitivity setting.
+		var swipe_delta: Vector2 = mobile_controls.consume_look_delta()
+		camera_yaw -= swipe_delta.x * look_sensitivity * 1.65
+		camera_pitch = clampf(camera_pitch - swipe_delta.y * look_sensitivity * 1.65, -0.85, 0.35)
 	camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
 
 	var input_vector := Vector2.ZERO
