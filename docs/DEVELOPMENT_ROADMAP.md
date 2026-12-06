@@ -448,3 +448,14 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Perform an in-editor visual walk-through, Android export and Samsung Galaxy A04s test.
 
 **Status boundary:** the generator source is committed, but no generated `.blend`/`.glb` asset has been produced in the assistant environment. The new Edrath fixtures are inspectable greybox props only. CI success is not a visual, Android or device acceptance test.
+
+
+## Android private-test build milestone — 2026-12-06
+
+- [x] Add a version-pinned Godot 4.4.1 Android export preset targeting ARM64 and the Samsung Galaxy A04s.
+- [x] Add a CI workflow that installs matching Godot export templates, OpenJDK 17 and the documented Android SDK components, then exports and inspects a debug APK.
+- [ ] Run the Android workflow and fix any export/toolchain issues.
+- [ ] Download and install the verified APK on the Samsung Galaxy A04s; check startup, touch controls, readability, frame pacing and heat.
+- [ ] After the first device pass, decide whether to expand Edrath visuals or prioritise forest/flight playability fixes.
+
+**Boundary:** preset and workflow source are staged on `build/android-debug-apk`; no APK is produced until the workflow completes successfully. CI artifact validation is not a device acceptance test.
