@@ -316,7 +316,7 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Build the distinct northern approach region and connect it to Edrath.
 - [ ] Verify Android export preset/toolchain, produce a debug APK, then install and test on Samsung Galaxy A04s.
 
-**Current device status:** A CI-built ARM64 debug APK artifact exists on `build/android-debug-apk` (Actions run #47667431915). Package integrity and native-library presence passed; Samsung Galaxy A04s installation, launch, touch input and performance are still untested. The artifact archive is 26.8 MB compressed; this is not the APK or installed-size measurement. See `docs/ANDROID_EXPORT.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+**Current device status:** Owner installed/launched the CI-built ARM64 debug APK on Samsung Galaxy A04s. MOVE/LOOK touch joysticks appear, but the 3D view is flat grey with no visible world. This is a blocking rendering failure; device acceptance has not passed. Diagnose the render path before expanding content. The 26.8 MB figure is a compressed artifact archive, not APK or installed size. See `docs/ANDROID_EXPORT.md` and `docs/MASTER_HANDOFF.md`.
 
 **Next development priority:** Continue the map-first forest geography and route/collision work. Do not expand multiplayer scope ahead of a complete, testable single-player route.
 
@@ -485,3 +485,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Verify the clue-gating fix in CI: Android export run #47669322051 and full Godot validation run #47669322019 passed on commit `02de2dcc`; visual/editor play-through remains pending.
 - [ ] Install and test the debug APK on Samsung Galaxy A04s; record launch, input, readability, frame pacing and stability.
 - [ ] Measure the APK file and installed footprint separately; do not infer game size from the compressed Actions artifact.
+
+
+## 2026-12-06 — Device test exposed blocking render failure
+
+- [x] First Android APK installed/launched far enough to display mobile controls on Samsung Galaxy A04s.
+- [ ] Fix the flat grey 3D view: no visible world appears on device. Root cause unknown.
+- [ ] Create a minimal high-contrast 3D rendering diagnostic scene and compare it against the forest scene on the same device.
+- [ ] Add camera/world/terrain assertions to validation; consider a render-capable automated test because headless smoke tests cannot inspect rendered frames.
+- [ ] Resume Chapter One content only after a visible 3D scene is confirmed on device.
