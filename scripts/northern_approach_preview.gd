@@ -1,0 +1,208 @@
+extends Node3D
+## Provisional greybox for Region D — the northern approach to Edrath.
+## This is a separate preview scene, not yet connected to the forest exit.
+
+const ROAD_POINTS: Array[Vector2] = [
+	Vector2(0.0, -58.0),
+	Vector2(1.2, -38.0),
+	Vector2(2.0, -18.0),
+	Vector2(0.0, 2.0),
+	Vector2(-1.8, 22.0),
+	Vector2(0.0, 48.0)
+]
+
+var terrain_material: StandardMaterial3D
+var road_material: StandardMaterial3D
+var stone_material: StandardMaterial3D
+var timber_material: StandardMaterial3D
+var plaster_material: StandardMaterial3D
+var roof_material: StandardMaterial3D
+
+func _ready() -> void:
+	_build_materials()
+	_build_environment()
+	_build_terrain()
+	_build_road()
+	_build_roadside_hamlets()
+	_build_patrol_shelter()
+	_build_distant_gate()
+	_build_preview_camera()
+	print("The Last Eclipse — Northern Approach greybox preview loaded.")
+
+func _build_materials() -> void:
+	terrain_material = _material(Color(0.105, 0.145, 0.115), 1.0)
+	road_material = _material(Color(0.24, 0.225, 0.19), 1.0)
+	stone_material = _material(Color(0.27, 0.29, 0.30), 0.95)
+	timber_material = _material(Color(0.20, 0.135, 0.085), 0.95)
+	plaster_material = _material(Color(0.39, 0.36, 0.29), 1.0)
+	roof_material = _material(Color(0.16, 0.19, 0.20), 0.95)
+
+func _material(color: Color, roughness: float) -> StandardMaterial3D:
+	var result := StandardMaterial3D.new()
+	result.albedo_color = color
+	result.roughness = roughness
+	return result
+
+func _build_environment() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.035, 0.055, 0.105)
+	sky_material.sky_horizon_color = Color(0.20, 0.23, 0.29)
+	sky_material.ground_bottom_color = Color(0.045, 0.055, 0.055)
+	sky_material.ground_horizon_color = Color(0.16, 0.18, 0.19)
+	sky.sky_material = sky_material
+	environment.sky = sky
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.34, 0.39, 0.48)
+	environment.ambient_light_energy = 0.55
+	var world := WorldEnvironment.new()
+	world.environment = environment
+	add_child(world)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-38.0, -28.0, 0.0)
+	sun.light_color = Color(0.66, 0.72, 0.88)
+	sun.light_energy = 0.65
+	sun.shadow_enabled = true
+	add_child(sun)
+
+func _terrain_height(x: float, z: float) -> float:
+	var west_rise := 0.62 * exp(-((x + 30.0) * (x + 30.0) + (z - 4.0) * (z - 4.0)) / 520.0)
+	var east_rise := 0.48 * exp(-((x - 28.0) * (x - 28.0) + (z + 8.0) * (z + 8.0)) / 430.0)
+	var road_valley := -0.16 * exp(-(x * x) / 95.0)
+	return 0.16 * sin(x * 0.075) + 0.13 * cos(z * 0.052) + west_rise + east_rise + road_valley
+
+func _build_terrain() -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var half := 70.0
+	var step := 2.0
+	var count := int((half * 2.0) / step)
+	for zi in range(count):
+		for xi in range(count):
+			var x0 := -half + float(xi) * step
+			var x1 := x0 + step
+			var z0 := -half + float(zi) * step
+			var z1 := z0 + step
+			var a := Vector3(x0, _terrain_height(x0, z0), z0)
+			var b := Vector3(x0, _terrain_height(x0, z1), z1)
+			var c := Vector3(x1, _terrain_height(x1, z0), z0)
+			var d := Vector3(x1, _terrain_height(x1, z1), z1)
+			_add_triangle(surface, a, b, c)
+			_add_triangle(surface, c, b, d)
+	var mesh := surface.commit()
+	var ground := StaticBody3D.new()
+	ground.name = "ApproachTerrain"
+	var visual := MeshInstance3D.new()
+	visual.name = "RollingGround"
+	visual.mesh = mesh
+	visual.material_override = terrain_material
+	ground.add_child(visual)
+	var collision := CollisionShape3D.new()
+	collision.name = "TerrainCollision"
+	collision.shape = mesh.create_trimesh_shape()
+	ground.add_child(collision)
+	add_child(ground)
+
+func _add_triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
+	surface.set_normal(Vector3.UP)
+	surface.add_vertex(a)
+	surface.set_normal(Vector3.UP)
+	surface.add_vertex(b)
+	surface.set_normal(Vector3.UP)
+	surface.add_vertex(c)
+
+func _build_road() -> void:
+	var root := Node3D.new()
+	root.name = "OldRoadBecomingMaintainedRoad"
+	add_child(root)
+	for route_index in range(ROAD_POINTS.size() - 1):
+		var start := ROAD_POINTS[route_index]
+		var finish := ROAD_POINTS[route_index + 1]
+		var delta := finish - start
+		var pieces := maxi(1, int(ceil(delta.length() / 2.5)))
+		for piece_index in range(pieces):
+			var t0 := float(piece_index) / float(pieces)
+			var t1 := float(piece_index + 1) / float(pieces)
+			var p0 := start.lerp(finish, t0)
+			var p1 := start.lerp(finish, t1)
+			var segment_delta := p1 - p0
+			var midpoint := (p0 + p1) * 0.5
+			var segment := MeshInstance3D.new()
+			var strip := BoxMesh.new()
+			strip.size = Vector3(4.8, 0.09, segment_delta.length() + 0.12)
+			strip.material = road_material
+			segment.mesh = strip
+			segment.position = Vector3(midpoint.x, _terrain_height(midpoint.x, midpoint.y) + 0.055, midpoint.y)
+			segment.rotation.y = atan2(segment_delta.x, segment_delta.y)
+			root.add_child(segment)
+
+func _build_roadside_hamlets() -> void:
+	_build_house(Vector3(-12.0, _terrain_height(-12.0, -1.0), -1.0), 0.18, 1.0, "North Road Farm")
+	_build_house(Vector3(15.0, _terrain_height(15.0, 10.0), 10.0), -0.12, 0.9, "Roadside Cottage")
+	_build_house(Vector3(-16.0, _terrain_height(-16.0, 19.0), 19.0), 0.32, 0.82, "Wayfarer Store")
+
+func _build_house(origin: Vector3, yaw: float, scale_factor: float, label: String) -> void:
+	var house := Node3D.new()
+	house.name = label.replace(" ", "")
+	house.position = origin
+	house.rotation.y = yaw
+	house.scale = Vector3.ONE * scale_factor
+	add_child(house)
+	_add_box(house, "PlasterWalls", Vector3(0.0, 1.45, 0.0), Vector3(6.0, 2.9, 5.0), plaster_material)
+	_add_box(house, "TimberFrame", Vector3(0.0, 2.75, 0.0), Vector3(6.25, 0.18, 5.25), timber_material)
+	_add_box(house, "Roof", Vector3(0.0, 3.25, 0.0), Vector3(6.8, 0.42, 5.8), roof_material)
+	_add_box(house, "Door", Vector3(0.0, 0.82, 2.54), Vector3(0.95, 1.65, 0.12), timber_material)
+	_add_box(house, "WindowLeft", Vector3(-1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
+	_add_box(house, "WindowRight", Vector3(1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
+
+func _build_patrol_shelter() -> void:
+	var shelter := Node3D.new()
+	shelter.name = "RoadPatrolShelter"
+	shelter.position = Vector3(6.0, _terrain_height(6.0, 29.0), 29.0)
+	add_child(shelter)
+	for x in [-3.2, 3.2]:
+		for z in [-2.4, 2.4]:
+			_add_box(shelter, "ShelterPost", Vector3(x, 1.8, z), Vector3(0.32, 3.6, 0.32), timber_material)
+	_add_box(shelter, "ShelterRoof", Vector3(0.0, 3.75, 0.0), Vector3(7.2, 0.42, 5.6), roof_material)
+	_add_box(shelter, "PatrolTable", Vector3(0.0, 0.95, 0.0), Vector3(3.2, 0.18, 1.1), timber_material)
+	_add_box(shelter, "NoticeBoard", Vector3(0.0, 1.85, -2.1), Vector3(2.4, 1.35, 0.18), stone_material)
+
+func _build_distant_gate() -> void:
+	var gate := Node3D.new()
+	gate.name = "EdrathNorthernGateSilhouette"
+	gate.position = Vector3(0.0, _terrain_height(0.0, 62.0), 62.0)
+	add_child(gate)
+	for x in [-7.0, 7.0]:
+		_add_box(gate, "GateTower", Vector3(x, 7.0, 0.0), Vector3(4.2, 14.0, 4.2), stone_material)
+		_add_box(gate, "TowerCap", Vector3(x, 14.3, 0.0), Vector3(5.0, 0.7, 5.0), roof_material)
+	_add_box(gate, "GateLintel", Vector3(0.0, 10.5, 0.0), Vector3(11.0, 2.4, 3.8), stone_material)
+	_add_box(gate, "GateWall", Vector3(0.0, 3.2, -1.4), Vector3(10.0, 6.4, 1.8), stone_material)
+	var sign := Label3D.new()
+	sign.name = "GatePreviewLabel"
+	sign.text = "EDRATH  •  NORTH GATE"
+	sign.position = Vector3(0.0, 12.4, 2.2)
+	sign.font_size = 44
+	sign.modulate = Color(0.78, 0.82, 0.84)
+	gate.add_child(sign)
+
+func _add_box(parent: Node3D, node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var box := BoxMesh.new()
+	box.size = dimensions
+	box.material = material
+	mesh_instance.mesh = box
+	mesh_instance.position = local_position
+	parent.add_child(mesh_instance)
+
+func _build_preview_camera() -> void:
+	var camera := Camera3D.new()
+	camera.name = "ApproachPreviewCamera"
+	camera.position = Vector3(0.0, 13.0, -48.0)
+	camera.look_at(Vector3(0.0, 2.0, 32.0), Vector3.UP)
+	camera.current = true
+	camera.fov = 62.0
+	add_child(camera)
