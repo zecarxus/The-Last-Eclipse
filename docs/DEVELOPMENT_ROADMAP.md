@@ -366,3 +366,16 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Start a compact, inhabited Edrath street blockout with a gate guard post and signs of ordinary civic life.
 
 **Validation:** Validator coverage now checks both approach interactables. CI for the latest signpost commit is pending. Earlier run #394 passed repository checks and Godot import/scene smoke tests. No Android build/device test has occurred.
+
+
+## Stage 2 — Edrath first street blockout (2026-12-06)
+
+- [x] Extend approach terrain and road beyond the northern gate.
+- [x] Leave a central opening in the gate wall.
+- [x] Add a compact first street with an inn, workshop, storehouse and market stall.
+- [x] Add three inspectable citizen placeholders using the shared interaction system.
+- [ ] Replace greybox silhouettes/buildings with authored art and collision where needed.
+- [ ] Add restrained ambient activity (NPC idle routines, market soundscape and guard patrol) only after the basic route is runtime-tested.
+- [ ] Continue Edrath into a broader inhabited district with faction presence and readable navigation.
+
+**Validation:** repository validator updated; latest Godot CI is pending. No Android build/device test has occurred. Treat all new street geometry and interactions as unverified until a runtime walk-through.
