@@ -976,3 +976,6 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Kept standalone preview mode intact by making environment and preview camera conditional on embedded metadata.
 - Added repository validator assertions and updated forest slice, world atlas and master handoff.
 - Manual seam/collision and Android checks remain pending.
+
+
+- Follow-up: the first validator run exposed an indentation error in the new assertions. Corrected in `0ac3fd0`; waiting for a fresh CI run.
