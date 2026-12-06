@@ -438,3 +438,17 @@ The connection is currently a continuous greybox in one scene, not a streamed re
 ## Northern gate and first Edrath street — provisional map update
 
 The northern approach now continues through an open central gate passage into a small first-street blockout. Provisional landmarks beyond the gate are the North Gate Inn, Crown Road Workshop, Edrath Storehouse and a market stall. A guard, seller and workshop hand establish that the city is inhabited and functioning. These are greybox placements, not a completed or fully navigable city map; district boundaries and routes beyond this entry street remain provisional.
+
+
+## Edrath north ward expansion — 2026-12-06
+
+The connected approach now extends beyond the first entry street into a second provisional stretch of the northern ward. The road and terrain continue to local Z +235, with the road centreline authored through Z +220. New greybox structures are placed to either side of the road corridor:
+
+- Crown Registry — a civic administration/service building.
+- Lanternwright Hall — a craft/workshop landmark supporting the Crown's road-lantern network.
+- North Quarter Residence and Mason's Residence — additional residential shells.
+- North Ward Public Well — an inspectable shared civic landmark with a solid collision body.
+- North Ward Civic Noticeboard — an inspectable source of ordinary civic notices and future quest hooks.
+- Crown road lantern posts — repeated street fixtures with pole collision and emissive housings.
+
+These additions establish the beginning of a connected district rather than a complete city. All buildings remain simple greybox shells; there are no furnished interiors, working services, animated crowds or NPC schedules yet. The central road corridor is intentionally kept open. Check collision clearances, terrain alignment, road continuity and mobile performance in a Godot runtime walk-through before treating the blockout as accepted.
