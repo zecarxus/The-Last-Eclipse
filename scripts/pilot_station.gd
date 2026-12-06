@@ -14,6 +14,7 @@ signal reserve_routing_changed(value: float)
 var telemetry_labels: Dictionary = {}
 var secondary_panel: PanelContainer
 var secondary_toggle: Button
+var instruction_label: Label
 
 
 func _ready() -> void:
@@ -25,6 +26,11 @@ func update_telemetry(values: Dictionary) -> void:
 	for key in telemetry_labels:
 		if values.has(key):
 			telemetry_labels[key].text = str(values[key])
+
+
+func set_instruction(value: String) -> void:
+	if is_instance_valid(instruction_label):
+		instruction_label.text = value
 
 
 func _build_interface() -> void:
@@ -118,8 +124,9 @@ func _build_interface() -> void:
 	_add_control_slider(secondary_layout, "RESERVE ROUTING", 0.0, 1.0, 0.01, 0.0, reserve_routing_changed)
 	secondary_panel.visible = false
 
-	var footer := _label("PRIMARY: keep the vessel steady. SECONDARY: tune systems when the crew has breathing room.", 13, Color(0.55, 0.66, 0.78))
-	layout.add_child(footer)
+	instruction_label = _label("DEPARTURE CHECK — Build forward speed with the thrust control.", 14, Color(0.84, 0.78, 0.62))
+	instruction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(instruction_label)
 
 
 func _toggle_secondary() -> void:
