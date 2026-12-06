@@ -51,3 +51,6 @@ jobs:
 
       - name: Launch pilot station preview briefly
         run: godot --headless --path . res://scenes/pilot_station_preview.tscn --quit-after 5
+
+      - name: Launch opening flight prototype briefly
+        run: godot --headless --path . res://scenes/opening_flight_prototype.tscn --quit-after 10
