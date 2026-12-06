@@ -2,9 +2,9 @@
 
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
-**Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — Android ARM64 debug APK successfully exported, ZIP-checked, ARM64-checked and uploaded by Actions run #47667431915 on `build/android-debug-apk`; APK still requires manual installation/launch on Samsung Galaxy A04s. Multiplayer and voice remain untested  
-**Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
+**Default branch:** `main`; current Android/build work: `build/android-debug-apk`  
+**Last refreshed:** 2026-12-06 — Android ARM64 debug APK successfully exported and verified in CI on `build/android-debug-apk` (run #47667431915; follow-up runs #47668361274–#47668371492 passed). APK still requires manual installation/launch on Samsung Galaxy A04s. Latest source change fixes story-clue gating and awaits CI validation. Multiplayer and voice remain untested  
+**Latest green Android-branch CI before the current clue-gating fix:** Actions run #47668371492 passed on commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`; this branch's Android export workflow and its docs updates passed. New source/validator commits `eca4ac37` and `ef052d76` now require a fresh run. The main-branch run #355/#356 history below is retained as historical context; always inspect the latest run on the active branch before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -980,3 +980,22 @@ After validating the twin-stick source, prepare an Android debug export and test
 **Artifact:** https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655  
 **Working branch:** `build/android-debug-apk`  
 **Important:** successful CI export and ARM64 package validation do not prove installation or runtime compatibility on the phone. The CI debug signing key is ephemeral; future APKs may not update-install over this one and may require uninstalling the older debug build first.
+
+
+## Current continuation checkpoint — 2026-12-06 (after Android export verification)
+
+- Active working branch: `build/android-debug-apk`. Do not merge to `main` without owner approval.
+- Android debug export is real: Actions run #47667431915 produced the private artifact; follow-up workflow runs #47668361274, #47668356609, #47668366836 and #47668371492 all completed successfully. The artifact archive is 26,846,238 bytes compressed; the APK file and installed footprint have not yet been measured.
+- Current CI green baseline before the latest source change is commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`, run #47668371492.
+- **New bug found and fixed, pending CI:** `_on_interactable_inspected` previously incremented the forest clue counter for every ordinary interactable. This meant inspecting Edrath citizens/buildings/props could incorrectly unlock the forest watchtower objective. `_build_clue` now tags only the two authored forest evidence nodes with `story_trace=true`; the objective handler ignores untagged interactables. `tools/validate_project.py` now guards this contract. Commits: `eca4ac37fb66cb411e607c25bd973149b1a76044` and `ef052d768f3b9b70563bcba39c96904cc712601d`.
+- README and roadmap have been corrected to distinguish the successful CI APK export from physical-device acceptance.
+- Blender generator remains unexecuted: no generated GLB is available yet.
+- The north-ward Edrath blockout remains greybox; the Registry Petition Chest and Lanternwright Workbench are inspectable static props, not functional crafting/quest systems.
+- No APK has been installed or tested on Samsung Galaxy A04s. No multiplayer two-device or voice test has occurred.
+
+### Next actions
+1. Check Actions for the latest source/validator commits and fix any failures.
+2. Continue Chapter One playability and geography; do not add decorative Edrath props while core progression remains unverified.
+3. Run an editor/runtime walk-through of forest clues, watchtower, northern road and Edrath street when an engine runtime is available.
+4. Ask the owner to install the APK artifact on the Samsung Galaxy A04s and collect structured feedback; do not claim device acceptance before they report it.
+5. After device feedback, prioritise crashes, touch controls, collision, readability and frame pacing. Then decide whether to deepen Edrath or implement missing opening-flight escape/transition.
