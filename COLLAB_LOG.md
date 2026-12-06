@@ -911,3 +911,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The updated integrity validator passed, Godot 4.4.1 imported the project and parsed scripts, and the main forest scene plus flying lighthouse, pilot station and opening-flight smoke launches completed successfully.
 - Documentation-only commits after the code checkpoint are being validated separately. No visual editor review or Samsung A04s runtime test has been performed.
 - Next development priority: add one or two more evidence records and design a shared clue board, then address persistence and multiplayer authority before relying on evidence in co-op puzzles.
+
+
+## ChatGPT — 2026-12-06 — Fixed twin-stick mobile controller
+
+**Change:** Replaced the floating movement joystick and invisible right-side camera swipe region with fixed virtual left/right sticks in `scripts/mobile_controls.gd`. The left stick preserves analogue movement magnitude; the right stick drives camera yaw and pitch continuously with frame-rate-independent timing and a small centre dead zone. Both inputs clear on release and retain the existing pause/focus reset path.
+
+**HUD:** The existing inspect action is now labelled **A / INSPECT** and sits above the right stick. PACK, NOTES, TPP and pause remain in the top HUD row. The control hint now explains the stick and desktop equivalents.
+
+**Guardrails and docs:** Updated `tools/validate_project.py`, `docs/FOREST_SLICE.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/FOREST_TESTING_CHECKLIST.md` and `docs/MASTER_HANDOFF.md`.
+
+**Verification:** GitHub accepted the source and documentation commits. The new source has not yet been confirmed by the latest Godot Actions run at the time of this entry. No in-editor visual review, Android export or Samsung Galaxy A04s touch test has been performed. The acceptance checklist now requires simultaneous two-finger movement/look, release behaviour, button exclusion, focus recovery and landscape aspect-ratio checks.
