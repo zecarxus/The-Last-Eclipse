@@ -581,3 +581,16 @@ After meaningful work:
 **Model limits:** Crosswind response is deliberately simple and deterministic. Rotor balance currently counters lateral force directly; it is not a full aerodynamic model. Pitch/roll remain automatic vessel responses rather than independent pilot axes.
 
 **Next:** Verify the new CI run. If green, inspect flight handling and HUD proportions in a real Godot editor/device environment; then decide whether to add dedicated pitch/roll touch controls or proceed to the weather/anomaly sequence.
+
+
+### 30. Crosswind tutorial and cloud corridor (2026-12-06)
+
+**Committed implementation:**
+- Expanded the input-driven pilot tutorial with a dedicated crosswind correction step.
+- The pilot must open secondary systems, adjust rotor balance until lateral drift is within the stable threshold, and hold that condition for 1.5 seconds to complete the step.
+- Added eight distant low-poly cloud bands along the flight direction. The bands share a sphere mesh and material, use three lobes each, and disable shadow casting to keep the blockout relatively light.
+- Extended `tools/validate_project.py` to check the drift-hold state, tutorial instruction and cloud builder.
+
+**Validation:** Run #245 passed for the previous crosswind implementation. The current cloud/tutorial update requires a fresh CI run; do not treat it as runtime-validated until the new run passes. No Godot editor screenshot, visual inspection or Android test has been performed.
+
+**Design limits:** Clouds are static opaque silhouettes, not volumetric fog or animated weather. Drift correction uses a deliberately readable arcade threshold. Next work is to verify this source state, then tune the flight view and begin the weather/anomaly sequence.
