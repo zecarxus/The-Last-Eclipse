@@ -32,12 +32,12 @@ The time target is a content-design goal, not a claim about the current prototyp
 
 | Segment | Main-route target |
 |---|---:|
-| Forest reunion, barbecue and first clues | 25–40 minutes |
-| Northern approach and first Edrath arrival | 20–30 minutes |
-| Edrath investigation and faction encounters | 25–40 minutes |
-| Trail toward the Presence and puzzle spaces | 25–40 minutes |
+| Forest reunion, barbecue and first clues | 20–30 minutes |
+| Northern approach and first Edrath arrival | 15–25 minutes |
+| Edrath investigation and faction encounters | 20–30 minutes |
+| Trail toward the Presence and puzzle spaces | 20–30 minutes |
 | Ritual discovery and pursuit | 20–35 minutes |
-| Abandoned castle, final puzzles and ending | 30–45 minutes |
+| Abandoned castle, final puzzles and ending | 25–40 minutes |
 | **Main route target** | **About 2–3.5 hours** |
 
 Optional exploration, side contracts, hidden rooms, alternate puzzle solutions, character conversations and additional faction evidence should extend a thorough playthrough toward 4–6 hours. Avoid stretching the campaign with empty walking or repeated filler tasks.
