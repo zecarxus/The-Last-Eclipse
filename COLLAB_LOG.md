@@ -889,6 +889,6 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added a skippable seven-line barbecue dialogue scene with one line for each of the six roles and a final organiser line. The player can advance or skip; it does not force a long cutscene.
 - Updated campaign, forest-slice, testing and handoff documentation.
 - The camera is still a data item, not a working capture tool. The dialogue is placeholder writing and has not received in-editor or on-device presentation review.
-- Latest Godot CI run for the dialogue change is pending.
+- Godot Actions run #315 passed the dialogue source checkpoint: repository-integrity checks, Godot 4.4.1 import/parse and the configured headless smoke launches. Later commits are documentation-only; run #322 is checking the latest handoff update.
 
 **Next:** Confirm the latest run passes, then review the barbecue layout, text fit and mobile interaction sizes before starting the forest-to-Edrath transition.
