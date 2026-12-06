@@ -47,13 +47,17 @@ for required in [
     "var look_vector: Vector2 = Vector2.ZERO",
     "func _update_move() -> void:",
     "func _update_look() -> void:",
+    "var look_delta: Vector2 = Vector2.ZERO",
+    "var _look_is_swipe: bool = false",
+    "func consume_look_delta() -> Vector2:",
+    "look_delta += event.relative",
     "func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -> void:",
     '_draw_stick(_left_stick_center(), move_vector, _move_finger != -1, "MOVE")',
     '_draw_stick(_right_stick_center(), look_vector, _look_finger != -1, "LOOK")',
 ]:
     if required not in mobile_controls:
         errors.append(f"scripts/mobile_controls.gd: missing twin-stick controller contract {required}")
-if "var look := mobile_controls.look_vector" not in player_controller or "var look_rate := 2.8 * sensitivity_scale" not in player_controller:
+if "var look := mobile_controls.look_vector" not in player_controller or "var look_rate := 2.8 * sensitivity_scale" not in player_controller or "mobile_controls.consume_look_delta()" not in player_controller:
     errors.append("scripts/player_controller.gd: camera is not driven by the right virtual stick")
 
 
