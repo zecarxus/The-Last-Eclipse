@@ -51,7 +51,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout_hud)
 	_layout_hud()
 	player.interactable_inspected.connect(_on_interactable_inspected)
-	print("The New Eclipse — Forest Exploration Slice loaded.")
+	print("The Last Eclipse — Forest Exploration Slice loaded.")
 
 func _cache_atmosphere_nodes() -> void:
 	# These groups are static after scene construction. Cache them once rather
