@@ -159,6 +159,9 @@ else:
         "func _build_route_signpost() -> void:",
         "func _build_patrol_shelter() -> void:",
         "func _build_distant_gate() -> void:",
+        "func _build_city_entry_block() -> void:",
+        "func _build_market_stall() -> void:",
+        "func _build_citizen(origin: Vector3, title: String, spoken_text: String, clothing_color: Color) -> void:",
         "EdrathNorthernGateSilhouette",
         "mesh.create_trimesh_shape()",
     ]:
@@ -173,6 +176,15 @@ else:
         errors.append("northern approach: patrol noticeboard lore text is incomplete")
     if 'signpost.set("display_name", "Edrath Road Sign")' not in approach_script or 'signpost.add_to_group("interactables")' not in approach_script or "KEEP TO THE LANTERNS" not in approach_script:
         errors.append("northern approach: physical route signpost is not registered or its warning is missing")
+    if "var z_end := 145.0" not in approach_script or "Vector2(0.0, 132.0)" not in approach_script:
+        errors.append("Edrath entry: road and terrain must continue beyond the northern gate")
+    if 'gate, "GateWallLeft"' not in approach_script or 'gate, "GateWallRight"' not in approach_script or 'gate, "GateWall"' in approach_script:
+        errors.append("Edrath entry: northern gate must retain an open central passage")
+    for required_citizen in ["North Gate Guard", "Market Seller", "Workshop Hand", "NorthGateMarketStall"]:
+        if required_citizen not in approach_script:
+            errors.append(f"Edrath entry: missing inhabited-street element {required_citizen}")
+    if 'citizen.add_to_group("interactables")' not in approach_script or 'citizen.set("description", spoken_text)' not in approach_script:
+        errors.append("Edrath entry: citizen placeholders must use the shared inspection system")
     if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
         errors.append("northern approach: preview scene is not connected to its script")
 
