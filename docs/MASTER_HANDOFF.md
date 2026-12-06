@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — bridge collision, project title and cross-chat handoff checkpoint updated  
-**Latest code state fully covered by CI:** `3dcdb364f13307fdc8550331acdd3faf90b76526` — Actions run #291 passed both repository-integrity validation and Godot 4.4.1 import/parse plus headless smoke launches. Subsequent commits are documentation-only; latest documentation CI is still running/queued and must be checked.  
+**Last refreshed:** 2026-12-06 — crew inventories, communicators, barbecue reunion, camera item and campaign expansion documented  
+**Latest code state fully covered by CI:** `bd26d5eac62a58521a714ced1b9fef9a1837bed3` — Actions run #315 passed repository-integrity validation and Godot 4.4.1 import/parse plus main, flying-lighthouse, pilot-station and opening-flight headless smoke launches. Six subsequent commits through `3b42c4092fadba1d4856cdc4df1628b0ef7eda15` are documentation-only; latest documentation CI run #321 must be checked.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
