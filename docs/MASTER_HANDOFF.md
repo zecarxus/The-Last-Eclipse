@@ -739,3 +739,16 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 - The barbecue interaction now opens a short, skippable dialogue scene with one line from each of the six narrative roles, then returns control to exploration.
 - The scene is source-implemented and is awaiting the latest Godot validation. Dialogue is a first-pass placeholder; character names, voices and final personalities remain undecided.
 - The field camera is inventory data only at this stage. There is no active camera UI, image capture, photograph item state or evidence review mechanic yet.
+
+
+### 2026-12-06 — First camera evidence mechanic
+
+- Added a lightweight Field Evidence journal to the forest HUD. The NOTES button appears after the crew records its first discovery; keyboard shortcut J opens/closes it.
+- Inspecting the underground chamber inscription now records **Plate 01 — The Sixfold Inscription**, using the Researcher's fold-out plate camera as the in-world device.
+- Added validator checks for the evidence panel, recording function, first evidence title and unlock behaviour.
+- This is an authored evidence entry, not a captured screenshot or generated image. It is runtime-only and not yet saved or network-synchronised. The later ritual photograph remains a separate planned story beat.
+- Latest Actions runs #325 (main scene smoke) and #326 (validator update) are in progress at this handoff refresh.
+
+### Next development step
+
+After the new validation run passes, add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
