@@ -391,6 +391,13 @@ func _build_stream_crossing() -> void:
 		rail.mesh = rail_mesh
 		rail.position = Vector3(0.0, 0.72, side * 1.08)
 		bridge.add_child(rail)
+		var rail_collision := CollisionShape3D.new()
+		rail_collision.name = "BridgeRailCollision_%s" % ("West" if side < 0.0 else "East")
+		var rail_shape := BoxShape3D.new()
+		rail_shape.size = rail_mesh.size
+		rail_collision.shape = rail_shape
+		rail_collision.position = rail.position
+		bridge.add_child(rail_collision)
 
 	var post_mesh := BoxMesh.new()
 	post_mesh.size = Vector3(0.18, 0.78, 0.18)
