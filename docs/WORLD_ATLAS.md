@@ -459,3 +459,12 @@ These additions establish the beginning of a connected district rather than a co
 Every named roadside and north-ward building shell now registers with the shared interactables group and returns a location-specific inspection description. The descriptions establish ordinary civic functions and small world details for the inn, workshop, storehouse, registry annex, lanternwright hall, homes and roadside hamlet buildings. This is inspection/lore only; it does not yet create enterable interiors, services, inventories or quest state.
 
 The shared greybox house kit now includes a roof ridge, framed doorway, handle, window lintels, entry step, chimney and a visible building nameplate. The entry step and chimney have collision helpers in addition to the main house shell. These are still blockout-scale details and need a runtime collision/visual pass.
+
+
+### Civic and craft fixtures — 2026-12-06
+
+The north ward now includes two small inspectable work fixtures:
+- **Crown Registry Petition Chest** beside the Registry annex, with a brass-edged lid, Crown seal and collision.
+- **Lanternwright Workbench** beside Lanternwright Hall, with a tool rack, spare lantern housing, fittings tray and collision.
+
+Both use the shared interaction/inspection system and carry descriptions that reinforce the ward's ordinary civic workflow. These remain static greybox props: the chest does not accept items, and the workbench does not yet craft or repair equipment. Their placement is outside the central road corridor. Visual spacing, collision reach and mobile readability still require a Godot walk-through.
