@@ -436,3 +436,15 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Profile draw calls, triangle count and frame pacing before expanding the asset kit.
 
 **Boundary:** only the generator source and instructions exist in the repository at this stage. No generated GLB, .blend file or Godot-imported asset has been produced in this environment.
+
+
+## Verification checkpoint — 2026-12-06
+
+- [x] Confirm the Registry Petition Chest and Lanternwright Workbench are present in the current north-ward source and covered by repository validation.
+- [x] Add the Blender Python asset generator and its documented GLB export workflow.
+- [x] Confirm main HEAD `902d632695f97b65036587a5f2ded1548f463516` passes Actions run #47660971025: repository references/Markdown checks and Godot 4.4.1 import/script parsing plus configured headless scene launches.
+- [ ] Execute the Blender generator in Blender 3.6+ and inspect the generated GLB.
+- [ ] Import and visually validate the generated kit in Godot before replacing any greybox geometry.
+- [ ] Perform an in-editor visual walk-through, Android export and Samsung Galaxy A04s test.
+
+**Status boundary:** the generator source is committed, but no generated `.blend`/`.glb` asset has been produced in the assistant environment. The new Edrath fixtures are inspectable greybox props only. CI success is not a visual, Android or device acceptance test.
