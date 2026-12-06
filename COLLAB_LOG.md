@@ -1023,3 +1023,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The encounter is fourth-wall-adjacent but restrained: an echo may notice the outsider or address the viewpoint, without turning the whole game into a meta-comedy.
 - Voice assets should be original fictional interpretations with subtitles and documented usage rights. No Brutus voice is historically authentic, and no generated voice assets have been added.
 - Narrative design only; quest implementation remains future work pending a final decision on the event's exact historical placement and dialogue.
+
+
+## ChatGPT — 2026-12-06 — Historical Echoes voice and side quest planning
+
+- Expanded `docs/HISTORICAL_ECHOES.md` with the user's direction for original Shakespeare-inspired dialogue and a distinct synthetic voice for every NPC who actually speaks in The Last Witness.
+- Provisional speaking roles: Brutus, Antony's field commander, and two Roman soldiers. The exact cast remains script-dependent; Antony himself is not added as a speaker by default.
+- HeyGen is connected and its voice-list and TTS actions are available. No voice has been selected and no audio has been generated. Dialogue and cast must be approved before using speech-generation quota.
+- Added two provisional optional quest seeds: **The Bell That Rang Twice** and **A Name Left Out**, both built around uncanny memory/erasure themes, with non-combat choices.
+- Established a flexible discovery rule: three crew members may each have a distinct echo experience, but any eligible crew member can discover any echo; no hard role or inventory lock. Nearby party members can join without teleporting distant players.
+- Narrative design/documentation only. No playable quest logic, NPC implementation, voice assets or audio files have been created.
