@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — pilot-station UI prototype added  
+**Last refreshed:** 2026-12-06 — first connected opening-flight controller added  
 **Last inspected main commit:** `52c81a3461502ddab3e52d73b8dcef8f5c675869` — Actions run #209 passed on the previous commit, including Godot 4.4.1 import/script parse and main-scene startup. The workflow now additionally launches the flying-lighthouse preview; its new run must be checked before claiming that preview smoke test passed.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -538,3 +538,20 @@ After meaningful work:
 **Not implemented:** flight physics, automatic stabilisation behaviour, control-to-vessel wiring, fuel consumption, wind simulation, pilot co-op role handling, or emergency release. This is a UI prototype, not yet a playable flight system. Visual layout and touch-target sizing still require editor/device inspection.
 
 **Next:** verify both preview scenes in CI; fix any parser/runtime issues; then implement a small deterministic flight-state controller with forgiving limits and visible feedback before connecting multiplayer roles.
+
+
+### 27. First connected opening-flight controller (2026-12-06)
+
+**Added:**
+- `scripts/opening_flight_controller.gd`
+- `scenes/opening_flight_prototype.tscn`
+- Controller instantiates the reusable flying lighthouse and pilot station, then connects their control/telemetry interface.
+- Primary inputs now affect speed, climb, heading and stabilisation. Secondary inputs affect rotor speed/balance, trim, lantern brightness and reserve boost.
+- Fuel reserve drains continuously with an unavoidable story shortage; thrust is limited after depletion, while the prototype continues running.
+- Live telemetry reports heading, altitude, speed, fuel state, wind and lantern status.
+- Lighthouse script now exposes rotor-speed and lantern-output setters.
+- GitHub Actions now launches the integrated flight prototype headlessly for ten seconds. The current run must be inspected before claiming runtime success.
+
+**Important limitations:** This is a first deterministic arcade prototype. It is not yet the final challenging flight tutorial. Steering is currently yaw-only; no independent pitch/roll controls, terrain, collision, real wind forces, rotor failure, story events, emergency release, crew role split, multiplayer sync or Android test is present. The fuel model is a prototype tuning constant, not final mission timing.
+
+**Next:** fix any CI parser/runtime issues; then add pilot-friendly roll/pitch control without overloading mobile touch, tune the vessel's response, and implement the first tutorial objective before layering in weather and the unexplained interruption.
