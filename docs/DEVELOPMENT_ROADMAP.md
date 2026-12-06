@@ -297,3 +297,9 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Walk the player capsule across the bridge and verify the rails do not snag movement or block the approach.
 
 **Scope note:** Source-level collision is now present, but no visual/editor or device traversal test has been performed.
+
+
+### Project identity consistency — 2026-12-06
+
+- [x] Align the Godot application name with the selected project title, The Last Eclipse.
+- [x] Add a validator assertion for the canonical title.
