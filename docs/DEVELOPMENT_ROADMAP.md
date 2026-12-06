@@ -413,3 +413,14 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Add collision to entry steps and chimneys.
 - [ ] Runtime-check building inspection reach, nameplate readability, collision and mobile draw cost.
 - [ ] Build distinct silhouettes for civic/craft/residential buildings instead of relying on one shared shell.
+
+
+## Stage 2 follow-up — Edrath civic and craft fixtures (2026-12-06)
+
+- [x] Add an inspectable petition chest beside the Crown Registry, with a solid collision footprint.
+- [x] Add an inspectable lanternwright workbench with a tool rack, spare lantern housing and fittings tray.
+- [x] Extend repository validation for both interaction contracts and collision hooks.
+- [ ] Walk the new props in Godot to check scale, prompt distance, visual clutter and player clearance.
+- [ ] Later: connect registry petitions and lanternwright work orders to actual quest/service state; current props are descriptive only.
+
+**Validation boundary:** implementation is committed to source; automated CI result must be checked for the resulting commit. No visual editor review, Android export or Samsung Galaxy A04s test has been performed.
