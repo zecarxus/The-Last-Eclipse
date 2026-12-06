@@ -101,3 +101,11 @@ Source additions now include:
 - A visible communicator prop on the player and all companion placeholder models.
 
 The barbecue and inventory viewer are prototype interactions. The barbecue does not yet play a full authored dialogue scene; inventory items cannot yet be picked up, consumed, transferred, saved or used. The communicator does not yet transmit voice. Visual inspection and Android performance checks remain pending.
+
+
+## 2026-12-06 — Field evidence journal
+
+- Added a NOTES button (also keyboard J) that appears after the first evidence record.
+- Inspecting the underground chamber inscription records Plate 01 — The Sixfold Inscription, an authored entry attributed to the Researcher's plate camera.
+- This proves the first evidence interaction loop: inspect clue → record evidence → review in journal.
+- It is not a real photo capture, and the journal currently resets when the scene/session is restarted. Persistence and multiplayer synchronisation remain future work.
