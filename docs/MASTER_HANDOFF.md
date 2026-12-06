@@ -799,3 +799,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - The first validator run after integration failed because the newly added main-scene assertions were inserted at the wrong indentation level in `tools/validate_project.py`.
 - Corrected the validator block in commit `0ac3fd0`. No gameplay source changes were needed for this correction.
 - Re-run CI on the corrected validator before treating the integration as smoke-tested.
+
+
+### 2026-12-06 — Patrol noticeboard interaction and CI confirmation
+
+- GitHub Actions run #394 completed successfully: repository-reference/Markdown validation and the Godot import/scene smoke-test job both passed. The Godot job imported/parses scripts and briefly launched the main scene, northern approach preview, flying lighthouse preview, pilot-station preview and opening-flight prototype.
+- Added the existing `interactable.gd` contract to the northern road patrol shelter. The shelter's noticeboard can now be inspected through the same nearby-interaction and A-button flow used by forest clues; the player caches it with the other interactables because the region is built before the player.
+- Notice text establishes Crown road rules and adds a restrained uncanny warning about the old western track. This is environmental lore, not a quest gate or forced route.
+- Added repository-validator checks for the patrol noticeboard registration and its key text.
+- **Validation boundary:** CI confirms import and brief scene launch, not visual readability, interaction range feel, road/terrain seam, or Android performance. No APK or Samsung A04s test exists yet.
+- Next: add a readable physical route marker before the patrol shelter, then review the northern gate approach and start a small inhabited Edrath street blockout. Keep all new structures lightweight and do not imply Edrath is abandoned.
