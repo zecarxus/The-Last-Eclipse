@@ -1033,3 +1033,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added two provisional optional quest seeds: **The Bell That Rang Twice** and **A Name Left Out**, both built around uncanny memory/erasure themes, with non-combat choices.
 - Established a flexible discovery rule: three crew members may each have a distinct echo experience, but any eligible crew member can discover any echo; no hard role or inventory lock. Nearby party members can join without teleporting distant players.
 - Narrative design/documentation only. No playable quest logic, NPC implementation, voice assets or audio files have been created.
+
+
+## ChatGPT — 2026-12-06 — Private crew text chat prototype
+
+- Added host-authoritative text chat to `scripts/network_session.gd`: client messages go to the host over a reliable RPC, the host verifies the sender is a current session member, sanitizes line breaks, caps messages at 180 characters, applies an 800 ms per-peer interval and relays accepted messages to the party.
+- Added a small crew chat transcript and message input/send controls to the existing private-session panel in `scripts/main.gd`. Enter and the SEND button submit messages.
+- Added repository-validator assertions for the chat signal, RPC paths, message bounds and UI wiring.
+- Updated `docs/DEVELOPMENT_ROADMAP.md` and `docs/MASTER_HANDOFF.md` to distinguish source implementation from runtime validation.
+- **Not tested:** two-device delivery, reconnect behaviour, mobile keyboard layout, malicious-client edge cases, latency or performance. This is a text-chat prototype only; no voice chat has been implemented.
+- Owner confirmed **The Last Witness** is the only Historical Echo quest currently in scope and chose full Shakespearean / Elizabethan dialogue. The other two brainstorm ideas are parked pending the owner's future ideas. Updated `docs/HISTORICAL_ECHOES.md` accordingly.
