@@ -65,6 +65,16 @@ func _build_character() -> void:
 	_add_box(body, "BeltBuckle", Vector3(0.075, 0.075, 0.025), Vector3(0, -0.30, -0.155), metal)
 	_add_box(body, "BackCloak", Vector3(0.40, 0.64, 0.12), Vector3(0, -0.075, 0.205), hood)
 
+	# Every crew member carries the same expedition-band communicator; its
+	# voice channel remains a future multiplayer/audio milestone.
+	var communicator_material := _make_material(Color(0.22, 0.25, 0.24), 0.42)
+	var communicator := _add_box(body, "FieldCommunicator", Vector3(0.115, 0.17, 0.065), Vector3(-0.205, 0.13, -0.155), communicator_material)
+	communicator.rotation.z = -0.10
+	var indicator_material := _make_material(Color(0.35, 0.62, 0.56), 0.15)
+	indicator_material.emission_enabled = true
+	indicator_material.emission = Color(0.08, 0.28, 0.20)
+	_add_sphere(body, "CommunicatorIndicator", 0.022, Vector3(-0.205, 0.17, -0.194), indicator_material)
+
 	left_arm = _make_arm(-1.0, coat, leather, skin)
 	right_arm = _make_arm(1.0, coat, leather, skin)
 	add_child(left_arm)
