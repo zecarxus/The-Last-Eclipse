@@ -319,6 +319,8 @@ if "NetworkSession.session_state_changed.connect(_on_network_state_changed)" not
 if "HOST PRIVATE SESSION" not in main_script or "JOIN SESSION" not in main_script:
     errors.append("scripts/main.gd: host/join lobby actions are missing")
 
+network_script = (ROOT / "scripts" / "network_session.gd").read_text(encoding="utf-8")
+
 # Private crew text chat must use the existing host-authoritative session.
 if "signal chat_message_received(peer_id: int, player_name: String, message: String)" not in network_script:
     errors.append("scripts/network_session.gd: crew chat message signal is missing")
