@@ -394,4 +394,4 @@ After meaningful work:
 - Keep specialist documents (story bible, atlas, technical architecture, roadmap, testing docs) authoritative for their specific topics.
 - Never put private credentials, personal data or private chat transcripts in the repository. This is a project memory, not an export of the owner's private conversations.
 
-**Last handoff refresh:** 2026-12-05 — initial comprehensive project memory created after owner requested a durable cross-chat handoff.
+**Last handoff refresh:** 2026-12-06 — updated after Chapter One forest blockout planning and documentation reconciliation.
