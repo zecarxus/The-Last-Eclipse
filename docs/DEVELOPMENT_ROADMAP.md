@@ -389,3 +389,17 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - The UI keeps a short local transcript and supports Enter/send-button submission.
 - **Not yet tested:** host/client message delivery, reconnect behaviour, malicious-client edge cases, mobile keyboard layout, or performance. The text-chat implementation is a prototype, not a production moderation system.
 - Voice chat remains unimplemented. The owner has clarified that **proximity voice is a core forest requirement**, not a later optional feature. Evaluate Android-compatible transports/providers against spatial voice, trusted distance handling, latency and cost; text chat remains the fallback. Do not assume the existing ENet position replication automatically provides safe or efficient voice transport.
+
+
+## Stage 2 — Edrath north ward expansion (2026-12-06)
+
+- [x] Extend the connected northern approach road and terrain through a second stretch of the Edrath north ward.
+- [x] Add a Crown Registry civic building and Lanternwright Hall craft landmark.
+- [x] Add two residential building shells to establish a lived-in quarter.
+- [x] Add an inspectable public well and civic noticeboard as future interaction/quest anchors.
+- [x] Add repeated Crown road lantern posts with solid pole collision and emissive housings.
+- [x] Keep all new structures outside the central road corridor and add collision to solid ground-level obstacles.
+- [ ] Runtime-walk the district to verify the terrain seam, road alignment, collision clearances and interaction reach.
+- [ ] Replace the procedural shells with authored architectural kits, then add enterable interiors and NPC schedules.
+
+**Validation boundary:** source and repository assertions have been updated; the Godot CI run for these changes must pass before calling the code parser-validated. Visual/runtime and Samsung A04s performance remain untested.
