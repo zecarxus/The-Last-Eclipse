@@ -412,3 +412,17 @@ This is a source-observed implementation shortcut, not the intended final spatia
 - The five crew markers are separate from the player's sixth starting landing.
 - The chamber's separate Y/Z coordinates and scripted teleport are recorded so nobody mistakes them for a continuous cave tunnel.
 - The 90 × 90 ground is a prototype footprint, not an approved final forest size.
+
+
+## 12. Northern approach greybox preview — 2026-12-06
+
+A first separate Godot preview now exists for Region D:
+- Scene: `scenes/northern_approach_preview.tscn`
+- Builder: `scripts/northern_approach_preview.gd`
+- The road runs generally south from the forest-facing northern edge (local Z -58) toward a distant, provisional Edrath north-gate silhouette (local Z +62).
+- The terrain uses a low-resolution rolling height field with static triangle collision.
+- The road is visually wider and more maintained toward the gate; three simple roadside buildings, a patrol shelter/checkpoint and the distant gate establish the region's intended hierarchy.
+- The scene is a separate preview only. It is not yet connected to the forest exit, has no NPCs, dialogue, patrol behaviour, interiors, final gate design or confirmed settlement names.
+- Coordinates are local to this preview and are not the atlas's normalized world coordinates. They are greybox metres for a future connection pass.
+
+This makes the northern approach more than a paper concept, but does not complete the connected Chapter One map. The next integration step must align the forest's southbound exit at its local Z +41 edge with the approach's northern entry, then establish an explicit party-safe region transition.
