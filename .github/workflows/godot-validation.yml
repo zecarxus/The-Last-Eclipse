@@ -48,3 +48,6 @@ jobs:
 
       - name: Launch flying lighthouse preview briefly
         run: godot --headless --path . res://scenes/flying_lighthouse_preview.tscn --quit-after 5
+
+      - name: Launch pilot station preview briefly
+        run: godot --headless --path . res://scenes/pilot_station_preview.tscn --quit-after 5
