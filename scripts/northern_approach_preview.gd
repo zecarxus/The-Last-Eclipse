@@ -28,6 +28,7 @@ func _ready() -> void:
 	_build_terrain()
 	_build_road()
 	_build_roadside_hamlets()
+	_build_route_signpost()
 	_build_patrol_shelter()
 	_build_distant_gate()
 	if not embedded:
@@ -164,6 +165,44 @@ func _build_house(origin: Vector3, yaw: float, scale_factor: float, label: Strin
 	_add_box(house, "Door", Vector3(0.0, 0.82, 2.54), Vector3(0.95, 1.65, 0.12), timber_material)
 	_add_box(house, "WindowLeft", Vector3(-1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
 	_add_box(house, "WindowRight", Vector3(1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
+
+func _build_route_signpost() -> void:
+	var signpost := Node3D.new()
+	signpost.name = "NorthernRoadSignpost"
+	signpost.position = Vector3(2.5, _terrain_height(2.5, 43.0), 43.0)
+	signpost.set_script(INTERACTABLE_SCRIPT)
+	signpost.set("display_name", "Edrath Road Sign")
+	signpost.set("description", "A weathered sign points north toward Edrath and the Crown's northern gate. A smaller arrow points west toward the old track, but someone has crossed it out with black tar. Beneath the arrows, a fresh line reads: KEEP TO THE LANTERNS.")
+	signpost.add_to_group("interactables")
+	add_child(signpost)
+	_add_box(signpost, "SignpostFooting", Vector3(0.0, 0.12, 0.0), Vector3(0.82, 0.24, 0.82), stone_material)
+	_add_box(signpost, "SignpostPole", Vector3(0.0, 1.55, 0.0), Vector3(0.22, 3.1, 0.22), timber_material)
+	_add_box(signpost, "NorthArrowBoard", Vector3(0.0, 2.48, 0.0), Vector3(2.65, 0.62, 0.16), timber_material)
+	_add_box(signpost, "WestArrowBoard", Vector3(-0.24, 1.72, 0.0), Vector3(2.15, 0.54, 0.16), timber_material)
+	var north_label := Label3D.new()
+	north_label.name = "NorthRouteLabel"
+	north_label.text = "EDRATH  →"
+	north_label.position = Vector3(0.0, 2.48, -0.12)
+	north_label.font_size = 38
+	north_label.modulate = Color(0.88, 0.82, 0.65)
+	north_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	signpost.add_child(north_label)
+	var west_label := Label3D.new()
+	west_label.name = "OldTrackLabel"
+	west_label.text = "←  OLD TRACK"
+	west_label.position = Vector3(-0.24, 1.72, -0.12)
+	west_label.font_size = 30
+	west_label.modulate = Color(0.66, 0.57, 0.48)
+	west_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	signpost.add_child(west_label)
+	var warning := Label3D.new()
+	warning.name = "LanternWarning"
+	warning.text = "KEEP TO THE LANTERNS"
+	warning.position = Vector3(0.0, 0.92, -0.12)
+	warning.font_size = 20
+	warning.modulate = Color(0.83, 0.72, 0.51)
+	warning.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	signpost.add_child(warning)
 
 func _build_patrol_shelter() -> void:
 	var shelter := Node3D.new()
