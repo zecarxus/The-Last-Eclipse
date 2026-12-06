@@ -922,3 +922,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Guardrails and docs:** Updated `tools/validate_project.py`, `docs/FOREST_SLICE.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/FOREST_TESTING_CHECKLIST.md` and `docs/MASTER_HANDOFF.md`.
 
 **Verification:** GitHub accepted the source and documentation commits. The new source has not yet been confirmed by the latest Godot Actions run at the time of this entry. No in-editor visual review, Android export or Samsung Galaxy A04s touch test has been performed. The acceptance checklist now requires simultaneous two-finger movement/look, release behaviour, button exclusion, focus recovery and landscape aspect-ratio checks.
+
+
+## ChatGPT — 2026-12-06 — Virtual ABXY action cluster refinement
+
+**Change:** Repositioned the forest's existing actions into a virtual face-button diamond around the right half of the screen: A = inspect, B = switch first-/third-person view, X = crew inventory, Y = Field Evidence notes. Pause stays at the upper-right. Y remains hidden until the first evidence entry is recorded. This is an exploration-specific mapping; no unsupported jump, attack or sprint action was added.
+
+**Input safety:** Updated the right-stick touch exclusion rectangle to protect the ABXY cluster and pause button from accidental camera capture. The cluster is arranged left of the right stick to preserve a separate look zone.
+
+**Verification:** Source commits accepted by GitHub. The twin-stick foundation passed Actions run #338; the ABXY mapping and subsequent touch-exclusion changes require the latest Actions run to finish. In-editor layout inspection and Android device testing remain outstanding.
