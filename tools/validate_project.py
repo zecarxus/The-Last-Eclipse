@@ -257,6 +257,44 @@ if '@rpc("any_peer", "call_remote", "reliable")' not in network_script:
     errors.append("scripts/network_session.gd: client join registration RPC is missing")
 
 
+
+# The six expedition loadouts must remain distinct and every member must carry
+# a whisper-link communicator. The current UI is a read-only roster preview.
+loadout_path = ROOT / "scripts" / "crew_loadouts.gd"
+if not loadout_path.is_file():
+    errors.append("scripts/crew_loadouts.gd: missing six-member inventory registry")
+else:
+    loadouts = loadout_path.read_text(encoding="utf-8")
+    if loadouts.count('"id":') != 6:
+        errors.append("scripts/crew_loadouts.gd: exactly six crew profiles are required")
+    if loadouts.count('"name": "Whisper-link communicator"') != 6:
+        errors.append("scripts/crew_loadouts.gd: every crew profile must include its own communicator")
+    if "static func get_profile(index: int) -> Dictionary:" not in loadouts:
+        errors.append("scripts/crew_loadouts.gd: indexed crew profile lookup is missing")
+
+if "func _build_inventory_panel(layer: CanvasLayer) -> void:" not in main_script:
+    errors.append("scripts/main.gd: crew inventory panel is missing")
+if "func _toggle_inventory_panel() -> void:" not in main_script:
+    errors.append("scripts/main.gd: inventory panel toggle is missing")
+if 'preload("res://scripts/crew_loadouts.gd")' not in main_script:
+    errors.append("scripts/main.gd: crew loadout registry is not connected")
+if 'get_node_or_null("CrewBarbecue")' not in main_script:
+    errors.append("scripts/main.gd: barbecue interaction is not connected")
+if 'barbecue_memory.set("interaction_enabled", true)' not in main_script:
+    errors.append("scripts/main.gd: barbecue must unlock after the full crew reunites")
+
+camp_script_path = ROOT / "scripts" / "reunion_camp.gd"
+if camp_script_path.is_file():
+    camp_script = camp_script_path.read_text(encoding="utf-8")
+    if "func _build_barbecue() -> void:" not in camp_script or '"CrewBarbecue"' not in camp_script:
+        errors.append("scripts/reunion_camp.gd: reunion barbecue and interaction are missing")
+
+presentation_path = ROOT / "scripts" / "player_presentation.gd"
+if presentation_path.is_file():
+    presentation_script = presentation_path.read_text(encoding="utf-8")
+    if '"FieldCommunicator"' not in presentation_script or '"CommunicatorIndicator"' not in presentation_script:
+        errors.append("scripts/player_presentation.gd: visible crew communicator prop is missing")
+
 if errors:
     print("Repository integrity checks failed:")
     for error in errors:
