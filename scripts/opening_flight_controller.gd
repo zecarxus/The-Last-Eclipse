@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	var thrust_acceleration := effective_thrust * forward_acceleration
 	var reserve_boost := reserve_routing * 0.8
 	speed = move_toward(speed, minf(maximum_speed, 5.0 + thrust_acceleration * 4.0 + reserve_boost), delta * 2.2)
-	flight_heading += (steering * yaw_response + wind_strength * wind_direction * 0.12) * delta
+	flight_heading -= (steering * yaw_response + wind_strength * wind_direction * 0.12) * delta
 	vessel.rotation.y = flight_heading
 	vessel.position += -vessel.global_basis.z * speed * delta
 
