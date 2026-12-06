@@ -849,3 +849,9 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Extended repository validation to guard the collision nodes.
 - The bridge now has a collision deck and side rails at source level; actual capsule traversal remains untested.
 - No Android build or Samsung A04s test is available yet.
+
+
+## ChatGPT — 2026-12-06 — Project title consistency
+
+- Updated `project.godot` so the application name matches the selected game title, The Last Eclipse.
+- Added a repository-integrity check to prevent the stale The New Eclipse label from returning.
