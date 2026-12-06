@@ -89,3 +89,14 @@ The active project priority is the world atlas and Chapter One geography. Use `d
 ## Separated crew discovery
 
 The five companions now begin hidden at the camp. Five marked search points are placed through the forest; inspecting each point reveals one companion at camp and updates the status counter. This is a lightweight discovery/reveal prototype, not companion pathfinding, dialogue, or a cinematic reunion. All five can be found in one exploration session. The campfire reflection remains optional and does not advance the main clue chain.
+
+## 2026-12-06 — Reunion barbecue, inventories and communicators
+
+Source additions now include:
+- A barbecue grill prop staged beside the reunion campfire.
+- A barbecue interaction that unlocks only after all five separated companions return.
+- Six character-specific starting loadouts, each with four role-flavoured items and a Whisper-link communicator.
+- A read-only inventory roster panel accessible through the PACK HUD button or the I key.
+- A visible communicator prop on the player and all companion placeholder models.
+
+The barbecue and inventory viewer are prototype interactions. The barbecue does not yet play a full authored dialogue scene; inventory items cannot yet be picked up, consumed, transferred, saved or used. The communicator does not yet transmit voice. Visual inspection and Android performance checks remain pending.
