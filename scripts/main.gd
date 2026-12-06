@@ -26,6 +26,11 @@ var inventory_overlay: Control
 var inventory_panel: PanelContainer
 var inventory_selector: OptionButton
 var inventory_content: Label
+var evidence_button: Button
+var evidence_overlay: Control
+var evidence_panel: PanelContainer
+var evidence_content: Label
+var evidence_entries: Array[String] = []
 var barbecue_dialogue_overlay: Control
 var barbecue_dialogue_panel: PanelContainer
 var barbecue_dialogue_label: Label
@@ -111,6 +116,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I:
 		_toggle_inventory_panel()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J:
+		_toggle_evidence_panel()
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
@@ -1147,6 +1155,14 @@ func _build_hud() -> void:
 	inventory_button.pressed.connect(_toggle_inventory_panel)
 	layer.add_child(inventory_button)
 
+	evidence_button = Button.new()
+	evidence_button.text = "NOTES"
+	evidence_button.tooltip_text = "Review photographs and discoveries recorded by the crew"
+	evidence_button.custom_minimum_size = Vector2(72, 56)
+	evidence_button.visible = false
+	evidence_button.pressed.connect(_toggle_evidence_panel)
+	layer.add_child(evidence_button)
+
 	inspect_button = Button.new()
 	inspect_button.text = "INSPECT"
 	inspect_button.custom_minimum_size = Vector2(144, 60)
@@ -1162,6 +1178,7 @@ func _build_hud() -> void:
 	_build_pause_menu(layer)
 	_build_network_panel(layer)
 	_build_inventory_panel(layer)
+	_build_evidence_panel(layer)
 	_build_barbecue_dialogue(layer)
 	NetworkSession.session_state_changed.connect(_on_network_state_changed)
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
@@ -1194,6 +1211,16 @@ func _layout_hud() -> void:
 	if inventory_button:
 		inventory_button.position = Vector2(width - 220.0, 16)
 		inventory_button.size = Vector2(64, 56)
+	if evidence_button:
+		evidence_button.position = Vector2(width - 304.0, 16)
+		evidence_button.size = Vector2(72, 56)
+	if evidence_panel:
+		var evidence_width := minf(440.0, width - 28.0)
+		var evidence_height := minf(500.0, height - 32.0)
+		evidence_panel.offset_left = -evidence_width * 0.5
+		evidence_panel.offset_right = evidence_width * 0.5
+		evidence_panel.offset_top = -evidence_height * 0.5
+		evidence_panel.offset_bottom = evidence_height * 0.5
 	if inspect_button:
 		inspect_button.position = Vector2(width - 168.0, height - 84.0)
 		inspect_button.size = Vector2(144, 60)
@@ -1328,6 +1355,91 @@ func _refresh_inventory_panel(index: int) -> void:
 	for line in lines:
 		inventory_text += line + "\n"
 	inventory_content.text = inventory_text.strip_edges()
+
+
+func _build_evidence_panel(layer: CanvasLayer) -> void:
+	evidence_overlay = Control.new()
+	evidence_overlay.name = "CrewEvidenceOverlay"
+	evidence_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	evidence_overlay.visible = false
+	evidence_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	evidence_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(evidence_overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.012, 0.02, 0.03, 0.88)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	evidence_overlay.add_child(shade)
+
+	evidence_panel = PanelContainer.new()
+	evidence_panel.name = "CrewEvidencePanel"
+	evidence_panel.anchor_left = 0.5
+	evidence_panel.anchor_top = 0.5
+	evidence_panel.anchor_right = 0.5
+	evidence_panel.anchor_bottom = 0.5
+	evidence_panel.custom_minimum_size = Vector2(320, 340)
+	evidence_overlay.add_child(evidence_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 12)
+	evidence_panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "FIELD EVIDENCE"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	layout.add_child(heading)
+
+	var note := Label.new()
+	note.text = "Photographs and discoveries recorded by the expedition."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(note)
+
+	evidence_content = Label.new()
+	evidence_content.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	evidence_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	evidence_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	evidence_content.custom_minimum_size = Vector2(280, 220)
+	layout.add_child(evidence_content)
+
+	var close_button := Button.new()
+	close_button.text = "CLOSE"
+	close_button.custom_minimum_size.y = 46
+	close_button.pressed.connect(_toggle_evidence_panel)
+	layout.add_child(close_button)
+	_refresh_evidence_panel()
+
+
+func _record_evidence(title: String, description: String) -> void:
+	for entry in evidence_entries:
+		if entry.begins_with(title):
+			return
+	evidence_entries.append(title + "\n" + description)
+	if evidence_button:
+		evidence_button.visible = true
+	_refresh_evidence_panel()
+	status_label.text = "The Researcher has recorded a photograph for the crew's field notes."
+
+
+func _refresh_evidence_panel() -> void:
+	if not evidence_content:
+		return
+	if evidence_entries.is_empty():
+		evidence_content.text = "No evidence recorded yet. Explore the forest and inspect unusual discoveries."
+		return
+	var report := ""
+	for index in range(evidence_entries.size()):
+		report += "%02d  %s\n\n" % [index + 1, evidence_entries[index]]
+	evidence_content.text = report.strip_edges()
+
+
+func _toggle_evidence_panel() -> void:
+	if not evidence_overlay:
+		return
+	evidence_overlay.visible = not evidence_overlay.visible
+	if evidence_overlay.visible:
+		_refresh_evidence_panel()
 
 
 func _build_barbecue_dialogue(layer: CanvasLayer) -> void:
@@ -1806,6 +1918,7 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		return
 	if target == chamber_inscription:
 		chamber_exit.set("interaction_enabled", true)
+		_record_evidence("Plate 01 — The Sixfold Inscription", "The Researcher sets up the fold-out plate camera. The photograph records six impressions around the carved stone. The marks are clear, but the centre of the image seems strangely washed out. The original inscription remains unchanged.")
 		objective_label.text = "Objective: return to the forest and continue toward Edrath"
 		return
 	if target == chamber_exit:
