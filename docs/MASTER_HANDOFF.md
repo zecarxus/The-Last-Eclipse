@@ -772,3 +772,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - The left movement stick remains independent, so two-finger move-and-look is supported in the input design. The right-stick mode remains available for players who prefer a fixed pad.
 - Updated the on-screen hint, validator contract, forest slice guide, roadmap and Android touch checklist.
 - This is source-level implementation only. The first CI attempts failed in the repository-integrity guard because it still expected the old always-active right-stick draw expression and old HUD hint; Godot import/scene smoke tests passed. The validator has been aligned with swipe mode in `cd238241`, and run #374 is queued. No Android export, visual editor review or Samsung A04s touch test has been completed.
+
+
+## 2026-12-06 — Northern approach greybox preview
+
+- Added `scripts/northern_approach_preview.gd` and `scenes/northern_approach_preview.tscn` as a separate authored-region preview for the road between the forest and Edrath.
+- The preview includes a rolling terrain mesh with static collision, a southbound road, three simple roadside buildings, a patrol shelter/checkpoint and a distant north-gate silhouette.
+- The road orientation follows the current atlas: forest-facing entry at the north side, travel generally south toward Edrath. The preview uses local greybox coordinates, not the atlas normalized coordinate system.
+- Added validator checks and a dedicated Godot Actions launch step for the preview scene.
+- **Important:** the preview is not yet connected to the forest exit. It is not a completed playable region; transition logic, NPCs, interactions, interiors and visual/manual navigation review remain.
+- Current map status: atlas planning is provisional and usable; forest is a partial playable blockout; northern approach now has a separate preview; no complete connected world map or Edrath capital exists yet.
