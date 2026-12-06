@@ -337,3 +337,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Measure the main route and optional content to reach a genuine 2–6-hour playthrough without filler.
 
 **Scope warning:** These are campaign targets, not implemented features. The current project remains a forest prototype with initial networking foundations; no APK or Samsung A04s acceptance test exists yet.
+
+
+## Stage 1 — Field evidence prototype
+
+- [x] Add a crew field-evidence journal panel to the forest HUD (source implemented; visual validation pending).
+- [x] Let the Researcher's plate camera record the first forest evidence entry when the underground inscription is inspected.
+- [ ] Add further evidence sources (caravan ledger, watchtower map, village traces) and distinguish notes from photographs.
+- [ ] Add evidence persistence to the save system.
+- [ ] Synchronise evidence state for co-op sessions and decide host authority.
+- [ ] Build a later camera interaction for the ritual encounter, including framing, capture feedback and a reviewable photograph asset or authored image.
