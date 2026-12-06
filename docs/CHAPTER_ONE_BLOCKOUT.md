@@ -272,3 +272,10 @@ The Presence, extra footprints, distant silhouette, missing village and flying l
 The trail ribbons are now split into short pieces (maximum target span approximately 1.5 world units). Each piece samples the shared terrain height function at its midpoint, reducing the floating/clipping that long single strips could show across the watchtower ridge and shallow hollows. The original authored route spans remain intact for tree and prop clearance checks.
 
 This is still a visual blockout: no dedicated trail collision, edge dressing or manual in-editor visual inspection has been completed.
+
+
+## 12. Western stream shoulder pass — 2026-12-06
+
+The single broad underlay beneath the water ribbon has been replaced with two narrower raised shoulder strips, one on either side of the stream. Each shoulder samples the shared terrain height function at its own offset position, keeping the water channel visually distinct from its banks as the stream bends.
+
+This is still a low-cost greybox treatment: no water simulation, wading, crossing interaction, bridge, shoreline collision or detailed erosion dressing is implemented.
