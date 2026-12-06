@@ -597,3 +597,20 @@ After meaningful work:
 
 
 **Tutorial reliability refinement:** The drift-stability hold timer is reset on entry to the crosswind lesson. This ensures the player must actually perform the correction during that objective rather than inheriting stability accumulated during earlier flight steps.
+
+
+### 31. Opening-flight weather escalation and instrument anomaly (2026-12-06)
+
+**Committed implementation:**
+- Added a timed weather progression: calm, rising wind, squall and afterstorm.
+- Wind strength rises and the prevailing direction shifts during the squall; the existing rotor-balance control remains the player's way to counter lateral drift.
+- The shared cloud material darkens across weather phases. No new cloud meshes are created during the transition.
+- Added a one-time 5.5-second instrument anomaly after the squall begins. Compass and great-lantern telemetry briefly flicker between unreadable states.
+- The player retains full control throughout; the event does not seize steering or disable the controls.
+- Added validator contracts for weather progression, cloud material changes and anomaly feedback.
+
+**Validation:** The controller and validator changes are committed. A fresh GitHub Actions run is required before claiming the new state passed Godot parsing/smoke tests. No Godot editor visual inspection or Samsung A04s test has occurred.
+
+**Current limits:** This is a timed opening-flight prototype. Weather is represented by wind values and cloud-material tinting, not volumetric/dynamic storm simulation. The anomaly is limited to instrument telemetry. Crew emergency tasks, six glider releases, crash landing and forest transition are not yet implemented.
+
+**Next:** Verify CI, then build crew emergency preparation and the six glider-release/landing sequence. Keep the forest map milestone active separately; do not label the map complete.
