@@ -1061,3 +1061,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The design calls for trusted session membership and world-position handling, local/per-player mute, push-to-talk option, Android permission gating, text fallback and staged tests at close/medium/out-of-range distances.
 - No microphone capture, provider, voice transport, spatial attenuation code or audio transmission has been implemented. Exact hearing range and attenuation curve remain open until scale/device testing.
 - World atlas status remains draft/incomplete; the next map task must clarify whether the owner means the world atlas, the forest navigation map UI, or both before claiming either complete.
+
+
+## ChatGPT — 2026-12-06 — Edrath north ward construction
+
+- Expanded scripts/northern_approach_preview.gd so the connected road and terrain continue beyond the first entry street through local Z +235; the authored road centreline continues to Z +220.
+- Added four provisional building shells: Crown Registry, Lanternwright Hall, North Quarter Residence and Mason's Residence.
+- Added the inspectable North Ward Public Well and North Ward Civic Noticeboard, plus repeated Crown road lantern posts with collision on their solid poles.
+- Preserved the open central road corridor and kept new buildings to the sides of the route.
+- Extended tools/validate_project.py with assertions for the new district builder, landmarks and collision hooks.
+- Updated the north ward subsection in docs/WORLD_ATLAS.md, the Edrath stage in docs/DEVELOPMENT_ROADMAP.md, and the current implementation/next-action snapshot in docs/MASTER_HANDOFF.md.
+- **Status:** source and repository validator updated; await/check Godot CI. No manual visual inspection, Android export or Samsung A04s test has been performed. All new architecture remains provisional greybox, not finished art or a completed kingdom.
