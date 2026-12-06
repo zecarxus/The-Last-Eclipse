@@ -30,6 +30,8 @@ var elapsed := 0.0
 var telemetry_clock := 0.0
 var wind_strength := 0.0
 var wind_direction := 1.0
+var lateral_drift_velocity := 0.0
+var crosswind_force := 0.0
 var flight_heading := 0.0
 var tutorial_step := 0
 var saw_starboard_turn := false
@@ -60,14 +62,17 @@ func _physics_process(delta: float) -> void:
 	speed = move_toward(speed, minf(maximum_speed, 5.0 + thrust_acceleration * 4.0 + reserve_boost), delta * 2.2)
 	flight_heading -= (steering * yaw_response + wind_strength * wind_direction * 0.12) * delta
 	vessel.rotation.y = flight_heading
+	crosswind_force = wind_strength * wind_direction * 1.35 - rotor_balance * 0.75
+	lateral_drift_velocity = move_toward(lateral_drift_velocity, crosswind_force, delta * 0.65)
 	vessel.position += -vessel.global_basis.z * speed * delta
+	vessel.position += vessel.global_basis.x * lateral_drift_velocity * delta
 
 	var desired_climb := (lift - 0.5) * maximum_climb_rate + trim * 1.1
 	vertical_speed = move_toward(vertical_speed, desired_climb, delta * vertical_response)
 	vessel.position.y += vertical_speed * delta
 
 	var rotor_instability := rotor_balance * 0.18 + wind_strength * wind_direction * 0.08
-	var target_roll := rotor_instability
+	var target_roll := rotor_instability + crosswind_force * 0.14
 	var target_pitch := (0.5 - lift) * 0.09
 	if stabilisation:
 		target_roll *= 0.28
@@ -169,7 +174,7 @@ func _update_telemetry() -> void:
 		"altitude": "%d m" % roundi(840.0 + vessel.position.y * 10.0),
 		"speed": "%d m/s" % roundi(speed),
 		"fuel": "%d%% %s" % [roundi(fuel), reserve_text],
-		"wind": "%s %d m/s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0)],
+		"wind": "%s %d m/s · DRIFT %s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0), "RIGHT" if lateral_drift_velocity > 0.035 else ("LEFT" if lateral_drift_velocity < -0.035 else "STABLE")],
 		"lantern": lantern_text
 	})
 
@@ -200,7 +205,7 @@ func _update_tutorial() -> void:
 			if saw_stabilisation_off and stabilisation:
 				tutorial_step = 4
 		_:
-			station.call("set_instruction", "FAMILIARISATION COMPLETE — Try the secondary systems when ready. The reserve is finite.")
+			station.call("set_instruction", "FAMILIARISATION COMPLETE — Crosswind causes lateral drift. Use ROTOR BALANCE to counter it; keep the drift indicator near STABLE.")
 
 
 func _compass_direction(degrees: float) -> String:
