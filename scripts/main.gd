@@ -1142,30 +1142,34 @@ func _build_hud() -> void:
 	layer.add_child(help_label)
 
 	view_mode_button = Button.new()
-	view_mode_button.text = "TPP"
+	view_mode_button.text = "B"
+	view_mode_button.tooltip_text = "B — Switch first-person / third-person view"
 	view_mode_button.tooltip_text = "Switch first-person / third-person view"
-	view_mode_button.custom_minimum_size = Vector2(64, 56)
+	view_mode_button.custom_minimum_size = Vector2(56, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
 
 	inventory_button = Button.new()
-	inventory_button.text = "PACK"
+	inventory_button.text = "X"
+	inventory_button.tooltip_text = "X — View the crew members' starting inventories"
 	inventory_button.tooltip_text = "View the six crew members' individual starting inventories"
-	inventory_button.custom_minimum_size = Vector2(64, 56)
+	inventory_button.custom_minimum_size = Vector2(56, 56)
 	inventory_button.pressed.connect(_toggle_inventory_panel)
 	layer.add_child(inventory_button)
 
 	evidence_button = Button.new()
-	evidence_button.text = "NOTES"
+	evidence_button.text = "Y"
+	evidence_button.tooltip_text = "Y — Review photographs and discoveries"
 	evidence_button.tooltip_text = "Review photographs and discoveries recorded by the crew"
-	evidence_button.custom_minimum_size = Vector2(72, 56)
+	evidence_button.custom_minimum_size = Vector2(56, 56)
 	evidence_button.visible = false
 	evidence_button.pressed.connect(_toggle_evidence_panel)
 	layer.add_child(evidence_button)
 
 	inspect_button = Button.new()
-	inspect_button.text = "A  INSPECT"
-	inspect_button.custom_minimum_size = Vector2(168, 54)
+	inspect_button.text = "A"
+	inspect_button.tooltip_text = "A — Inspect the nearby clue"
+	inspect_button.custom_minimum_size = Vector2(56, 56)
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
 
@@ -1203,17 +1207,17 @@ func _layout_hud() -> void:
 		help_label.position = Vector2(20, height - 34.0)
 		help_label.size = Vector2(maxf(140.0, width - 220.0), 26.0)
 	if view_mode_button:
-		view_mode_button.position = Vector2(width - 148.0, 16)
-		view_mode_button.size = Vector2(64, 56)
+		view_mode_button.position = Vector2(width - 276.0, height - 188.0)
+		view_mode_button.size = Vector2(56, 56)
 	if pause_button:
 		pause_button.position = Vector2(width - 76.0, 16)
 		pause_button.size = Vector2(64, 56)
 	if inventory_button:
-		inventory_button.position = Vector2(width - 220.0, 16)
-		inventory_button.size = Vector2(64, 56)
+		inventory_button.position = Vector2(width - 400.0, height - 188.0)
+		inventory_button.size = Vector2(56, 56)
 	if evidence_button:
-		evidence_button.position = Vector2(width - 304.0, 16)
-		evidence_button.size = Vector2(72, 56)
+		evidence_button.position = Vector2(width - 338.0, height - 250.0)
+		evidence_button.size = Vector2(56, 56)
 	if evidence_panel:
 		var evidence_width := minf(440.0, width - 28.0)
 		var evidence_height := minf(500.0, height - 32.0)
@@ -1222,8 +1226,8 @@ func _layout_hud() -> void:
 		evidence_panel.offset_top = -evidence_height * 0.5
 		evidence_panel.offset_bottom = evidence_height * 0.5
 	if inspect_button:
-		inspect_button.position = Vector2(width - 188.0, height - 270.0)
-		inspect_button.size = Vector2(168, 54)
+		inspect_button.position = Vector2(width - 338.0, height - 126.0)
+		inspect_button.size = Vector2(56, 56)
 	if pause_panel:
 		var panel_width := minf(380.0, width - 32.0)
 		var panel_height := minf(380.0, height - 32.0)
