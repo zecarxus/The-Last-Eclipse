@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — fixed twin-stick mobile controller source integrated; validation pending  
+**Last refreshed:** 2026-12-06 — twin-stick and circular ABXY source validated by Actions #355/#356; Android/device tests pending  
 **Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
