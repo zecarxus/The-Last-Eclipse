@@ -316,7 +316,7 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Build the distinct northern approach region and connect it to Edrath.
 - [ ] Verify Android export preset/toolchain, produce a debug APK, then install and test on Samsung Galaxy A04s.
 
-**Current device status:** No APK exists; the user has not yet tested the game. Do not request device testing until a real APK artifact has been generated and checked. See `docs/ANDROID_EXPORT.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+**Current device status:** A CI-built ARM64 debug APK artifact exists on `build/android-debug-apk` (Actions run #47667431915). Package integrity and native-library presence passed; Samsung Galaxy A04s installation, launch, touch input and performance are still untested. The artifact archive is 26.8 MB compressed; this is not the APK or installed-size measurement. See `docs/ANDROID_EXPORT.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
 
 **Next development priority:** Continue the map-first forest geography and route/collision work. Do not expand multiplayer scope ahead of a complete, testable single-player route.
 
@@ -337,7 +337,7 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Build a consequential first-game ending in which at least one crew member cannot leave Edrath; preserve sequel continuity.
 - [ ] Measure the main route and optional content to reach a genuine 2–6-hour playthrough without filler.
 
-**Scope warning:** These are campaign targets, not implemented features. The current project remains a forest prototype with initial networking foundations; no APK or Samsung A04s acceptance test exists yet.
+**Scope warning:** These are campaign targets, not implemented features. The project has forest/flight/northern-approach/Edrath greybox source and initial networking/text-chat foundations. Android export is now verified in CI, but no Samsung A04s acceptance test or multiplayer device test exists yet.
 
 
 ## Stage 1 — Field evidence prototype
@@ -475,3 +475,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 **Artifact:** https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655  
 **Branch/commit:** `build/android-debug-apk` / `f210c2ab0b655d72cb16f4e546624c395aaa7481`  
 **Verification boundary:** CI package validation passed; physical-device acceptance remains outstanding.
+
+
+## 2026-12-06 — Android export and clue-progression correction
+
+- [x] Produce a CI Android ARM64 debug APK artifact on `build/android-debug-apk`; Actions run #47667431915 passed APK ZIP integrity and ARM64 native-library checks.
+- [x] Confirm follow-up documentation commits also passed Android export workflow runs #47668361274 through #47668371492.
+- [x] Correct a forest progression bug: ordinary interactables (citizens, buildings and props) no longer count as the two authored evidence clues required to reveal the watchtower objective. Only clue nodes created by `_build_clue` carry the `story_trace` marker.
+- [ ] Verify the clue-gating fix in the next CI run, then perform a visual/editor play-through.
+- [ ] Install and test the debug APK on Samsung Galaxy A04s; record launch, input, readability, frame pacing and stability.
+- [ ] Measure the APK file and installed footprint separately; do not infer game size from the compressed Actions artifact.
