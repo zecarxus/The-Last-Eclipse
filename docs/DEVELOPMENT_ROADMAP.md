@@ -58,6 +58,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add a reusable mobile-first pilot-station UI prototype with primary controls, collapsible secondary systems and telemetry hooks (UI only; no flight model or vessel wiring yet).
 - [x] Connect pilot-station signals to a first deterministic arcade flight controller; thrust, lift, steering, stabilisation, rotor balance, trim, lantern output and reserve routing affect the prototype state (initial implementation; gameplay tuning pending).
 - [x] Add live heading, altitude, speed, fuel, wind and lantern telemetry; story fuel reserve drains even with careful piloting.
+- [x] Add a short interactive familiarisation sequence: thrust, lift/climb, gentle steering return-to-centre, and stabilisation toggle.
 - [ ] Tune mobile touch layout and handling after visual/device testing; implement weather escalation, instrument anomaly and emergency glider sequence.
 
 ## Stage 1 — First playable forest slice
@@ -194,3 +195,11 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add wind/weather escalation, the unexplained instrument event, crew actions and guarded glider release as separate later milestones.
 
 **Scope note:** This is a first playable systems prototype, not the complete opening sequence. The current steering control is a single yaw axis; there is no full pitch/roll pilot input, collision, world route, multiplayer role assignment, crew interaction, landing or escape yet.
+
+
+### Pilot familiarisation tutorial — 2026-12-06
+
+- [x] Add contextual instruction text to the pilot station.
+- [x] Add input-driven tutorial progression for thrust, lift/climb, steering and stabilisation; progression depends on player actions rather than a timer.
+- [x] Extend repository checks for the tutorial state and instruction interface.
+- [ ] Run the integrated scene through the new Godot CI step; visually tune instruction placement and controls on a landscape phone screen.
