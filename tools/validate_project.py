@@ -163,7 +163,19 @@ else:
     ]:
         if required not in approach_script:
             errors.append(f"northern approach: missing greybox feature {required}")
-    approach_scene = approach_scene_path.read_text(encoding="utf-8")
+    main_script = (ROOT / "scripts" / "main.gd").read_text(encoding="utf-8")
+for required in [
+    'preload("res://scenes/northern_approach_preview.tscn")',
+    "func _integrate_northern_approach() -> void:",
+    'approach.set_meta("embedded_region", true)',
+    "approach.position = Vector3(0.0, 0.0, 100.0)",
+    "_integrate_northern_approach()",
+]:
+    if required not in main_script:
+        errors.append(f"northern approach: main scene integration missing {required}")
+approach_scene = approach_scene_path.read_text(encoding="utf-8")
+    if "embedded_region" not in approach_script or "z_start := -54.0" not in approach_script:
+        errors.append("northern approach: embedded terrain must begin beyond the forest edge")
     if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
         errors.append("northern approach: preview scene is not connected to its script")
 
