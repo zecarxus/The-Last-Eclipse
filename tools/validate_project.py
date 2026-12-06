@@ -145,6 +145,28 @@ if "if is_finite(parsed_sensitivity):" not in main_script:
 if "clampf(parsed_sensitivity, 0.001, 0.006)" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not clamped to the supported range")
 
+# The northern approach must exist as a separate, previewable authored-region greybox.
+approach_script_path = ROOT / "scripts" / "northern_approach_preview.gd"
+approach_scene_path = ROOT / "scenes" / "northern_approach_preview.tscn"
+if not approach_script_path.is_file() or not approach_scene_path.is_file():
+    errors.append("northern approach: preview script and scene must both exist")
+else:
+    approach_script = approach_script_path.read_text(encoding="utf-8")
+    for required in [
+        "func _build_terrain() -> void:",
+        "func _build_road() -> void:",
+        "func _build_roadside_hamlets() -> void:",
+        "func _build_patrol_shelter() -> void:",
+        "func _build_distant_gate() -> void:",
+        "EdrathNorthernGateSilhouette",
+        "mesh.create_trimesh_shape()",
+    ]:
+        if required not in approach_script:
+            errors.append(f"northern approach: missing greybox feature {required}")
+    approach_scene = approach_scene_path.read_text(encoding="utf-8")
+    if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
+        errors.append("northern approach: preview scene is not connected to its script")
+
 # The flying lighthouse must remain a reusable, previewable scene with its defining silhouette.
 lighthouse_script_path = ROOT / "scripts" / "flying_lighthouse.gd"
 lighthouse_scene_path = ROOT / "scenes" / "flying_lighthouse.tscn"
