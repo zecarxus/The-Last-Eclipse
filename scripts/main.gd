@@ -177,8 +177,8 @@ func _build_environment() -> void:
 	ground_collision.position.y = -0.15
 	ground.add_child(ground_collision)
 	add_child(ground)
-	_build_ground_accents()
 	_build_forest_trails()
+	_build_ground_accents()
 
 	_build_tree_line()
 	_build_atmosphere_details()
