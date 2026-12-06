@@ -987,3 +987,10 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Made the northern road patrol shelter an inspectable object using the shared interactable script and existing player interaction system. Its noticeboard describes Crown road restrictions and carries a subtle warning about the old western track.
 - Added validator checks for the noticeboard's interaction registration and core text. No second interaction system was introduced.
 - Source-level implementation only; visual readability, interaction range, terrain seam and Android behaviour remain untested.
+
+
+## ChatGPT — 2026-12-06 — Northern road signpost
+
+- Added an inspectable physical signpost near the northern approach roadhead. It points toward Edrath and the old western track; its description notes the crossed-out route and repeats the lantern warning.
+- Uses shared `interactable.gd`, so the existing player prompt/inspect flow handles it. Added repository-validator checks for the signpost function, group registration and warning text.
+- Greybox source implementation only. Latest CI for this change is pending; visual readability and Android interaction range remain untested.
