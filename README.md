@@ -45,7 +45,7 @@ The `main` branch contains the earlier forest and multiplayer prototype. The wor
 
 GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. On the working branch, Actions run #47668371492 passed after the first Android debug APK export. The APK package and ARM64 libraries were checked in CI; installation and gameplay on the Samsung Galaxy A04s remain unverified.
 
-**Android build status:** a private debug APK artifact has been produced. Download it from [Actions run #47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655). The 26.8 MB figure is the compressed artifact archive, not the measured APK or installed game size. The build uses an ephemeral CI debug key and may require uninstalling an older build before installing a later one.
+**Android build status:** a private debug APK artifact has been produced and installed on the target Samsung Galaxy A04s. The touch HUD appears, but the 3D view is flat grey with no visible world. Rendering is currently blocked; this is not a playable device-verified build. Download it from [Actions run #47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655). The 26.8 MB figure is the compressed artifact archive, not the measured APK or installed game size. The build uses an ephemeral CI debug key and may require uninstalling an older build before installing a later one.
 
 ## Audio and licensing
 
