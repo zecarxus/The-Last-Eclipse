@@ -1043,3 +1043,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated `docs/DEVELOPMENT_ROADMAP.md` and `docs/MASTER_HANDOFF.md` to distinguish source implementation from runtime validation.
 - **Not tested:** two-device delivery, reconnect behaviour, mobile keyboard layout, malicious-client edge cases, latency or performance. This is a text-chat prototype only; no voice chat has been implemented.
 - Owner confirmed **The Last Witness** is the only Historical Echo quest currently in scope and chose full Shakespearean / Elizabethan dialogue. The other two brainstorm ideas are parked pending the owner's future ideas. Updated `docs/HISTORICAL_ECHOES.md` accordingly.
+
+
+## ChatGPT — 2026-12-06 — Voice chat architecture research
+
+- Added `docs/VOICE_CHAT_PLAN.md` with Android-first voice requirements, Godot capture prerequisites, native WebRTC constraints, a LiveKit extension compatibility note, and a staged test/selection process.
+- Key compatibility caution: Godot-LiveKit's repository targets Godot 4.5 while this project remains on 4.4.1; the Asset Library listing marks it unstable. It is a candidate for a separate test project only, not an approved dependency.
+- Architecture recommendation: retain ENet for game state, isolate voice behind a service, start with party voice, make push-to-talk/mute explicit, and preserve text chat as fallback.
+- No microphone permission, capture code, provider, signaling service, or voice transmission has been added.
+- GitHub Actions run #432 passed both repository validation and the Godot import/scene smoke-test matrix after the chat validator ordering fix. The latest docs/handoff commits have newer runs in progress; check current HEAD before reporting the entire branch green.
