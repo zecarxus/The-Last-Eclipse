@@ -37,15 +37,15 @@ The repository is the shared source of truth. The handoff is updated after meani
 
 ## Current strategic priority
 
-**World atlas / geography first.** Establish the connected regions, scale, terrain, borders, routes and settlements before expanding the playable world or adding more multiplayer features. Existing networking source remains in the repository; feature expansion is paused until the map milestone. See `docs/MASTER_HANDOFF.md`.
+**Current focus: make the first chapter coherent and testable.** Keep the world atlas as the geographic source of truth, refine the forest-to-Edrath route and first inhabited district, and fix progression bugs before adding more disconnected content. Existing ENet/text-chat prototypes remain in source but require real multi-device testing before expansion. See `docs/MASTER_HANDOFF.md`.
 
 ## Current implementation status
 
-The `main` branch contains a procedural forest prototype with an authored first-pass trail network, mobile/desktop controls, story clue progression, reunion camp and companion reveal placeholders, a chamber/caravan sequence, ENet host/join foundation and first-pass remote player transform proxies. These are source implementations; visual/editor/device and multiplayer runtime acceptance remain pending.
+The `main` branch contains the earlier forest and multiplayer prototype. The working branch `build/android-debug-apk` carries the current Edrath north-ward blockout, Blender asset-generator foundation, Android export workflow and subsequent fixes. Source implementations include forest exploration, the flying-lighthouse/pilot prototype, the northern approach and first Edrath street/district greyboxes, plus an initial ENet and text-chat foundation. These remain subject to visual, device and multiplayer runtime acceptance.
 
-GitHub Actions performs headless Godot 4.4.1 project import and a brief main-scene smoke test plus repository checks. This does not prove visual correctness, Android performance, touch ergonomics or network behaviour.
+GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. On the working branch, Actions run #47668371492 passed after the first Android debug APK export. The APK package and ARM64 libraries were checked in CI; installation and gameplay on the Samsung Galaxy A04s remain unverified.
 
-**No Android APK has been produced.** The Android export preset/toolchain and a successful debug APK artifact are still blockers. Do not ask the owner to test on the Samsung Galaxy A04s until a genuine debug APK has been built and verified.
+**Android build status:** a private debug APK artifact has been produced. Download it from [Actions run #47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655). The 26.8 MB figure is the compressed artifact archive, not the measured APK or installed game size. The build uses an ephemeral CI debug key and may require uninstalling an older build before installing a later one.
 
 ## Audio and licensing
 
