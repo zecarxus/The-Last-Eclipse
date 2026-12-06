@@ -55,7 +55,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add reusable procedural flying-lighthouse vessel scene and a standalone preview scene.
 - [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
 - [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI now launches the preview scene headlessly as a runtime smoke test.
-- [ ] Build the interactive pilot station and flight handling model; the current vessel is visual-only.
+- [x] Add a reusable mobile-first pilot-station UI prototype with primary controls, collapsible secondary systems and telemetry hooks (UI only; no flight model or vessel wiring yet).
+- [ ] Connect pilot-station signals to a forgiving flight handling model and instrument feedback.
 
 ## Stage 1 — First playable forest slice
 
@@ -169,3 +170,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Extend GitHub Actions to launch `res://scenes/flying_lighthouse_preview.tscn` after the main-scene smoke test (workflow source committed; the new run is pending).
 - [ ] Confirm the preview-scene launch passes on the new workflow run.
 - [ ] Perform visual inspection in the Godot editor; headless startup cannot judge composition, scale or appearance.
+
+
+### Pilot-station interface prototype — 2026-12-06
+
+- [x] Add reusable `scenes/pilot_station.tscn` and `scripts/pilot_station.gd` with large primary thrust/lift/steering controls, stabilisation toggle, and collapsible secondary rotor-balance/trim/lantern/reserve controls.
+- [x] Add telemetry update hooks for heading, altitude, speed, fuel reserve, wind and lantern state.
+- [x] Add standalone `scenes/pilot_station_preview.tscn` and repository-integrity checks for its control-signal contract.
+- [x] Extend GitHub Actions to launch the lighthouse and pilot-station previews headlessly (new run pending).
+- [ ] Connect emitted pilot inputs to the vessel flight model; no physics, crew roles, or story-event logic is implemented by this UI pass.
