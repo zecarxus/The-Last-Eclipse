@@ -122,11 +122,11 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Host-relayed session text chat prototype (source implemented with message length/rate bounds; two-device runtime test pending).
 - [ ] Mute/block controls.
 - [ ] Voice provider/transport evaluation (next communication milestone; compare Android support, NAT traversal, latency, moderation controls and ongoing cost).
-- [ ] Party voice proof of concept (do not begin final integration until provider and network model are selected).
+- [ ] Proximity voice proof of concept for the forest (nearby companions audible, distant companions attenuated/out of range; provider and trusted spatial model must be selected first).
 - [ ] Push-to-talk and mute controls.
 - [ ] Android network interruption testing.
 - [ ] Privacy and cost review.
-- [ ] Proximity voice only if party voice is stable and the feature remains worthwhile.
+- [ ] Tune proximity range, attenuation, reconnect behaviour and six-player performance on Android; add optional party-wide override only if it improves the experience.
 
 **Exit criteria:** Players can communicate reliably and can always disable voice.
 
@@ -388,4 +388,4 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - Chat messages are sent to the host over a reliable RPC and relayed to connected clients. The host checks session membership, limits messages to 180 characters and applies a basic per-peer send interval.
 - The UI keeps a short local transcript and supports Enter/send-button submission.
 - **Not yet tested:** host/client message delivery, reconnect behaviour, malicious-client edge cases, mobile keyboard layout, or performance. The text-chat implementation is a prototype, not a production moderation system.
-- Voice chat remains unimplemented. The next step is a focused Android-compatible voice transport/provider evaluation. Do not assume the existing ENet position replication automatically provides safe or efficient voice transport.
+- Voice chat remains unimplemented. The owner has clarified that **proximity voice is a core forest requirement**, not a later optional feature. Evaluate Android-compatible transports/providers against spatial voice, trusted distance handling, latency and cost; text chat remains the fallback. Do not assume the existing ENet position replication automatically provides safe or efficient voice transport.
