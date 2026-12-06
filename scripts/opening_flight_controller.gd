@@ -33,6 +33,11 @@ var wind_direction := 1.0
 var lateral_drift_velocity := 0.0
 var crosswind_force := 0.0
 var drift_stability_time := 0.0
+var cloud_material: StandardMaterial3D
+var weather_phase := "CALM"
+var instrument_anomaly_seen := false
+var instrument_anomaly_active := false
+var instrument_anomaly_elapsed := 0.0
 var flight_heading := 0.0
 var tutorial_step := 0
 var saw_starboard_turn := false
@@ -52,8 +57,8 @@ func _physics_process(delta: float) -> void:
 	if vessel == null:
 		return
 	elapsed += delta
-	wind_strength = 0.18 + 0.12 * sin(elapsed * 0.19)
-	wind_direction = 1.0 if sin(elapsed * 0.11) >= 0.0 else -1.0
+	_update_weather(delta)
+	_update_instrument_anomaly(delta)
 
 	var effective_thrust := thrust
 	if fuel <= 0.0:
@@ -132,7 +137,7 @@ func _build_cloud_layers() -> void:
 	cloud_mesh.height = 2.0
 	cloud_mesh.radial_segments = 8
 	cloud_mesh.rings = 4
-	var cloud_material := StandardMaterial3D.new()
+	cloud_material = StandardMaterial3D.new()
 	cloud_material.albedo_color = Color(0.055, 0.085, 0.15)
 	cloud_material.roughness = 1.0
 	cloud_material.emission_enabled = true
@@ -159,6 +164,48 @@ func _build_cloud_layers() -> void:
 			lobe.scale = lobe_scales[lobe_index]
 			lobe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			band.add_child(lobe)
+
+
+func _update_weather(delta: float) -> void:
+	var target_strength := 0.18
+	var target_direction := 1.0
+	if elapsed >= 18.0 and elapsed < 34.0:
+		weather_phase = "WIND RISING"
+		target_strength = 0.34
+	elif elapsed >= 34.0 and elapsed < 54.0:
+		weather_phase = "SQUALL"
+		target_strength = 0.62
+		target_direction = -1.0
+	elif elapsed >= 54.0:
+		weather_phase = "AFTERSTORM"
+		target_strength = 0.38
+		target_direction = -1.0
+	else:
+		weather_phase = "CALM"
+	var gust := 0.07 * sin(elapsed * (0.42 if weather_phase == "SQUALL" else 0.2))
+	wind_strength = move_toward(wind_strength, target_strength + gust, delta * (0.12 if weather_phase == "SQUALL" else 0.055))
+	wind_direction = move_toward(wind_direction, target_direction, delta * (0.22 if weather_phase == "SQUALL" else 0.08))
+	if cloud_material != null:
+		var storm_mix := 0.0
+		if weather_phase == "WIND RISING":
+			storm_mix = 0.3
+		elif weather_phase == "SQUALL":
+			storm_mix = 0.85
+		elif weather_phase == "AFTERSTORM":
+			storm_mix = 0.48
+		cloud_material.albedo_color = Color(0.055, 0.085, 0.15).lerp(Color(0.018, 0.026, 0.055), storm_mix)
+		cloud_material.emission = Color(0.012, 0.022, 0.052).lerp(Color(0.004, 0.007, 0.018), storm_mix)
+
+
+func _update_instrument_anomaly(delta: float) -> void:
+	if not instrument_anomaly_seen and elapsed >= 44.0:
+		instrument_anomaly_seen = true
+		instrument_anomaly_active = true
+		instrument_anomaly_elapsed = 0.0
+	if instrument_anomaly_active:
+		instrument_anomaly_elapsed += delta
+		if instrument_anomaly_elapsed >= 5.5:
+			instrument_anomaly_active = false
 
 
 func _build_vessel() -> void:
@@ -206,8 +253,12 @@ func _update_telemetry() -> void:
 		return
 	var heading_degrees := fposmod(rad_to_deg(flight_heading), 360.0)
 	var compass := _compass_direction(heading_degrees)
+	if instrument_anomaly_active and int(elapsed * 6.0) % 2 == 0:
+		compass = "— —"
 	var reserve_text := "CRITICAL" if fuel <= 12.0 else ("LOW" if fuel <= 30.0 else "STABLE")
 	var lantern_text := "STRAINED" if lantern_output < 0.3 else ("BRIGHT" if lantern_output > 0.82 else "Stable")
+	if instrument_anomaly_active:
+		lantern_text = "SIGNAL LOST" if int(elapsed * 6.0) % 2 == 0 else "UNREADABLE"
 	if fuel <= 0.0:
 		reserve_text = "DEPLETED"
 	station.call("update_telemetry", {
@@ -215,7 +266,7 @@ func _update_telemetry() -> void:
 		"altitude": "%d m" % roundi(840.0 + vessel.position.y * 10.0),
 		"speed": "%d m/s" % roundi(speed),
 		"fuel": "%d%% %s" % [roundi(fuel), reserve_text],
-		"wind": "%s %d m/s · DRIFT %s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0), "RIGHT" if lateral_drift_velocity > 0.035 else ("LEFT" if lateral_drift_velocity < -0.035 else "STABLE")],
+		"wind": "%s %d m/s · %s · DRIFT %s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0), weather_phase, "RIGHT" if lateral_drift_velocity > 0.035 else ("LEFT" if lateral_drift_velocity < -0.035 else "STABLE")],
 		"lantern": lantern_text
 	})
 
@@ -223,6 +274,12 @@ func _update_telemetry() -> void:
 
 func _update_tutorial() -> void:
 	if station == null:
+		return
+	if instrument_anomaly_active and tutorial_step >= 5:
+		station.call("set_instruction", "INSTRUMENT FAULT — The compass and great-lantern readings are disagreeing. Keep the helm steady; the crew is checking the signal.")
+		return
+	if instrument_anomaly_seen and tutorial_step >= 5:
+		station.call("set_instruction", "SIGNAL RESTORED — The readings have returned, but the route instruments briefly recorded a direction that was not on the chart.")
 		return
 	match tutorial_step:
 		0:
