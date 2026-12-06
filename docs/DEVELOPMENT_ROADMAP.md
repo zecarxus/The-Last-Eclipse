@@ -482,6 +482,6 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Produce a CI Android ARM64 debug APK artifact on `build/android-debug-apk`; Actions run #47667431915 passed APK ZIP integrity and ARM64 native-library checks.
 - [x] Confirm follow-up documentation commits also passed Android export workflow runs #47668361274 through #47668371492.
 - [x] Correct a forest progression bug: ordinary interactables (citizens, buildings and props) no longer count as the two authored evidence clues required to reveal the watchtower objective. Only clue nodes created by `_build_clue` carry the `story_trace` marker.
-- [ ] Verify the clue-gating fix in the next CI run, then perform a visual/editor play-through.
+- [x] Verify the clue-gating fix in CI: Android export run #47669322051 and full Godot validation run #47669322019 passed on commit `02de2dcc`; visual/editor play-through remains pending.
 - [ ] Install and test the debug APK on Samsung Galaxy A04s; record launch, input, readability, frame pacing and stability.
 - [ ] Measure the APK file and installed footprint separately; do not infer game size from the compressed Actions artifact.
