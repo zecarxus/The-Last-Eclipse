@@ -1136,3 +1136,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - **CI result:** the clue-fix source/validator commit `02de2dcc` passed Android export run #47669322051 and full Godot validation run #47669322019. Documentation-only commits after that point triggered fresh runs; check the latest Actions state before reporting current HEAD validation.
 - **Not yet done:** APK installation and play-test on Samsung Galaxy A04s; editor visual review; two-device multiplayer test; voice transport; Blender generator execution and GLB integration.
 - Next: ask the owner to test the latest APK, then prioritise any launch, input, collision, readability or performance issues found on-device.
+
+## 2026-12-06 — First Samsung Galaxy A04s test: blocking grey-screen failure
+
+- Owner installed/launched the Android debug APK on the Samsung Galaxy A04s.
+- MOVE and LOOK mobile joysticks render, but the 3D world is a flat grey screen and no environment is visible.
+- This disproves the earlier assumption that a successful headless scene smoke test plus APK export was sufficient to call the device build usable.
+- Updated Android export notes, roadmap, README and master handoff. Current status is a blocking rendering failure; root cause unknown.
+- Next: request a screenshot, build a minimal high-contrast 3D rendering diagnostic scene, compare it against the forest scene on the same device, then isolate camera/environment/mesh/renderer issues with evidence. No more content expansion until rendering works.
