@@ -148,6 +148,29 @@ else:
     if 'path="res://scenes/pilot_station.tscn"' not in pilot_preview:
         errors.append("scenes/pilot_station_preview.tscn: reusable pilot station scene is not instanced")
 
+# The opening-flight prototype must connect the vessel, pilot station and live telemetry.
+flight_script_path = ROOT / "scripts" / "opening_flight_controller.gd"
+flight_scene_path = ROOT / "scenes" / "opening_flight_prototype.tscn"
+if not flight_script_path.is_file() or not flight_scene_path.is_file():
+    errors.append("opening flight: controller script and prototype scene must exist")
+else:
+    flight_script = flight_script_path.read_text(encoding="utf-8")
+    for required in [
+        'preload("res://scenes/flying_lighthouse.tscn")',
+        'preload("res://scenes/pilot_station.tscn")',
+        "func _physics_process(delta: float) -> void:",
+        "func _update_telemetry() -> void:",
+        "func _on_thrust_changed(value: float) -> void:",
+        "func _on_lift_changed(value: float) -> void:",
+        "func _on_steering_changed(value: float) -> void:",
+        "fuel_burn_per_second",
+        "station.call(\"update_telemetry\"",
+    ]:
+        if required not in flight_script:
+            errors.append(f"scripts/opening_flight_controller.gd: missing flight integration contract {required}")
+    if 'path="res://scripts/opening_flight_controller.gd"' not in flight_scene_path.read_text(encoding="utf-8"):
+        errors.append("scenes/opening_flight_prototype.tscn: flight controller is not attached")
+
 # Validate local Markdown links and reject accidental escaped line breaks.
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
