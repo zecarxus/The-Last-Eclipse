@@ -32,6 +32,7 @@ var wind_strength := 0.0
 var wind_direction := 1.0
 var lateral_drift_velocity := 0.0
 var crosswind_force := 0.0
+var drift_stability_time := 0.0
 var flight_heading := 0.0
 var tutorial_step := 0
 var saw_starboard_turn := false
@@ -64,6 +65,10 @@ func _physics_process(delta: float) -> void:
 	vessel.rotation.y = flight_heading
 	crosswind_force = wind_strength * wind_direction * 1.35 - rotor_balance * 0.75
 	lateral_drift_velocity = move_toward(lateral_drift_velocity, crosswind_force, delta * 0.65)
+	if absf(lateral_drift_velocity) < 0.08:
+		drift_stability_time += delta
+	else:
+		drift_stability_time = 0.0
 	vessel.position += -vessel.global_basis.z * speed * delta
 	vessel.position += vessel.global_basis.x * lateral_drift_velocity * delta
 
@@ -118,6 +123,42 @@ func _build_world() -> void:
 	moonlight.light_color = Color(0.48, 0.62, 1.0)
 	moonlight.light_energy = 1.15
 	add_child(moonlight)
+	_build_cloud_layers()
+
+
+func _build_cloud_layers() -> void:
+	var cloud_mesh := SphereMesh.new()
+	cloud_mesh.radius = 1.0
+	cloud_mesh.height = 2.0
+	cloud_mesh.radial_segments = 8
+	cloud_mesh.rings = 4
+	var cloud_material := StandardMaterial3D.new()
+	cloud_material.albedo_color = Color(0.055, 0.085, 0.15)
+	cloud_material.roughness = 1.0
+	cloud_material.emission_enabled = true
+	cloud_material.emission = Color(0.012, 0.022, 0.052)
+	cloud_material.emission_energy_multiplier = 0.28
+	var cloud_bands := [
+		Vector3(-24.0, 7.0, -38.0), Vector3(31.0, 12.0, -68.0),
+		Vector3(-38.0, 4.0, -102.0), Vector3(18.0, 16.0, -132.0),
+		Vector3(-16.0, 9.0, -166.0), Vector3(42.0, 6.0, -198.0),
+		Vector3(-44.0, 14.0, -232.0), Vector3(12.0, 5.0, -266.0)
+	]
+	var lobe_offsets := [Vector3.ZERO, Vector3(2.2, 0.25, -1.1), Vector3(-2.0, -0.2, 1.3)]
+	var lobe_scales := [Vector3(7.5, 1.5, 3.8), Vector3(5.0, 1.9, 3.2), Vector3(5.8, 1.35, 3.0)]
+	for band_index in range(cloud_bands.size()):
+		var band := Node3D.new()
+		band.name = "DistantCloudBand_%02d" % band_index
+		band.position = cloud_bands[band_index]
+		add_child(band)
+		for lobe_index in range(lobe_offsets.size()):
+			var lobe := MeshInstance3D.new()
+			lobe.mesh = cloud_mesh
+			lobe.material_override = cloud_material
+			lobe.position = lobe_offsets[lobe_index]
+			lobe.scale = lobe_scales[lobe_index]
+			lobe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			band.add_child(lobe)
 
 
 func _build_vessel() -> void:
@@ -204,8 +245,12 @@ func _update_tutorial() -> void:
 				saw_stabilisation_off = true
 			if saw_stabilisation_off and stabilisation:
 				tutorial_step = 4
+		4:
+			station.call("set_instruction", "CROSSWIND — Open SECONDARY SYSTEMS. Adjust ROTOR BALANCE until drift reads STABLE, then hold it there.")
+			if drift_stability_time >= 1.5:
+				tutorial_step = 5
 		_:
-			station.call("set_instruction", "FAMILIARISATION COMPLETE — Crosswind causes lateral drift. Use ROTOR BALANCE to counter it; keep the drift indicator near STABLE.")
+			station.call("set_instruction", "FAMILIARISATION COMPLETE — The lighthouse is responding to your controls. Keep an eye on wind and reserve as the route continues.")
 
 
 func _compass_direction(degrees: float) -> String:
