@@ -761,3 +761,16 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The sequence advances from player actions rather than elapsed time, preserving a calm learning period.
 - Added repository-integrity checks for tutorial flow and instruction display.
 - Visual layout, touch usability and flight handling still require runtime/editor/device verification.
+
+
+## ChatGPT — 2026-12-06 — Crosswind response and drift correction
+
+**Status:** SOURCE AND VALIDATOR UPDATED — new Actions run must pass before runtime success is claimed.
+
+- Added a crosswind force that produces lateral vessel drift rather than presenting wind as telemetry only.
+- Rotor balance now counters crosswind force, making the secondary control useful for maintaining course.
+- Added LEFT / RIGHT / STABLE drift feedback to the wind telemetry.
+- Updated the familiarisation completion prompt to teach the correction loop.
+- Extended repository-integrity validation for the crosswind state, force calculation and HUD feedback.
+- The model remains a simple arcade approximation. The response has not been visually tuned, editor-tested or tested on Android.
+- Previous baseline: run #239 passed on commit `9ab5a799`; this does not validate the new crosswind commit.
