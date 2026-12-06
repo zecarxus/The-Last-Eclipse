@@ -106,6 +106,12 @@ if 'target.has_meta("companion_index")' not in main_script:
 if "if target == reunion_camp_memory:" not in main_script:
     errors.append("scripts/main.gd: campfire interaction must not count as a story trace")
 
+# Only explicitly tagged forest evidence points may advance the clue objective.
+if 'clue.set_meta("story_trace", true)' not in main_script:
+    errors.append("scripts/main.gd: authored clues must be explicitly tagged as story traces")
+if 'if not target.has_meta("story_trace") or not bool(target.get_meta("story_trace")):' not in main_script:
+    errors.append("scripts/main.gd: ordinary interactables must not advance the forest clue objective")
+
 # Persisted camera sensitivity must reject non-finite values before clamping.
 if "func _build_forest_trails() -> void:" not in main_script or "_build_forest_trails()" not in main_script:
     errors.append("scripts/main.gd: authored forest trail blockout is not connected")
