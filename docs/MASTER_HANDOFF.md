@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — twin-stick and circular ABXY source validated by Actions #355/#356; Android/device tests pending  
+**Last refreshed:** 2026-12-06 — right-side swipe-look added alongside fixed twin-sticks; Actions #364–#366 are running for source changes; Android/device tests pending  
 **Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -240,7 +240,7 @@ Files include `scripts/main.gd`, `scripts/player_controller.gd`, `scripts/mobile
 Source currently contains:
 - procedural forest blockout and watchtower landmark;
 - third-person player, camera and first-/third-person mode;
-- desktop movement and a fixed mobile twin-stick controller (left movement pad, right camera pad);
+- desktop movement and mobile twin-stick controls (left movement pad, right camera pad) with optional right-half swipe-look outside HUD hit regions;
 - HUD and inspect interaction;
 - reusable interactable component;
 - objective sequence: two traces → Old Watchtower map case → sealed stairwell → underground chamber → monument → return to surface → caravan ledger → uncharted village;
@@ -326,7 +326,7 @@ Older documentation may contain stale statements about feature branches, PRs or 
 
 ## 12. Immediate next actions
 
-1. **Check current main and CI:** verify latest commit, workflow runs and whether run #154 completed.
+1. **Check current main and CI:** verify the latest commit and current Godot Actions results before treating new source as validated.
 2. **Inspect map source documents:** `docs/WORLD_ATLAS.md`, `docs/GAME_DESIGN.md`, `docs/STORY_BIBLE.md`, `docs/MAIN_STORY_FRAMEWORK.md`, and roadmap.
 3. **Build Stage A world atlas:** establish a coherent provisional spatial layout, map orientation, regional adjacency, terrain, routes, borders and travel logic. Mark unresolved geography clearly; don't silently invent canon.
 4. **Create a clear region-connection diagram / map specification** in the repo and define how it translates into playable authored regions.
@@ -728,8 +728,8 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 
 ### Next work after validation
 
-1. Confirm GitHub Actions passes for the twin-stick controller source change; fix parser or integrity failures before adding features.
-2. When an Android debug APK is available, test both sticks together, action-button hit regions, sensitivity and pause/focus recovery on the Samsung Galaxy A04s.
+1. Confirm GitHub Actions passes for the twin-stick plus right-side swipe-look source changes; fix parser or integrity failures before adding features.
+2. When an Android debug APK is available, test left-stick movement, right-stick camera control, right-side swipe-look, simultaneous two-finger input, action-button hit regions, sensitivity and pause/focus recovery on the Samsung Galaxy A04s.
 3. Add a small number of inventory-driven interactions that demonstrate the loadouts without creating multiplayer softlocks.
 4. Continue the forest-to-northern-approach geography, then build Edrath as a distinct inhabited hub.
 5. Keep campaign structure, crew inventory data, this handoff and the roadmap synchronised after each meaningful milestone.
@@ -763,3 +763,12 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 ### Next development step
 
 After validating the twin-stick source, prepare an Android debug export and test the controller on the Samsung A04s. Then add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
+
+
+### 2026-12-06 — Right-side swipe camera control
+
+- Kept the visible right virtual stick and added a second camera-look gesture: a touch that begins on the unobstructed right half, away from the stick centre and HUD hit regions, is treated as a swipe.
+- Swipe displacement is accumulated from touch-drag events and consumed by the player controller once per physics frame. The existing sensitivity setting applies to both swipe and stick camera input.
+- The left movement stick remains independent, so two-finger move-and-look is supported in the input design. The right-stick mode remains available for players who prefer a fixed pad.
+- Updated the on-screen hint, validator contract, forest slice guide, roadmap and Android touch checklist.
+- This is source-level implementation only. Godot CI is running for the new commits; no Android export, visual editor review or Samsung A04s touch test has been completed.
