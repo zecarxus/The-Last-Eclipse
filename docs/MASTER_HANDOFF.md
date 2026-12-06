@@ -565,3 +565,19 @@ After meaningful work:
 - Repository validation checks the tutorial method/state markers.
 - The integrated prototype's latest CI result is still pending; editor and Android touch usability remain unverified.
 - Next: validate the prototype, add gentle wind correction feedback and warnings, then develop weather and anomaly phases. Keep the unavoidable fuel shortage separate from pilot performance.
+
+
+### 29. Crosswind response and drift correction (2026-12-06)
+
+**Committed implementation:**
+- Added lateral drift to the opening-flight controller. Wind now moves the lighthouse sideways as well as nudging its heading and roll.
+- Rotor balance applies a counter-force against the crosswind, giving the secondary control a clear gameplay purpose.
+- Wind telemetry now reports the drift direction as LEFT, RIGHT or STABLE.
+- The familiarisation completion instruction explains how to use rotor balance to counter drift.
+- Extended `tools/validate_project.py` to guard the crosswind force, drift state and telemetry feedback.
+
+**Validation:** The previous source state passed Godot CI in run #239. This new crosswind change has been committed separately and must pass its own workflow before runtime success is claimed. No editor visual check or Android test has occurred.
+
+**Model limits:** Crosswind response is deliberately simple and deterministic. Rotor balance currently counters lateral force directly; it is not a full aerodynamic model. Pitch/roll remain automatic vessel responses rather than independent pilot axes.
+
+**Next:** Verify the new CI run. If green, inspect flight handling and HUD proportions in a real Godot editor/device environment; then decide whether to add dedicated pitch/roll touch controls or proceed to the weather/anomaly sequence.
