@@ -170,7 +170,7 @@ else:
         "fuel_burn_per_second",
         "lateral_drift_velocity",
         "crosswind_force = wind_strength * wind_direction * 1.35 - rotor_balance * 0.75",
-        "\"DRIFT %s\"",
+        "DRIFT %s",
         "station.call(\"update_telemetry\""
     ]:
         if required not in flight_script:
