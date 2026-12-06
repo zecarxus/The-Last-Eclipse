@@ -54,7 +54,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 - [x] Add reusable procedural flying-lighthouse vessel scene and a standalone preview scene.
 - [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
-- [ ] Validate the new preview scene in Godot and inspect the silhouette from multiple angles.
+- [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI now launches the preview scene headlessly as a runtime smoke test.
 - [ ] Build the interactive pilot station and flight handling model; the current vessel is visual-only.
 
 ## Stage 1 — First playable forest slice
@@ -162,3 +162,10 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 ## Working rule
 
 Do not mark a feature complete because a script or scene exists. Mark it complete only after the acceptance criteria are run and tested. Label untested work honestly.
+
+
+### Lighthouse preview validation gate — 2026-12-06
+
+- [x] Extend GitHub Actions to launch `res://scenes/flying_lighthouse_preview.tscn` after the main-scene smoke test (workflow source committed; the new run is pending).
+- [ ] Confirm the preview-scene launch passes on the new workflow run.
+- [ ] Perform visual inspection in the Godot editor; headless startup cannot judge composition, scale or appearance.
