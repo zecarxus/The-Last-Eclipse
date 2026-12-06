@@ -13,6 +13,7 @@ func _ready() -> void:
 	_build_firepit()
 	_build_camp_memory()
 	_build_camp_supplies()
+	_build_barbecue()
 	_build_companions()
 
 func _process(delta: float) -> void:
@@ -172,6 +173,93 @@ func _build_camp_supplies() -> void:
 	lantern.mesh = lantern_mesh
 	lantern.position = Vector3(-4.1, 1.65, -0.5)
 	add_child(lantern)
+
+
+func _build_barbecue() -> void:
+	# A small, low-poly grill becomes the focus of the reunion scene once all
+	# five separated companions have been found.
+	var grill_root := Node3D.new()
+	grill_root.name = "BarbecueGrill"
+	grill_root.position = Vector3(2.0, 0.0, 0.85)
+	add_child(grill_root)
+
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.12, 0.14, 0.15)
+	iron.metallic = 0.38
+	iron.roughness = 0.78
+	var timber := StandardMaterial3D.new()
+	timber.albedo_color = Color(0.19, 0.12, 0.075)
+	timber.roughness = 1.0
+	for side in [-1.0, 1.0]:
+		var leg := MeshInstance3D.new()
+		var leg_mesh := BoxMesh.new()
+		leg_mesh.size = Vector3(0.12, 0.68, 0.12)
+		leg_mesh.material = timber
+		leg.mesh = leg_mesh
+		leg.position = Vector3(side * 0.62, 0.34, 0.0)
+		grill_root.add_child(leg)
+
+	var frame := MeshInstance3D.new()
+	var frame_mesh := BoxMesh.new()
+	frame_mesh.size = Vector3(1.55, 0.10, 0.78)
+	frame_mesh.material = iron
+	frame.mesh = frame_mesh
+	frame.position.y = 0.70
+	grill_root.add_child(frame)
+
+	for bar_index in range(7):
+		var bar := MeshInstance3D.new()
+		var bar_mesh := CylinderMesh.new()
+		bar_mesh.top_radius = 0.018
+		bar_mesh.bottom_radius = 0.018
+		bar_mesh.height = 1.42
+		bar_mesh.radial_segments = 5
+		bar_mesh.material = iron
+		bar.mesh = bar_mesh
+		bar.rotation.z = PI * 0.5
+		bar.position = Vector3(0.0, 0.76, -0.29 + float(bar_index) * 0.095)
+		grill_root.add_child(bar)
+
+	var food_material := StandardMaterial3D.new()
+	food_material.albedo_color = Color(0.43, 0.20, 0.12)
+	food_material.roughness = 0.92
+	var skewer_material := StandardMaterial3D.new()
+	skewer_material.albedo_color = Color(0.34, 0.23, 0.13)
+	for skewer_index in range(3):
+		var skewer := MeshInstance3D.new()
+		var skewer_mesh := CylinderMesh.new()
+		skewer_mesh.top_radius = 0.012
+		skewer_mesh.bottom_radius = 0.012
+		skewer_mesh.height = 0.68
+		skewer_mesh.radial_segments = 5
+		skewer_mesh.material = skewer_material
+		skewer.mesh = skewer_mesh
+		skewer.rotation.z = PI * 0.5
+		skewer.position = Vector3(0.0, 0.84, -0.20 + float(skewer_index) * 0.20)
+		grill_root.add_child(skewer)
+		for food_index in range(3):
+			var food := MeshInstance3D.new()
+			var food_mesh := SphereMesh.new()
+			food_mesh.radius = 0.095
+			food_mesh.height = 0.16
+			food_mesh.radial_segments = 6
+			food_mesh.rings = 3
+			food_mesh.material = food_material
+			food.mesh = food_mesh
+			food.position = Vector3(-0.22 + float(food_index) * 0.22, 0.86, -0.20 + float(skewer_index) * 0.20)
+			food.scale = Vector3(1.0, 0.82, 1.0)
+			grill_root.add_child(food)
+
+	var memory := Node3D.new()
+	memory.name = "CrewBarbecue"
+	memory.set_script(INTERACTABLE_SCRIPT)
+	memory.set("display_name", "Crew Barbecue")
+	memory.set("description", "The little grill is ready, but the others are still scattered somewhere in the forest.")
+	memory.set("interaction_enabled", false)
+	memory.position = Vector3(2.0, 0.0, 2.0)
+	memory.add_to_group("interactables")
+	add_child(memory)
+
 
 func _build_companions() -> void:
 	# Five companions plus the player make the six-person crew. This is a
