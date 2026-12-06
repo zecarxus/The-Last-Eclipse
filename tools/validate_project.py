@@ -143,11 +143,3 @@ if errors:
     sys.exit(1)
 
 print("Repository integrity checks passed.")
-
-if errors:
-    print("Repository integrity checks failed:")
-    for error in errors:
-        print(f" - {error}")
-    sys.exit(1)
-
-print("Repository integrity checks passed.")
