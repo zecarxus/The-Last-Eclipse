@@ -979,3 +979,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 
 
 - Follow-up: the first validator run exposed an indentation error in the new assertions. Corrected in `0ac3fd0`; waiting for a fresh CI run.
+
+
+## ChatGPT — 2026-12-06 — Patrol noticeboard and CI green
+
+- Confirmed Actions run #394 fully green: repository validation and Godot import/scene smoke tests passed, including main forest, northern approach, flying lighthouse, pilot station and opening-flight scenes.
+- Made the northern road patrol shelter an inspectable object using the shared interactable script and existing player interaction system. Its noticeboard describes Crown road restrictions and carries a subtle warning about the old western track.
+- Added validator checks for the noticeboard's interaction registration and core text. No second interaction system was introduced.
+- Source-level implementation only; visual readability, interaction range, terrain seam and Android behaviour remain untested.
