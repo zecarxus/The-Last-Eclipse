@@ -945,3 +945,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Validation:** Actions run #355 passed both repository validation and the Godot 4.4.1 import/script-parse and configured headless scene smoke tests for the circular ABXY source commit. Run #356 passed the updated repository validator, including the explicit circular-button styling guard. See https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47648437520 and https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47648448939.
 
 **Scope:** This proves parser/import and configured scene startup only. It does not prove that the controller looks correct, that touch targets feel comfortable, that simultaneous touch behaves correctly on Android, or that performance is acceptable on the Samsung Galaxy A04s. No APK or device test exists yet.
+
+
+## ChatGPT — 2026-12-06 — Right-side swipe camera control
+
+- Added right-half swipe-look alongside the visible right virtual stick. A touch near the stick centre uses stick input; a touch elsewhere on the unobstructed right half uses relative finger displacement to rotate the camera.
+- Added a one-frame consume method for swipe deltas and applied the existing camera-sensitivity setting to both input modes.
+- Preserved left-stick movement and independent two-finger move/look input; the pause and ABXY touch exclusions remain in place.
+- Updated the HUD hint, repository validator, forest slice guide, roadmap, handoff and Android testing checklist.
+- Source commits have been accepted by GitHub. Actions #364–#366 were running at the time of this log entry. No editor visual review, Android APK or Samsung A04s touch test has occurred.
