@@ -197,7 +197,7 @@ The source now builds a deterministic route network over the prototype ground:
 - Northern/eastern caravan-side crew-search spur.
 - A short western camp-side search spur.
 
-Trail ribbons are low-profile visual blockout strips. Tree placement now rejects the trail corridors and keeps a buffer around the existing story anchors; it continues sampling until it places up to 42 trees or reaches a bounded attempt limit. This prevents the previous random scatter from routinely planting trunks in the intended routes and clue clearings.
+Trail ribbons are low-profile visual blockout strips. Each authored route span is subdivided into pieces no longer than approximately 1.5 world units, with each piece sampling the shared terrain height function. Tree placement rejects the trail corridors and keeps a buffer around existing story anchors; it continues sampling until it places up to 42 trees or reaches a bounded attempt limit.
 
 **Still not implemented:** real terrain elevation, stream geometry, path-edge dressing, final path collision, authored landing clearings, and the southern forest-to-northern-approach transition. The prototype ground remains flat. These strips are a route-readability pass, not final art.
 
@@ -208,7 +208,7 @@ The flat ground plane has been replaced by a generated 90 × 90 terrain mesh wit
 
 A low-profile visual stream ribbon follows the western hollow. Existing trails, tree trunks, ground accents, the camp, crew-search markers, clue anchors, watchtower, stairwell, caravan and player spawn now sample the same height function so they sit on the shaped ground rather than remaining at the old flat Y level.
 
-**Limitations:** the stream is visual-only (no water physics or crossing gameplay); terrain resolution is a first-pass grid; trail strips are not yet conformed point-by-point to the terrain; there is no sculpted bank detail, bridge or terrain LOD. Automated Godot import/startup validation and mobile performance testing are still required.
+**Limitations:** the stream is visual-only (no water physics or crossing gameplay); terrain resolution is a first-pass grid; trail ribbons now follow the height field in short pieces but remain visual-only and have no path collision; there is no sculpted bank detail, bridge or terrain LOD. Automated Godot import/startup validation and mobile performance testing are still required.
 
 ## 10. Navigation and group movement acceptance
 
@@ -265,3 +265,10 @@ Acceptance:
 - Final forest footprint and travel durations after manual movement testing.
 
 The Presence, extra footprints, distant silhouette, missing village and flying lighthouse fate remain unresolved. The blockout should create places where these questions can be explored, not answer them.
+
+
+## 11. Terrain-following trail refinement — 2026-12-06
+
+The trail ribbons are now split into short pieces (maximum target span approximately 1.5 world units). Each piece samples the shared terrain height function at its midpoint, reducing the floating/clipping that long single strips could show across the watchtower ridge and shallow hollows. The original authored route spans remain intact for tree and prop clearance checks.
+
+This is still a visual blockout: no dedicated trail collision, edge dressing or manual in-editor visual inspection has been completed.
