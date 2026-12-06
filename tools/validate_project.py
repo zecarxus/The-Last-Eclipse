@@ -169,7 +169,11 @@ else:
         "func _on_steering_changed(value: float) -> void:",
         "fuel_burn_per_second",
         "lateral_drift_velocity",
+        "drift_stability_time",
         "crosswind_force = wind_strength * wind_direction * 1.35 - rotor_balance * 0.75",
+        "_build_cloud_layers",
+        "DistantCloudBand_%02d",
+        "CROSSWIND — Open SECONDARY SYSTEMS",
         "DRIFT %s",
         "station.call(\"update_telemetry\""
     ]:
