@@ -50,6 +50,7 @@ The Godot documentation states that Android exports require OpenJDK 17, Android 
 - Source commit: `f210c2ab0b655d72cb16f4e546624c395aaa7481`.
 - Exported file: `TheLastEclipse-debug.apk`, signed with a temporary CI debug key.
 - Verified: non-empty APK, ZIP integrity, ARM64 native libraries present.
-- Artifact: [Download from GitHub Actions](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655) — 26,846,238 bytes compressed; expires 2026-12-20.
+- Initial artifact: [Actions run #47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655) — 26,846,238 bytes compressed.
+- Latest artifact after the clue-progression fix: [Actions run #47669322051](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47669322051/artifacts/15994994461) — 26,846,258 bytes compressed; expires 2026-12-20T15:51:46Z. This build passed Android export/package checks and the corresponding commit passed the full Godot validation workflow.
 - Not verified: installation, first launch, touch input, rendering, frame rate, heat or multiplayer on physical hardware.
 - The artifact archive size is not the final installed game size; measure the APK itself and installed footprint separately when downloaded.
