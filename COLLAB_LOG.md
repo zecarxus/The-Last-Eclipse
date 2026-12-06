@@ -654,3 +654,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the Chapter One blockout, roadmap and master handoff to label this as a visual blockout pass, not finished terrain.
 - Trail ribbons currently sit on the flat prototype ground. Elevation, streams, final collision, authored clearing shapes and the southern approach are still pending.
 - Automated validation for the final source commit is pending; visual and Samsung A04s checks have not been performed.
+
+
+## ChatGPT — 2026-12-06 — First terrain and western stream blockout
+
+**Status:** SOURCE COMMITTED TO MAIN — Godot validation pending.
+
+- Replaced the flat 90 × 90 floor with a generated 40-division terrain mesh and static triangle collision.
+- Added subtle height variation: watchtower ridge, camp-side bowl and western drainage hollow.
+- Added a visual-only western stream ribbon following the drainage hollow.
+- Updated the main terrain-bound anchors and vegetation/ambient placement to use the shared height function.
+- Added validator checks that the terrain mesh, collision and stream builder remain connected.
+- The stream is not interactive, trail strips still use segment-average height, and the terrain has not been tested on Android.
