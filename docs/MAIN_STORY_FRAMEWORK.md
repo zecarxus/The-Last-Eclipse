@@ -246,3 +246,11 @@ Chapter titles and order are provisional.
 - The precise event of the first Eclipse.
 - Whether the prophecy is a warning, promise, record or manipulation.
 - The final nature and motive of the Presence.
+
+## 9. Owner-approved campaign expansion — 2026-12-06
+
+The first game now targets 2–6 players and at least two hours of main-story play, with optional content extending a thorough run toward six hours. The forest reunion includes an optional barbecue once all six are together. The crew has six distinct starting inventories and one Whisper-link communicator per member.
+
+The later campaign direction is: Edrath investigation → concealed ritual → brief sight of a being obscured by light → photograph taken by the crew → pursuit by the ritual participants → cooperative environmental puzzles and escape → abandoned castle in Edrath. The being and ritual remain unexplained.
+
+The first game should end with at least one of the six unable to leave Edrath. The exact identity and circumstances should emerge from meaningful accumulated choices, not random selection. See `docs/CAMPAIGN_STRUCTURE.md` for the act structure, duration targets, co-op constraints and implementation boundaries, and `docs/CREW_INVENTORIES.md` for the six starting kits.
