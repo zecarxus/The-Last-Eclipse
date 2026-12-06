@@ -166,6 +166,10 @@ else:
     approach_scene = approach_scene_path.read_text(encoding="utf-8")
     if "embedded_region" not in approach_script or "z_start := -54.0" not in approach_script:
         errors.append("northern approach: embedded terrain must begin beyond the forest edge")
+    if 'const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")' not in approach_script or 'shelter.set("display_name", "Northern Road Patrol Noticeboard")' not in approach_script or 'shelter.add_to_group("interactables")' not in approach_script:
+        errors.append("northern approach: patrol noticeboard is not registered as an inspectable clue")
+    if "old western track is closed by order of the Crown" not in approach_script or "do not follow anyone who calls from the fields" not in approach_script:
+        errors.append("northern approach: patrol noticeboard lore text is incomplete")
     if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
         errors.append("northern approach: preview scene is not connected to its script")
 
