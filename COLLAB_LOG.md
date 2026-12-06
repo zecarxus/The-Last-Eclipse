@@ -736,3 +736,17 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added validator checks and a GitHub Actions headless preview launch step for the pilot station, alongside the lighthouse preview.
 
 **Verification:** GitHub accepted the source and workflow changes. The new Actions run has not yet been confirmed; no visual editor, Android or touch-device test has occurred.
+
+
+## ChatGPT — 2026-12-06 — First connected opening-flight controller
+
+**Status:** CONTROLLER, SCENE AND CI TEST COMMITTED TO MAIN — validation run pending.
+
+- Added `scripts/opening_flight_controller.gd` and `scenes/opening_flight_prototype.tscn`.
+- Connected pilot station controls to an arcade movement model: thrust, lift, yaw steering, stabilisation, rotor balance, trim and reserve routing.
+- Connected lantern output to the great lantern light and rotor setting to rotor animation speed.
+- Added live heading/altitude/speed/fuel/wind/lantern telemetry and an unavoidable finite fuel reserve; after depletion, thrust is capped but the prototype remains controllable.
+- Added integrated flight-scene headless startup to Godot CI and source guards to repository validation.
+- Reduced the pilot HUD backdrop opacity slightly so the vessel scene can remain visible behind it.
+
+**Not yet done:** no full three-axis flight controls, weather progression, anomaly, crew tasks, glider release, multiplayer pilot assignment or Android/device verification. The current CI run is the first parser/runtime gate for this controller.
