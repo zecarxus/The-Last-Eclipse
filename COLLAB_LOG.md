@@ -1080,3 +1080,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Improved the common house greybox with roof ridge, framed doorway, handle, window lintels, entry step, chimney and a building nameplate.
 - Added collision to the entry step and chimney; extended repository validation to check the new contract.
 - **Status:** repository validation passed on the source commit; Godot import/scene smoke tests were still in progress at last check. Visual inspection, Android export and Samsung A04s testing have not happened.
+
+
+## ChatGPT — 2026-12-06 — Edrath civic and craft fixtures
+
+- Added an inspectable Crown Registry Petition Chest near the Registry annex, including a Crown-seal detail and static collision.
+- Added an inspectable Lanternwright Workbench near Lanternwright Hall, with a tool rack, spare lantern housing and fittings tray; static collision protects the work area.
+- Both fixtures use the existing shared interaction system; neither is yet a functional inventory, crafting, repair or quest system.
+- Extended repository validation to require the builders, inspection descriptions, interactable registration and collision hooks.
+- **Verification:** awaiting/checking the latest GitHub Actions run. Visual placement, interaction range, Android export and Samsung Galaxy A04s testing remain outstanding.
