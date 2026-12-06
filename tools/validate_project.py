@@ -53,7 +53,7 @@ for required in [
     "look_delta += event.relative",
     "func _draw_stick(center: Vector2, value: Vector2, active: bool, label: String) -> void:",
     '_draw_stick(_left_stick_center(), move_vector, _move_finger != -1, "MOVE")',
-    '_draw_stick(_right_stick_center(), look_vector, _look_finger != -1, "LOOK")',
+    '_draw_stick(_right_stick_center(), look_vector, _look_finger != -1 and not _look_is_swipe, "LOOK")',
 ]:
     if required not in mobile_controls:
         errors.append(f"scripts/mobile_controls.gd: missing twin-stick controller contract {required}")
