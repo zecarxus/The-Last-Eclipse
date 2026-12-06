@@ -1144,7 +1144,6 @@ func _build_hud() -> void:
 	view_mode_button = Button.new()
 	view_mode_button.text = "B"
 	view_mode_button.tooltip_text = "B — Switch first-person / third-person view"
-	view_mode_button.tooltip_text = "Switch first-person / third-person view"
 	view_mode_button.custom_minimum_size = Vector2(56, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
@@ -1152,7 +1151,6 @@ func _build_hud() -> void:
 	inventory_button = Button.new()
 	inventory_button.text = "X"
 	inventory_button.tooltip_text = "X — View the crew members' starting inventories"
-	inventory_button.tooltip_text = "View the six crew members' individual starting inventories"
 	inventory_button.custom_minimum_size = Vector2(56, 56)
 	inventory_button.pressed.connect(_toggle_inventory_panel)
 	layer.add_child(inventory_button)
@@ -1160,7 +1158,6 @@ func _build_hud() -> void:
 	evidence_button = Button.new()
 	evidence_button.text = "Y"
 	evidence_button.tooltip_text = "Y — Review photographs and discoveries"
-	evidence_button.tooltip_text = "Review photographs and discoveries recorded by the crew"
 	evidence_button.custom_minimum_size = Vector2(56, 56)
 	evidence_button.visible = false
 	evidence_button.pressed.connect(_toggle_evidence_panel)
