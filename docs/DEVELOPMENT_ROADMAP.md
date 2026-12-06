@@ -1,4 +1,4 @@
-# The New Eclipse — Development Roadmap
+# The Last Eclipse — Development Roadmap
 
 This roadmap is deliberately staged. Dates are not promised until the team knows its available hardware, time and build workflow.
 
