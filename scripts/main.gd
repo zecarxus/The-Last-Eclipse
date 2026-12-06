@@ -4,6 +4,7 @@ const PLAYER_SCRIPT := preload("res://scripts/player_controller.gd")
 const MOBILE_SCRIPT := preload("res://scripts/mobile_controls.gd")
 const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
 const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
+const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -18,7 +19,13 @@ var chamber_inscription: Node3D
 var chamber_exit: Node3D
 var caravan_wreck: Node3D
 var reunion_camp_memory: Node3D
+var barbecue_memory: Node3D
 var reunion_camp: Node3D
+var inventory_button: Button
+var inventory_overlay: Control
+var inventory_panel: PanelContainer
+var inventory_selector: OptionButton
+var inventory_content: Label
 var reunion_search_markers: Array[Node3D] = []
 var pause_overlay: Control
 var pause_button: Button
@@ -96,6 +103,9 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		_toggle_pause()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I:
+		_toggle_inventory_panel()
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
@@ -196,6 +206,7 @@ func _build_reunion_camp() -> void:
 	camp.position = Vector3(0, _terrain_height(0.0, 0.6), 0.6)
 	add_child(camp)
 	reunion_camp_memory = camp.get_node_or_null("CampfireRest")
+	barbecue_memory = camp.get_node_or_null("CrewBarbecue")
 	reunion_camp = camp
 
 
@@ -1124,6 +1135,13 @@ func _build_hud() -> void:
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
 
+	inventory_button = Button.new()
+	inventory_button.text = "PACK"
+	inventory_button.tooltip_text = "View the six crew members' individual starting inventories"
+	inventory_button.custom_minimum_size = Vector2(64, 56)
+	inventory_button.pressed.connect(_toggle_inventory_panel)
+	layer.add_child(inventory_button)
+
 	inspect_button = Button.new()
 	inspect_button.text = "INSPECT"
 	inspect_button.custom_minimum_size = Vector2(144, 60)
@@ -1138,6 +1156,7 @@ func _build_hud() -> void:
 	layer.add_child(pause_button)
 	_build_pause_menu(layer)
 	_build_network_panel(layer)
+	_build_inventory_panel(layer)
 	NetworkSession.session_state_changed.connect(_on_network_state_changed)
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
 	NetworkSession.transform_received.connect(_on_remote_transform_received)
@@ -1166,6 +1185,9 @@ func _layout_hud() -> void:
 	if pause_button:
 		pause_button.position = Vector2(width - 76.0, 16)
 		pause_button.size = Vector2(64, 56)
+	if inventory_button:
+		inventory_button.position = Vector2(width - 220.0, 16)
+		inventory_button.size = Vector2(64, 56)
 	if inspect_button:
 		inspect_button.position = Vector2(width - 168.0, height - 84.0)
 		inspect_button.size = Vector2(144, 60)
@@ -1183,6 +1205,114 @@ func _layout_hud() -> void:
 		network_panel.offset_right = network_width * 0.5
 		network_panel.offset_top = -network_height * 0.5
 		network_panel.offset_bottom = network_height * 0.5
+	if inventory_panel:
+		var inventory_width := minf(430.0, width - 28.0)
+		var inventory_height := minf(540.0, height - 28.0)
+		inventory_panel.offset_left = -inventory_width * 0.5
+		inventory_panel.offset_right = inventory_width * 0.5
+		inventory_panel.offset_top = -inventory_height * 0.5
+		inventory_panel.offset_bottom = inventory_height * 0.5
+
+
+func _build_inventory_panel(layer: CanvasLayer) -> void:
+	inventory_overlay = Control.new()
+	inventory_overlay.name = "CrewInventoryOverlay"
+	inventory_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inventory_overlay.visible = false
+	inventory_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	inventory_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(inventory_overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.012, 0.02, 0.03, 0.86)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	inventory_overlay.add_child(shade)
+
+	inventory_panel = PanelContainer.new()
+	inventory_panel.name = "CrewInventoryPanel"
+	inventory_panel.anchor_left = 0.5
+	inventory_panel.anchor_top = 0.5
+	inventory_panel.anchor_right = 0.5
+	inventory_panel.anchor_bottom = 0.5
+	inventory_panel.custom_minimum_size = Vector2(320, 400)
+	inventory_overlay.add_child(inventory_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	inventory_panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "CREW FIELD INVENTORIES"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	layout.add_child(heading)
+
+	var note := Label.new()
+	note.text = "Each member carries a different kit. Select a crew member to inspect their starting equipment."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(note)
+
+	inventory_selector = OptionButton.new()
+	var profiles: Array = CREW_LOADOUTS_SCRIPT.get_profiles()
+	for profile in profiles:
+		inventory_selector.add_item(str(profile.get("name", "Crew member")))
+	inventory_selector.item_selected.connect(_on_inventory_member_selected)
+	layout.add_child(inventory_selector)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_child(scroll)
+
+	inventory_content = Label.new()
+	inventory_content.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inventory_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inventory_content.custom_minimum_size = Vector2(270, 280)
+	scroll.add_child(inventory_content)
+
+	var close_button := Button.new()
+	close_button.text = "CLOSE"
+	close_button.custom_minimum_size.y = 46
+	close_button.pressed.connect(_toggle_inventory_panel)
+	layout.add_child(close_button)
+
+	_refresh_inventory_panel(0)
+
+
+func _toggle_inventory_panel() -> void:
+	if not inventory_overlay:
+		return
+	inventory_overlay.visible = not inventory_overlay.visible
+	if inventory_overlay.visible:
+		_refresh_inventory_panel(inventory_selector.selected if inventory_selector else 0)
+
+
+func _on_inventory_member_selected(index: int) -> void:
+	_refresh_inventory_panel(index)
+
+
+func _refresh_inventory_panel(index: int) -> void:
+	if not inventory_content:
+		return
+	var profile: Dictionary = CREW_LOADOUTS_SCRIPT.get_profile(index)
+	if profile.is_empty():
+		inventory_content.text = "No crew profile is available."
+		return
+	var lines: Array[String] = []
+	lines.append(str(profile.get("name", "Crew member")))
+	lines.append(str(profile.get("role", "Expedition member")))
+	lines.append("")
+	lines.append("PERSONAL KIT")
+	var inventory: Array = profile.get("inventory", [])
+	for item_value in inventory:
+		var item: Dictionary = item_value
+		lines.append("• %s  ×%d" % [str(item.get("name", "Unknown item")), int(item.get("quantity", 1))])
+		lines.append("  %s" % str(item.get("description", "")))
+		lines.append("")
+	lines.append("The whisper-link communicator is a physical prop and story device. Party voice communication is not connected in this prototype.")
+	inventory_content.text = "\n".join(lines)
+
 
 func _build_pause_menu(layer: CanvasLayer) -> void:
 	pause_overlay = Control.new()
@@ -1525,6 +1655,10 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		else:
 			status_label.text = "A rare quiet moment beneath the trees"
 		return
+	if target == barbecue_memory:
+		status_label.text = "For a little while, nobody talks about the crash. The six of you eat together beside the fire."
+		objective_label.text = "The crew is reunited. Explore the forest when you are ready."
+		return
 	if target.has_meta("companion_index"):
 		var companion_index := int(target.get_meta("companion_index"))
 		var found := bool(reunion_camp.call("reveal_companion", companion_index)) if reunion_camp else false
@@ -1543,6 +1677,9 @@ func _on_interactable_inspected(target: Node3D) -> void:
 				status_label.text = "All five have returned. The crew is together again."
 				if reunion_camp_memory:
 					reunion_camp_memory.set("description", "The five others have made it back. Packs are gathered, bedrolls are unrolled, and the fire gives the six of you a rare moment to breathe. For a little while, the forest can wait.")
+				if barbecue_memory:
+					barbecue_memory.set("interaction_enabled", true)
+					barbecue_memory.set("description", "The six of you gather around the little grill. Food is passed around, the pilot retells the rough landing, and the others compare what they found. The crew's whisper-link devices sit beside their packs, quiet for now. It is the first time since the crash that everyone is together.")
 		return
 	if target == watchtower:
 		stairwell.set("interaction_enabled", true)
