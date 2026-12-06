@@ -792,3 +792,10 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added validator assertions for the main-scene integration and embedded terrain boundary.
 - **Status:** connected source-level greybox; main-scene Godot smoke test pending. Not yet manually checked for seam/collision or Android performance. This is not scene streaming, a party transfer, or a completed Edrath entry sequence.
 - Next: verify latest Actions runs; then add a readable wayfinding landmark/route signs and a gate-side approach interaction without making the gate an artificial wall.
+
+
+### Validation correction — 2026-12-06
+
+- The first validator run after integration failed because the newly added main-scene assertions were inserted at the wrong indentation level in `tools/validate_project.py`.
+- Corrected the validator block in commit `0ac3fd0`. No gameplay source changes were needed for this correction.
+- Re-run CI on the corrected validator before treating the integration as smoke-tested.
