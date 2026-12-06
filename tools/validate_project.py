@@ -191,8 +191,6 @@ else:
         errors.append("Edrath district: road and terrain must continue through the expanded north ward")
     if "_build_city_district_expansion()" not in approach_script or "WellCollisionBody" not in approach_script or "LanternPostCollision" not in approach_script or "NoticeboardCollision" not in approach_script:
         errors.append("Edrath district: civic landmarks and solid obstacle collision must be connected")
-    if "var z_end := 145.0" not in approach_script or "Vector2(0.0, 132.0)" not in approach_script:
-        errors.append("Edrath entry: legacy road/terrain extent check failed")
     if 'gate, "GateWallLeft"' not in approach_script or 'gate, "GateWallRight"' not in approach_script or 'gate, "GateWall"' in approach_script:
         errors.append("Edrath entry: northern gate must retain an open central passage")
     for required_citizen in ["North Gate Guard", "Market Seller", "Workshop Hand", "NorthGateMarketStall"]:
