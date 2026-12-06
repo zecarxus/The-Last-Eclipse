@@ -750,3 +750,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Reduced the pilot HUD backdrop opacity slightly so the vessel scene can remain visible behind it.
 
 **Not yet done:** no full three-axis flight controls, weather progression, anomaly, crew tasks, glider release, multiplayer pilot assignment or Android/device verification. The current CI run is the first parser/runtime gate for this controller.
+
+
+## ChatGPT — 2026-12-06 — Pilot familiarisation tutorial
+
+**Status:** TUTORIAL LOGIC COMMITTED TO MAIN — Godot validation pending.
+
+- Added a contextual instruction line to the pilot station.
+- Added an input-driven four-step familiarisation sequence: thrust, lift/climb, steering and stabilisation.
+- The sequence advances from player actions rather than elapsed time, preserving a calm learning period.
+- Added repository-integrity checks for tutorial flow and instruction display.
+- Visual layout, touch usability and flight handling still require runtime/editor/device verification.
