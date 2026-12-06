@@ -176,7 +176,9 @@ Do not mark a section passed based only on reading the source. Attach screenshot
 - [ ] Find all five separated companions and confirm the crew counter reaches 5/5.
 - [ ] Confirm the barbecue interaction remains unavailable before the full reunion.
 - [ ] Confirm the grill is visible beside the campfire and the barbecue interaction becomes available after all five companions return.
-- [ ] Interact with the barbecue and confirm the reunion text/objective updates once.
+- [ ] Interact with the barbecue and confirm the skippable seven-line reunion dialogue opens.
+- [ ] Advance the dialogue to the end and confirm it closes cleanly.
+- [ ] Restart the slice, open the barbecue dialogue and confirm SKIP closes it immediately.
 - [ ] Open the PACK panel using the HUD button on a phone-sized viewport.
 - [ ] Confirm all six profiles appear in the selector and each has a different four-item field kit plus one Whisper-link communicator.
 - [ ] Confirm the panel scrolls and closes without blocking normal controls after it is dismissed.
