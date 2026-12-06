@@ -358,6 +358,30 @@ func _build_stream_crossing() -> void:
 	deck_collision.shape = deck_shape
 	bridge.add_child(deck_collision)
 
+	# A single MultiMesh adds separated worn pavers over the solid collision
+	# deck, keeping the bridge readable without seven separate draw calls.
+	var paver_mesh := BoxMesh.new()
+	paver_mesh.size = Vector3(1.42, 0.08, 2.22)
+	var paver_material := StandardMaterial3D.new()
+	paver_material.albedo_color = Color(0.22, 0.235, 0.24)
+	paver_material.roughness = 1.0
+	paver_material.vertex_color_use_as_albedo = true
+	paver_mesh.material = paver_material
+	var pavers := MultiMesh.new()
+	pavers.transform_format = MultiMesh.TRANSFORM_3D
+	pavers.use_colors = true
+	pavers.mesh = paver_mesh
+	pavers.instance_count = 7
+	for paver_index in range(7):
+		var paver_x := -4.44 + float(paver_index) * 1.48
+		pavers.set_instance_transform(paver_index, Transform3D(Basis.IDENTITY, Vector3(paver_x, 0.18, 0.0)))
+		var shade := 0.88 + float((paver_index * 3) % 5) * 0.045
+		pavers.set_instance_color(paver_index, Color(shade, shade, shade * 1.02, 1.0))
+	var paver_visual := MultiMeshInstance3D.new()
+	paver_visual.name = "BridgeStonePavers"
+	paver_visual.multimesh = pavers
+	bridge.add_child(paver_visual)
+
 	var rail_mesh := BoxMesh.new()
 	rail_mesh.size = Vector3(10.1, 0.13, 0.16)
 	rail_mesh.material = timber_material
