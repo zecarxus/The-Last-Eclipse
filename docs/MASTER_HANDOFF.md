@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — host-relayed crew text chat added to the private-session panel; current chat and validator commits are awaiting GitHub Actions. Android, multiplayer and voice tests remain pending  
+**Last refreshed:** 2026-12-06 — Android ARM64 debug APK successfully exported, ZIP-checked, ARM64-checked and uploaded by Actions run #47667431915 on `build/android-debug-apk`; APK still requires manual installation/launch on Samsung Galaxy A04s. Multiplayer and voice remain untested  
 **Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -964,3 +964,19 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added `.github/workflows/android-debug-export.yml`, pinned to Godot 4.4.1, OpenJDK 17 and the Android SDK / NDK / CMake package versions documented for Godot 4.4. The workflow installs matching export templates, creates an ephemeral CI debug key, exports an APK, verifies ZIP integrity and ARM64 native code, and uploads a 14-day artifact.
 - Added repository validation for the Android preset and workflow contract.
 - **Status:** staged on branch `build/android-debug-apk`; workflow execution and first APK artifact still need verification. Do not ask the owner to install anything until a non-empty APK artifact has passed CI and been inspected.
+
+
+## Android export verification — 2026-12-06
+
+- [x] Godot 4.4.1 Android export preset and CI workflow are committed on `build/android-debug-apk`.
+- [x] Fixed three inferred-type parse errors in `scripts/main.gd` and replaced unsupported `PackedStringArray.pop_front()` with `remove_at(0)`.
+- [x] Enabled Android ETC2/ASTC texture import in `project.godot`.
+- [x] Actions run #47667431915 completed successfully for commit `f210c2ab0b655d72cb16f4e546624c395aaa7481`.
+- [x] Godot exported and signed `build/android/TheLastEclipse-debug.apk`; ZIP integrity passed and ARM64 libraries `libc++_shared.so` and `libgodot_android.so` were confirmed.
+- [x] Uploaded private-testing artifact **The-Last-Eclipse-Android-debug** (artifact ID `15994908655`, compressed artifact size 26,846,238 bytes; expires 2026-12-20).
+- [ ] Download/install/launch on Samsung Galaxy A04s; record startup, touch controls, readability, frame pacing, stability and heat.
+- [ ] Continue fixes based on device results before treating the APK as a playable milestone.
+
+**Artifact:** https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655  
+**Working branch:** `build/android-debug-apk`  
+**Important:** successful CI export and ARM64 package validation do not prove installation or runtime compatibility on the phone. The CI debug signing key is ephemeral; future APKs may not update-install over this one and may require uninstalling the older debug build first.
