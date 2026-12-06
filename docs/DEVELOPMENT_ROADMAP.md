@@ -245,3 +245,16 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add crew emergency actions, glider release and the crash/forest transition as later integrated gameplay.
 
 **Scope note:** Weather and anomaly are still a timed prototype sequence. Clouds are darkened silhouettes, not volumetric weather; the anomaly is a HUD/telemetry effect, not a full supernatural event or simulated instrument hardware fault.
+
+
+### Western forest stream crossing — 2026-12-06
+
+- [x] Add a walkable stone deck spanning the western stream channel, with a dedicated static collision shape.
+- [x] Add low timber rails, posts and simple stone supports to make the crossing legible in the forest silhouette.
+- [x] Extend the western trace trail so it reaches and continues beyond the bridge instead of ending at the near bank.
+- [x] Extend repository checks for the bridge builder, collision and route connection.
+- [ ] Verify player movement over the bridge in Godot and tune deck height/approach alignment.
+- [ ] Add stream interaction or stepping/wading gameplay only after the basic crossing is visually and physically confirmed.
+- [ ] Continue the southbound forest exit into a distinct northern-approach region and connect that route to Edrath.
+
+**Scope note:** The bridge is a first physical map landmark, not completion of the forest map. The stream itself remains visual-only, and the route/bridge have not yet been inspected in the editor or on Android.
