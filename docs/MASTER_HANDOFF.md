@@ -891,3 +891,21 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Godot-LiveKit is recorded only as a candidate for a separate compatibility test: its repository declares Godot 4.5, while the project remains on Godot 4.4.1, and the Asset Library marks the listing unstable. Do not add it to the main project or upgrade the engine without a disposable Android ARM64 test.
 - Recommended architecture: keep ENet for game state, voice as a separate service, party-wide voice first, push-to-talk/mute controls, and text-chat fallback.
 - **Status:** research/design only. No mic permission, capture code, voice provider, signaling, room service or audio transmission has been added.
+
+
+### Edrath district construction update — 2026-12-06
+
+- Expanded scripts/northern_approach_preview.gd beyond the original gate/first-street blockout. The connected road/terrain now extends through the north ward to local Z +235 (road centreline to +220).
+- Added provisional greybox buildings: Crown Registry, Lanternwright Hall, North Quarter Residence and Mason's Residence.
+- Added an inspectable North Ward Public Well, an inspectable North Ward Civic Noticeboard, and repeated Crown road lantern posts. Well, noticeboard and lantern poles have ground-level collision; the road corridor remains open by design.
+- Updated tools/validate_project.py to assert the new district builder, landmarks and collision hooks.
+- Updated docs/WORLD_ATLAS.md and docs/DEVELOPMENT_ROADMAP.md with the north ward blockout.
+- **Still not a completed kingdom:** these are simple procedural greybox shells and props. No furnished/enterable interiors, civic service logic, animated NPCs, routines, complete city walls/districts or wider kingdom settlements have been built.
+- **Validation:** check the latest GitHub Actions run after the source and validator commits. No visual Godot walk-through, Android APK export or Samsung A04s test has occurred.
+
+### Immediate next actions — revised
+1. Confirm GitHub Actions passes for the Edrath north ward source and validator updates.
+2. Continue building the connected Edrath district: improve architectural variety, add street-level props and make the civic spaces legible without blocking the road.
+3. Add a small set of meaningful interactions to the registry, lanternwright hall and residential quarter; keep them data-driven and avoid premature NPC crowd simulation.
+4. Runtime-walk the forest-to-gate-to-north-ward route and correct terrain seams, collision and interaction range when an Android/Godot runtime is available.
+5. Keep proximity voice on the core requirements list, but do not add an unverified native voice dependency to the main project.
