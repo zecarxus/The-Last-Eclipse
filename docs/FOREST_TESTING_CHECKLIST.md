@@ -135,7 +135,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Right stick rotates yaw and pitch smoothly while held; releasing it stops camera motion immediately.
 - [ ] Move and look simultaneously with two fingers without either input stealing the other's touch.
 - [ ] Releasing the movement finger stops movement.
-- [ ] A/B/X/Y buttons form a reachable diamond beside the right stick and do not trigger stick input.
+- [ ] A/B/X/Y buttons form a reachable circular-button diamond beside the right stick and do not trigger stick input.
 - [ ] A inspects a nearby clue; B switches view; X opens the crew pack; Y opens field notes after evidence is unlocked.
 - [ ] Y remains hidden before the first evidence entry; pause remains reachable at the upper-right.
 - [ ] Switching apps and returning does not leave either stick active (application focus-out reset).
