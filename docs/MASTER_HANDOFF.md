@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — crew inventories, communicators, barbecue reunion, camera item and campaign expansion documented  
-**Latest code state fully covered by CI:** `bd26d5eac62a58521a714ced1b9fef9a1837bed3` — Actions run #315 passed repository-integrity validation and Godot 4.4.1 import/parse plus main, flying-lighthouse, pilot-station and opening-flight headless smoke launches. Six subsequent commits through `3b42c4092fadba1d4856cdc4df1628b0ef7eda15` are documentation-only; latest documentation CI run #321 must be checked.  
+**Last refreshed:** 2026-12-06 — field evidence journal implemented and Godot CI passed  
+**Latest code state fully covered by CI:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Documentation-only commits follow through `df618daa9e05713b5824c428a69d035a71dcd12`; their CI runs are still processing.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -738,7 +738,7 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 - The Researcher's unique starting kit now includes a fold-out plate camera, establishing a plausible in-world means to photograph the illuminated being during the later ritual encounter.
 - The barbecue interaction now opens a short, skippable dialogue scene with one line from each of the six narrative roles, then returns control to exploration.
 - The scene is source-implemented and is awaiting the latest Godot validation. Dialogue is a first-pass placeholder; character names, voices and final personalities remain undecided.
-- The field camera is inventory data only at this stage. There is no active camera UI, image capture, photograph item state or evidence review mechanic yet.
+- The field camera is represented by a scripted evidence interaction: inspecting the underground inscription records an authored plate entry in the Field Evidence journal. This is not a real screenshot or image file; evidence is runtime-only and not yet saved or network-synchronised.
 
 
 ### 2026-12-06 — First camera evidence mechanic
@@ -747,8 +747,8 @@ The code checkpoint for these additions passed GitHub Actions run #315, includin
 - Inspecting the underground chamber inscription now records **Plate 01 — The Sixfold Inscription**, using the Researcher's fold-out plate camera as the in-world device.
 - Added validator checks for the evidence panel, recording function, first evidence title and unlock behaviour.
 - This is an authored evidence entry, not a captured screenshot or generated image. It is runtime-only and not yet saved or network-synchronised. The later ritual photograph remains a separate planned story beat.
-- Latest Actions runs #325 (main scene smoke) and #326 (validator update) are in progress at this handoff refresh.
+- Actions run #326 completed successfully. It passed the updated repository validator, Godot 4.4.1 import/parse and the configured headless scene smoke launches. Visual and Android device testing remain outstanding.
 
 ### Next development step
 
-After the new validation run passes, add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
+Next, add one or two more field evidence sources and a simple shared clue-board interaction. Keep evidence useful for later puzzles, but do not make the critical route depend on a specific player slot being human-controlled.
