@@ -2,7 +2,7 @@
 
 **Project engine:** Godot 4.4.1 stable  
 **Primary test device:** Samsung Galaxy A04s  
-**Current status:** Android ARM64 debug preset and CI export workflow are staged on `build/android-debug-apk`. The first CI export is the next verification gate; no APK is yet confirmed.
+**Current status:** First Godot 4.4.1 Android ARM64 debug APK exported and package-validated successfully by Actions run #47667431915 on `build/android-debug-apk`. Manual installation and launch on the Samsung Galaxy A04s remain unverified.
 
 ## What must exist before an APK can be called ready
 
@@ -32,8 +32,8 @@
 - [x] Add an Android ARM64 debug preset (`export_presets.cfg`); verify it with Godot 4.4.1 CI export.
 - [x] Pin the Godot 4.4.1 documented Android SDK / NDK / CMake package set in CI.
 - [x] Add a manual-dispatch Android debug-export workflow (also runs on pushes to its working branch).
-- [ ] Produce and inspect the first APK artifact; validate the workflow and artifact before requesting phone testing.
-- [ ] Install and launch it on the Samsung Galaxy A04s.
+- [x] Produce the first APK artifact; CI export, APK ZIP integrity, and ARM64 native-library checks passed. Artifact: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655
+- [ ] Install and launch it on the Samsung Galaxy A04s (manual device acceptance still pending).
 - [ ] Record startup, touch input, visual readability, frame pacing and thermal observations.
 
 ## References
@@ -42,3 +42,14 @@
 - [Godot — Exporting projects](https://docs.godotengine.org/en/4.4/tutorials/export/exporting_projects.html)
 
 The Godot documentation states that Android exports require OpenJDK 17, Android SDK setup and matching export templates. The project should not claim an APK milestone until the above checks have actually passed.
+
+
+## First APK build result — 2026-12-06
+
+- Actions run: [#47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915) — success.
+- Source commit: `f210c2ab0b655d72cb16f4e546624c395aaa7481`.
+- Exported file: `TheLastEclipse-debug.apk`, signed with a temporary CI debug key.
+- Verified: non-empty APK, ZIP integrity, ARM64 native libraries present.
+- Artifact: [Download from GitHub Actions](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655) — 26,846,238 bytes compressed; expires 2026-12-20.
+- Not verified: installation, first launch, touch input, rendering, frame rate, heat or multiplayer on physical hardware.
+- The artifact archive size is not the final installed game size; measure the APK itself and installed footprint separately when downloaded.
