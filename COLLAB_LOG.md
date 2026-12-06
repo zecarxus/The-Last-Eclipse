@@ -841,3 +841,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Used one MultiMesh with per-instance colour variation to keep the detail lightweight.
 - Extended repository validation for the paver surface.
 - Collision remains on the solid deck below; visual seams and camera readability need editor review.
+
+
+## ChatGPT — 2026-12-06 — Bridge side-rail collision
+
+- Added physical collision shapes aligned with both visible handrails on the western stream bridge.
+- Extended repository validation to guard the collision nodes.
+- The bridge now has a collision deck and side rails at source level; actual capsule traversal remains untested.
+- No Android build or Samsung A04s test is available yet.
