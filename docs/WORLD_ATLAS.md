@@ -433,3 +433,8 @@ This makes the northern approach more than a paper concept, but does not complet
 The northern-approach scene can now run in two modes. Standalone mode is retained for its own camera/environment preview. The main forest scene instantiates it in embedded mode, with the region root offset +100 units on Z. The forest's southern trail ends at approximately Z +41; the approach roadhead begins at approximately Z +42. Embedded terrain begins at world Z +46 so the two terrain meshes meet at the forest's existing +45 boundary without a broad overlap.
 
 The connection is currently a continuous greybox in one scene, not a streamed region transition. Party-safe scene handoff, boundary polish, NPCs and the final gate approach remain open work.
+
+
+## Northern gate and first Edrath street — provisional map update
+
+The northern approach now continues through an open central gate passage into a small first-street blockout. Provisional landmarks beyond the gate are the North Gate Inn, Crown Road Workshop, Edrath Storehouse and a market stall. A guard, seller and workshop hand establish that the city is inhabited and functioning. These are greybox placements, not a completed or fully navigable city map; district boundaries and routes beyond this entry street remain provisional.
