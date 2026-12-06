@@ -48,6 +48,15 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Add a provisional southbound forest-exit corridor from the camp clearing (source implemented; visual/navigation validation pending).
 - [ ] Build the southern threshold and first separate northern-approach greybox.
 
+
+
+### Opening-flight visual milestone — 2026-12-06
+
+- [x] Add reusable procedural flying-lighthouse vessel scene and a standalone preview scene.
+- [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
+- [ ] Validate the new preview scene in Godot and inspect the silhouette from multiple angles.
+- [ ] Build the interactive pilot station and flight handling model; the current vessel is visual-only.
+
 ## Stage 1 — First playable forest slice
 
 **Goal:** Prove the basic feel of exploration on one Android device.
@@ -75,9 +84,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 **Goal:** Turn the first chapter into a short playable introduction.
 
-- [ ] Flying lighthouse establishing scene with an interactive pilot station and multi-system flight tutorial (design includes a forgiving familiarisation phase and a clear primary/secondary control split).
-- [ ] Four rotor-like mechanisms and top lantern represented clearly.
-- [ ] Gliding boats visible beneath the vessel.
+- [x] Reusable low-poly flying-lighthouse vessel blockout and standalone preview scene (four rotating mechanisms, top lantern and six attached glider boats; visual prototype only).
+- [ ] Interactive pilot station and multi-system flight tutorial (design includes a forgiving familiarisation phase and a clear primary/secondary control split).
 - [ ] Opening narration and subtitle support.
 - [ ] Crew dialogue sequence.
 - [x] Flight difficulty rules documented: approachable touch controls, recoverable pilot mistakes, visible fuel warnings and an unavoidable reserve shortage; weather and the unexplained event compound the emergency (playable sequence still pending).
