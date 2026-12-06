@@ -389,6 +389,38 @@ func _build_stream_crossing() -> void:
 		pier.position = Vector3(pier_x, -0.49, 0.0)
 		bridge.add_child(pier)
 
+	# Warm, low-cost marker lanterns make the crossing readable in the
+	# moonlit forest without adding real-time point lights.
+	var lantern_post_mesh := CylinderMesh.new()
+	lantern_post_mesh.top_radius = 0.055
+	lantern_post_mesh.bottom_radius = 0.085
+	lantern_post_mesh.height = 1.25
+	lantern_post_mesh.radial_segments = 6
+	lantern_post_mesh.material = timber_material
+	var lantern_glow_mesh := SphereMesh.new()
+	lantern_glow_mesh.radius = 0.13
+	lantern_glow_mesh.height = 0.26
+	lantern_glow_mesh.radial_segments = 8
+	lantern_glow_mesh.rings = 4
+	var lantern_glow_material := StandardMaterial3D.new()
+	lantern_glow_material.albedo_color = Color(0.72, 0.43, 0.18)
+	lantern_glow_material.emission_enabled = true
+	lantern_glow_material.emission = Color(0.9, 0.34, 0.08) * 0.65
+	lantern_glow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lantern_glow_mesh.material = lantern_glow_material
+	for end_x in [-4.55, 4.55]:
+		for side in [-1.0, 1.0]:
+			var lantern_post := MeshInstance3D.new()
+			lantern_post.name = "BridgeLanternPost_%s_%s" % [str(end_x), "W" if side < 0.0 else "E"]
+			lantern_post.mesh = lantern_post_mesh
+			lantern_post.position = Vector3(end_x, 0.64, side * 1.42)
+			bridge.add_child(lantern_post)
+			var lantern_glow := MeshInstance3D.new()
+			lantern_glow.name = "BridgeLanternGlow_%s_%s" % [str(end_x), "W" if side < 0.0 else "E"]
+			lantern_glow.mesh = lantern_glow_mesh
+			lantern_glow.position = Vector3(end_x, 1.36, side * 1.42)
+			bridge.add_child(lantern_glow)
+
 
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
