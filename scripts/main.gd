@@ -162,40 +162,37 @@ func _build_environment() -> void:
 	var ground := StaticBody3D.new()
 	ground.name = "ForestGround"
 	var ground_mesh := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(90, 90)
+	ground_mesh.name = "ShapedForestTerrain"
 	var ground_material := StandardMaterial3D.new()
 	ground_material.albedo_color = Color(0.075, 0.105, 0.09)
 	ground_material.roughness = 1.0
-	plane.material = ground_material
-	ground_mesh.mesh = plane
+	ground_mesh.mesh = _create_forest_terrain_mesh(ground_material)
 	ground.add_child(ground_mesh)
 	var ground_collision := CollisionShape3D.new()
-	var ground_shape := BoxShape3D.new()
-	ground_shape.size = Vector3(90, 0.3, 90)
-	ground_collision.shape = ground_shape
-	ground_collision.position.y = -0.15
+	ground_collision.name = "TerrainCollision"
+	ground_collision.shape = ground_mesh.mesh.create_trimesh_shape()
 	ground.add_child(ground_collision)
 	add_child(ground)
 	_build_forest_trails()
+	_build_forest_stream()
 	_build_ground_accents()
 
 	_build_tree_line()
 	_build_atmosphere_details()
 	_build_reunion_camp()
 	_build_reunion_search()
-	watchtower = _build_landmark(Vector3(0, 0, -12), "Old Watchtower", Color(0.34, 0.32, 0.27))
-	stairwell = _build_stairwell(Vector3(4.5, 0, -16.0))
-	_build_clue(Vector3(4, 0, -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
-	_build_clue(Vector3(-7, 0, -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
+	watchtower = _build_landmark(Vector3(0, _terrain_height(0.0, -12.0), -12.0), "Old Watchtower", Color(0.34, 0.32, 0.27))
+	stairwell = _build_stairwell(Vector3(4.5, _terrain_height(4.5, -16.0), -16.0))
+	_build_clue(Vector3(4, _terrain_height(4.0, -5.0), -5), "Broken Survey Marker", "A brass survey marker. Its map is scratched out, except for one word: EDRATH.")
+	_build_clue(Vector3(-7, _terrain_height(-7.0, -15.0), -15), "Unfamiliar Footprints", "Six sets of footprints lead toward the trees. None appear to lead back.")
 	_build_underground_chamber()
-	_build_caravan_wreck(Vector3(-5.5, 0, -28.0))
+	_build_caravan_wreck(Vector3(-5.5, _terrain_height(-5.5, -28.0), -28.0))
 
 func _build_reunion_camp() -> void:
 	var camp := Node3D.new()
 	camp.name = "ReunionCamp"
 	camp.set_script(REUNION_CAMP_SCRIPT)
-	camp.position = Vector3(0, 0, 0.6)
+	camp.position = Vector3(0, _terrain_height(0.0, 0.6), 0.6)
 	add_child(camp)
 	reunion_camp_memory = camp.get_node_or_null("CampfireRest")
 	reunion_camp = camp
@@ -214,7 +211,7 @@ func _build_reunion_search() -> void:
 	for index in range(search_points.size()):
 		var marker := Node3D.new()
 		marker.name = "SeparatedCrew_%02d" % (index + 1)
-		marker.position = search_points[index]
+		marker.position = Vector3(search_points[index].x, _terrain_height(search_points[index].x, search_points[index].z), search_points[index].z)
 		marker.set_script(INTERACTABLE_SCRIPT)
 		marker.set("display_name", "A Crew Member")
 		marker.set("description", "A familiar voice answers from beyond the trees. One of the others made it down safely and can find the way back to camp.")
@@ -241,6 +238,87 @@ func _build_reunion_search() -> void:
 		marker.add_child(marker_label)
 		add_child(marker)
 		reunion_search_markers.append(marker)
+
+func _terrain_height(x: float, z: float) -> float:
+	var ridge_distance := Vector2(x, z).distance_squared_to(Vector2(0.0, -13.0))
+	var western_shelf_distance := Vector2(x, z).distance_squared_to(Vector2(-19.0, -20.0))
+	var camp_bowl_distance := Vector2(x, z).distance_squared_to(Vector2(0.0, 1.0))
+	var stream_center_x := -24.0 + sin((z + 18.0) * 0.12) * 3.0
+	var stream_offset := x - stream_center_x
+	var ridge := 0.72 * exp(-ridge_distance / 240.0)
+	var western_shelf := 0.20 * exp(-western_shelf_distance / 180.0)
+	var camp_bowl := -0.10 * exp(-camp_bowl_distance / 95.0)
+	var stream_cut := -0.24 * exp(-(stream_offset * stream_offset) / 3.2)
+	return ridge + western_shelf + camp_bowl + stream_cut
+
+func _create_forest_terrain_mesh(material: StandardMaterial3D) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(material)
+	var divisions := 40
+	var half_extent := 45.0
+	var step := (half_extent * 2.0) / float(divisions)
+	for z_index in range(divisions):
+		for x_index in range(divisions):
+			var x0 := -half_extent + float(x_index) * step
+			var x1 := x0 + step
+			var z0 := -half_extent + float(z_index) * step
+			var z1 := z0 + step
+			var a := Vector3(x0, _terrain_height(x0, z0), z0)
+			var b := Vector3(x0, _terrain_height(x0, z1), z1)
+			var c := Vector3(x1, _terrain_height(x1, z0), z0)
+			var d := Vector3(x1, _terrain_height(x1, z1), z1)
+			surface.add_vertex(a)
+			surface.add_vertex(b)
+			surface.add_vertex(c)
+			surface.add_vertex(c)
+			surface.add_vertex(b)
+			surface.add_vertex(d)
+	surface.generate_normals()
+	return surface.commit()
+
+func _build_forest_stream() -> void:
+	var stream_root := Node3D.new()
+	stream_root.name = "WesternForestStream"
+	add_child(stream_root)
+	var water_material := StandardMaterial3D.new()
+	water_material.albedo_color = Color(0.045, 0.12, 0.17, 0.82)
+	water_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water_material.roughness = 0.28
+	water_material.metallic = 0.08
+	var banks_material := StandardMaterial3D.new()
+	banks_material.albedo_color = Color(0.075, 0.095, 0.082)
+	banks_material.roughness = 1.0
+	for segment_index in range(12):
+		var z0 := 3.0 - float(segment_index) * 3.5
+		var z1 := z0 - 3.5
+		var x0 := -24.0 + sin((z0 + 18.0) * 0.12) * 3.0
+		var x1 := -24.0 + sin((z1 + 18.0) * 0.12) * 3.0
+		var start := Vector2(x0, z0)
+		var finish := Vector2(x1, z1)
+		var delta := finish - start
+		var length := delta.length()
+		var mid_x := (x0 + x1) * 0.5
+		var mid_z := (z0 + z1) * 0.5
+		var water := MeshInstance3D.new()
+		water.name = "StreamWater_%02d" % segment_index
+		var water_mesh := BoxMesh.new()
+		water_mesh.size = Vector3(0.92, 0.035, length + 0.12)
+		water_mesh.material = water_material
+		water.mesh = water_mesh
+		water.position = Vector3(mid_x, _terrain_height(mid_x, mid_z) + 0.10, mid_z)
+		water.rotation.y = atan2(delta.x, delta.y)
+		stream_root.add_child(water)
+		var bank := MeshInstance3D.new()
+		bank.name = "StreamBank_%02d" % segment_index
+		var bank_mesh := BoxMesh.new()
+		bank_mesh.size = Vector3(1.65, 0.045, length + 0.2)
+		bank_mesh.material = banks_material
+		bank.mesh = bank_mesh
+		bank.position = Vector3(mid_x, _terrain_height(mid_x, mid_z) + 0.025, mid_z)
+		bank.rotation.y = atan2(delta.x, delta.y)
+		stream_root.add_child(bank)
+
 
 func _build_ground_accents() -> void:
 	# A single MultiMesh keeps the small ground stones to one mesh instance,
@@ -284,7 +362,7 @@ func _build_ground_accents() -> void:
 		var scale := Vector3(rng.randf_range(0.18, 0.42), rng.randf_range(0.035, 0.075), rng.randf_range(0.14, 0.34))
 		var rotation := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
 		var basis := Basis.from_euler(rotation).scaled(scale)
-		multimesh.set_instance_transform(placed, Transform3D(basis, Vector3(x, scale.y * 0.45, z)))
+		multimesh.set_instance_transform(placed, Transform3D(basis, Vector3(x, _terrain_height(x, z) + scale.y * 0.45, z)))
 		var shade := rng.randf_range(0.82, 1.12)
 		multimesh.set_instance_color(placed, Color(shade, shade, shade * rng.randf_range(1.0, 1.12), 1.0))
 		placed += 1
@@ -319,7 +397,9 @@ func _build_atmosphere_details() -> void:
 		mesh.rings = 4
 		mesh.material = mote_materials[i % mote_materials.size()]
 		mote.mesh = mesh
-		var home := Vector3(rng.randf_range(-17.0, 17.0), rng.randf_range(0.35, 2.8), rng.randf_range(-27.0, 5.0))
+		var mote_x := rng.randf_range(-17.0, 17.0)
+		var mote_z := rng.randf_range(-27.0, 5.0)
+		var home := Vector3(mote_x, _terrain_height(mote_x, mote_z) + rng.randf_range(0.35, 2.8), mote_z)
 		mote.position = home
 		mote.set_meta("mote_home", home)
 		mote.set_meta("mote_phase", rng.randf_range(0.0, TAU))
@@ -331,7 +411,7 @@ func _build_atmosphere_details() -> void:
 	# visual anchor against the cool forest palette. It is not an interactable.
 	var waylight := OmniLight3D.new()
 	waylight.name = "DistantWaylight"
-	waylight.position = Vector3(1.8, 1.15, -10.2)
+	waylight.position = Vector3(1.8, _terrain_height(1.8, -10.2) + 1.15, -10.2)
 	waylight.light_color = Color(0.82, 0.57, 0.34)
 	waylight.light_energy = 0.32
 	waylight.omni_range = 5.5
@@ -380,7 +460,7 @@ func _build_forest_trails() -> void:
 			strip.size = Vector3(route_width, 0.045, segment_length + 0.12)
 			strip.material = road_material if route_index == 0 else side_material
 			segment.mesh = strip
-			segment.position = Vector3((start.x + finish.x) * 0.5, 0.026, (start.y + finish.y) * 0.5)
+			segment.position = Vector3((start.x + finish.x) * 0.5, _terrain_height((start.x + finish.x) * 0.5, (start.y + finish.y) * 0.5) + 0.045, (start.y + finish.y) * 0.5)
 			segment.rotation.y = atan2(delta.x, delta.y)
 			trail_root.add_child(segment)
 
@@ -428,7 +508,7 @@ func _build_tree_line() -> void:
 			continue
 		var tree_height := rng.randf_range(3.0, 4.5)
 		var trunk_body := StaticBody3D.new()
-		trunk_body.position = Vector3(x, 0.0, z)
+		trunk_body.position = Vector3(x, _terrain_height(x, z), z)
 		var trunk_collision := CollisionShape3D.new()
 		var trunk_shape := CylinderShape3D.new()
 		trunk_shape.radius = 0.34
@@ -439,7 +519,7 @@ func _build_tree_line() -> void:
 		add_child(trunk_body)
 		var tree_visual := Node3D.new()
 		tree_visual.name = "WindSwayTree"
-		tree_visual.position = Vector3(x, 0, z)
+		tree_visual.position = Vector3(x, _terrain_height(x, z), z)
 		tree_visual.set_meta("wind_phase", rng.randf_range(0.0, TAU))
 		tree_visual.set_meta("wind_strength", rng.randf_range(0.008, 0.018))
 		tree_visual.add_to_group("wind_sway")
@@ -822,7 +902,7 @@ func _build_player() -> void:
 	player.name = "Player"
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.set_script(PLAYER_SCRIPT)
-	player.position = Vector3(0, 1.0, 5.0)
+	player.position = Vector3(0, _terrain_height(0.0, 5.0) + 1.0, 5.0)
 	var capsule := CapsuleMesh.new()
 	capsule.radius = 0.38
 	capsule.height = 1.7
