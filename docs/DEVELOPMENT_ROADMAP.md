@@ -89,7 +89,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 **Goal:** Turn the first chapter into a short playable introduction.
 
 - [x] Reusable low-poly flying-lighthouse vessel blockout and standalone preview scene (four rotating mechanisms, top lantern and six attached glider boats; visual prototype only).
-- [ ] Interactive pilot station and multi-system flight tutorial (design includes a forgiving familiarisation phase and a clear primary/secondary control split).
+- [x] Interactive pilot station and multi-system flight tutorial prototype (source connected; handling and visual acceptance remain pending).
 - [ ] Opening narration and subtitle support.
 - [ ] Crew dialogue sequence.
 - [x] Flight difficulty rules documented: approachable touch controls, recoverable pilot mistakes, visible fuel warnings and an unavoidable reserve shortage; weather and the unexplained event compound the emergency (playable sequence still pending).
@@ -119,10 +119,10 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 ## Stage 4 — Communication
 
-- [ ] Session text chat.
+- [x] Host-relayed session text chat prototype (source implemented with message length/rate bounds; two-device runtime test pending).
 - [ ] Mute/block controls.
-- [ ] Voice provider/transport evaluation.
-- [ ] Party voice proof of concept.
+- [ ] Voice provider/transport evaluation (next communication milestone; compare Android support, NAT traversal, latency, moderation controls and ongoing cost).
+- [ ] Party voice proof of concept (do not begin final integration until provider and network model are selected).
 - [ ] Push-to-talk and mute controls.
 - [ ] Android network interruption testing.
 - [ ] Privacy and cost review.
@@ -132,7 +132,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 ## Stage 5 — Edrath hub
 
-- [ ] First town/settlement blockout.
+- [x] First inhabited Edrath entry-street greybox (gate, inn, workshop, storehouse, stall and three inspectable citizens; runtime visual test pending).
 - [ ] A small set of functional NPCs.
 - [ ] Merchant and tavern interactions.
 - [ ] Guard/gate dialogue.
@@ -380,3 +380,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Continue Edrath into a broader inhabited district with faction presence and readable navigation.
 
 **Validation:** repository validator updated; latest Godot CI is pending. No Android build/device test has occurred. Treat all new street geometry and interactions as unverified until a runtime walk-through.
+
+
+### Communication milestone — 2026-12-06
+
+- Added a lightweight crew text-chat panel to the existing private-session UI.
+- Chat messages are sent to the host over a reliable RPC and relayed to connected clients. The host checks session membership, limits messages to 180 characters and applies a basic per-peer send interval.
+- The UI keeps a short local transcript and supports Enter/send-button submission.
+- **Not yet tested:** host/client message delivery, reconnect behaviour, malicious-client edge cases, mobile keyboard layout, or performance. The text-chat implementation is a prototype, not a production moderation system.
+- Voice chat remains unimplemented. The next step is a focused Android-compatible voice transport/provider evaluation. Do not assume the existing ENet position replication automatically provides safe or efficient voice transport.
