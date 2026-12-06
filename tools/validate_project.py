@@ -94,6 +94,8 @@ if "ground_mesh.mesh.create_trimesh_shape()" not in main_script:
     errors.append("scripts/main.gd: shaped forest terrain collision is missing")
 if "func _build_forest_stream() -> void:" not in main_script or "_build_forest_stream()" not in main_script:
     errors.append("scripts/main.gd: western forest stream blockout is not connected")
+if "var pieces := maxi(1, int(ceil(segment_length / 1.5)))" not in main_script or "var piece_start := start.lerp(finish, t0)" not in main_script:
+    errors.append("scripts/main.gd: forest trail ribbons are not subdivided to follow terrain elevation")
 
 if "if is_finite(parsed_sensitivity):" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
