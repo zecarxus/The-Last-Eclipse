@@ -1004,3 +1004,36 @@ After validating the twin-stick source, prepare an Android debug export and test
 3. Run an editor/runtime walk-through of forest clues, watchtower, northern road and Edrath street when an engine runtime is available.
 4. Ask the owner to install the APK artifact on the Samsung Galaxy A04s and collect structured feedback; do not claim device acceptance before they report it.
 5. After device feedback, prioritise crashes, touch controls, collision, readability and frame pacing. Then decide whether to deepen Edrath or implement missing opening-flight escape/transition.
+
+
+## Critical device feedback — 2026-12-06
+
+**Owner's first Samsung Galaxy A04s test:** the APK launches far enough to display the two mobile joysticks ("MOVE" and "LOOK"), but the 3D game view appears as a flat grey screen. The owner reports no visible forest/world. This is a **blocking visual/runtime failure**. Do not describe the Android build as playable or as a successful device acceptance test.
+
+### What this proves / does not prove
+- The APK installed/launched sufficiently for the mobile HUD to appear.
+- The touch HUD is being drawn.
+- It does **not** prove that the active camera, world environment, terrain meshes, materials, or 3D renderer are working correctly.
+- GitHub Actions' headless scene smoke test does not render frames and therefore did not catch this.
+- The exact root cause is **not diagnosed yet**. Do not assert that ProceduralSkyMaterial, camera angle, terrain winding or Android renderer is the cause without evidence.
+
+### Immediate priority — stop feature expansion
+1. Ask the owner for a screenshot of the grey screen and whether any HUD text/pause button is visible; preserve the current APK and test observations.
+2. Add a minimal, unmistakable 3D rendering diagnostic scene/check (high-contrast ground plane, large coloured primitives, directional light, active camera and on-screen renderer/camera status) that can be tested separately from the procedural forest.
+3. Compare the diagnostic scene and forest scene on the same Android device/build. If the diagnostic scene also fails, isolate renderer/export configuration; if it works, bisect forest environment, terrain, camera and procedural scene construction.
+4. Add a render-capable CI test if feasible (headless CI alone is insufficient); at minimum add assertions for an active camera, world environment, terrain MeshInstance3D and player spawn/camera transform.
+5. Only after the world visibly renders should mobile control ergonomics, movement, collision and frame pacing be evaluated.
+6. Keep the owner updated with a new APK only after a specific fix is made and the new artifact is verified. Do not call it fixed until the owner confirms the device result.
+
+### Current work partition proposal
+The owner proposed multiple numbered ChatGPT chats with separate specialisations and a coordinator that prompts the next task. Recommended task lanes are:
+- World/map/lore geography (read-only until map tasks are assigned).
+- Characters/NPCs/companion behaviour.
+- Audio/voice/music placeholders and licensing.
+- Gameplay/quest/interaction progression.
+- Android/rendering/performance and build verification (current blocking lane).
+- Integration/release coordinator (owns handoff, task queue, branch integration and acceptance gates).
+
+Use separate branches and non-overlapping file ownership. The Android/rendering lane currently has priority over content lanes. A "continue" loop must stop on failed CI, unresolved device bugs, missing user decisions, or a task requiring physical/editor validation; never auto-continue through a failed acceptance gate.
+
+**Latest user-facing truth:** the current APK is a booting control-HUD shell with a grey 3D view on the owner's phone. It is not yet a playable game build.
