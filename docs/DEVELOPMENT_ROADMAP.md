@@ -303,3 +303,18 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 
 - [x] Align the Godot application name with the selected project title, The Last Eclipse.
 - [x] Add a validator assertion for the canonical title.
+
+
+## Current verified checkpoint — 2026-12-06
+
+- [x] Bridge side-rail collision added and repository-validated.
+- [x] Godot project display name aligned to **The Last Eclipse** and guarded by repository validation.
+- [x] Latest full CI run #291 passed both repository-integrity and Godot 4.4.1 import/parse/scene smoke-test jobs.
+- [ ] Inspect and play-test bridge traversal in Godot; automated headless smoke tests do not prove collision feel or visual quality.
+- [ ] Complete the southern forest exit and establish a clear playable transition.
+- [ ] Build the distinct northern approach region and connect it to Edrath.
+- [ ] Verify Android export preset/toolchain, produce a debug APK, then install and test on Samsung Galaxy A04s.
+
+**Current device status:** No APK exists; the user has not yet tested the game. Do not request device testing until a real APK artifact has been generated and checked. See `docs/ANDROID_EXPORT.md` and `docs/FOREST_TESTING_CHECKLIST.md`.
+
+**Next development priority:** Continue the map-first forest geography and route/collision work. Do not expand multiplayer scope ahead of a complete, testable single-player route.
