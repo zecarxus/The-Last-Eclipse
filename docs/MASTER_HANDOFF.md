@@ -4,7 +4,7 @@
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
 **Last refreshed:** 2026-12-06 — fixed twin-stick mobile controller source integrated; validation pending  
-**Latest fully validated source state:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse and the configured headless scene smoke launches. **Newer source changes:** the fixed twin-stick and ABXY mapping passed Actions runs #353 and #354. The latest source commit `82d89d0deb65805aa3cde253271557e3dc28aeb2` adds circular face-button styling; validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` adds a style guard. Actions runs #355 and #356 are currently in progress; check them before treating the styling refinement as validated.  
+**Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
