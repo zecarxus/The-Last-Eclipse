@@ -802,3 +802,18 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - No Godot editor visual inspection or Android test has been performed. Crew emergency preparation, glider release, crash/landing and forest transition remain future work.
 
 **Next:** Confirm the new workflow passes, then implement the crew's emergency-preparation phase and glider escape sequence.
+
+
+## ChatGPT — 2026-12-06 — Western forest stream crossing
+
+**Status:** MAP SOURCE AND VALIDATOR COMMITTED TO MAIN — latest Godot CI run pending.
+
+- Added a walkable old stone bridge across the western stream with a static collision deck.
+- Added low timber rails/posts and two simple stone supports.
+- Extended the western trace trail across the stream and onto the western shelf.
+- Preserved a readable width for both the western crossing and the separate southbound exit route.
+- Added repository-integrity checks for the bridge builder, collision and trail connection.
+- The stream remains visual-only; no wading, swimming or water physics are implemented.
+- No Godot editor visual inspection or Android player-collision test has occurred. The map is still an unfinished greybox; northern approach and Edrath remain unbuilt.
+
+**Next:** Confirm Godot CI and test the bridge's player collision before continuing the northern approach.
