@@ -698,3 +698,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The new corridor gives the forest a provisional route toward the northern approach to Edrath, matching the world-atlas geography.
 - Added a validator guard and updated the Chapter One blockout, roadmap and master handoff.
 - The path is visual-only; no region transition or separate northern-approach scene exists yet.
+
+
+## ChatGPT — 2026-12-06 — Flying-lighthouse visual prototype
+
+**Status:** SOURCE AND DOCUMENTATION COMMITTED TO MAIN — latest Godot validation pending.
+
+- Added a reusable procedural low-poly flying-lighthouse vessel scene.
+- Built a central lighthouse tower and great lantern, four independently animated windmill-like flight mechanisms, lower platform and six attached emergency glider boats.
+- Added a standalone preview scene with cobalt night sky, camera and cool moonlight.
+- Added repository-integrity checks for the scene, preview and defining vehicle features.
+- Updated the visual direction, roadmap and master handoff.
+- This is visual-only. The interactive pilot station, flight controls, fuel/wind model, crew interaction and escape sequence are not implemented. The main scene still starts in the forest.
