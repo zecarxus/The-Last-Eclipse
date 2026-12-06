@@ -956,3 +956,11 @@ After validating the twin-stick source, prepare an Android debug export and test
 5. No APK, editor visual inspection, multiplayer device test or Samsung Galaxy A04s runtime test has been completed. Do not ask the owner to test until a real Android build is ready.
 
 **Important distinction:** the latest green CI validates source/import and configured headless scene startup. It does not validate visual quality, collision feel, mobile performance, Blender output or Android export.
+
+
+## 2026-12-06 — Android debug build preparation (working branch)
+
+- Added `export_presets.cfg` with a private Android debug preset for package `com.zecarxus.thelasteclipse`, ARM64 only, and internet permission for private ENet sessions. No release signing credentials are stored in the repository.
+- Added `.github/workflows/android-debug-export.yml`, pinned to Godot 4.4.1, OpenJDK 17 and the Android SDK / NDK / CMake package versions documented for Godot 4.4. The workflow installs matching export templates, creates an ephemeral CI debug key, exports an APK, verifies ZIP integrity and ARM64 native code, and uploads a 14-day artifact.
+- Added repository validation for the Android preset and workflow contract.
+- **Status:** staged on branch `build/android-debug-apk`; workflow execution and first APK artifact still need verification. Do not ask the owner to install anything until a non-empty APK artifact has passed CI and been inspected.
