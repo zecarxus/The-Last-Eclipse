@@ -723,7 +723,7 @@ The owner approved the following additions while preserving the existing flying-
 
 ### Honest implementation boundary
 
-The latest source writes are awaiting the newest GitHub Actions run. The previous baseline run #296 passed before these changes. No Godot editor visual inspection or Samsung A04s test has been performed. The inventory items cannot yet be picked up, used, transferred or saved. Whisper-link devices do not transmit voice. Edrath, the ritual, pursuit, castle, co-op puzzles and sequel ending are design targets only. The existing ENet foundation is not proof of a playable 2–6 player campaign.
+The code checkpoint for these additions passed GitHub Actions run #315, including repository integrity, Godot 4.4.1 import/parse and all configured headless scene smoke launches. Later commits are documentation-only; latest documentation validation run #322 is still in progress. No Godot editor visual inspection or Samsung A04s test has been performed. The inventory items cannot yet be picked up, used, transferred or saved. Whisper-link devices do not transmit voice. Edrath, the ritual, pursuit, castle, co-op puzzles and sequel ending are design targets only. The existing ENet foundation is not proof of a playable 2–6 player campaign.
 
 ### Next work after validation
 
