@@ -278,3 +278,13 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Inspect their visibility and silhouette from the normal player camera; adjust brightness/placement if they obscure the narrow deck.
 
 **Scope note:** These are emissive visual markers only, not dynamic lights or an interactable lighting system.
+
+
+### Bridge stone-surface pass — 2026-12-06
+
+- [x] Add seven worn stone pavers over the continuous collision deck.
+- [x] Use a single MultiMesh and per-instance colour variation to keep the surface detail to one mesh instance.
+- [x] Extend repository checks for the paver MultiMesh and vertex-colour material.
+- [ ] Review paver seams, scale and brightness from the player camera; adjust after visual inspection.
+
+**Scope note:** The pavers are visual surface detail; the underlying solid bridge deck remains the collision surface.
