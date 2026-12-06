@@ -732,3 +732,10 @@ The latest source writes are awaiting the newest GitHub Actions run. The previou
 3. Add a small number of inventory-driven interactions that demonstrate the loadouts without creating multiplayer softlocks.
 4. Continue the forest-to-northern-approach geography, then build Edrath as a distinct inhabited hub.
 5. Keep campaign structure, crew inventory data, this handoff and the roadmap synchronised after each meaningful milestone.
+
+### Follow-up refinement — camera item and barbecue dialogue
+
+- The Researcher's unique starting kit now includes a fold-out plate camera, establishing a plausible in-world means to photograph the illuminated being during the later ritual encounter.
+- The barbecue interaction now opens a short, skippable dialogue scene with one line from each of the six narrative roles, then returns control to exploration.
+- The scene is source-implemented and is awaiting the latest Godot validation. Dialogue is a first-pass placeholder; character names, voices and final personalities remain undecided.
+- The field camera is inventory data only at this stage. There is no active camera UI, image capture, photograph item state or evidence review mechanic yet.
