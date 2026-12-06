@@ -332,7 +332,7 @@ func _build_stream_crossing() -> void:
 	# A low, walkable stone-and-timber bridge gives the western search route
 	# a physical crossing instead of leaving the stream as disconnected scenery.
 	var stream_center_x := -24.0 + sin((-20.0 + 18.0) * 0.12) * 3.0
-	var bridge_y := _terrain_height(stream_center_x, -20.0) + 0.34
+	var bridge_y := _terrain_height(stream_center_x, -20.0) + 0.10
 	var bridge := StaticBody3D.new()
 	bridge.name = "OldStoneStreamBridge"
 	bridge.position = Vector3(stream_center_x, bridge_y, -20.0)
