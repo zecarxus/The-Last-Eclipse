@@ -167,14 +167,60 @@ func _build_house(origin: Vector3, yaw: float, scale_factor: float, label: Strin
 	house.position = origin
 	house.rotation.y = yaw
 	house.scale = Vector3.ONE * scale_factor
+	house.set_script(INTERACTABLE_SCRIPT)
+	house.set("display_name", label)
+	house.set("description", _house_description(label))
+	house.add_to_group("interactables")
 	add_child(house)
 	_add_box(house, "PlasterWalls", Vector3(0.0, 1.45, 0.0), Vector3(6.0, 2.9, 5.0), plaster_material)
 	_add_box_collision(house, "HouseCollision", Vector3(0.0, 1.45, 0.0), Vector3(6.0, 2.9, 5.0))
 	_add_box(house, "TimberFrame", Vector3(0.0, 2.75, 0.0), Vector3(6.25, 0.18, 5.25), timber_material)
 	_add_box(house, "Roof", Vector3(0.0, 3.25, 0.0), Vector3(6.8, 0.42, 5.8), roof_material)
-	_add_box(house, "Door", Vector3(0.0, 0.82, 2.54), Vector3(0.95, 1.65, 0.12), timber_material)
+	_add_box(house, "RoofRidge", Vector3(0.0, 3.52, 0.0), Vector3(6.25, 0.16, 0.22), timber_material)
+	_add_box(house, "DoorFrame", Vector3(0.0, 0.88, 2.59), Vector3(1.22, 1.82, 0.16), timber_material)
+	_add_box(house, "Door", Vector3(0.0, 0.82, 2.69), Vector3(0.95, 1.65, 0.12), plaster_material)
+	_add_box(house, "DoorHandle", Vector3(0.31, 0.86, 2.77), Vector3(0.08, 0.12, 0.05), stone_material)
 	_add_box(house, "WindowLeft", Vector3(-1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
 	_add_box(house, "WindowRight", Vector3(1.9, 1.7, 2.57), Vector3(0.82, 0.72, 0.10), stone_material)
+	_add_box(house, "WindowLintelLeft", Vector3(-1.9, 2.12, 2.60), Vector3(1.0, 0.12, 0.16), timber_material)
+	_add_box(house, "WindowLintelRight", Vector3(1.9, 2.12, 2.60), Vector3(1.0, 0.12, 0.16), timber_material)
+	_add_box(house, "EntryStep", Vector3(0.0, 0.12, 2.95), Vector3(1.55, 0.24, 0.72), stone_material)
+	_add_box_collision(house, "EntryStepCollision", Vector3(0.0, 0.12, 2.95), Vector3(1.55, 0.24, 0.72))
+	_add_box(house, "Chimney", Vector3(-2.15, 4.05, -1.35), Vector3(0.72, 1.25, 0.72), stone_material)
+	_add_box_collision(house, "ChimneyCollision", Vector3(-2.15, 4.05, -1.35), Vector3(0.72, 1.25, 0.72))
+	var nameplate := Label3D.new()
+	nameplate.name = "BuildingNameplate"
+	nameplate.text = label.to_upper()
+	nameplate.position = Vector3(0.0, 2.42, 2.78)
+	nameplate.font_size = 20
+	nameplate.modulate = Color(0.88, 0.82, 0.68)
+	nameplate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	house.add_child(nameplate)
+
+func _house_description(label: String) -> String:
+	match label:
+		"North Gate Inn":
+			return "A modest inn for travellers arriving by the northern road. Its shutters are open, though the common room seems quieter than a road-facing inn ought to be."
+		"Crown Road Workshop":
+			return "A Crown-contracted workshop for hinges, cart fittings and road repairs. A slate by the door lists routine maintenance orders and a growing backlog of lantern brackets."
+		"Edrath Storehouse":
+			return "A Crown storehouse for road provisions and market supplies. Its loading doors are barred from the street; stamped inventory marks suggest the contents are carefully accounted for."
+		"Crown Registry":
+			return "The north ward's registry annex. Residents bring tenancy records, trade permissions and petitions here before they reach the central offices."
+		"Lanternwright Hall":
+			return "A craft hall responsible for maintaining the Crown's road lanterns. Spare glass, brass fittings and soot-darkened tools are visible through the high windows."
+		"North Quarter Residence":
+			return "A family residence above the north ward's busy road. A small household mark has been carved beside the door, worn smooth by years of passing hands."
+		"Mason's Residence":
+			return "A mason's home, built with heavier stonework than its neighbours. A stack of dressed blocks rests beneath the side wall, ready for the next repair contract."
+		"North Road Farm":
+			return "A small roadside farm supplying vegetables and grain to the northern market. The fields beyond the house are modest, but carefully tended."
+		"Roadside Cottage":
+			return "A quiet cottage set back from the road. Its repaired roof and fresh firewood suggest someone still tends the place, even when travellers are scarce."
+		"Wayfarer Store":
+			return "A little provisions store serving caravans before they reach Edrath's gate. Several empty hooks hang beneath the eaves where travel goods once stood."
+		_:
+			return "A building in Edrath's northern ward. Its purpose is known to the people who live and work along this road."
 
 func _build_route_signpost() -> void:
 	var signpost := Node3D.new()
