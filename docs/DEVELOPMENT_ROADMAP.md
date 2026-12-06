@@ -56,7 +56,9 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
 - [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI now launches the preview scene headlessly as a runtime smoke test.
 - [x] Add a reusable mobile-first pilot-station UI prototype with primary controls, collapsible secondary systems and telemetry hooks (UI only; no flight model or vessel wiring yet).
-- [ ] Connect pilot-station signals to a forgiving flight handling model and instrument feedback.
+- [x] Connect pilot-station signals to a first deterministic arcade flight controller; thrust, lift, steering, stabilisation, rotor balance, trim, lantern output and reserve routing affect the prototype state (initial implementation; gameplay tuning pending).
+- [x] Add live heading, altitude, speed, fuel, wind and lantern telemetry; story fuel reserve drains even with careful piloting.
+- [ ] Tune mobile touch layout and handling after visual/device testing; implement weather escalation, instrument anomaly and emergency glider sequence.
 
 ## Stage 1 — First playable forest slice
 
@@ -179,3 +181,16 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Add standalone `scenes/pilot_station_preview.tscn` and repository-integrity checks for its control-signal contract.
 - [x] Extend GitHub Actions to launch the lighthouse and pilot-station previews headlessly (new run pending).
 - [ ] Connect emitted pilot inputs to the vessel flight model; no physics, crew roles, or story-event logic is implemented by this UI pass.
+
+
+### First playable flight-controller pass — 2026-12-06
+
+- [x] Add `scripts/opening_flight_controller.gd` and `scenes/opening_flight_prototype.tscn` to instantiate the vessel and pilot station together.
+- [x] Connect all primary and secondary pilot controls to a deterministic arcade flight model: forward speed, heading, climb rate, stabilisation, rotor imbalance, trim and reserve boost.
+- [x] Connect lantern output to the vessel's great-lantern light energy and rotor setting to rotor animation speed.
+- [x] Add live telemetry updates and a guaranteed finite fuel reserve that drains based on thrust, lantern use and reserve routing; depleted reserve limits engine thrust rather than ending the prototype.
+- [x] Add a headless CI launch step for the integrated opening-flight prototype and repository checks for the controller contract.
+- [ ] Verify the integrated scene passes Godot CI; tune handling and HUD composition in the editor and on the target phone.
+- [ ] Add wind/weather escalation, the unexplained instrument event, crew actions and guarded glider release as separate later milestones.
+
+**Scope note:** This is a first playable systems prototype, not the complete opening sequence. The current steering control is a single yaw axis; there is no full pitch/roll pilot input, collision, world route, multiplayer role assignment, crew interaction, landing or escape yet.
