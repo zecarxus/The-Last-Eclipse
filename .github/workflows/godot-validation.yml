@@ -46,6 +46,9 @@ jobs:
       - name: Launch main scene briefly
         run: godot --headless --path . --quit-after 5
 
+      - name: Launch northern approach preview briefly
+        run: godot --headless --path . res://scenes/northern_approach_preview.tscn --quit-after 5
+
       - name: Launch flying lighthouse preview briefly
         run: godot --headless --path . res://scenes/flying_lighthouse_preview.tscn --quit-after 5
 
