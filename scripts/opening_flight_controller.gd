@@ -31,7 +31,9 @@ var telemetry_clock := 0.0
 var wind_strength := 0.0
 var wind_direction := 1.0
 var flight_heading := 0.0
-var status_label: Label
+var tutorial_step := 0
+var saw_starboard_turn := false
+var saw_stabilisation_off := false
 
 
 func _ready() -> void:
@@ -40,6 +42,7 @@ func _ready() -> void:
 	_build_camera()
 	_build_station()
 	_update_telemetry()
+	_update_tutorial()
 
 
 func _physics_process(delta: float) -> void:
@@ -84,6 +87,7 @@ func _physics_process(delta: float) -> void:
 	if telemetry_clock >= 0.2:
 		telemetry_clock = 0.0
 		_update_telemetry()
+		_update_tutorial()
 
 
 func _build_world() -> void:
@@ -168,6 +172,35 @@ func _update_telemetry() -> void:
 		"wind": "%s %d m/s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0)],
 		"lantern": lantern_text
 	})
+
+
+
+func _update_tutorial() -> void:
+	if station == null:
+		return
+	match tutorial_step:
+		0:
+			station.call("set_instruction", "DEPARTURE CHECK — Raise thrust above 50% to build forward speed.")
+			if thrust >= 0.5:
+				tutorial_step = 1
+		1:
+			station.call("set_instruction", "LIFT — Raise lift above 60% and let the lighthouse begin climbing.")
+			if lift >= 0.6 and vessel.position.y > 0.35:
+				tutorial_step = 2
+		2:
+			station.call("set_instruction", "STEERING — Turn gently to starboard, then bring the helm back to centre.")
+			if steering > 0.25:
+				saw_starboard_turn = true
+			if saw_starboard_turn and absf(steering) < 0.08:
+				tutorial_step = 3
+		3:
+			station.call("set_instruction", "STABILISATION — Switch it off briefly, then turn it back on.")
+			if not stabilisation:
+				saw_stabilisation_off = true
+			if saw_stabilisation_off and stabilisation:
+				tutorial_step = 4
+		_:
+			station.call("set_instruction", "FAMILIARISATION COMPLETE — Try the secondary systems when ready. The reserve is finite.")
 
 
 func _compass_direction(degrees: float) -> String:
