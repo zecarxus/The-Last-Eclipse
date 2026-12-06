@@ -446,7 +446,21 @@ Keep these as mood/timing references only. No recordings have been bundled or cl
 
 **Next action:** Check Actions for the latest main commit. If green, build stream-bank readability and the southern forest exit / northern-approach threshold. Preserve the owner-supplied moonlit cobalt and warm-light mood; do not add expensive effects before mobile profiling.
 
-## 23. How to update this handoff
+
+
+## 23. Western stream shoulder refinement — 2026-12-06
+
+- Replaced the broad dark strip underneath the water ribbon with two narrower raised bank shoulders, offset to either side of the stream bend.
+- Each shoulder samples the shared terrain height function at its own position.
+- Added a repository-integrity guard for the two-sided bank builder.
+- Updated the Chapter One blockout and roadmap.
+- Source commit: c03ca09 — “Shape western stream bank shoulders”.
+- This remains visual-only geometry: no water physics, wading, bridge, crossing interaction or shoreline collision.
+- Latest source and documentation workflows are pending; check the newest main commit's Actions run before claiming validation.
+
+**Next action:** Verify the current terrain/trail/stream changes in Godot headless CI. Then build the forest's southern/northern transition and first approach greybox, using the world atlas to avoid inventing locked geography.
+
+## 24. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
