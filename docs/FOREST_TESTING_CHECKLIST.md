@@ -185,3 +185,15 @@ Do not mark a section passed based only on reading the source. Attach screenshot
 - [ ] Confirm the communicator prop is visible on the player and the five companion placeholders.
 - [ ] Confirm no claim is made that inventory use, item transfer, saving or voice chat is functional.
 - [ ] Repeat on Samsung Galaxy A04s after a debug APK is available; record frame pacing, touch target usability and memory behaviour.
+
+
+## 2026-12-06 — Field evidence journal checks
+
+- [ ] Inspect the underground chamber monument to reveal its inscription.
+- [ ] Inspect the inscription and confirm Plate 01 — The Sixfold Inscription is recorded once.
+- [ ] Confirm the NOTES HUD button becomes visible only after evidence is recorded.
+- [ ] Open NOTES and confirm the title and clue description are readable on a narrow phone viewport.
+- [ ] Close NOTES and confirm movement and inspection controls work again.
+- [ ] Inspect the same inscription again and confirm it does not create duplicate entries.
+- [ ] Confirm evidence currently resets after a new session; do not mistake runtime-only state for save persistence.
+- [ ] In future co-op testing, verify one peer's discovery is shared consistently with the rest of the party.
