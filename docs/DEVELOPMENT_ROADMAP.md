@@ -215,3 +215,15 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add independent pitch/roll pilot input only after the current mobile control layout is evaluated.
 
 **Scope note:** This remains a deterministic arcade model. The crosswind is a readable gameplay force, not a physically accurate aerodynamic simulation. Automated headless validation does not establish that the response feels right on a touchscreen.
+
+
+### Crosswind familiarisation and distant cloud scenery — 2026-12-06
+
+- [x] Add an explicit player-driven crosswind tutorial step after basic flight familiarisation.
+- [x] Require the pilot to adjust rotor balance until drift remains stable for a short hold, rather than merely reading an instruction.
+- [x] Add eight low-poly cloud bands along the opening flight corridor, built from shared mesh/material resources to limit mobile scene overhead.
+- [x] Extend repository validation for the tutorial hold condition and cloud-layer builder.
+- [ ] Inspect cloud silhouette, camera framing, HUD readability and rotor-balance response in the Godot editor and on a landscape phone.
+- [ ] Add changing weather and the first instrument anomaly only after this pass is visually reviewed.
+
+**Scope note:** Cloud bands are static scenic blockout geometry, not volumetric or dynamic weather. Drift stability is a simple arcade threshold, not a physical trim solution.
