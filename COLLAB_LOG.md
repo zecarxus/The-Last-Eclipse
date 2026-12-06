@@ -1052,3 +1052,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Architecture recommendation: retain ENet for game state, isolate voice behind a service, start with party voice, make push-to-talk/mute explicit, and preserve text chat as fallback.
 - No microphone permission, capture code, provider, signaling service, or voice transmission has been added.
 - GitHub Actions run #432 passed both repository validation and the Godot import/scene smoke-test matrix after the chat validator ordering fix. The latest docs/handoff commits have newer runs in progress; check current HEAD before reporting the entire branch green.
+
+
+## ChatGPT — 2026-12-06 — Proximity voice priority clarified
+
+- Owner clarified that proximity communication is important to the forest experience.
+- Updated `docs/VOICE_CHAT_PLAN.md`, `docs/MASTER_HANDOFF.md` and `docs/DEVELOPMENT_ROADMAP.md`: proximity voice is now the default/core voice requirement for the forest, with distance-based attenuation and a maximum hearing radius. Party-wide voice is a possible explicit override, not the default.
+- The design calls for trusted session membership and world-position handling, local/per-player mute, push-to-talk option, Android permission gating, text fallback and staged tests at close/medium/out-of-range distances.
+- No microphone capture, provider, voice transport, spatial attenuation code or audio transmission has been implemented. Exact hearing range and attenuation curve remain open until scale/device testing.
+- World atlas status remains draft/incomplete; the next map task must clarify whether the owner means the world atlas, the forest navigation map UI, or both before claiming either complete.
