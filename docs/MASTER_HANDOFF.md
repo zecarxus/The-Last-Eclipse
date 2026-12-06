@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — flying-lighthouse vessel blockout added  
-**Last inspected main commit:** pending latest flying-lighthouse source/validator/docs commits; Actions run #200 passed before the new vessel files were added. Recheck the latest run before claiming validation.  
+**Last refreshed:** 2026-12-06 — lighthouse preview smoke-test added to CI  
+**Last inspected main commit:** `52c81a3461502ddab3e52d73b8dcef8f5c675869` — Actions run #209 passed on the previous commit, including Godot 4.4.1 import/script parse and main-scene startup. The workflow now additionally launches the flying-lighthouse preview; its new run must be checked before claiming that preview smoke test passed.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -510,3 +510,12 @@ After meaningful work:
 - Never put private credentials, personal data or private chat transcripts in the repository. This is a project memory, not an export of the owner's private conversations.
 
 **Last handoff refresh:** 2026-12-06 — updated after Chapter One forest blockout planning and documentation reconciliation.
+
+
+### 25. Latest continuation — lighthouse preview CI coverage (2026-12-06)
+
+- Confirmed Actions run #209 completed successfully on commit `a0fee26eed4845be945dca370c3a4443fe8900de`: repository-integrity checks passed, Godot 4.4.1 imported/parsed the project, and the main forest scene launched briefly.
+- Added a separate CI step to launch `res://scenes/flying_lighthouse_preview.tscn` headlessly. This directly exercises the newly added vessel scene and preview controller rather than relying only on static string checks.
+- Workflow change committed to `main` as `52c81a3461502ddab3e52d73b8dcef8f5c675869`. The run triggered by this commit is pending and must be inspected before reporting preview runtime success.
+- Headless startup still cannot assess the visual silhouette, lighting quality, rotor proportions, or mobile performance. Those remain editor/device checks.
+- Next implementation after the preview test: add the first interactive pilot-station prototype with clearly separated primary controls and secondary system readouts; do not pretend that a cockpit UI is equivalent to a working flight model.
