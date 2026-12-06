@@ -1136,7 +1136,7 @@ func _build_hud() -> void:
 
 	help_label = Label.new()
 	help_label.name = "ControlHint"
-	help_label.text = "L STICK / WASD: MOVE   •   R STICK / MOUSE: LOOK"
+	help_label.text = "L STICK / WASD: MOVE   •   R STICK / SWIPE / MOUSE: LOOK"
 	help_label.add_theme_font_size_override("font_size", 14)
 	help_label.add_theme_color_override("font_color", Color(0.78, 0.80, 0.76))
 	layer.add_child(help_label)
