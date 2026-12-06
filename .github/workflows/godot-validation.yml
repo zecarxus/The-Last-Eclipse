@@ -6,10 +6,12 @@ on:
       - prototype/forest-slice-polish
       - prototype/character-presence
       - main
+      - build/android-debug-apk
   push:
     branches:
       - prototype/character-presence
       - main
+      - build/android-debug-apk
   workflow_dispatch:
 
 permissions:
