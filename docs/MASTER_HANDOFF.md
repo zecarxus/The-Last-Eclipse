@@ -460,7 +460,20 @@ Keep these as mood/timing references only. No recordings have been bundled or cl
 
 **Next action:** Verify the current terrain/trail/stream changes in Godot headless CI. Then build the forest's southern/northern transition and first approach greybox, using the world atlas to avoid inventing locked geography.
 
-## 24. How to update this handoff
+
+
+## 24. Southbound forest-exit corridor — 2026-12-06
+
+- Added a distinct southbound trail from the camp-side clearing toward the southern edge of the forest blockout.
+- Kept the existing northbound old-road spine and watchtower/caravan branches intact. The two routes now serve different spatial purposes: exploration/clue loop to the north, eventual Edrath-side exit to the south.
+- The southbound corridor is a provisional visual trail only; no separate northern-approach scene, gate, transition trigger or streaming boundary is implemented.
+- Added a validator guard and updated the Chapter One blockout and roadmap.
+- Source commit: 9ec0e06 — “Block out southbound forest exit trail”.
+- Latest workflow validation is pending; check the newest main commit before claiming the full terrain batch passes.
+
+**Next action:** Validate the terrain, trail, stream and southbound-exit batch. Then greybox the separate northern approach using the atlas's road/checkpoint/gate sequence without fixing the unresolved reason locals avoid the forest road.
+
+## 25. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
