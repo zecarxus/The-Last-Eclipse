@@ -7,7 +7,8 @@
 - Android-first, with the Samsung Galaxy A04s as the first real-device target.
 - Private parties of up to six players.
 - Keep existing ENet movement/session traffic working; voice should be a separate subsystem.
-- Party voice first. Proximity voice is a later optional feature, not a launch requirement.
+- **Proximity voice is a core communication requirement for the forest experience**, not a distant optional extra. Players should naturally hear nearby companions more clearly; voices should attenuate with distance and become inaudible beyond a designed range.
+- A party-wide / global voice mode may be offered later as an explicit toggle or special story mode, but it must not replace proximity as the default in-world behaviour.
 - Push-to-talk as the initial default, with clear mute and microphone-permission controls.
 - No microphone capture before the player explicitly enables voice and grants Android permission.
 - No recording or storage of voice by default.
@@ -56,10 +57,24 @@ References:
 
 - Keep ENet responsible for game state and the existing party/session roster.
 - Keep voice in its own subsystem and room/channel, keyed to the same private party identity.
-- Start with party-wide voice only. Do not add proximity attenuation until basic voice is stable.
+- Use the replicated player positions as inputs to a **server-authoritative proximity policy** or a trusted voice-provider spatial feature; do not trust arbitrary client-supplied distance claims.
+- Apply smooth distance attenuation, a clear maximum hearing radius, and a short fade rather than abrupt cut-offs. Exact radius and curve are gameplay-tuning decisions to be tested in the forest.
+- Preserve occlusion as a later refinement: terrain/buildings may dampen voices, but do not block speech until the basic distance model is reliable.
+- Keep a deliberate global/party-wide override separate from the default proximity channel.
 - Make mute state local and immediate; add a clear per-player mute indicator.
 - If the voice service fails, gameplay and text chat must continue.
 - Never send raw unbounded microphone buffers over the current transform RPC. Audio requires a proper media transport and codec strategy.
+
+## Proximity voice design requirements
+
+1. **Default mode:** proximity voice in the shared world. Nearby companions are audible; distant companions are not automatically heard just because they belong to the same party.
+2. **Spatial behaviour:** use world-space player positions, a configurable maximum range, smooth attenuation and a short fade at the boundary. The listener should not hear their own transmitted voice.
+3. **Party boundaries:** only members of the same private session can exchange voice. Proximity never exposes audio to other sessions.
+4. **Controls:** local mute, per-player mute, push-to-talk option, microphone permission state and an obvious voice-enabled indicator. Muting must take effect locally immediately.
+5. **Fallback:** text chat remains available if voice is disabled, denied, unsupported or disconnected.
+6. **Mobile constraints:** test speaker/headphone routing, echo, background/resume, low-end Android performance and network loss on the Samsung Galaxy A04s.
+7. **Future occlusion:** walls, dense structures and terrain can reduce audibility only after basic proximity attenuation works. Do not add costly per-frame raycasts for every player as the first implementation.
+8. **Testing:** verify two players at close, medium and out-of-range distances, then test six-player load and reconnects. No final range is locked until tested against forest scale.
 
 ## Not done
 
