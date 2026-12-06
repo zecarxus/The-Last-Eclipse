@@ -436,7 +436,9 @@ func _build_forest_trails() -> void:
 		[Vector2(-1.5, -9.0), Vector2(-4.5, -12.8), Vector2(-7.0, -15.0), Vector2(-12.0, -17.0), Vector2(-18.0, -20.0)],
 		[Vector2(-1.0, -20.0), Vector2(6.0, -23.5), Vector2(11.0, -25.0), Vector2(16.0, -27.0)],
 		[Vector2(-2.0, -30.0), Vector2(-0.5, -33.0), Vector2(1.0, -35.0)],
-		[Vector2(0.0, 1.0), Vector2(-5.0, -1.5), Vector2(-9.0, -2.5), Vector2(-13.0, -4.0)]
+		[Vector2(0.0, 1.0), Vector2(-5.0, -1.5), Vector2(-9.0, -2.5), Vector2(-13.0, -4.0)],
+		# Separate southbound route toward the forest's eventual Edrath-side exit.
+		[Vector2(0.0, 2.0), Vector2(1.2, 7.0), Vector2(3.4, 13.0), Vector2(4.8, 20.0), Vector2(3.6, 27.0), Vector2(1.5, 34.0), Vector2(0.0, 41.0)]
 	]
 	var trail_root := Node3D.new()
 	trail_root.name = "AuthoredForestTrails"
@@ -451,7 +453,7 @@ func _build_forest_trails() -> void:
 
 	for route_index in range(routes.size()):
 		var route: Array = routes[route_index]
-		var route_width := 2.45 if route_index == 0 else 1.55
+		var route_width := 2.45 if route_index == 0 else (2.0 if route_index == 6 else 1.55)
 		for point_index in range(route.size() - 1):
 			var start: Vector2 = route[point_index]
 			var finish: Vector2 = route[point_index + 1]
