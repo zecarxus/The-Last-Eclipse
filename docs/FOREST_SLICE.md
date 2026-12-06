@@ -111,3 +111,15 @@ The barbecue and inventory viewer are prototype interactions. The barbecue does 
 - Inspecting the underground chamber inscription records Plate 01 — The Sixfold Inscription, an authored entry attributed to the Researcher's plate camera.
 - This proves the first evidence interaction loop: inspect clue → record evidence → review in journal.
 - It is not a real photo capture, and the journal currently resets when the scene/session is restarted. Persistence and multiplayer synchronisation remain future work.
+
+
+## 2026-12-06 — Forest-to-northern-approach connection
+
+The northern approach is no longer only a standalone preview. The main forest scene now instantiates the same region scene as an embedded world extension:
+- The forest terrain ends at its existing southern boundary (Z +45).
+- The approach region is offset to Z +100; its southbound roadhead begins near world Z +42, aligned with the forest's final trail.
+- In embedded mode the approach terrain starts at local Z -54 (world Z +46), avoiding a large overlap with the forest ground.
+- The embedded region reuses the forest's existing world environment and camera; its standalone preview still creates its own environment and preview camera.
+- The route continues past roadside building placeholders and a patrol shelter toward the distant Edrath gate silhouette.
+
+This is a continuous greybox in the main scene, not a finished region transition system. The party is not transferred between scenes, and no gate interaction, NPC behaviour, interiors, streaming or save-state handoff exists yet. Terrain seam, collision continuity and visual readability still require a manual editor/device run.
