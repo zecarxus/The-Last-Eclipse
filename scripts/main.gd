@@ -26,6 +26,11 @@ var inventory_overlay: Control
 var inventory_panel: PanelContainer
 var inventory_selector: OptionButton
 var inventory_content: Label
+var barbecue_dialogue_overlay: Control
+var barbecue_dialogue_panel: PanelContainer
+var barbecue_dialogue_label: Label
+var barbecue_dialogue_lines: Array[String] = []
+var barbecue_dialogue_index: int = 0
 var reunion_search_markers: Array[Node3D] = []
 var pause_overlay: Control
 var pause_button: Button
@@ -1157,6 +1162,7 @@ func _build_hud() -> void:
 	_build_pause_menu(layer)
 	_build_network_panel(layer)
 	_build_inventory_panel(layer)
+	_build_barbecue_dialogue(layer)
 	NetworkSession.session_state_changed.connect(_on_network_state_changed)
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
 	NetworkSession.transform_received.connect(_on_remote_transform_received)
@@ -1212,6 +1218,13 @@ func _layout_hud() -> void:
 		inventory_panel.offset_right = inventory_width * 0.5
 		inventory_panel.offset_top = -inventory_height * 0.5
 		inventory_panel.offset_bottom = inventory_height * 0.5
+	if barbecue_dialogue_panel:
+		var dialogue_width := minf(680.0, width - 28.0)
+		var dialogue_height := minf(260.0, height - 32.0)
+		barbecue_dialogue_panel.offset_left = -dialogue_width * 0.5
+		barbecue_dialogue_panel.offset_right = dialogue_width * 0.5
+		barbecue_dialogue_panel.offset_top = -dialogue_height * 0.5
+		barbecue_dialogue_panel.offset_bottom = dialogue_height * 0.5
 
 
 func _build_inventory_panel(layer: CanvasLayer) -> void:
@@ -1315,6 +1328,100 @@ func _refresh_inventory_panel(index: int) -> void:
 	for line in lines:
 		inventory_text += line + "\n"
 	inventory_content.text = inventory_text.strip_edges()
+
+
+func _build_barbecue_dialogue(layer: CanvasLayer) -> void:
+	barbecue_dialogue_overlay = Control.new()
+	barbecue_dialogue_overlay.name = "BarbecueDialogueOverlay"
+	barbecue_dialogue_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	barbecue_dialogue_overlay.visible = false
+	barbecue_dialogue_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	barbecue_dialogue_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(barbecue_dialogue_overlay)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.01, 0.015, 0.025, 0.60)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	barbecue_dialogue_overlay.add_child(shade)
+
+	barbecue_dialogue_panel = PanelContainer.new()
+	barbecue_dialogue_panel.name = "BarbecueDialoguePanel"
+	barbecue_dialogue_panel.anchor_left = 0.5
+	barbecue_dialogue_panel.anchor_top = 0.5
+	barbecue_dialogue_panel.anchor_right = 0.5
+	barbecue_dialogue_panel.anchor_bottom = 0.5
+	barbecue_dialogue_panel.custom_minimum_size = Vector2(320, 220)
+	barbecue_dialogue_overlay.add_child(barbecue_dialogue_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 14)
+	barbecue_dialogue_panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "THE REUNION"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	layout.add_child(heading)
+
+	barbecue_dialogue_label = Label.new()
+	barbecue_dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	barbecue_dialogue_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	barbecue_dialogue_label.custom_minimum_size = Vector2(280, 90)
+	layout.add_child(barbecue_dialogue_label)
+
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 12)
+	layout.add_child(actions)
+
+	var next_button := Button.new()
+	next_button.text = "CONTINUE"
+	next_button.custom_minimum_size = Vector2(150, 48)
+	next_button.pressed.connect(_advance_barbecue_dialogue)
+	actions.add_child(next_button)
+
+	var skip_button := Button.new()
+	skip_button.text = "SKIP"
+	skip_button.custom_minimum_size = Vector2(100, 48)
+	skip_button.pressed.connect(_skip_barbecue_dialogue)
+	actions.add_child(skip_button)
+
+
+func _start_barbecue_dialogue() -> void:
+	barbecue_dialogue_lines = [
+		"THE ORGANISER: Everyone accounted for?",
+		"THE PILOT: All six. Though the lighthouse may have had a different opinion.",
+		"THE VETERAN: I've had worse landings. Not many.",
+		"THE NEGOTIATOR: We survived. The contract still expects us in Edrath.",
+		"THE RESEARCHER: Before we move, compare what each of us saw. Some details don't match.",
+		"THE UNPREDICTABLE ONE: Can we do that after eating? I didn't survive the sky to skip dinner.",
+		"THE ORGANISER: Eat first. Then we find the road."
+	]
+	barbecue_dialogue_index = 0
+	barbecue_dialogue_overlay.visible = true
+	_show_barbecue_dialogue_line()
+
+
+func _show_barbecue_dialogue_line() -> void:
+	if barbecue_dialogue_index < 0 or barbecue_dialogue_index >= barbecue_dialogue_lines.size():
+		barbecue_dialogue_overlay.visible = false
+		return
+	barbecue_dialogue_label.text = barbecue_dialogue_lines[barbecue_dialogue_index]
+
+
+func _advance_barbecue_dialogue() -> void:
+	barbecue_dialogue_index += 1
+	if barbecue_dialogue_index >= barbecue_dialogue_lines.size():
+		barbecue_dialogue_overlay.visible = false
+		status_label.text = "A quiet meal, a little laughter, and six people still travelling together."
+	else:
+		_show_barbecue_dialogue_line()
+
+
+func _skip_barbecue_dialogue() -> void:
+	barbecue_dialogue_overlay.visible = false
+	status_label.text = "The crew finishes the meal and prepares to continue."
 
 
 func _build_pause_menu(layer: CanvasLayer) -> void:
@@ -1659,8 +1766,9 @@ func _on_interactable_inspected(target: Node3D) -> void:
 			status_label.text = "A rare quiet moment beneath the trees"
 		return
 	if target == barbecue_memory:
-		status_label.text = "For a little while, nobody talks about the crash. The six of you eat together beside the fire."
+		status_label.text = "The six of you gather around the barbecue."
 		objective_label.text = "The crew is reunited. Explore the forest when you are ready."
+		_start_barbecue_dialogue()
 		return
 	if target.has_meta("companion_index"):
 		var companion_index := int(target.get_meta("companion_index"))
