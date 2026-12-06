@@ -88,6 +88,12 @@ if "func _is_near_forest_route(point: Vector2, clearance: float) -> bool:" not i
     errors.append("scripts/main.gd: procedural placement does not protect authored trail corridors")
 if "_is_near_forest_route(point, 3.2)" not in main_script:
     errors.append("scripts/main.gd: tree placement is not excluded from trail corridors")
+if "func _create_forest_terrain_mesh(material: StandardMaterial3D) -> ArrayMesh:" not in main_script or "ground_mesh.mesh = _create_forest_terrain_mesh(ground_material)" not in main_script:
+    errors.append("scripts/main.gd: generated forest terrain mesh is not connected")
+if "ground_mesh.mesh.create_trimesh_shape()" not in main_script:
+    errors.append("scripts/main.gd: shaped forest terrain collision is missing")
+if "func _build_forest_stream() -> void:" not in main_script or "_build_forest_stream()" not in main_script:
+    errors.append("scripts/main.gd: western forest stream blockout is not connected")
 
 if "if is_finite(parsed_sensitivity):" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
