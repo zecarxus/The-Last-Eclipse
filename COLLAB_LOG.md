@@ -1089,3 +1089,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Both fixtures use the existing shared interaction system; neither is yet a functional inventory, crafting, repair or quest system.
 - Extended repository validation to require the builders, inspection descriptions, interactable registration and collision hooks.
 - **Verification:** awaiting/checking the latest GitHub Actions run. Visual placement, interaction range, Android export and Samsung Galaxy A04s testing remain outstanding.
+
+
+## ChatGPT — 2026-12-06 — Blender asset pipeline foundation
+
+- Added tools/blender/generate_edrath_kit.py, a Blender Python generator for an original low-poly Registry facade module, petition chest and Lanternwright workbench, with GLB export.
+- Added docs/BLENDER_ASSET_PIPELINE.md with Blender requirements, run commands, output path and Godot/mobile integration checks.
+- Extended tools/validate_project.py to check generator presence, required builders/export target and Python syntax without importing bpy.
+- **Important limitation:** Blender is not installed in this assistant container. The generator is committed but has not been executed; no .blend or .glb output exists yet, and Godot still uses the greybox builders.
