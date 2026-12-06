@@ -185,6 +185,16 @@ else:
             errors.append(f"Edrath entry: missing inhabited-street element {required_citizen}")
     if 'citizen.add_to_group("interactables")' not in approach_script or 'citizen.set("description", spoken_text)' not in approach_script:
         errors.append("Edrath entry: citizen placeholders must use the shared inspection system")
+    for required_collision in [
+        "func _add_box_collision(parent: Node3D, body_name: String, local_position: Vector3, dimensions: Vector3) -> void:",
+        '_add_box_collision(house, "HouseCollision"',
+        '_add_box_collision(stall, "CounterCollision"',
+        '_add_box_collision(gate, "GateLintelCollision"',
+        'collision_body.name = "CitizenCollisionBody"',
+        'collision.name = "CitizenCollision"',
+    ]:
+        if required_collision not in approach_script:
+            errors.append(f"Edrath entry: missing street collision feature {required_collision}")
     if 'path="res://scripts/northern_approach_preview.gd"' not in approach_scene:
         errors.append("northern approach: preview scene is not connected to its script")
 
