@@ -98,6 +98,8 @@ if "var bank_normal := Vector2(delta.y, -delta.x).normalized()" not in main_scri
     errors.append("scripts/main.gd: western stream bank shoulders are missing")
 if "var pieces := maxi(1, int(ceil(segment_length / 1.5)))" not in main_script or "var piece_start := start.lerp(finish, t0)" not in main_script:
     errors.append("scripts/main.gd: forest trail ribbons are not subdivided to follow terrain elevation")
+if "Vector2(0.0, 41.0)" not in main_script or "2.0 if route_index == 6 else 1.55" not in main_script:
+    errors.append("scripts/main.gd: southbound forest exit trail is missing")
 
 if "if is_finite(parsed_sensitivity):" not in main_script:
     errors.append("scripts/main.gd: saved camera sensitivity is not checked for finite values")
