@@ -278,11 +278,11 @@ This is only a source-level foundation:
 - no reconnect, host migration, invite codes, relay or internet matchmaking;
 - two-device LAN test is required before expansion.
 
-**Strategic priority changed:** do not spend the next work batch adding more multiplayer. Focus on world atlas/map first, while leaving current network foundation intact.
+**Historical planning note (2026-12-05):** the initial map-first direction paused new multiplayer expansion while the world atlas was drafted. Subsequent work has added a separate northern-approach/Edrath blockout and a basic text-chat prototype. Current priorities are recorded in the latest continuation checkpoint at the end of this file; do not treat this earlier note as the current task list.
 
 ### Android export
 
-No APK exists. No verified `export_presets.cfg`. No Android export workflow has produced an APK. Do not tell the owner to test yet.
+**Historical status at the time this section was first written (2026-12-05):** no APK or Android export workflow existed. This was superseded on 2026-12-06 by the successful ARM64 debug APK export recorded in the Android export verification checkpoint at the end of this file. The APK still requires manual installation and launch on the Samsung Galaxy A04s.
 
 Before APK is called ready:
 1. Generate/verify Godot 4.4.1 Android export preset.
@@ -305,7 +305,9 @@ See `docs/ANDROID_EXPORT.md`.
 - Distinguish “source implemented”, “headless import/smoke passed”, “editor checked”, “device tested” and “multiplayer tested”.
 - The roadmap must never mark features complete merely because code exists.
 
-## 11. Current repository state and recent commits
+## 11. Historical repository state and recent commits (2026-12-05)
+
+The following commit list describes the `main` branch at the time this section was first written. Current Android/build work is on `build/android-debug-apk`; see the latest continuation checkpoint at the end of this file.
 
 **Default branch:** `main`.  
 **Latest inspected commit at handoff creation:** `21728a86dfbfb69ad2d78122d1389fa3a72fd9ed` — “Document first remote player presence and movement replication” (2026-12-05).
@@ -324,7 +326,9 @@ At last recorded check, Actions run #154 for commit `21728a86` was still in prog
 
 Older documentation may contain stale statements about feature branches, PRs or older implementation status. Prefer this handoff plus the live `main` source and newest roadmap. Update stale specialist documents when encountered.
 
-## 12. Immediate next actions
+## 12. Historical next actions (superseded by the latest continuation checkpoint)
+
+The following list records the original map-first work plan from 2026-12-05. It is retained for project history; follow the current continuation checkpoint at the end of this file instead.
 
 1. **Check current main and CI:** verify the latest commit and current Godot Actions results before treating new source as validated.
 2. **Inspect map source documents:** `docs/WORLD_ATLAS.md`, `docs/GAME_DESIGN.md`, `docs/STORY_BIBLE.md`, `docs/MAIN_STORY_FRAMEWORK.md`, and roadmap.
