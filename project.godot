@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 
-config/name="The New Eclipse"
+config/name="The Last Eclipse"
 run/main_scene="res://scenes/main.tscn"
 
 [display]
