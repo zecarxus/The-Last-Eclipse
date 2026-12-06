@@ -12,6 +12,8 @@ def require_file(relative: str, source: str) -> None:
         errors.append(f"{source}: missing referenced file {relative}")
 
 project = (ROOT / "project.godot").read_text(encoding="utf-8")
+if 'config/name="The Last Eclipse"' not in project:
+    errors.append("project.godot: application name must match The Last Eclipse")
 main_scene = re.search(r'^run/main_scene="res://([^"]+)"', project, re.MULTILINE)
 if not main_scene:
     errors.append("project.godot: run/main_scene is missing or malformed")
