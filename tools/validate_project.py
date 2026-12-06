@@ -168,7 +168,10 @@ else:
         "func _on_lift_changed(value: float) -> void:",
         "func _on_steering_changed(value: float) -> void:",
         "fuel_burn_per_second",
-        "station.call(\"update_telemetry\"",
+        "lateral_drift_velocity",
+        "crosswind_force = wind_strength * wind_direction * 1.35 - rotor_balance * 0.75",
+        "\"DRIFT %s\"",
+        "station.call(\"update_telemetry\""
     ]:
         if required not in flight_script:
             errors.append(f"scripts/opening_flight_controller.gd: missing flight integration contract {required}")
