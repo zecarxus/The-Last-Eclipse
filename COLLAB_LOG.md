@@ -892,3 +892,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Godot Actions run #315 passed the dialogue source checkpoint: repository-integrity checks, Godot 4.4.1 import/parse and the configured headless smoke launches. Later commits are documentation-only; run #322 is checking the latest handoff update.
 
 **Next:** Confirm the latest run passes, then review the barbecue layout, text fit and mobile interaction sizes before starting the forest-to-Edrath transition.
+
+
+## ChatGPT — 2026-12-06 — First camera evidence mechanic
+
+- Added a Field Evidence journal overlay to the forest HUD, unlocked after the first discovery; NOTES button and J shortcut open it.
+- Inspecting the underground chamber inscription records Plate 01 — The Sixfold Inscription, tying the Researcher's fold-out plate camera to an actual story interaction.
+- Added repository validator checks for the panel, record function, evidence entry and unlock behaviour.
+- The evidence entry is authored text held only in runtime memory. No real photo capture, save persistence or multiplayer synchronisation yet. The ritual photograph remains planned for the later campaign.
+- GitHub Actions #325 and #326 were in progress at the time of this entry.
+
+**Next:** Verify Godot validation, then add a small shared clue-board interaction and evidence persistence design before extending the world.
