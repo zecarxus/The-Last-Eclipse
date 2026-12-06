@@ -782,3 +782,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added validator checks and a dedicated Godot Actions launch step for the preview scene.
 - **Important:** the preview is not yet connected to the forest exit. It is not a completed playable region; transition logic, NPCs, interactions, interiors and visual/manual navigation review remain.
 - Current map status: atlas planning is provisional and usable; forest is a partial playable blockout; northern approach now has a separate preview; no complete connected world map or Edrath capital exists yet.
+
+
+## 2026-12-06 — Forest-to-northern-approach integration
+
+- The main forest scene now preloads and instantiates `scenes/northern_approach_preview.tscn` as `NorthernApproachRegion`, offset +100 on Z.
+- The region script detects `embedded_region` metadata, skips its standalone environment/camera, and clips its terrain start to local Z -54 (world Z +46). This meets the forest's current +45 terrain edge while the roadhead begins around world Z +42.
+- The standalone northern approach preview remains available and still owns its camera/environment.
+- Added validator assertions for the main-scene integration and embedded terrain boundary.
+- **Status:** connected source-level greybox; main-scene Godot smoke test pending. Not yet manually checked for seam/collision or Android performance. This is not scene streaming, a party transfer, or a completed Edrath entry sequence.
+- Next: verify latest Actions runs; then add a readable wayfinding landmark/route signs and a gate-side approach interaction without making the gate an artificial wall.
