@@ -10,7 +10,10 @@ const ROAD_POINTS: Array[Vector2] = [
 	Vector2(2.0, -18.0),
 	Vector2(0.0, 2.0),
 	Vector2(-1.8, 22.0),
-	Vector2(0.0, 48.0)
+	Vector2(0.0, 48.0),
+	Vector2(0.0, 78.0),
+	Vector2(0.0, 105.0),
+	Vector2(0.0, 132.0)
 ]
 
 var terrain_material: StandardMaterial3D
@@ -31,6 +34,7 @@ func _ready() -> void:
 	_build_route_signpost()
 	_build_patrol_shelter()
 	_build_distant_gate()
+	_build_city_entry_block()
 	if not embedded:
 		_build_preview_camera()
 	print("The Last Eclipse — Northern Approach greybox loaded. Embedded: %s" % str(embedded))
@@ -84,9 +88,10 @@ func _build_terrain() -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half := 70.0
+	var z_end := 145.0
 	var step := 2.0
 	var z_start := -54.0 if bool(get_meta("embedded_region", false)) else -half
-	var z_count := int((half - z_start) / step)
+	var z_count := int((z_end - z_start) / step)
 	var x_count := int((half * 2.0) / step)
 	for zi in range(z_count):
 		for xi in range(x_count):
@@ -229,7 +234,8 @@ func _build_distant_gate() -> void:
 		_add_box(gate, "GateTower", Vector3(x, 7.0, 0.0), Vector3(4.2, 14.0, 4.2), stone_material)
 		_add_box(gate, "TowerCap", Vector3(x, 14.3, 0.0), Vector3(5.0, 0.7, 5.0), roof_material)
 	_add_box(gate, "GateLintel", Vector3(0.0, 10.5, 0.0), Vector3(11.0, 2.4, 3.8), stone_material)
-	_add_box(gate, "GateWall", Vector3(0.0, 3.2, -1.4), Vector3(10.0, 6.4, 1.8), stone_material)
+	_add_box(gate, "GateWallLeft", Vector3(-5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8), stone_material)
+	_add_box(gate, "GateWallRight", Vector3(5.5, 3.2, -1.4), Vector3(3.0, 6.4, 1.8), stone_material)
 	var sign := Label3D.new()
 	sign.name = "GatePreviewLabel"
 	sign.text = "EDRATH  •  NORTH GATE"
@@ -237,6 +243,76 @@ func _build_distant_gate() -> void:
 	sign.font_size = 44
 	sign.modulate = Color(0.78, 0.82, 0.84)
 	gate.add_child(sign)
+
+
+func _build_city_entry_block() -> void:
+	# The first street is deliberately small: it establishes an inhabited,
+	# functioning kingdom without pretending the whole city is complete.
+	_build_house(Vector3(-13.0, _terrain_height(-13.0, 88.0), 88.0), 0.18, 0.9, "North Gate Inn")
+	_build_house(Vector3(14.0, _terrain_height(14.0, 104.0), 104.0), -0.12, 0.85, "Crown Road Workshop")
+	_build_house(Vector3(-15.0, _terrain_height(-15.0, 123.0), 123.0), 0.32, 0.82, "Edrath Storehouse")
+	_build_market_stall()
+	_build_citizen(Vector3(2.4, _terrain_height(2.4, 55.0), 55.0), "North Gate Guard", "The guard checks the road with a tired, practised look. 'Keep your papers ready. The Crown has tightened entry rules since the last caravan failed to arrive. If you're bound for the city, use the main street and don't wander into the old western quarter.'", Color(0.22, 0.28, 0.34))
+	_build_citizen(Vector3(-2.0, _terrain_height(-2.0, 91.0), 91.0), "Market Seller", "The seller is arranging ordinary goods beneath a patched awning. 'Fresh lamp oil, dried apples, needles, and travel bread. Nothing exotic today, I'm afraid. The northern road has been quiet.'", Color(0.42, 0.25, 0.16))
+	_build_citizen(Vector3(2.0, _terrain_height(2.0, 114.0), 114.0), "Workshop Hand", "A workshop hand wipes soot from their palms. 'The Crown wants every road lantern checked before dusk. More work for us, less sleep for everyone else.'", Color(0.27, 0.32, 0.25))
+
+func _build_market_stall() -> void:
+	var stall := Node3D.new()
+	stall.name = "NorthGateMarketStall"
+	stall.position = Vector3(-5.0, _terrain_height(-5.0, 91.0), 91.0)
+	add_child(stall)
+	_add_box(stall, "Counter", Vector3(0.0, 0.82, 0.0), Vector3(3.8, 1.45, 1.35), timber_material)
+	_add_box(stall, "Awning", Vector3(0.0, 2.05, 0.0), Vector3(4.4, 0.18, 2.4), roof_material)
+	for x in [-1.55, 1.55]:
+		_add_box(stall, "AwningPost", Vector3(x, 1.5, -0.78), Vector3(0.14, 3.0, 0.14), timber_material)
+	for x in [-1.0, 0.0, 1.0]:
+		var crate := MeshInstance3D.new()
+		crate.name = "MarketCrate"
+		var crate_mesh := BoxMesh.new()
+		crate_mesh.size = Vector3(0.62, 0.42, 0.58)
+		crate_mesh.material = plaster_material
+		crate.mesh = crate_mesh
+		crate.position = Vector3(x, 1.68, 0.0)
+		stall.add_child(crate)
+
+func _build_citizen(origin: Vector3, title: String, spoken_text: String, clothing_color: Color) -> void:
+	var citizen := Node3D.new()
+	citizen.name = title.replace(" ", "")
+	citizen.position = origin
+	citizen.set_script(INTERACTABLE_SCRIPT)
+	citizen.set("display_name", title)
+	citizen.set("description", spoken_text)
+	citizen.add_to_group("interactables")
+	add_child(citizen)
+	var clothing := StandardMaterial3D.new()
+	clothing.albedo_color = clothing_color
+	clothing.roughness = 0.95
+	var body := MeshInstance3D.new()
+	body.name = "ClothingSilhouette"
+	var body_mesh := CapsuleMesh.new()
+	body_mesh.radius = 0.34
+	body_mesh.height = 1.35
+	body_mesh.material = clothing
+	body.mesh = body_mesh
+	body.position = Vector3(0.0, 0.92, 0.0)
+	citizen.add_child(body)
+	var head := MeshInstance3D.new()
+	head.name = "HeadSilhouette"
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.23
+	head_mesh.height = 0.46
+	head_mesh.material = plaster_material
+	head.mesh = head_mesh
+	head.position = Vector3(0.0, 1.78, 0.0)
+	citizen.add_child(head)
+	var name_label := Label3D.new()
+	name_label.name = "CitizenLabel"
+	name_label.text = title
+	name_label.position = Vector3(0.0, 2.25, 0.0)
+	name_label.font_size = 24
+	name_label.modulate = Color(0.84, 0.84, 0.78)
+	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	citizen.add_child(name_label)
 
 func _add_box(parent: Node3D, node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
 	var mesh_instance := MeshInstance3D.new()
@@ -252,7 +328,7 @@ func _build_preview_camera() -> void:
 	var camera := Camera3D.new()
 	camera.name = "ApproachPreviewCamera"
 	camera.position = Vector3(0.0, 13.0, -48.0)
-	camera.look_at(Vector3(0.0, 2.0, 32.0), Vector3.UP)
+	camera.look_at(Vector3(0.0, 2.0, 78.0), Vector3.UP)
 	camera.current = true
 	camera.fov = 62.0
 	add_child(camera)
