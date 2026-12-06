@@ -83,3 +83,14 @@ The owner has named these tracks as creative references for later scene timing a
 - “Resident Evil Drive” — Capcom
 
 These are reference markers, not cleared game assets. Until an appropriate licence is obtained, use original/licensed alternatives or explicit timed placeholders in the audio cue sheet. Never bundle the recordings or assume that a reference mention grants usage rights.
+
+
+## Flying-lighthouse silhouette
+
+The opening vessel must read as a lighthouse before it reads as an aircraft:
+- A tall central stone-and-metal tower with the great lantern clearly above the body.
+- Four separate, readable windmill-like flight mechanisms around the upper structure. Their rotation should be slow and mechanical, with restrained brass and dark iron details.
+- A broad lower deck/platform with six compact gliding boats visibly attached underneath.
+- Cool moonlit metal and stone, a blue-white lantern glow and a few warm windows to make the vessel feel inhabited.
+
+Keep the silhouette clean at a distance. Do not bury the four rotors in cables, fins or decorative machinery. The current procedural scene is a low-poly greybox for scale and composition, not the final art asset.
