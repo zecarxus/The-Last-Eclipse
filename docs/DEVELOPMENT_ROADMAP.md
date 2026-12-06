@@ -227,3 +227,6 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Add changing weather and the first instrument anomaly only after this pass is visually reviewed.
 
 **Scope note:** Cloud bands are static scenic blockout geometry, not volumetric or dynamic weather. Drift stability is a simple arcade threshold, not a physical trim solution.
+
+
+- [x] Reset the drift-hold timer when the pilot enters the crosswind lesson, so earlier stable moments cannot auto-complete the new objective.
