@@ -325,6 +325,8 @@ if "virtual A/B/X/Y face-button diamond" not in mobile_controls:
     errors.append("scripts/mobile_controls.gd: face-button touch targets are not excluded from stick capture")
 if 'func _toggle_view_mode() -> void:' not in main_script or 'view_mode_button.text = "B"' not in main_script:
     errors.append("scripts/main.gd: B face-button label must remain stable after switching views")
+if "func _style_face_button(button: Button, accent: Color) -> void:" not in main_script or "normal.corner_radius_top_left = 28" not in main_script:
+    errors.append("scripts/main.gd: ABXY controls are missing the circular gamepad button styling")
 if 'help_label.text = "L STICK / WASD: MOVE   •   R STICK / MOUSE: LOOK"' not in main_script:
     errors.append("scripts/main.gd: controller movement and camera hints are missing")
 
