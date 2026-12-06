@@ -203,3 +203,15 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Add input-driven tutorial progression for thrust, lift/climb, steering and stabilisation; progression depends on player actions rather than a timer.
 - [x] Extend repository checks for the tutorial state and instruction interface.
 - [ ] Run the integrated scene through the new Godot CI step; visually tune instruction placement and controls on a landscape phone screen.
+
+
+### Crosswind response and pilot correction — 2026-12-06
+
+- [x] Add a gentle lateral wind force so wind affects the vessel's path, not only its heading and visual roll.
+- [x] Connect rotor-balance input as a counter-force against crosswind drift.
+- [x] Expose LEFT / RIGHT / STABLE drift feedback in the wind telemetry.
+- [x] Update the completed familiarisation instruction to explain the new correction loop.
+- [ ] Tune wind strength, drift response and rotor-balance sensitivity through visual/editor testing and on-device play.
+- [ ] Add independent pitch/roll pilot input only after the current mobile control layout is evaluated.
+
+**Scope note:** This remains a deterministic arcade model. The crosswind is a readable gameplay force, not a physically accurate aerodynamic simulation. Automated headless validation does not establish that the response feels right on a touchscreen.
