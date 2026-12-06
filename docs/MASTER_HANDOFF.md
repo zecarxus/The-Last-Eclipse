@@ -638,3 +638,11 @@ After meaningful work:
 - Added a repository-integrity check for the intended deck elevation.
 - This reduces the likely step height at the banks but does not prove smooth player traversal. The capsule must still be tested in Godot, and the deck may need a slight grade to account for the sloping western shelf.
 - Latest prior map workflow #266 passed after the bridge and route validator correction. This height refinement needs its own fresh CI run.
+
+
+### 34. Bridge night-readability markers (2026-12-06)
+
+- Added four warm emissive low-poly marker lanterns around the bridge approaches.
+- Posts and glow spheres reuse shared meshes/materials within the bridge builder. No real-time point lights are added, keeping this a low-cost visual cue for mobile.
+- Added a validator contract for the marker geometry and emissive material.
+- Visual brightness and placement still require inspection from the player camera. This is a visual landmark improvement, not an interactable lantern system.
