@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — repository continuity audit and validator cleanup  
-**Last inspected main commit:** `b57d999d62ed76699a6540442e062fc7ab515336` (current `main` at audit).  
+**Last refreshed:** 2026-12-06 — first authored forest trail blockout  
+**Last inspected main commit:** pending latest forest-trail implementation commit and Actions result.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -395,7 +395,19 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 
 **Next action:** Continue the map-first implementation from `docs/CHAPTER_ONE_BLOCKOUT.md`: inspect the current forest generation and build the first authored trail/terrain pass without disturbing existing clue, camp, or interaction anchors. Re-run the Godot workflow after source changes.
 
-## 19. How to update this handoff
+
+## 19. First authored forest trail pass — 2026-12-06
+
+- Added deterministic trail ribbons in `scripts/main.gd` for the northbound old-road spine and branches connecting the survey marker, footprints and separated-crew search areas.
+- Added a shared point-to-segment corridor check and used it to keep both ground accents and tree scatter clear of the trail network.
+- Changed tree placement to use bounded resampling so it can still place up to 42 trees after route/landmark exclusions, rather than silently losing trees whenever a random candidate lands on a path.
+- Added validator guards to ensure the trail builder is connected and tree placement respects its route corridor.
+- Updated the Chapter One blockout and roadmap to distinguish the implemented trail ribbons from still-pending elevation, stream, collision and southern approach work.
+- The trails are visual blockout geometry over a flat ground plane; they have not been visually or device-tested yet.
+
+**Next action:** Check the queued Actions runs, then add controlled gentle terrain elevation/stream layout without breaking the existing player and story anchor coordinates. Do not call this a playable Android build.
+
+## 20. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
