@@ -162,6 +162,10 @@ else:
         "func _build_city_entry_block() -> void:",
         "func _build_city_district_expansion() -> void:",
         "func _build_public_well() -> void:",
+        "func _build_registry_petition_chest() -> void:",
+        "func _build_lanternwright_workbench() -> void:",
+        "RegistryPetitionChest",
+        "LanternwrightWorkbench",
         "func _build_street_lantern(x: float, z: float) -> void:",
         "func _build_district_noticeboard() -> void:",
         "Crown Registry",
@@ -189,8 +193,10 @@ else:
         errors.append("northern approach: physical route signpost is not registered or its warning is missing")
     if "var z_end := 235.0" not in approach_script or "Vector2(0.0, 220.0)" not in approach_script:
         errors.append("Edrath district: road and terrain must continue through the expanded north ward")
-    if "_build_city_district_expansion()" not in approach_script or "WellCollisionBody" not in approach_script or "LanternPostCollision" not in approach_script or "NoticeboardCollision" not in approach_script:
-        errors.append("Edrath district: civic landmarks and solid obstacle collision must be connected")
+    if "_build_city_district_expansion()" not in approach_script or "WellCollisionBody" not in approach_script or "LanternPostCollision" not in approach_script or "NoticeboardCollision" not in approach_script or "PetitionChestCollision" not in approach_script or "WorkbenchCollision" not in approach_script:
+        errors.append("Edrath district: civic landmarks, work props and solid obstacle collision must be connected")
+    if 'chest.add_to_group("interactables")' not in approach_script or 'bench.add_to_group("interactables")' not in approach_script or 'chest.set("description",' not in approach_script or 'bench.set("description",' not in approach_script:
+        errors.append("Edrath district: registry and lanternwright fixtures must use the shared inspection system")
     if 'gate, "GateWallLeft"' not in approach_script or 'gate, "GateWallRight"' not in approach_script or 'gate, "GateWall"' in approach_script:
         errors.append("Edrath entry: northern gate must retain an open central passage")
     for required_citizen in ["North Gate Guard", "Market Seller", "Workshop Hand", "NorthGateMarketStall"]:
