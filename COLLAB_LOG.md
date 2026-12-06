@@ -614,3 +614,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Verification:** Inspected current `scripts/main.gd`, `docs/WORLD_ATLAS.md`, roadmap and forest guide. No Godot runtime or visual test was performed. No gameplay code was modified.
 
 **Next action:** Review the proposed route hierarchy and chamber transition, then implement the forest greybox and northern approach. Preserve unresolved story mysteries and keep multiplayer expansion paused until the map milestone advances.
+
+
+---
+
+## ChatGPT — 2026-12-06 — Reconcile forest guide and validation notes
+
+**Status:** DOCUMENTATION CLEANUP — no gameplay source changed.
+
+**Files updated:**
+- `docs/FOREST_SLICE.md`: corrected the stale feature-branch reference to `main`, clarified that the forest guide covers the forest slice while the separate ENet/remote-proxy foundation exists elsewhere, and aligned the next milestone with the active map-first priority.
+- `docs/DEVELOPMENT_ROADMAP.md`: removed stale 2026-12-04 workflow run numbers and replaced them with current, non-brittle validation guidance.
+- `docs/MAIN_STORY_FRAMEWORK.md`: removed a duplicated pilot-failure paragraph without changing the design.
+
+**Verification:** Compared the documentation with current `main` source and the latest roadmap/handoff. No Godot runtime or Android test was performed.
+
+**Next action:** Continue from the Chapter One blockout plan; after map review, greybox the forest trails and northern approach.

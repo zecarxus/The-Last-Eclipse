@@ -54,7 +54,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Basic pause/settings interface (source implemented: pause/resume, restart and locally persisted camera sensitivity; runtime and device checks pending).
 - [ ] Performance baseline on target hardware.
 
-**Automated gate passing:** `.github/workflows/godot-validation.yml` imports the project in headless editor mode and launches the main scene briefly on pushes and pull requests. Latest push run #103 and pull-request run #102 passed on commit `5522702`; both Godot import/smoke and repository integrity checks succeeded. The subsequent reunion-feedback and documentation commits are now in runs #104–#108; repository-integrity jobs have passed so far, while Godot import/smoke jobs are still running. Earlier failures were on older commits and were corrected; a green workflow remains a parser/startup gate, not a substitute for visual, input, collision or device acceptance.
+**Automated gate:** `.github/workflows/godot-validation.yml` imports the project in Godot 4.4.1 headless editor mode, briefly launches the main scene, and runs repository/Markdown checks. Recent runs #155 and #157 passed on their respective commits. Always check the latest run for the current `main` SHA before reporting status; an older green run does not validate newer changes. A green workflow is only a parser/startup and repository-integrity gate, not a substitute for visual, input, collision, performance, Android or multiplayer acceptance.
 
 **Exit criteria:** A player can launch, move, look around, inspect clues and complete a short objective without a blocking bug. The automated import/smoke workflow passes, followed by the manual editor and Android acceptance checks.
 

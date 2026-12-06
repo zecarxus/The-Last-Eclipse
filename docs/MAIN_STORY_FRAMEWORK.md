@@ -157,7 +157,7 @@ The sequence therefore has two distinct outcomes:
 
 Do not turn the fuel shortage into a hidden timer that abruptly ends the sequence. Show the reserve dropping through readable gauges, warning lamps and crew observations. Give the pilot enough warning to understand the problem and participate in preparing the gliders. The final escape should feel like the consequence of a deteriorating journey, not a surprise fail state.
 
-**Failure should be layered, not predetermined by one joke or one button.** Poor piloting can make the situation worse, but even a careful pilot can be overwhelmed by depleted reserves, weather and the unexplained interruption. If the player flies well, the crash should still arise from circumstances the controls cannot fully solve. If the player flies badly, the crew should acknowledge the mistakes without turning the pilot into a cartoon or making the player feel that the entire story was decided by a single missed input.
+**Failure should be layered, not predetermined by one joke or one button.**
 
  Poor piloting can make the situation worse, but even a careful pilot can be overwhelmed by depleted reserves, weather and the unexplained interruption. If the player flies well, the crash should still arise from circumstances the controls cannot fully solve. If the player flies badly, the crew should acknowledge the mistakes without turning the pilot into a cartoon or making the player feel that the entire story was decided by a single missed input.
 

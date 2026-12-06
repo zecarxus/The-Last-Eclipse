@@ -1,6 +1,6 @@
 # Forest Exploration Slice — Prototype 01
 
-**Branch:** `prototype/character-presence` (based on `prototype/forest-slice-polish`)  
+**Branch:** `main` (current integrated project branch)  
 **Status:** Source prototype implemented; headless Godot import and brief main-scene smoke test pass in GitHub Actions. Editor visual review and Android device tests remain pending.
 
 ## Included
@@ -76,13 +76,13 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - Character is still a procedural placeholder: no production model, skeleton, IK, foot planting, authored animation clips, authored foliage or sound. The five camp companions reuse the same neutral rig with only small gear/scale differences; the six protagonists do not yet have individual visual designs, dialogue, reunion triggers or companion AI.
 - Trees are simple primitive meshes generated at startup; trunk collision is approximate and foliage has no collision. Small decorative ground stones are non-colliding and batched in one MultiMesh. Canopy silhouettes now vary through per-tree scale, rotation, height and restrained colour variation without adding extra canopy draw calls.
 - Atmospheric fog, cobalt night palette, warm waylight and drifting motes are first-pass placeholders; visual balance and mobile performance are unverified.
-- No jump, sprint, inventory, quest tracking, save system, multiplayer, chat or voice.
+- No jump, sprint, inventory, persistent quest/save system, shared clue state, chat or voice. A separate initial ENet lobby and remote-player proxy foundation now exists elsewhere in the project, but it has not been runtime-tested and is not integrated into forest interactions or campaign progression.
 - Touch layout is still a proof of concept and needs aspect-ratio/device testing.
 - The code has passed a headless Godot 4.4.1 import/script-parse step and a brief main-scene launch in CI. It has not yet been visually reviewed in the editor or tested on Android.
 
 ## Next milestone
 
-Import and run this branch in Godot 4, fix any parser/runtime issues, then validate the procedural character presentation, touch controls and surface-to-chamber transition on one Android device before adding authored assets or multiplayer.
+The active project priority is the world atlas and Chapter One geography. Use `docs/WORLD_ATLAS.md` and `docs/CHAPTER_ONE_BLOCKOUT.md` to build and review the forest greybox and northern approach before adding more multiplayer features or detailed authored assets. After the map blockout is stable, return to editor/device validation of character presentation, touch controls, collision and the surface-to-chamber transition. No Android device test has yet been completed.
 
 
 
