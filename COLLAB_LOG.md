@@ -720,3 +720,19 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Extended `.github/workflows/godot-validation.yml` with a separate headless launch of `res://scenes/flying_lighthouse_preview.tscn`, so CI exercises the standalone vessel preview and its procedural construction code.
 - Workflow commit: `52c81a3461502ddab3e52d73b8dcef8f5c675869`.
 - Visual inspection, flight controls, mobile performance and Android export remain outstanding.
+
+
+## ChatGPT — 2026-12-06 — Pilot-station UI prototype
+
+**Status:** SOURCE AND CI COVERAGE COMMITTED TO MAIN — Godot preview run pending.
+
+**Added:**
+- `scripts/pilot_station.gd` and `scenes/pilot_station.tscn` for a reusable mobile-first pilot interface.
+- `scenes/pilot_station_preview.tscn` for isolated UI startup testing.
+- Primary controls: thrust, lift, steering and stabilisation.
+- Collapsible secondary controls: rotor balance, trim, lantern output and reserve routing.
+- Telemetry update hooks: heading, altitude, speed, fuel reserve, wind and lantern state.
+- Explicit signals separate UI intent from the future flight model; the UI does not yet move the vessel or simulate flight.
+- Added validator checks and a GitHub Actions headless preview launch step for the pilot station, alongside the lighthouse preview.
+
+**Verification:** GitHub accepted the source and workflow changes. The new Actions run has not yet been confirmed; no visual editor, Android or touch-device test has occurred.
