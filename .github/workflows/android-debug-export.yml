@@ -1,4 +1,5 @@
 name: Android debug APK
+
 on:
   push:
     branches:
@@ -9,8 +10,94 @@ permissions:
   contents: read
 
 jobs:
-  workflow-syntax-check:
+  export-debug-apk:
+    name: Export and verify Android ARM64 debug APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: 4.4.1
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      GODOT_SILENCE_ROOT_WARNING: "1"
+      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/.ci-debug.keystore
+      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
     steps:
-      - name: Confirm workflow starts
-        run: echo "Android workflow runner started."
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Godot 4.4.1 Android SDK requirements
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" \
+            "build-tools;34.0.0" \
+            "platforms;android-34" \
+            "cmdline-tools;latest" \
+            "cmake;3.10.2.4988404" \
+            "ndk;23.2.8568313"
+
+      - name: Create temporary CI debug signing key
+        run: |
+          keytool -genkeypair -v -keystore "$GITHUB_WORKSPACE/.ci-debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Install matching Godot editor and export templates
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
+            --output "$RUNNER_TEMP/godot/editor.zip"
+          unzip -q "$RUNNER_TEMP/godot/editor.zip" -d "$RUNNER_TEMP/godot/editor"
+          sudo install "$RUNNER_TEMP/godot/editor/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
+            --output "$RUNNER_TEMP/godot/templates.tpz"
+          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          find "$RUNNER_TEMP/godot/templates" -type f \
+            \( -name android_debug.apk -o -name android_release.apk -o -name android_source.zip \) \
+            -exec cp {} "$HOME/.local/share/godot/export_templates/4.4.1.stable/" \;
+          echo "4.4.1.stable" > "$HOME/.local/share/godot/export_templates/4.4.1.stable/version.txt"
+          godot --version
+
+      - name: Configure Godot Android SDK paths
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOF
+
+      - name: Import project and export debug APK
+        run: |
+          mkdir -p build/android
+          godot --headless --editor --path . --import --quit
+          godot --headless --path . --export-debug "Android" build/android/TheLastEclipse-debug.apk
+
+      - name: Verify APK package and ARM64 native library
+        run: |
+          test -s build/android/TheLastEclipse-debug.apk
+          unzip -t build/android/TheLastEclipse-debug.apk
+          unzip -Z1 build/android/TheLastEclipse-debug.apk | grep -q '^lib/arm64-v8a/.*\.so$'
+          echo "Verified non-empty APK with ARM64 native code."
+
+      - name: Upload private-testing APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Last-Eclipse-Android-debug
+          path: build/android/TheLastEclipse-debug.apk
+          if-no-files-found: error
+          retention-days: 14
