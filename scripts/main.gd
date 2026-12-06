@@ -1939,5 +1939,6 @@ func _on_interactable_inspected(target: Node3D) -> void:
 
 func _toggle_view_mode() -> void:
 	player.toggle_view_mode()
-	view_mode_button.text = "FPP" if player.is_first_person else "TPP"
+	# Keep the controller glyph stable; the tooltip carries the active view state.
+	view_mode_button.text = "B"
 	view_mode_button.tooltip_text = "Current view: First-person" if player.is_first_person else "Current view: Third-person"
