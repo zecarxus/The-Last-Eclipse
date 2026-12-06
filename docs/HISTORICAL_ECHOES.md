@@ -19,6 +19,27 @@ Historical grounding:
 - Strato did not kill Brutus as an enemy combatant. Avoid presenting that as the historical sequence.
 - The encounter should not depict Brutus's death. Focus on the tense earlier moment and the player's choice.
 
+### Speaking cast and voice direction
+
+The project owner wants every NPC who speaks in this scene to have a distinct original synthetic voice, with dialogue written in an **Elizabethan / Shakespeare-inspired register**. This means elevated rhythm, wit, rhetorical turns and selective archaic phrasing—not mechanically replacing every modern word with "thou" or copying Shakespeare's lines.
+
+Provisional speaking roles:
+- **Brutus:** measured, educated, dignified and controlled under pressure. His intelligence should come through in what he chooses not to say.
+- **Antony's field commander:** persuasive, politically alert and quietly intimidating. Antony himself need not appear or speak; do not add him merely for name recognition.
+- **Roman soldier A:** alert and practical, with a younger or less seasoned delivery.
+- **Roman soldier B:** more experienced, wary and economical with words.
+
+Only characters with actual dialogue receive voice assets. If the final scene has additional speaking NPCs, each gets a distinct voice identity rather than sharing Brutus's voice. Non-speaking background soldiers do not need generated dialogue.
+
+Voice production plan:
+1. Finish and approve the complete scene script, including optional choice branches and all NPC lines.
+2. Cast and audition suitable HeyGen public voices for each role; do not generate final audio before the user approves the voice choices and script.
+3. Generate each approved role's lines as separate audio assets, keeping consistent voice settings across that character's lines.
+4. Add subtitles and text fallbacks; keep audio local in the game rather than requiring live TTS at runtime.
+5. Record the service, voice selection, generation date and usage-rights information in an asset manifest.
+
+Brutus's voice is an original fictional interpretation. No one knows what he actually sounded like. Avoid imitating a specific actor or copying dialogue from historical dramas.
+
 ## Discovery and party structure
 
 - One of the six mercenaries may discover the clearing while exploring. Do not make this a mandatory Chapter One objective.
@@ -34,38 +55,61 @@ Historical grounding:
 
 The intervention should be a short stealth/rescue/extraction encounter, not a large battle simulation. Avoid making historical violence the reward. The emotional reward is being noticed by a person from another age and receiving a line that feels impossible in the present.
 
+## Two additional optional quest candidates
+
+These are **brainstorming seeds, not approved canon or implementation tasks**. They should feel like separate, rare encounters, not three versions of the same rescue. The intent is for three different crew members to have the opportunity to experience something extraordinary; discovery should be flexible so the system does not permanently assign content to one specific player or role.
+
+### Candidate 2: The Bell That Rang Twice
+
+A lone bellkeeper appears in a forest hollow that briefly overlays with a settlement from another age. The bellkeeper insists the village has already been evacuated, yet a second bell keeps answering from somewhere beyond the trees. The player can help search for the source, tell the keeper to leave, or remain and listen. The echo's mystery is whether the second signal is a warning, a memory, or something imitating the village.
+
+Possible reward: a journal entry and a faint bell tone that can be heard once later in the ordinary forest. No mandatory item or main-story key.
+
+### Candidate 3: A Name Left Out
+
+An exhausted clerk or archivist is seen preparing a register while an unseen authority demands that one person's name be removed. The player can ask why, help preserve the missing name, or refuse to interfere. The scene is about memory, complicity and the cost of being recorded—not a combat encounter. The clerk may notice the player and ask whether a name can truly be erased if someone still remembers it.
+
+Possible reward: a short written fragment whose meaning changes depending on the player's choice. It may echo the game's larger theme of a world made to forget, but must not explain the central mystery outright.
+
+### Distribution across the crew
+
+- Any eligible crew member may discover any of the three echoes.
+- The game may gently vary which crew member first notices an echo, but never permanently lock an echo behind a character or inventory item.
+- Nearby companions can join; distant players are not forcibly moved.
+- Track each echo's discovery and outcome separately so one player's choice does not silently erase another player's opportunity.
+- Keep all three optional and independent of the main campaign's critical path.
+
 ## Return to the main story
 
-When the echo ends, the forest returns to its ordinary state. The player's journal records what they experienced, but the main campaign history remains intact. A small persistent clue (for example, an unfamiliar coin impression or a line in the journal) can acknowledge the encounter without turning it into a mandatory key.
+When an echo ends, the forest returns to its ordinary state. The player's journal records what they experienced, but the main campaign history remains intact. A small persistent clue (for example, an unfamiliar coin impression or a line in the journal) can acknowledge the encounter without turning it into a mandatory key.
 
 ## Tone and presentation
 
 - The echo begins with an ordinary forest soundscape briefly losing its ambience; distant voices and movement emerge before the figures become visible.
 - Use restrained visual distortion: light, dust, silhouettes and environmental overlap. Do not make the scene look like a generic portal.
 - Historical dialogue should be original writing, not copied quotations from historical texts or modern adaptations.
-- Brutus's voice must be an original fictional interpretation. No one knows what he actually sounded like.
 - Keep the encounter optional, concise, and respectful of the historical record while clearly labelling the interactive intervention as alternate history.
+- Shakespeare-inspired language should be character-specific and readable. Use archaic forms sparingly, and give each character a distinct rhetorical style.
 
 ## Audio production
 
-Preferred workflow: write and approve the dialogue first, then create original synthetic character voices with a suitable connected TTS/voiceover service. Store generated audio as project assets with documented usage rights and keep text fallbacks/subtitles. Do not depend on a live voice service at runtime.
-
-Potential voice palette:
-- Brutus: composed, educated, controlled under pressure; not a theatrical villain.
-- Roman soldier: practical, alert, restrained.
-- Echo ambience: distant overlapping voices, wind and a short tonal shift; no copied film/game score.
+Use original synthetic character voices with documented usage rights and keep text fallbacks/subtitles. Do not depend on a live voice service at runtime. The connected HeyGen integration supports voice discovery and text-to-speech; it can be used after the user approves the scripts and cast. Do not spend generation quota on unapproved alternate takes.
 
 ## Implementation order
 
 1. Confirm the historical scene's exact point in time and final dialogue.
-2. Add this as a standalone narrative design before touching the main forest scene.
-3. Build a small greybox clearing and trigger volume, with a safe exit and no forced combat.
-4. Implement the three choices and local journal outcome.
-5. Add original placeholder dialogue/subtitles; only integrate generated voice files after licensing and quality checks.
-6. Test solo and with a small party before adding more historical echoes.
+2. Write and approve the complete Shakespeare-inspired script and speaking cast.
+3. Audition and approve one distinct voice for each speaking NPC.
+4. Generate the approved lines and add subtitles/text fallbacks.
+5. Build a small greybox clearing and trigger volume, with a safe exit and no forced combat.
+6. Implement the three choices and local journal outcome.
+7. Test solo and with a small party before adding more historical echoes.
+8. Treat the two additional concepts as separate prototypes; only promote them to full quests after their tone and mechanics are approved.
 
 ## Open design decisions
 
 - Whether the event is explicitly tied to the aftermath of Philippi or is a deliberately fictional earlier encounter during the campaign.
 - Whether the echo's direct address is to the character, the camera/viewpoint, or subtly to the player.
 - Whether the first discovery is fully random or placed along an optional forest detour.
+- Final speaking cast and exact number of voices after the script is written.
+- Whether the two additional quest seeds should remain forest echoes or one should occur in another region.
