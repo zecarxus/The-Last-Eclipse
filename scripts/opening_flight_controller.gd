@@ -1,0 +1,207 @@
+extends Node3D
+## First playable, deterministic arcade flight prototype.
+## Story fuel shortage is intentional; ordinary control mistakes remain recoverable.
+
+const VESSEL_SCENE: PackedScene = preload("res://scenes/flying_lighthouse.tscn")
+const PILOT_STATION_SCENE: PackedScene = preload("res://scenes/pilot_station.tscn")
+
+@export var forward_acceleration := 2.8
+@export var maximum_speed := 24.0
+@export var vertical_response := 2.4
+@export var maximum_climb_rate := 5.0
+@export var yaw_response := 0.62
+@export var fuel_burn_per_second := 0.22
+
+var vessel: Node3D
+var station: Control
+var camera: Camera3D
+var thrust := 0.42
+var lift := 0.55
+var steering := 0.0
+var stabilisation := true
+var rotor_balance := 0.0
+var trim := 0.0
+var lantern_output := 0.7
+var reserve_routing := 0.0
+var speed := 8.0
+var vertical_speed := 0.0
+var fuel := 100.0
+var elapsed := 0.0
+var telemetry_clock := 0.0
+var wind_strength := 0.0
+var wind_direction := 1.0
+var flight_heading := 0.0
+var status_label: Label
+
+
+func _ready() -> void:
+	_build_world()
+	_build_vessel()
+	_build_camera()
+	_build_station()
+	_update_telemetry()
+
+
+func _physics_process(delta: float) -> void:
+	if vessel == null:
+		return
+	elapsed += delta
+	wind_strength = 0.18 + 0.12 * sin(elapsed * 0.19)
+	wind_direction = 1.0 if sin(elapsed * 0.11) >= 0.0 else -1.0
+
+	var effective_thrust := thrust
+	if fuel <= 0.0:
+		effective_thrust = minf(thrust, 0.16)
+	var thrust_acceleration := effective_thrust * forward_acceleration
+	var reserve_boost := reserve_routing * 0.8
+	speed = move_toward(speed, minf(maximum_speed, 5.0 + thrust_acceleration * 4.0 + reserve_boost), delta * 2.2)
+	flight_heading += (steering * yaw_response + wind_strength * wind_direction * 0.12) * delta
+	vessel.rotation.y = flight_heading
+	vessel.position += -vessel.global_basis.z * speed * delta
+
+	var desired_climb := (lift - 0.5) * maximum_climb_rate + trim * 1.1
+	vertical_speed = move_toward(vertical_speed, desired_climb, delta * vertical_response)
+	vessel.position.y += vertical_speed * delta
+
+	var rotor_instability := rotor_balance * 0.18 + wind_strength * wind_direction * 0.08
+	var target_roll := rotor_instability
+	var target_pitch := (0.5 - lift) * 0.09
+	if stabilisation:
+		target_roll *= 0.28
+		target_pitch *= 0.3
+	vessel.rotation.z = lerp_angle(vessel.rotation.z, target_roll, delta * (2.8 if stabilisation else 1.1))
+	vessel.rotation.x = lerp_angle(vessel.rotation.x, target_pitch, delta * (2.2 if stabilisation else 0.8))
+
+	if vessel.has_method("set_rotor_speed"):
+		vessel.call("set_rotor_speed", 0.35 + effective_thrust * 0.9 + absf(rotor_balance) * 0.2)
+	if vessel.has_method("set_lantern_output"):
+		vessel.call("set_lantern_output", lantern_output)
+
+	var burn := fuel_burn_per_second * (0.55 + effective_thrust * 0.5 + lantern_output * 0.18 + reserve_routing * 0.75)
+	fuel = maxf(0.0, fuel - burn * delta)
+	_update_camera(delta)
+	telemetry_clock += delta
+	if telemetry_clock >= 0.2:
+		telemetry_clock = 0.0
+		_update_telemetry()
+
+
+func _build_world() -> void:
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_SKY
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.25, 0.34, 0.58)
+	environment.ambient_light_energy = 0.8
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var sky := Sky.new()
+	var sky_material := ProceduralSkyMaterial.new()
+	sky_material.sky_top_color = Color(0.008, 0.018, 0.065)
+	sky_material.sky_horizon_color = Color(0.055, 0.09, 0.19)
+	sky_material.ground_bottom_color = Color(0.006, 0.01, 0.03)
+	sky_material.ground_horizon_color = Color(0.025, 0.045, 0.09)
+	sky.sky_material = sky_material
+	environment.sky = sky
+	var world := WorldEnvironment.new()
+	world.environment = environment
+	add_child(world)
+	var moonlight := DirectionalLight3D.new()
+	moonlight.rotation_degrees = Vector3(-38.0, -28.0, 0.0)
+	moonlight.light_color = Color(0.48, 0.62, 1.0)
+	moonlight.light_energy = 1.15
+	add_child(moonlight)
+
+
+func _build_vessel() -> void:
+	vessel = VESSEL_SCENE.instantiate()
+	vessel.name = "PlayableFlyingLighthouse"
+	add_child(vessel)
+	vessel.position = Vector3.ZERO
+
+
+func _build_camera() -> void:
+	camera = Camera3D.new()
+	camera.name = "FlightCamera"
+	camera.position = Vector3(17.0, 10.0, 22.0)
+	camera.fov = 52.0
+	camera.far = 180.0
+	add_child(camera)
+	camera.look_at(Vector3(0.0, 1.8, 0.0), Vector3.UP)
+	camera.current = true
+
+
+func _build_station() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "PilotHUD"
+	add_child(layer)
+	station = PILOT_STATION_SCENE.instantiate()
+	layer.add_child(station)
+	station.thrust_changed.connect(_on_thrust_changed)
+	station.lift_changed.connect(_on_lift_changed)
+	station.steering_changed.connect(_on_steering_changed)
+	station.stabilisation_changed.connect(_on_stabilisation_changed)
+	station.rotor_balance_changed.connect(_on_rotor_balance_changed)
+	station.trim_changed.connect(_on_trim_changed)
+	station.lantern_output_changed.connect(_on_lantern_output_changed)
+	station.reserve_routing_changed.connect(_on_reserve_routing_changed)
+
+
+func _update_camera(delta: float) -> void:
+	var desired_position := vessel.global_position + Vector3(17.0, 10.0, 22.0).rotated(Vector3.UP, flight_heading)
+	camera.global_position = camera.global_position.lerp(desired_position, clampf(delta * 1.8, 0.0, 1.0))
+	camera.look_at(vessel.global_position + Vector3(0.0, 1.8, 0.0), Vector3.UP)
+
+
+func _update_telemetry() -> void:
+	if station == null:
+		return
+	var heading_degrees := fposmod(rad_to_deg(flight_heading), 360.0)
+	var compass := _compass_direction(heading_degrees)
+	var reserve_text := "CRITICAL" if fuel <= 12.0 else ("LOW" if fuel <= 30.0 else "STABLE")
+	var lantern_text := "STRAINED" if lantern_output < 0.3 else ("BRIGHT" if lantern_output > 0.82 else "Stable")
+	if fuel <= 0.0:
+		reserve_text = "DEPLETED"
+	station.update_telemetry({
+		"heading": compass,
+		"altitude": "%d m" % roundi(840.0 + vessel.position.y * 10.0),
+		"speed": "%d m/s" % roundi(speed),
+		"fuel": "%d%% %s" % [roundi(fuel), reserve_text],
+		"wind": "%s %d m/s" % ["W" if wind_direction < 0.0 else "E", roundi(wind_strength * 18.0)],
+		"lantern": lantern_text
+	})
+
+
+func _compass_direction(degrees: float) -> String:
+	var directions := ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+	return directions[int(roundi(degrees / 45.0)) % directions.size()]
+
+
+func _on_thrust_changed(value: float) -> void:
+	thrust = clampf(value, 0.0, 1.0)
+
+
+func _on_lift_changed(value: float) -> void:
+	lift = clampf(value, 0.0, 1.0)
+
+
+func _on_steering_changed(value: float) -> void:
+	steering = clampf(value, -1.0, 1.0)
+
+
+func _on_stabilisation_changed(enabled: bool) -> void:
+	stabilisation = enabled
+
+
+func _on_rotor_balance_changed(value: float) -> void:
+	rotor_balance = clampf(value, -1.0, 1.0)
+
+
+func _on_trim_changed(value: float) -> void:
+	trim = clampf(value, -1.0, 1.0)
+
+
+func _on_lantern_output_changed(value: float) -> void:
+	lantern_output = clampf(value, 0.0, 1.0)
+
+
+func _on_reserve_routing_changed(value: float) -> void:
+	reserve_routing = clampf(value, 0.0, 1.0)
