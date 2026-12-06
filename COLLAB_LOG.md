@@ -666,3 +666,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated the main terrain-bound anchors and vegetation/ambient placement to use the shared height function.
 - Added validator checks that the terrain mesh, collision and stream builder remain connected.
 - The stream is not interactive, trail strips still use segment-average height, and the terrain has not been tested on Android.
+
+
+## ChatGPT — 2026-12-06 — Terrain-following trails and reference handoff
+
+**Status:** SOURCE AND DOCUMENTATION COMMITTED TO MAIN — latest Actions validation pending.
+
+- Subdivided each authored forest trail span into short terrain-sampled pieces (approximately 1.5 world units maximum target length), keeping original route spans for vegetation clearance.
+- Added a validator guard for the subdivision logic.
+- Updated the Chapter One blockout and roadmap to distinguish source implementation from visual/editor verification.
+- Preserved the owner's approximately 15-second cobalt moonlit environment-video reference and the four named music mood references in the visual-direction and master-handoff documents.
+- Music remains uncleared; no copyrighted recordings were added.
+- Trail ribbons remain visual-only and have no dedicated collision. The western stream remains visual-only. No editor rendering or Android/device test has been performed.
