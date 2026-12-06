@@ -854,6 +854,7 @@ func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	clue.set_script(INTERACTABLE_SCRIPT)
 	clue.set("display_name", clue_name)
 	clue.set("description", description)
+	clue.set_meta("story_trace", true)
 	clue.add_to_group("interactables")
 	var marker := MeshInstance3D.new()
 	var mesh := SphereMesh.new()
@@ -2025,6 +2026,11 @@ func _on_interactable_inspected(target: Node3D) -> void:
 		status_label.text = "A village missing from the map"
 		return
 
+	# Only the two authored forest evidence points advance this objective.
+	# Town fixtures, citizens and ordinary props are inspectable but are not
+	# interchangeable with story clues.
+	if not target.has_meta("story_trace") or not bool(target.get_meta("story_trace")):
+		return
 	inspected_trace_count += 1
 	if inspected_trace_count >= 2 and not objective_complete:
 		watchtower.set("interaction_enabled", true)
