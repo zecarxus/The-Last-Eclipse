@@ -938,3 +938,10 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 **Change:** Added a shared face-button styling helper to `scripts/main.gd`. A/B/X/Y are now muted circular controls with distinct low-saturation green, red, blue and amber accents, keeping the forest palette restrained. The B glyph remains stable after switching between first- and third-person view; the active view is communicated through its tooltip.
 
 **Verification:** The ABXY layout and touch exclusions passed Actions run #348; stable B-button behaviour passed runs #353 and #354. The circular style and its new validator guard are the latest changes and are awaiting Actions runs #355 and #356. No visual editor review or Android touch test has occurred.
+
+
+## ChatGPT — 2026-12-06 — Twin-stick and ABXY validation passed
+
+**Validation:** Actions run #355 passed both repository validation and the Godot 4.4.1 import/script-parse and configured headless scene smoke tests for the circular ABXY source commit. Run #356 passed the updated repository validator, including the explicit circular-button styling guard. See https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47648437520 and https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47648448939.
+
+**Scope:** This proves parser/import and configured scene startup only. It does not prove that the controller looks correct, that touch targets feel comfortable, that simultaneous touch behaves correctly on Android, or that performance is acceptable on the Samsung Galaxy A04s. No APK or device test exists yet.
