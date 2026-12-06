@@ -198,6 +198,11 @@ else:
             errors.append(f"Edrath entry: missing inhabited-street element {required_citizen}")
     if 'citizen.add_to_group("interactables")' not in approach_script or 'citizen.set("description", spoken_text)' not in approach_script:
         errors.append("Edrath entry: citizen placeholders must use the shared inspection system")
+    if 'house.set("display_name", label)' not in approach_script or 'house.set("description", _house_description(label))' not in approach_script or 'house.add_to_group("interactables")' not in approach_script:
+        errors.append("Edrath buildings: building shells must be inspectable through the shared interaction system")
+    for facade_feature in ["func _house_description(label: String) -> String:", '"RoofRidge"', '"DoorFrame"', '"EntryStepCollision"', '"ChimneyCollision"', '"BuildingNameplate"']:
+        if facade_feature not in approach_script:
+            errors.append(f"Edrath buildings: missing facade/interaction feature {facade_feature}")
     for required_collision in [
         "func _add_box_collision(parent: Node3D, body_name: String, local_position: Vector3, dimensions: Vector3) -> void:",
         '_add_box_collision(house, "HouseCollision"',
