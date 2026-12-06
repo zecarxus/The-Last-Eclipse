@@ -1004,3 +1004,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Citizen descriptions use the shared interactable/inspection HUD. No separate dialogue framework or NPC AI was introduced.
 - Validator now checks the extended route, central gate opening, street props and citizen registration.
 - Source implementation only; CI pending and visual/Android testing not performed. The entry block is not a complete city.
+
+
+## ChatGPT — 2026-12-06 — Edrath street collision pass
+
+- Added lightweight static collision to the northern gate towers, lintel and side walls while preserving the central road opening.
+- Added simple building-shell collision for the inn, workshop and storehouse, plus counter collision for the market stall.
+- Added capsule collision to the three citizen silhouettes so they occupy physical space rather than acting as pass-through markers.
+- Extended `tools/validate_project.py` to require the collision helper and its use on the street elements.
+- Source change committed to `main`; automated Godot import/scene validation must be checked on the resulting Actions run. Collision dimensions and traversal feel still require visual/runtime review, and no Android APK or Samsung A04s test exists.
