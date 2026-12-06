@@ -13,7 +13,10 @@ const ROAD_POINTS: Array[Vector2] = [
 	Vector2(0.0, 48.0),
 	Vector2(0.0, 78.0),
 	Vector2(0.0, 105.0),
-	Vector2(0.0, 132.0)
+	Vector2(0.0, 132.0),
+	Vector2(0.8, 160.0),
+	Vector2(-0.6, 190.0),
+	Vector2(0.0, 220.0)
 ]
 
 var terrain_material: StandardMaterial3D
@@ -35,6 +38,7 @@ func _ready() -> void:
 	_build_patrol_shelter()
 	_build_distant_gate()
 	_build_city_entry_block()
+	_build_city_district_expansion()
 	if not embedded:
 		_build_preview_camera()
 	print("The Last Eclipse — Northern Approach greybox loaded. Embedded: %s" % str(embedded))
@@ -88,7 +92,7 @@ func _build_terrain() -> void:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half := 70.0
-	var z_end := 145.0
+	var z_end := 235.0
 	var step := 2.0
 	var z_start := -54.0 if bool(get_meta("embedded_region", false)) else -half
 	var z_count := int((z_end - z_start) / step)
@@ -260,6 +264,95 @@ func _build_city_entry_block() -> void:
 	_build_citizen(Vector3(2.4, _terrain_height(2.4, 55.0), 55.0), "North Gate Guard", "The guard checks the road with a tired, practised look. 'Keep your papers ready. The Crown has tightened entry rules since the last caravan failed to arrive. If you're bound for the city, use the main street and don't wander into the old western quarter.'", Color(0.22, 0.28, 0.34))
 	_build_citizen(Vector3(-2.0, _terrain_height(-2.0, 91.0), 91.0), "Market Seller", "The seller is arranging ordinary goods beneath a patched awning. 'Fresh lamp oil, dried apples, needles, and travel bread. Nothing exotic today, I'm afraid. The northern road has been quiet.'", Color(0.42, 0.25, 0.16))
 	_build_citizen(Vector3(2.0, _terrain_height(2.0, 114.0), 114.0), "Workshop Hand", "A workshop hand wipes soot from their palms. 'The Crown wants every road lantern checked before dusk. More work for us, less sleep for everyone else.'", Color(0.27, 0.32, 0.25))
+
+
+func _build_city_district_expansion() -> void:
+	# A second stretch of the northern ward: civic services, craft and homes.
+	# All structures remain provisional greybox and sit outside the road corridor.
+	_build_house(Vector3(14.0, _terrain_height(14.0, 153.0), 153.0), -0.16, 0.92, "Crown Registry")
+	_build_house(Vector3(-15.0, _terrain_height(-15.0, 168.0), 168.0), 0.22, 0.94, "Lanternwright Hall")
+	_build_house(Vector3(15.0, _terrain_height(15.0, 194.0), 194.0), -0.28, 0.86, "North Quarter Residence")
+	_build_house(Vector3(-14.0, _terrain_height(-14.0, 216.0), 216.0), 0.12, 0.88, "Mason's Residence")
+	_build_public_well()
+	_build_district_noticeboard()
+	for z in [145.0, 174.0, 203.0, 229.0]:
+		_build_street_lantern(-6.2, z)
+		_build_street_lantern(6.2, z)
+
+func _build_public_well() -> void:
+	var well := Node3D.new()
+	well.name = "NorthWardPublicWell"
+	well.position = Vector3(-8.8, _terrain_height(-8.8, 181.0), 181.0)
+	well.set_script(INTERACTABLE_SCRIPT)
+	well.set("display_name", "North Ward Public Well")
+	well.set("description", "A shared stone well serves the houses beyond the market street. A Crown notice asks residents to report any change in the water's taste or colour to the registry.")
+	well.add_to_group("interactables")
+	add_child(well)
+	var ring := MeshInstance3D.new()
+	ring.name = "WellStoneRim"
+	var ring_mesh := CylinderMesh.new()
+	ring_mesh.top_radius = 1.05
+	ring_mesh.bottom_radius = 1.18
+	ring_mesh.height = 1.0
+	ring_mesh.material = stone_material
+	ring.mesh = ring_mesh
+	ring.position.y = 0.5
+	well.add_child(ring)
+	var body := StaticBody3D.new()
+	body.name = "WellCollisionBody"
+	var collision := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = 1.12
+	shape.height = 1.0
+	collision.shape = shape
+	collision.position.y = 0.5
+	body.add_child(collision)
+	well.add_child(body)
+	var dark_water := MeshInstance3D.new()
+	dark_water.name = "WaterSurface"
+	var water_mesh := CylinderMesh.new()
+	water_mesh.top_radius = 0.82
+	water_mesh.bottom_radius = 0.82
+	water_mesh.height = 0.035
+	water_mesh.material = roof_material
+	dark_water.mesh = water_mesh
+	dark_water.position.y = 0.91
+	well.add_child(dark_water)
+
+func _build_street_lantern(x: float, z: float) -> void:
+	var post := Node3D.new()
+	post.name = "CrownRoadLantern_%03d" % int(z)
+	post.position = Vector3(x, _terrain_height(x, z), z)
+	add_child(post)
+	_add_box(post, "LanternPost", Vector3(0.0, 2.0, 0.0), Vector3(0.20, 4.0, 0.20), timber_material)
+	_add_box_collision(post, "LanternPostCollision", Vector3(0.0, 2.0, 0.0), Vector3(0.28, 4.0, 0.28))
+	_add_box(post, "LanternArm", Vector3(0.42, 3.55, 0.0), Vector3(0.95, 0.14, 0.14), timber_material)
+	var housing := MeshInstance3D.new()
+	housing.name = "LanternHousing"
+	var housing_mesh := BoxMesh.new()
+	housing_mesh.size = Vector3(0.52, 0.62, 0.52)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(0.72, 0.54, 0.28)
+	glow.emission_enabled = true
+	glow.emission = Color(0.55, 0.30, 0.10)
+	glow.emission_energy_multiplier = 0.7
+	housing_mesh.material = glow
+	housing.mesh = housing_mesh
+	housing.position = Vector3(0.82, 3.25, 0.0)
+	post.add_child(housing)
+
+func _build_district_noticeboard() -> void:
+	var board := Node3D.new()
+	board.name = "NorthWardNoticeboard"
+	board.position = Vector3(8.8, _terrain_height(8.8, 181.0), 181.0)
+	board.set_script(INTERACTABLE_SCRIPT)
+	board.set("display_name", "North Ward Civic Noticeboard")
+	board.set("description", "The Crown Registry posts market-day notices, water inspections and requests for skilled labour here. One recent notice asks for lanternwright apprentices; another records the closure of the old western track.")
+	board.add_to_group("interactables")
+	add_child(board)
+	_add_box(board, "NoticeboardFrame", Vector3(0.0, 1.45, 0.0), Vector3(2.4, 2.1, 0.18), timber_material)
+	_add_box_collision(board, "NoticeboardCollision", Vector3(0.0, 1.45, 0.0), Vector3(2.5, 2.2, 0.24))
+	_add_box(board, "NoticeboardFace", Vector3(0.0, 1.45, 0.11), Vector3(2.12, 1.78, 0.035), plaster_material)
 
 func _build_market_stall() -> void:
 	var stall := Node3D.new()
