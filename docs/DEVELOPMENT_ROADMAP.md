@@ -374,7 +374,8 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [x] Leave a central opening in the gate wall.
 - [x] Add a compact first street with an inn, workshop, storehouse and market stall.
 - [x] Add three inspectable citizen placeholders using the shared interaction system.
-- [ ] Replace greybox silhouettes/buildings with authored art and collision where needed.
+- [x] Add basic collision to gate masonry, building shells, market counter and citizen placeholders (source implementation; feel still needs runtime review).
+- [ ] Replace greybox silhouettes/buildings with authored art and refine collision after visual play-test.
 - [ ] Add restrained ambient activity (NPC idle routines, market soundscape and guard patrol) only after the basic route is runtime-tested.
 - [ ] Continue Edrath into a broader inhabited district with faction presence and readable navigation.
 
