@@ -2,7 +2,7 @@
 
 **Project engine:** Godot 4.4.1 stable  
 **Primary test device:** Samsung Galaxy A04s  
-**Current status:** First Godot 4.4.1 Android ARM64 debug APK exported and package-validated successfully by Actions run #47667431915 on `build/android-debug-apk`. Manual installation and launch on the Samsung Galaxy A04s remain unverified.
+**Current status:** Godot 4.4.1 Android ARM64 debug APK exports and package-validates in CI. Owner installed/launched it on Samsung Galaxy A04s: MOVE/LOOK touch joysticks appear, but the 3D view is flat grey with no visible game world. Device acceptance is blocked. Diagnose rendering before adding features or calling the build playable.
 
 ## What must exist before an APK can be called ready
 
@@ -33,8 +33,9 @@
 - [x] Pin the Godot 4.4.1 documented Android SDK / NDK / CMake package set in CI.
 - [x] Add a manual-dispatch Android debug-export workflow (also runs on pushes to its working branch).
 - [x] Produce the first APK artifact; CI export, APK ZIP integrity, and ARM64 native-library checks passed. Artifact: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655
-- [ ] Install and launch it on the Samsung Galaxy A04s (manual device acceptance still pending).
-- [ ] Record startup, touch input, visual readability, frame pacing and thermal observations.
+- [x] Owner installed/launched the APK on Samsung Galaxy A04s; the mobile MOVE/LOOK joysticks appear, but the 3D view is a flat grey screen with no visible world.
+- [ ] Diagnose and fix the grey 3D view; device acceptance is FAILED/BLOCKED until a visible world renders.
+- [ ] After rendering is fixed, record touch input, visual readability, frame pacing and thermal observations.
 
 ## References
 
