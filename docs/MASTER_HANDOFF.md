@@ -4,7 +4,7 @@
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
 **Last refreshed:** 2026-12-06 — terrain-following trails and visual-reference handoff  
-**Last inspected main commit:** source refinement 3b69cd4; follow-up validator and documentation commits recorded below. Latest Actions run must be checked before claiming validation.  
+**Last inspected main commit:** 5db208a — southbound forest-exit corridor and its documentation. Latest Actions run #199 is still running; repository-integrity has passed, Godot import/startup is pending.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
