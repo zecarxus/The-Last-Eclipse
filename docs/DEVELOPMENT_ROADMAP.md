@@ -288,3 +288,12 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Review paver seams, scale and brightness from the player camera; adjust after visual inspection.
 
 **Scope note:** The pavers are visual surface detail; the underlying solid bridge deck remains the collision surface.
+
+
+### Bridge side-rail collision — 2026-12-06
+
+- [x] Add collision shapes aligned with both visible bridge handrails.
+- [x] Extend repository validation for the side-rail collision nodes.
+- [ ] Walk the player capsule across the bridge and verify the rails do not snag movement or block the approach.
+
+**Scope note:** Source-level collision is now present, but no visual/editor or device traversal test has been performed.
