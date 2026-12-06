@@ -662,3 +662,10 @@ After meaningful work:
 - Collision dimensions and local positions are copied from the rail mesh, keeping the physical barrier aligned with the visible rail.
 - Extended `tools/validate_project.py` to guard the rail collision nodes.
 - This should prevent the player capsule from walking through the bridge's side rails. It still requires actual traversal testing; the rails are not a substitute for checking deck height, endpoints or snagging in Godot.
+
+
+### 37. Project title consistency (2026-12-06)
+
+- Changed the Godot application name from the stale `The New Eclipse` label to the selected title `The Last Eclipse`.
+- Added a repository-integrity assertion so the project configuration cannot silently drift back to the old name.
+- This is a configuration/identity correction only; it does not change the game's runtime systems.
