@@ -41,7 +41,7 @@ Each of the six mercenaries carries a distinct field kit that reflects their nar
 - Hand lens ×1 — inspecting fine marks and inscriptions.
 - Rubbing paper ×6 — copying carved symbols without damaging them.
 - Graphite sticks ×2 — notes, sketches and impressions.
-- Specimen vials ×3 — sealed containers for harmless samples.
+- Fold-out plate camera ×1 — a compact field camera with glass plates for recording discoveries.
 - Whisper-link communicator ×1.
 
 ## 6. The Unpredictable One — improvisation and lateral thinking
