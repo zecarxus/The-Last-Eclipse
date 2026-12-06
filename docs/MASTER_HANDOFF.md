@@ -4,7 +4,7 @@
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
 **Last refreshed:** 2026-12-06 — fixed twin-stick mobile controller source integrated; validation pending  
-**Latest fully validated source state:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse and the configured headless scene smoke launches. **Newer source change awaiting validation:** `e517a12ce5c9036ab17bbc234b47bf019e80c09d` adds the fixed twin-stick controller and HUD integration; check the latest Actions run before treating it as validated.  
+**Latest fully validated source state:** `74437da0536796769aeb4021cf7944cdf41415e0` — Actions run #326 passed repository-integrity validation, Godot 4.4.1 import/parse and the configured headless scene smoke launches. **Newer source changes:** the fixed twin-stick and ABXY mapping passed Actions runs #353 and #354. The latest source commit `82d89d0deb65805aa3cde253271557e3dc28aeb2` adds circular face-button styling; validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` adds a style guard. Actions runs #355 and #356 are currently in progress; check them before treating the styling refinement as validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -250,7 +250,7 @@ Source currently contains:
 - procedural humanoid presentation and basic movement-driven limb animation;
 - primitive tree collision, environmental sway, fog/lighting/motes and restrained moonlit palette experiment;
 - pause overlay, restart and locally saved camera sensitivity;
-- mobile A/B/X/Y face-button diamond: A inspect, B switch view, X crew pack, Y field notes; pause remains in the upper-right HUD.
+- mobile A/B/X/Y circular face-button diamond: A inspect, B switch view, X crew pack, Y field notes; pause remains in the upper-right HUD.
 
 Important limitations:
 - Procedural placeholder geometry/art; no final models, animations, environment assets or soundscape.
