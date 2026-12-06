@@ -1147,6 +1147,7 @@ func _build_hud() -> void:
 	view_mode_button.custom_minimum_size = Vector2(56, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
+	_style_face_button(view_mode_button, Color(0.66, 0.32, 0.28))
 
 	inventory_button = Button.new()
 	inventory_button.text = "X"
@@ -1154,6 +1155,7 @@ func _build_hud() -> void:
 	inventory_button.custom_minimum_size = Vector2(56, 56)
 	inventory_button.pressed.connect(_toggle_inventory_panel)
 	layer.add_child(inventory_button)
+	_style_face_button(inventory_button, Color(0.28, 0.52, 0.78))
 
 	evidence_button = Button.new()
 	evidence_button.text = "Y"
@@ -1162,6 +1164,7 @@ func _build_hud() -> void:
 	evidence_button.visible = false
 	evidence_button.pressed.connect(_toggle_evidence_panel)
 	layer.add_child(evidence_button)
+	_style_face_button(evidence_button, Color(0.78, 0.62, 0.30))
 
 	inspect_button = Button.new()
 	inspect_button.text = "A"
@@ -1169,6 +1172,7 @@ func _build_hud() -> void:
 	inspect_button.custom_minimum_size = Vector2(56, 56)
 	inspect_button.pressed.connect(player.interact)
 	layer.add_child(inspect_button)
+	_style_face_button(inspect_button, Color(0.34, 0.70, 0.52))
 
 	pause_button = Button.new()
 	pause_button.text = "Ⅱ"
@@ -1185,6 +1189,31 @@ func _build_hud() -> void:
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
 	NetworkSession.transform_received.connect(_on_remote_transform_received)
 	_on_network_roster_changed(NetworkSession.players)
+
+func _style_face_button(button: Button, accent: Color) -> void:
+	# Muted, circular ABXY buttons keep the familiar gamepad language without
+	# overpowering the forest's restrained dark-fantasy palette.
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.035, 0.055, 0.075, 0.88)
+	normal.border_color = accent
+	normal.border_width_left = 2
+	normal.border_width_top = 2
+	normal.border_width_right = 2
+	normal.border_width_bottom = 2
+	normal.corner_radius_top_left = 28
+	normal.corner_radius_top_right = 28
+	normal.corner_radius_bottom_left = 28
+	normal.corner_radius_bottom_right = 28
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(0.10, 0.13, 0.16, 0.96)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = accent.darkened(0.58)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", normal.duplicate())
+	button.add_theme_color_override("font_color", Color(0.94, 0.95, 0.97))
+	button.add_theme_font_size_override("font_size", 20)
 
 func _layout_hud() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
