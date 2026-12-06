@@ -321,10 +321,44 @@ func _build_city_district_expansion() -> void:
 	_build_house(Vector3(-14.0, _terrain_height(-14.0, 216.0), 216.0), 0.12, 0.88, "Mason's Residence")
 	_build_public_well()
 	_build_district_noticeboard()
+	_build_registry_petition_chest()
+	_build_lanternwright_workbench()
 	for z in [145.0, 174.0, 203.0, 229.0]:
 		_build_street_lantern(-6.2, z)
 		_build_street_lantern(6.2, z)
 
+func _build_registry_petition_chest() -> void:
+	var chest := Node3D.new()
+	chest.name = "RegistryPetitionChest"
+	chest.position = Vector3(8.9, _terrain_height(8.9, 158.0), 158.0)
+	chest.set_script(INTERACTABLE_SCRIPT)
+	chest.set("display_name", "Crown Registry Petition Chest")
+	chest.set("description", "A locked civic chest stands beside the registry annex. Its brass-edged lid bears the Crown seal; a narrow slot accepts folded petitions, while a slate records that applications are sorted each morning. Most entries concern tenancy, market licences and repairs to the northern road.")
+	chest.add_to_group("interactables")
+	add_child(chest)
+	_add_box(chest, "ChestBody", Vector3(0.0, 0.55, 0.0), Vector3(1.8, 0.95, 1.15), timber_material)
+	_add_box(chest, "ChestLid", Vector3(0.0, 1.08, 0.0), Vector3(1.88, 0.18, 1.22), stone_material)
+	_add_box(chest, "ChestFrontBand", Vector3(0.0, 0.58, 0.59), Vector3(1.72, 0.72, 0.08), stone_material)
+	_add_box(chest, "CrownSeal", Vector3(0.0, 0.72, 0.65), Vector3(0.22, 0.24, 0.06), plaster_material)
+	_add_box_collision(chest, "PetitionChestCollision", Vector3(0.0, 0.58, 0.0), Vector3(1.92, 1.18, 1.28))
+
+func _build_lanternwright_workbench() -> void:
+	var bench := Node3D.new()
+	bench.name = "LanternwrightWorkbench"
+	bench.position = Vector3(-8.9, _terrain_height(-8.9, 173.0), 173.0)
+	bench.set_script(INTERACTABLE_SCRIPT)
+	bench.set("display_name", "Lanternwright Workbench")
+	bench.set("description", "A workbench holds a disassembled Crown road lantern, spare glass and carefully sorted brass fittings. A chalked work order asks for six replacement housings before the next patrol rotation. The tools are laid out as if their owner stepped away only moments ago.")
+	bench.add_to_group("interactables")
+	add_child(bench)
+	_add_box(bench, "WorkbenchTop", Vector3(0.0, 1.05, 0.0), Vector3(3.2, 0.18, 1.25), timber_material)
+	for x in [-1.38, 1.38]:
+		for z in [-0.48, 0.48]:
+			_add_box(bench, "WorkbenchLeg", Vector3(x, 0.5, z), Vector3(0.16, 1.0, 0.16), timber_material)
+	_add_box(bench, "ToolRackBack", Vector3(0.0, 1.72, -0.48), Vector3(2.5, 1.15, 0.12), stone_material)
+	_add_box(bench, "SpareLanternHousing", Vector3(-0.78, 1.48, 0.02), Vector3(0.48, 0.52, 0.48), plaster_material)
+	_add_box(bench, "BrassFittingsTray", Vector3(0.62, 1.18, 0.05), Vector3(0.78, 0.08, 0.56), stone_material)
+	_add_box_collision(bench, "WorkbenchCollision", Vector3(0.0, 0.58, 0.0), Vector3(3.25, 1.22, 1.3))
 func _build_public_well() -> void:
 	var well := Node3D.new()
 	well.name = "NorthWardPublicWell"
