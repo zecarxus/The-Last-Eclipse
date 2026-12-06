@@ -669,3 +669,32 @@ After meaningful work:
 - Changed the Godot application name from the stale `The New Eclipse` label to the selected title `The Last Eclipse`.
 - Added a repository-integrity assertion so the project configuration cannot silently drift back to the old name.
 - This is a configuration/identity correction only; it does not change the game's runtime systems.
+
+
+## Current-chat handoff checkpoint — 2026-12-06 (latest verified state)
+
+**Repository:** `zecarxus/The-Last-Eclipse`, branch `main`  
+**Canonical game title:** The Last Eclipse  
+**Latest verified commit:** `3dcdb364f13307fdc8550331acdd3faf90b76526` — “Document project title consistency”  
+**Latest full CI:** [Run #291](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47633382345), completed **success**. Both jobs passed: repository-integrity validation and Godot 4.4.1 import/parse plus smoke launches of the main scene, lighthouse preview, pilot-station preview and opening-flight prototype.
+
+### Work completed in this continuation
+- Added collision shapes to both stream-bridge side rails, aligned to the visible rail meshes. The bridge now has a source-level collision deck and rail barriers.
+- Added validator coverage for those side-rail collision shapes.
+- Corrected the Godot application display name from the stale “The New Eclipse” to **The Last Eclipse** and added a validator assertion for the canonical title.
+- Updated this handoff, the roadmap and collaboration log. Android export contract remains in `docs/ANDROID_EXPORT.md`.
+
+### Strict test-status distinction
+- CI #291 proves project import, script parsing and brief headless scene launches. It does **not** prove the bridge looks correct, the player can traverse it, touch controls feel right, frame rate is acceptable, or the game installs on Android.
+- No APK has been produced. No Samsung Galaxy A04s installation or play-test has happened. User has not yet tested the game.
+- Android export remains blocked by the missing verified Godot 4.4.1 export preset/toolchain setup and dedicated export workflow. See `docs/ANDROID_EXPORT.md`.
+- Forest remains an unfinished greybox. Southern exit, distinct northern approach and Edrath gate/capital geography are not complete.
+
+### Exact next steps for the next ChatGPT session
+1. Start by reading this handoff, `docs/DEVELOPMENT_ROADMAP.md`, `docs/ANDROID_EXPORT.md`, and `docs/FOREST_TESTING_CHECKLIST.md`. Check the latest main-branch commit and latest Actions run before changing anything.
+2. Continue map-first. Inspect `scripts/main.gd` terrain height, southern trail, spawn, player controller and tree/prop clearance. Develop the southern forest exit as a clear playable route/landmark without pretending the northern approach or Edrath already exists.
+3. Improve/complete forest route geometry and collision, then build the northern approach as a separate geography and connect it to Edrath. Avoid premature multiplayer expansion.
+4. After meaningful code changes, update `tools/validate_project.py`, this handoff, roadmap and `COLLAB_LOG.md`; trigger CI and inspect both jobs/logs.
+5. Keep Android export work explicit and honest. Build a reproducible debug APK only after the Godot 4.4.1 preset, templates and SDK toolchain are verified. Notify the user only when an actual APK artifact exists and is ready to install on the Samsung A04s.
+
+**User context:** The user is excited to test the game but has not tested any build yet. They use an Android phone and have no laptop. Do not ask them to test source code or claim they can test before an APK exists. Preserve continuity; do not make them restate the project concept or progress.
