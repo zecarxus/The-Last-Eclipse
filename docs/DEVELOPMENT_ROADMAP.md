@@ -30,7 +30,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Translate the existing forest prototype anchors into a player-scale Chapter One blockout specification (`docs/CHAPTER_ONE_BLOCKOUT.md`; design only, not implemented geometry).
 - [ ] Owner review of the provisional forest route hierarchy and chamber-transition recommendation.
 - [ ] Convert the reviewed blockout into a scale-tested region connection map and production greybox plan.
-- [x] Add the first authored forest trail-ribbon network and keep procedural trees out of its corridors (source implemented; visual/runtime validation pending).\n- [ ] Add gentle terrain elevation, stream geometry, final path collision and the northern-approach transition.
+- [x] Add the first authored forest trail-ribbon network and keep procedural trees out of its corridors (source implemented; visual/runtime validation pending).
+- [ ] Add gentle terrain elevation, stream geometry, final path collision and the northern-approach transition.
 - [ ] Decide the opening mercenary contract and the first Edrath contact.
 
 **Exit criteria:** The world has a coherent, owner-reviewed geographic plan and the six have a clear continuing purpose, while the Presence and the oldest technology remain deliberately mysterious.
