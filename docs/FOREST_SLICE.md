@@ -10,7 +10,7 @@
 - Watchtower landmark for orientation.
 - Third-person player with the original capsule collision and camera follow, plus a separate procedural humanoid presentation rig. See `docs/CHARACTER_PRESENCE.md`.
 - Desktop movement (WASD / arrow keys) and right-mouse camera look.
-- Android/iOS fixed twin-stick controller: visible left movement pad and right camera-look pad; the right pad provides continuous yaw/pitch input while held.
+- Android/iOS touch controls: visible left movement stick and right camera-look stick; the right half also accepts relative swipe-look away from the visible stick and HUD buttons. Both camera methods drive yaw/pitch.
 - Virtual ABXY diamond maps existing actions: A = inspect, B = switch view, X = crew pack, Y = field notes. The four face buttons use muted circular styling; pause remains at the upper-right.
 - Two inspectable story clues, plus a basic HUD and INSPECT button.
 - Inspected clues visibly change their floating marker from a question mark to a green check.
@@ -40,7 +40,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 2. Let the editor finish importing the project.
 3. Run the project with F5.
 4. Desktop: WASD / arrow keys to move, hold right mouse and drag to look, press E near a clue.
-5. Touchscreen: use the fixed left stick to move and fixed right stick to look. Use A to inspect, B to switch view, X to open the crew pack and Y to open field notes; pause remains at the upper-right.
+5. Touchscreen: use the fixed left stick to move; use the right stick or drag on an unobstructed area of the right half to look. Use A to inspect, B to switch view, X to open the crew pack and Y to open field notes; pause remains at the upper-right.
 6. Pause menu: adjust camera sensitivity, resume, or restart the forest slice. Camera sensitivity is saved locally on the device and restored on the next launch; campaign progress is not saved.
 
 ## Acceptance checks
@@ -61,6 +61,7 @@ Use `docs/FOREST_TESTING_CHECKLIST.md` to record editor, desktop, Android and pe
 - [ ] Character feet visually meet the ground without obvious penetration or floating.
 - [ ] Keyboard movement and camera look work.
 - [ ] Fixed left movement stick and right camera stick work together on Android.
+- [ ] Right-side swipe-look rotates the camera using finger displacement and does not steal A/B/X/Y or pause taps.
 - [ ] INSPECT button and E key display clue text when close to either clue.
 - [ ] Tree trunks block player movement.
 - [ ] Interactable component returns its description and marks the object inspected.
