@@ -1072,3 +1072,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Extended tools/validate_project.py with assertions for the new district builder, landmarks and collision hooks.
 - Updated the north ward subsection in docs/WORLD_ATLAS.md, the Edrath stage in docs/DEVELOPMENT_ROADMAP.md, and the current implementation/next-action snapshot in docs/MASTER_HANDOFF.md.
 - **Status:** source and repository validator updated; await/check Godot CI. No manual visual inspection, Android export or Samsung A04s test has been performed. All new architecture remains provisional greybox, not finished art or a completed kingdom.
+
+
+## ChatGPT — 2026-12-06 — Edrath building interaction and facade pass
+
+- Made all named house shells inspectable through the shared interaction system and supplied distinct location-specific descriptions for the inn, workshop, storehouse, civic annex, craft hall, residences and roadside hamlet buildings.
+- Improved the common house greybox with roof ridge, framed doorway, handle, window lintels, entry step, chimney and a building nameplate.
+- Added collision to the entry step and chimney; extended repository validation to check the new contract.
+- **Status:** repository validation passed on the source commit; Godot import/scene smoke tests were still in progress at last check. Visual inspection, Android export and Samsung A04s testing have not happened.
