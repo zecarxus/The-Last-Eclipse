@@ -785,3 +785,6 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added validator contracts for cloud construction and tutorial hold logic.
 - Previous run #245 passed the preceding crosswind source state; it does not validate this new update.
 - Clouds are static scenic blockout geometry; no editor visual inspection or Android test has occurred.
+
+
+- Follow-up refinement: reset the drift-hold timer on entry to the crosswind lesson so the objective cannot pass using stability from earlier tutorial stages.
