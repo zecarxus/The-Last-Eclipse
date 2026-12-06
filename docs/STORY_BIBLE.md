@@ -1,4 +1,4 @@
-# The New Eclipse — Story Bible
+# The Last Eclipse — Story Bible
 
 **Status:** Working canon. Names, dialogue and details may evolve as the game is prototyped.  
 **Spoiler policy:** This document records the current mystery premise but deliberately does not decide the true nature or motive of the Presence.
@@ -234,3 +234,21 @@ Keep these unresolved until the story earns an answer:
 - Why is the village missing from maps?
 - What did the first Eclipse actually change?
 - Is the prophecy warning, promise, record or manipulation?
+
+## 9. The forest reunion and barbecue
+
+After all six have found one another, the crew gathers around a small barbecue beside the forest campfire. This is a deliberately ordinary moment after the frightening separation: food is shared, the pilot retells the landing, and the six compare what they experienced. Their accounts may contain small discrepancies, but the scene should not immediately explain them. Keep the interaction optional and skippable.
+
+Each mercenary carries a distinct starting field kit. Every member also carries a Whisper-link communicator tuned to the expedition band. These are visible physical devices and story props; voice communication is not yet implemented.
+
+See `docs/CREW_INVENTORIES.md` for the current six kits and `docs/CAMPAIGN_STRUCTURE.md` for implementation boundaries.
+
+## 10. The ritual and the illuminated being
+
+Later in the first campaign, the six discover a ritual already underway at a concealed site. At its centre they glimpse a being obscured by intense light. The group takes a photograph before the ritual participants notice them. The participants pursue the crew to prevent the discovery from spreading, though their exact motives and beliefs remain open.
+
+Do not reveal the being's identity, the ritual's true purpose or the Presence's nature in this encounter. The photograph is evidence, not a complete explanation; its overexposed or incomplete details may create discussion without making the players' discovery meaningless.
+
+## 11. The first game's ending
+
+The first game is intended to end around an abandoned castle within Edrath. The six cannot all leave the kingdom. At least one member remains trapped, missing or otherwise unable to depart, with the identity and circumstances shaped by accumulated player decisions rather than random selection. This separation is the central continuity hook for The Last Eclipse 2. The exact branching structure remains undecided.
