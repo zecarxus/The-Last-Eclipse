@@ -809,3 +809,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added repository-validator checks for the patrol noticeboard registration and its key text.
 - **Validation boundary:** CI confirms import and brief scene launch, not visual readability, interaction range feel, road/terrain seam, or Android performance. No APK or Samsung A04s test exists yet.
 - Next: add a readable physical route marker before the patrol shelter, then review the northern gate approach and start a small inhabited Edrath street blockout. Keep all new structures lightweight and do not imply Edrath is abandoned.
+
+
+### 2026-12-06 — Northern road signpost
+
+- Added a physical roadside signpost near the forest-to-approach road connection, pointing toward Edrath and the old western track.
+- The signpost uses the existing `interactable.gd` system and is registered before the player caches the interactables group. Its inspection text notes that the western track has been crossed out and repeats the lantern warning from the patrol noticeboard.
+- The sign has simple timber boards, a post, stone footing and camera-facing 3D labels. It remains a greybox landmark; no bespoke art, NPC, quest logic or route lock was added.
+- Added validator coverage for signpost construction, interaction registration and its warning text.
+- Current CI after this change is still running; report its final result separately. The prior run #394 passed the full Godot smoke-test matrix. No Android build or device test has been performed.
+- Next: use this route readability to begin a compact, inhabited first Edrath street block, with a guard post and ordinary market/workshop activity rather than a ruined-city presentation.
