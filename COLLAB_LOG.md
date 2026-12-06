@@ -688,3 +688,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Each bank segment samples the shared terrain height function independently.
 - Added a validator guard and updated the Chapter One blockout, roadmap and master handoff.
 - The stream remains visual-only: no water physics, wading, bridge, crossing interaction or shoreline collision.
+
+
+## ChatGPT — 2026-12-06 — Southbound forest-exit corridor
+
+**Status:** SOURCE AND DOCUMENTATION COMMITTED TO MAIN — latest Actions validation pending.
+
+- Added a distinct camp-to-southern-boundary route while preserving the northbound watchtower/caravan exploration spine.
+- The new corridor gives the forest a provisional route toward the northern approach to Edrath, matching the world-atlas geography.
+- Added a validator guard and updated the Chapter One blockout, roadmap and master handoff.
+- The path is visual-only; no region transition or separate northern-approach scene exists yet.
