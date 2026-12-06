@@ -817,3 +817,11 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - No Godot editor visual inspection or Android player-collision test has occurred. The map is still an unfinished greybox; northern approach and Edrath remain unbuilt.
 
 **Next:** Confirm Godot CI and test the bridge's player collision before continuing the northern approach.
+
+
+## ChatGPT — 2026-12-06 — Stream bridge approach-height refinement
+
+- Lowered the bridge deck relative to the channel bed to reduce the height mismatch at the two bank approaches.
+- Added a source contract checking the intended bridge elevation.
+- This is a geometry-based adjustment only; player capsule traversal and appearance still need runtime/editor inspection.
+- Fresh CI run required for this refinement.
