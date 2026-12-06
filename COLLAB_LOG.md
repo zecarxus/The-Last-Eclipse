@@ -994,3 +994,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added an inspectable physical signpost near the northern approach roadhead. It points toward Edrath and the old western track; its description notes the crossed-out route and repeats the lantern warning.
 - Uses shared `interactable.gd`, so the existing player prompt/inspect flow handles it. Added repository-validator checks for the signpost function, group registration and warning text.
 - Greybox source implementation only. Latest CI for this change is pending; visual readability and Android interaction range remain untested.
+
+
+## ChatGPT — 2026-12-06 — First inhabited Edrath street
+
+- Extended the northern approach terrain and road beyond the gate, creating a connected route into a small first street block.
+- Changed the gate's solid central wall into side wings, leaving a road-width passage.
+- Added three building placeholders (North Gate Inn, Crown Road Workshop, Edrath Storehouse), a market stall, and three inspectable citizen silhouettes: North Gate Guard, Market Seller and Workshop Hand.
+- Citizen descriptions use the shared interactable/inspection HUD. No separate dialogue framework or NPC AI was introduced.
+- Validator now checks the extended route, central gate opening, street props and citizen registration.
+- Source implementation only; CI pending and visual/Android testing not performed. The entry block is not a complete city.
