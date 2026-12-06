@@ -1,6 +1,6 @@
 # Chapter One — Forest Region Blockout Plan
 
-**Status:** Production blockout specification — proposed layout, not yet implemented in Godot.  
+**Status:** Partially implemented blockout — authored trail ribbons and vegetation clearance are now in source; elevation, terrain shaping and final collision remain pending.  
 **Parent geography:** `docs/WORLD_ATLAS.md` (regional Atlas A).  
 **Source reference:** Current procedural layout in `scripts/main.gd` on main, audited 2026-12-05.  
 **Coordinate convention:** Local Godot X/Z plane; +X east, -X west, -Z north, +Z south. Y is elevation.  
@@ -187,7 +187,21 @@ The current prototype is essentially flat. The blockout should introduce gentle,
 
 No numeric heights are locked. Establish the height profile in the editor before placing final paths and tree roots. Avoid steep slopes that cause camera clipping or make six-player movement awkward.
 
-## 7. Navigation and group movement acceptance
+
+## 8. First authored trail pass — 2026-12-06
+
+The source now builds a deterministic route network over the prototype ground:
+- Main northbound old-road spine from the camp side past the watchtower ridge toward the caravan and north boundary.
+- Eastern survey / crew-search spur.
+- Western footprints and outer crew-search spur.
+- Northern/eastern caravan-side crew-search spur.
+- A short western camp-side search spur.
+
+Trail ribbons are low-profile visual blockout strips. Tree placement now rejects the trail corridors and keeps a buffer around the existing story anchors; it continues sampling until it places up to 42 trees or reaches a bounded attempt limit. This prevents the previous random scatter from routinely planting trunks in the intended routes and clue clearings.
+
+**Still not implemented:** real terrain elevation, stream geometry, path-edge dressing, final path collision, authored landing clearings, and the southern forest-to-northern-approach transition. The prototype ground remains flat. These strips are a route-readability pass, not final art.
+
+## 9. Navigation and group movement acceptance
 
 Before adding final art, the blockout should pass these tests:
 
