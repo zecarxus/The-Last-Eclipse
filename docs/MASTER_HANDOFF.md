@@ -594,3 +594,6 @@ After meaningful work:
 **Validation:** Run #245 passed for the previous crosswind implementation. The current cloud/tutorial update requires a fresh CI run; do not treat it as runtime-validated until the new run passes. No Godot editor screenshot, visual inspection or Android test has been performed.
 
 **Design limits:** Clouds are static opaque silhouettes, not volumetric fog or animated weather. Drift correction uses a deliberately readable arcade threshold. Next work is to verify this source state, then tune the flight view and begin the weather/anomaly sequence.
+
+
+**Tutorial reliability refinement:** The drift-stability hold timer is reset on entry to the crosswind lesson. This ensures the player must actually perform the correction during that objective rather than inheriting stability accumulated during earlier flight steps.
