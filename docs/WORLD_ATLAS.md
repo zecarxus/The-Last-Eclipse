@@ -468,3 +468,12 @@ The north ward now includes two small inspectable work fixtures:
 - **Lanternwright Workbench** beside Lanternwright Hall, with a tool rack, spare lantern housing, fittings tray and collision.
 
 Both use the shared interaction/inspection system and carry descriptions that reinforce the ward's ordinary civic workflow. These remain static greybox props: the chest does not accept items, and the workbench does not yet craft or repair equipment. Their placement is outside the central road corridor. Visual spacing, collision reach and mobile readability still require a Godot walk-through.
+
+
+## Current Edrath north-ward implementation checkpoint — 2026-12-06
+
+The connected northern-approach source currently extends from the forest-side roadhead through the north gate and into a provisional north-ward street block. Implemented landmarks include the North Gate Inn, Crown Road Workshop, Edrath Storehouse, market stall, Crown Registry, Lanternwright Hall, North Quarter Residence, Mason's Residence, North Ward Public Well, North Ward Civic Noticeboard, Crown road lanterns, the Registry Petition Chest and Lanternwright Workbench. The approach also contains roadside hamlet shells, patrol shelter/signpost and three inspectable citizen placeholders.
+
+The Registry chest and Lanternwright workbench are static, inspectable set dressing with collision; their descriptions imply civic/craft activity but do not implement petition processing, crafting, repairs, inventory, quests or services. The named building shells use the shared interactable contract and a common provisional facade kit. The Blender generator is an authored-art pipeline starting point, not an imported asset: no generated GLB is currently present in Godot, and the scene continues to use procedural greybox geometry.
+
+**Verification boundary:** main branch HEAD `902d632695f97b65036587a5f2ded1548f463516` passed Actions run #47660971025, including repository checks and Godot 4.4.1 import/headless scene launches. Visual inspection, collision traversal, Android export and Samsung Galaxy A04s performance remain untested. The north ward is a connected district blockout, not a completed capital or full kingdom.
