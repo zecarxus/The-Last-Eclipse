@@ -72,7 +72,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 - [x] Procedural humanoid placeholder with movement-facing and simple arm/leg swing (source implemented on `prototype/character-presence`; runtime validation pending).
 - [x] Camera follow and look controls (source implemented; runtime validation pending).
 - [x] First-person / third-person camera mode switch (source implemented; runtime validation pending).
-- [x] Mobile touch controls (source implemented, including analog joystick strength and separate two-finger camera look; runtime validation pending).
+- [x] Mobile twin-stick controls (source implemented: fixed visible left movement stick and fixed right camera stick with frame-rate-independent yaw/pitch; runtime validation pending).
 - [x] Reunion camp staging with five hidden-until-found companion placeholders, campfire, bedrolls, supply bundles, lantern and a campfire reflection that changes after the full crew returns (source implemented; visual/performance validation pending).
 - [x] Five separated-crew discovery points reveal companions at camp and track reunion count (source implemented; runtime and route validation pending).
 - [x] Reusable world-interactable script and context-sensitive inspection flow (source implemented; runtime validation pending).
