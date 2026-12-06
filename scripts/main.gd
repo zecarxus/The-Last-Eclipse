@@ -518,7 +518,7 @@ func _build_forest_trails() -> void:
 
 	for route_index in range(routes.size()):
 		var route: Array = routes[route_index]
-		var route_width := 2.45 if route_index == 0 else (2.0 if route_index == 6 else 1.55)
+		var route_width := 2.45 if route_index == 0 else (2.0 if route_index >= 6 else 1.55)
 		for point_index in range(route.size() - 1):
 			var start: Vector2 = route[point_index]
 			var finish: Vector2 = route[point_index + 1]
