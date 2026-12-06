@@ -3,8 +3,8 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — terrain-following trails and visual-reference handoff  
-**Last inspected main commit:** 5db208a — southbound forest-exit corridor and its documentation. Latest Actions run #199 is still running; repository-integrity has passed, Godot import/startup is pending.  
+**Last refreshed:** 2026-12-06 — flying-lighthouse vessel blockout added  
+**Last inspected main commit:** pending latest flying-lighthouse source/validator/docs commits; Actions run #200 passed before the new vessel files were added. Recheck the latest run before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
 > **START HERE — mandatory continuation rule**
@@ -473,7 +473,30 @@ Keep these as mood/timing references only. No recordings have been bundled or cl
 
 **Next action:** Validate the terrain, trail, stream and southbound-exit batch. Then greybox the separate northern approach using the atlas's road/checkpoint/gate sequence without fixing the unresolved reason locals avoid the forest road.
 
-## 25. How to update this handoff
+
+
+## 25. Flying-lighthouse visual prototype — 2026-12-06
+
+The owner asked to confirm the exact opening-vehicle concept and continue implementation. The handoff's explicit requirements were re-read before coding:
+
+- The flying lighthouse is a literal lighthouse-shaped vessel, with the great lantern above, four visible windmill-like rotating flight mechanisms and gliding boats attached below.
+- Six mercenaries travel aboard; one pilots the vessel. The flight is meant to be interactive, not merely a cutscene.
+- The visual mood is majestic and lived-in before the flight becomes vulnerable. The exact cause of the later interruption remains unresolved.
+- The flight control design remains: primary thrust/lift/steering/stabilisation; secondary rotor balance, trim, lantern output and reserve routing. Fuel shortage is an unavoidable story constraint, not a punishment for poor piloting.
+
+### Source now added
+
+- `scripts/flying_lighthouse.gd`: procedural low-poly vessel blockout with a central tower, great lantern, four independently animated rotor assemblies, lower deck and six attached emergency glider boats.
+- `scenes/flying_lighthouse.tscn`: reusable vessel scene.
+- `scripts/flying_lighthouse_preview.gd` and `scenes/flying_lighthouse_preview.tscn`: standalone preview setup with camera, cobalt night sky and cool moonlight.
+- `tools/validate_project.py`: checks that the reusable vessel/preview files exist and that the defining four-rotor, lantern and six-glider features remain present.
+- Updated `docs/DEVELOPMENT_ROADMAP.md` and `docs/VISUAL_DIRECTION.md`.
+
+**Important limitations:** this is a visual blockout, not a playable flight system. There is no cockpit, pilot input, thrust/lift physics, fuel simulation, wind model, crew interaction, narration, or escape sequence yet. The new preview scene has not yet passed Godot validation or been visually inspected in the editor. The main project still starts in the forest; the new preview is a separate scene and does not replace the current game entry point.
+
+**Next actions:** verify the latest Godot import/startup workflow; inspect the preview visually; refine the silhouette if needed; then build the pilot station as a separate flight gameplay scene using the documented forgiving control model.
+
+## 26. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
