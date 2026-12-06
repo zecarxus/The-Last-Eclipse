@@ -614,3 +614,19 @@ After meaningful work:
 **Current limits:** This is a timed opening-flight prototype. Weather is represented by wind values and cloud-material tinting, not volumetric/dynamic storm simulation. The anomaly is limited to instrument telemetry. Crew emergency tasks, six glider releases, crash landing and forest transition are not yet implemented.
 
 **Next:** Verify CI, then build crew emergency preparation and the six glider-release/landing sequence. Keep the forest map milestone active separately; do not label the map complete.
+
+
+### 32. Western forest stream crossing (2026-12-06)
+
+**Committed implementation:**
+- Added a walkable old stone bridge across the western forest stream, with a static deck collision shape.
+- Added simple low timber rails, posts and two stone supports.
+- Extended the western trace trail from the existing footprints-side route, across the bridge and onward to the western shelf.
+- Updated route-width handling so both the new crossing route and southbound exit remain readable.
+- Extended `tools/validate_project.py` to check that the bridge, collision and route connection remain present.
+
+**Validation:** Source and validator changes are committed. The current Godot workflow must complete before runtime success is claimed. The bridge has not been visually inspected in the editor or tested with the player controller on Samsung A04s.
+
+**Map status:** This advances the forest greybox with its first intended physical stream crossing. It does not finish the map. The forest still needs visual polish, path/collision verification, the southern exit transition, a separate northern-approach region and Edrath's gate/capital geography.
+
+**Next:** Confirm CI, then continue the connected Chapter One map route rather than expanding multiplayer systems.
