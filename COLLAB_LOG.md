@@ -678,3 +678,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Preserved the owner's approximately 15-second cobalt moonlit environment-video reference and the four named music mood references in the visual-direction and master-handoff documents.
 - Music remains uncleared; no copyrighted recordings were added.
 - Trail ribbons remain visual-only and have no dedicated collision. The western stream remains visual-only. No editor rendering or Android/device test has been performed.
+
+
+## ChatGPT — 2026-12-06 — Western stream shoulder refinement
+
+**Status:** SOURCE AND DOCUMENTATION COMMITTED TO MAIN — latest Actions validation pending.
+
+- Replaced the broad underlay beneath the stream water with two raised shoulder strips offset to either side of the channel.
+- Each bank segment samples the shared terrain height function independently.
+- Added a validator guard and updated the Chapter One blockout, roadmap and master handoff.
+- The stream remains visual-only: no water physics, wading, bridge, crossing interaction or shoreline collision.
