@@ -250,7 +250,7 @@ Source currently contains:
 - procedural humanoid presentation and basic movement-driven limb animation;
 - primitive tree collision, environmental sway, fog/lighting/motes and restrained moonlit palette experiment;
 - pause overlay, restart and locally saved camera sensitivity;
-- mobile A / INSPECT action button above the right look pad, with the existing PACK, NOTES, TPP and pause controls retained in the upper HUD row.
+- mobile A/B/X/Y face-button diamond: A inspect, B switch view, X crew pack, Y field notes; pause remains in the upper-right HUD.
 
 Important limitations:
 - Procedural placeholder geometry/art; no final models, animations, environment assets or soundscape.
