@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — right-side swipe-look added alongside fixed twin-sticks; Actions #364–#368 exposed stale validator expectations after the swipe-look change; Godot scene smoke tests passed, and the validator contract has been corrected in commit `cd238241`. Run #374 is queued; Android/device tests pending  
+**Last refreshed:** 2026-12-06 — host-relayed crew text chat added to the private-session panel; current chat and validator commits are awaiting GitHub Actions. Android, multiplayer and voice tests remain pending  
 **Latest fully validated source state:** `82d89d0deb65805aa3cde253271557e3dc28aeb2` — Actions run #355 passed repository-integrity validation, Godot 4.4.1 import/parse, main forest scene launch, flying-lighthouse preview, pilot-station preview and opening-flight prototype launch. Validator commit `b9e286aa752877abbf600c375ca6fa3a873605a2` also passed run #356, including the new circular ABXY style guard. Documentation-only commits follow; check the latest Actions run for current `main` before claiming the current HEAD is validated.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -143,9 +143,9 @@ Show understandable feedback: heading, altitude, speed, fuel reserve, rotor bala
 
 Planned sequence: departure/familiarisation → gentle wind correction → system strain/fuel warnings → worsening weather → unexplained instrument/lantern event → crew prepares/releases gliders → six scattered landings → forest reunion.
 
-## 5. World structure — current strategic priority: MAP FIRST
+## 5. World structure — current priority: playable Chapter One and multiplayer reliability
 
-The owner asked whether completing the map/world geography first would be better. We agreed yes: pause expansion of multiplayer features and establish the world atlas/geographical relationships first. Existing networking code remains in the repo; do not discard it.
+The world-atlas and first-region planning milestone has advanced into connected forest/northern-approach/Edrath-entry greyboxes. Continue improving geography where needed, but do not freeze all multiplayer work behind a map-first rule: the owner wants communication and voice chat progressed alongside the playable slice. Existing networking code remains in the repo; do not discard it.
 
 Use connected authored regions with intentional transitions, not one technically expensive seamless world.
 
@@ -851,3 +851,27 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added two explicitly provisional optional quest seeds: **The Bell That Rang Twice** (an uncanny bellkeeper/second signal) and **A Name Left Out** (an archivist pressured to erase a name). Both echo the wider theme of memory and forgetting without revealing the central mystery.
 - Design goal: three different crew members can have rare experiences, but any eligible crew member may discover any echo; no role or inventory hard-locks the content. Nearby companions may join; distant players are not teleported.
 - **Status:** narrative design only. No quest code, NPC dialogue implementation, voice assets or generated audio have been added.
+
+## Current implementation snapshot — 2026-12-06
+
+### Implemented in source (not yet manually runtime-accepted)
+- Android-oriented forest exploration slice with third-person movement, camera modes, fixed twin-stick plus right-side swipe look, pause/settings, interactables, camp reunion, evidence journal and six crew inventory previews.
+- Opening flying-lighthouse / pilot-station prototype with flight controls, telemetry, familiarisation and weather/anomaly escalation. Emergency glider release and the actual transition into the forest are still outstanding.
+- Connected northern approach and first Edrath entry-street greybox, including gate passage, building shells, market stall and three inspectable citizen placeholders.
+- Initial ENet host/join, six-player roster and host-relayed transform snapshots.
+- **New:** private-session crew text chat. Host relays reliable messages; messages are limited to 180 characters and clients are rate-limited. UI supports a short transcript, send button and Enter submission. This is prototype source only; two-device delivery, reconnects, UI fit and malicious-client cases are untested.
+- **Historical Echoes:** only **The Last Witness** is currently in scope. The owner has chosen full Shakespearean / Elizabethan dialogue and distinct original synthetic voices for every speaking NPC. The other two side-quest ideas are parked and must not be implemented unless the owner reopens them. HeyGen is connected, but no voices have been selected and no audio generated.
+
+### Current next actions
+1. Check GitHub Actions for the crew-chat code and validator commits; fix any parser or repository-validation failures.
+2. Test crew text chat with two actual devices on the same Wi-Fi before expanding it.
+3. Continue multiplayer reliability: disconnect/reconnect, host departure, roster correctness and shared state.
+4. Evaluate Android-capable voice chat options, NAT traversal, latency, voice activity, mute controls, privacy and ongoing cost before selecting a provider. Do not claim voice chat exists yet.
+5. Finish opening-flight emergency sequence and the glider-to-forest transition.
+6. Manually verify forest and Edrath entry geometry, interaction ranges and performance once an Android build is available.
+7. Write and approve The Last Witness script in full Shakespearean style; only then audition and generate the distinct NPC voices.
+
+### Validation boundary
+- GitHub Actions headless Godot import/scene smoke tests do not prove Android export, visual quality, input feel, collision traversal, performance or multiplayer connectivity.
+- No APK has been built; the Samsung A04s has not yet been asked to test.
+- The current text chat is not production-ready moderation or voice infrastructure.
