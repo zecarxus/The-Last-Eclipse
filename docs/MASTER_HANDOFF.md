@@ -875,3 +875,12 @@ After validating the twin-stick source, prepare an Android debug export and test
 - GitHub Actions headless Godot import/scene smoke tests do not prove Android export, visual quality, input feel, collision traversal, performance or multiplayer connectivity.
 - No APK has been built; the Samsung A04s has not yet been asked to test.
 - The current text chat is not production-ready moderation or voice infrastructure.
+
+
+### 2026-12-06 — Voice chat evaluation plan
+
+- Added `docs/VOICE_CHAT_PLAN.md` to document the Android-first requirements, Godot microphone-capture baseline, native WebRTC extension requirement, and evaluation sequence.
+- Godot's microphone input APIs provide capture primitives but do not by themselves solve media transport, codecs, jitter buffering, echo cancellation or NAT traversal.
+- Godot-LiveKit is recorded only as a candidate for a separate compatibility test: its repository declares Godot 4.5, while the project remains on Godot 4.4.1, and the Asset Library marks the listing unstable. Do not add it to the main project or upgrade the engine without a disposable Android ARM64 test.
+- Recommended architecture: keep ENet for game state, voice as a separate service, party-wide voice first, push-to-talk/mute controls, and text-chat fallback.
+- **Status:** research/design only. No mic permission, capture code, voice provider, signaling, room service or audio transmission has been added.
