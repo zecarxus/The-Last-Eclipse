@@ -819,3 +819,14 @@ After validating the twin-stick source, prepare an Android debug export and test
 - Added validator coverage for signpost construction, interaction registration and its warning text.
 - Current CI after this change is still running; report its final result separately. The prior run #394 passed the full Godot smoke-test matrix. No Android build or device test has been performed.
 - Next: use this route readability to begin a compact, inhabited first Edrath street block, with a guard post and ordinary market/workshop activity rather than a ruined-city presentation.
+
+
+### 2026-12-06 — First inhabited Edrath street blockout
+
+- Extended the northern approach terrain northward and continued the road beyond the gate so the player has a connected route into the first city block.
+- Reworked the gate wall into left/right wings, preserving a central passage instead of a solid wall across the road.
+- Added a compact entry street: North Gate Inn, Crown Road Workshop, Edrath Storehouse, a simple market stall, and three inspectable citizen placeholders (North Gate Guard, Market Seller, Workshop Hand).
+- Citizens use the existing `interactable.gd` system and display short contextual dialogue through the existing inspection HUD. They are static greybox silhouettes, not animated AI or final character art.
+- Added validator checks for extended terrain/road, open gate passage, street elements and citizen interaction registration.
+- **Validation status:** this is source-level work. The latest Godot CI run is still pending; no visual walk-through or Android build/device test has occurred. Terrain/road seam, gate clearance, NPC interaction range and performance need runtime review.
+- The city is intentionally only a first street blockout. Edrath remains a living kingdom in design; markets, homes, institutions, guards, merchants and workshops must continue to be developed rather than treating this small entry area as the whole city.
