@@ -318,3 +318,10 @@ The interaction is source-wired because the northern region is instantiated befo
 A physical timber signpost now stands beside the roadhead, pointing toward Edrath and the old western track. The old-track direction has a crossed-out warning in its inspect text, while a fresh instruction repeats: keep to the lanterns. It is registered with the same shared interactable system as the patrol noticeboard and forest clues.
 
 The sign is a low-cost greybox landmark with 3D labels, not final art. Its source and validator checks are committed, but its readability, orientation in the live camera, and interaction range have not yet been manually reviewed in Godot or on Android.
+
+
+## 12. Edrath — first inhabited street blockout
+
+The approach terrain and road now continue beyond the northern gate. The gate's former full-width wall is split into two wings, leaving a central passage aligned with the road. Beyond it is a small first street containing an inn, workshop, storehouse and market stall. Three static citizen silhouettes can be inspected: a gate guard, a market seller and a workshop hand. Their descriptions establish ordinary civic activity and current road concerns.
+
+This is a deliberately small greybox, not the full Edrath city. The citizen placeholders are not animated, the buildings are not enterable, and most building geometry has no collision. The gate opening, street layout, terrain seam and interaction distances still require runtime inspection. No Android build/device test has occurred.
