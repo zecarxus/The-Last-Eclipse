@@ -331,7 +331,7 @@ if 'func _toggle_view_mode() -> void:' not in main_script or 'view_mode_button.t
     errors.append("scripts/main.gd: B face-button label must remain stable after switching views")
 if "func _style_face_button(button: Button, accent: Color) -> void:" not in main_script or "normal.corner_radius_top_left = 28" not in main_script:
     errors.append("scripts/main.gd: ABXY controls are missing the circular gamepad button styling")
-if 'help_label.text = "L STICK / WASD: MOVE   •   R STICK / MOUSE: LOOK"' not in main_script:
+if 'help_label.text = "L STICK / WASD: MOVE   •   R STICK / SWIPE / MOUSE: LOOK"' not in main_script:
     errors.append("scripts/main.gd: controller movement and camera hints are missing")
 
 if "func _build_evidence_panel(layer: CanvasLayer) -> void:" not in main_script:
