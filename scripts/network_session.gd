@@ -7,6 +7,7 @@ signal roster_changed(players: Dictionary)
 signal peer_joined(peer_id: int, player_name: String)
 signal peer_left(peer_id: int, player_name: String)
 signal transform_received(peer_id: int, world_position: Vector3, yaw: float)
+signal chat_message_received(peer_id: int, player_name: String, message: String)
 
 const MAX_PLAYERS: int = 6
 const DEFAULT_PORT: int = 24560
@@ -19,6 +20,7 @@ var state: SessionState = SessionState.OFFLINE
 var local_player_name: String = "Player"
 var players: Dictionary = {}
 var _enet_peer: ENetMultiplayerPeer
+var _chat_last_sent_msec: Dictionary = {}
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -107,6 +109,61 @@ func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) 
 	if peer_id <= 1 or not world_position.is_finite() or not is_finite(yaw):
 		return
 	transform_received.emit(peer_id, world_position, yaw)
+
+func send_chat_message(message: String) -> bool:
+	var cleaned := _clean_chat_message(message)
+	if cleaned.is_empty() or state == SessionState.OFFLINE or state == SessionState.CONNECTING:
+		return false
+	if state == SessionState.HOSTING:
+		_accept_chat_message(1, cleaned)
+	elif state == SessionState.CLIENT:
+		_submit_chat_message.rpc_id(1, cleaned)
+	else:
+		return false
+	return true
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _submit_chat_message(message: String) -> void:
+	if not is_host():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id <= 1 or not players.has(sender_id):
+		return
+	var now := Time.get_ticks_msec()
+	var previous := int(_chat_last_sent_msec.get(sender_id, 0))
+	if now - previous < 800:
+		return
+	_chat_last_sent_msec[sender_id] = now
+	var cleaned := _clean_chat_message(message)
+	if cleaned.is_empty():
+		return
+	_accept_chat_message(sender_id, cleaned)
+
+
+func _accept_chat_message(peer_id: int, message: String) -> void:
+	var sender_name := str(players.get(peer_id, "Player"))
+	chat_message_received.emit(peer_id, sender_name, message)
+	if is_host():
+		_receive_chat_message.rpc(peer_id, sender_name, message)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_chat_message(peer_id: int, sender_name: String, message: String) -> void:
+	if peer_id < 1 or sender_name.is_empty():
+		return
+	var cleaned := _clean_chat_message(message)
+	if cleaned.is_empty():
+		return
+	chat_message_received.emit(peer_id, sender_name.substr(0, 20), cleaned)
+
+
+func _clean_chat_message(message: String) -> String:
+	var cleaned := message.strip_edges().replace("\\n", " ").replace("\\r", " ")
+	if cleaned.length() > 180:
+		cleaned = cleaned.substr(0, 180)
+	return cleaned
+
 
 func _is_valid_port(port: int) -> bool:
 	return port >= MIN_PORT and port <= MAX_PORT
