@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`  
-**Last refreshed:** 2026-12-06 — first authored forest trail blockout  
+**Last refreshed:** 2026-12-06 — first terrain and stream blockout  
 **Last inspected main commit:** pending latest forest-trail implementation commit and Actions result.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -407,7 +407,19 @@ These are inspiration/reference markers only. Do not bundle or reproduce copyrig
 
 **Next action:** Check the queued Actions runs, then add controlled gentle terrain elevation/stream layout without breaking the existing player and story anchor coordinates. Do not call this a playable Android build.
 
-## 20. How to update this handoff
+
+## 20. First terrain and western stream blockout — 2026-12-06
+
+- Replaced the flat 90 × 90 plane with a generated terrain mesh and static triangle collision at a 40-division grid.
+- Added a broad, low watchtower ridge, a subtle camp-side bowl and a shallow western stream hollow through one shared height function.
+- Added a visual-only western tributary ribbon away from the primary route and key clue anchors.
+- Updated tree trunks, tree visuals, ground accents, route strips, ambient motes, waylight, camp, crew-search markers, watchtower, stairwell, clue anchors, caravan and player spawn to sample terrain height.
+- The stream has no water physics; path strips are not yet conformed along every terrain sample; no bridge, bank dressing or LOD exists yet.
+- Automated Godot validation is pending for this source change. No Android APK or device test has been produced.
+
+**Next action:** Verify import/startup and inspect parser/runtime warnings. If stable, improve trail conformity and stream-bank readability before adding the southern forest exit and northern approach.
+
+## 21. How to update this handoff
 
 After meaningful work:
 - Update the current branch/commit and Actions state.
