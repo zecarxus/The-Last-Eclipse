@@ -1114,3 +1114,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - The workflow uses an ephemeral CI signing key; no signing secrets or APK binaries are committed.
 - Added repository-integrity checks for the export preset and workflow.
 - **Status:** work is isolated on `build/android-debug-apk`; the first Actions run must pass before treating an APK as available.
+
+
+## ChatGPT — 2026-12-06 — First Android debug APK successfully exported
+
+- Fixed Godot 4.4.1 source parse errors: explicit types for stream-bank offsets/coordinates and supported `PackedStringArray.remove_at(0)` for chat transcript trimming.
+- Enabled Android ETC2/ASTC texture import.
+- Actions run #47667431915 passed all steps, including Godot Android export, APK ZIP integrity check, ARM64 native library check and artifact upload.
+- Source commit: `f210c2ab0b655d72cb16f4e546624c395aaa7481`.
+- Artifact: [The-Last-Eclipse-Android-debug](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655), 26,846,238 bytes compressed; expiry 2026-12-20.
+- No physical-device install or launch has been performed. This is a private debug APK, not a release build.
+- Next: user tests on Samsung Galaxy A04s; capture runtime observations, then fix the highest-impact device issues.
