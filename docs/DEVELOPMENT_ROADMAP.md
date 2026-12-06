@@ -45,7 +45,8 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 - [x] Split forest trail ribbons into short pieces that sample the terrain height field independently (source implemented; visual/editor validation pending).
 - [ ] Add stream-bank shaping and decide whether the old road needs a stepping-stone crossing.
-- [ ] Build the southern forest threshold and first northern-approach greybox.
+- [x] Add a provisional southbound forest-exit corridor from the camp clearing (source implemented; visual/navigation validation pending).
+- [ ] Build the southern threshold and first separate northern-approach greybox.
 
 ## Stage 1 — First playable forest slice
 
