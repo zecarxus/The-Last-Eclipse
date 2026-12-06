@@ -1,6 +1,6 @@
 extends Node3D
 ## Provisional greybox for Region D — the northern approach to Edrath.
-## This is a separate preview scene, not yet connected to the forest exit.
+## Can run as a standalone preview or be embedded beyond the forest's southern edge.
 
 const ROAD_POINTS: Array[Vector2] = [
 	Vector2(0.0, -58.0),
@@ -20,14 +20,17 @@ var roof_material: StandardMaterial3D
 
 func _ready() -> void:
 	_build_materials()
-	_build_environment()
+	var embedded := bool(get_meta("embedded_region", false))
+	if not embedded:
+		_build_environment()
 	_build_terrain()
 	_build_road()
 	_build_roadside_hamlets()
 	_build_patrol_shelter()
 	_build_distant_gate()
-	_build_preview_camera()
-	print("The Last Eclipse — Northern Approach greybox preview loaded.")
+	if not embedded:
+		_build_preview_camera()
+	print("The Last Eclipse — Northern Approach greybox loaded. Embedded: %s" % str(embedded))
 
 func _build_materials() -> void:
 	terrain_material = _material(Color(0.105, 0.145, 0.115), 1.0)
@@ -79,12 +82,14 @@ func _build_terrain() -> void:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var half := 70.0
 	var step := 2.0
-	var count := int((half * 2.0) / step)
-	for zi in range(count):
-		for xi in range(count):
+	var z_start := -54.0 if bool(get_meta("embedded_region", false)) else -half
+	var z_count := int((half - z_start) / step)
+	var x_count := int((half * 2.0) / step)
+	for zi in range(z_count):
+		for xi in range(x_count):
 			var x0 := -half + float(xi) * step
 			var x1 := x0 + step
-			var z0 := -half + float(zi) * step
+			var z0 := z_start + float(zi) * step
 			var z1 := z0 + step
 			var a := Vector3(x0, _terrain_height(x0, z0), z0)
 			var b := Vector3(x0, _terrain_height(x0, z1), z1)
