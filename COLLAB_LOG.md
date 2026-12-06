@@ -1105,3 +1105,12 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Confirmed the Blender generator and pipeline guide are present on `main`. Blender is unavailable in the assistant container, so the generator has not been run and no GLB has been generated or integrated into Godot.
 - Confirmed implementation source commit `902d632695f97b65036587a5f2ded1548f463516` and Actions run #47660971025 are successful. Subsequent handoff/atlas/roadmap/log commits are documentation-only and have their own CI runs pending. Both repository validation and the Godot import/headless scene smoke-test jobs passed.
 - Refreshed the master handoff, world atlas and roadmap with the verified state and the remaining Blender/visual/Android acceptance tasks.
+
+
+## ChatGPT — 2026-12-06 — Android debug export pipeline preparation
+
+- Added a Godot 4.4.1 Android debug preset targeting ARM64 for the Samsung Galaxy A04s and the private-session internet requirement.
+- Added a manual Android export workflow (also triggered by pushes to its working branch) that provisions matching Godot templates, OpenJDK 17 and the Godot 4.4 Android SDK toolchain, then checks APK ZIP integrity and presence of ARM64 native code.
+- The workflow uses an ephemeral CI signing key; no signing secrets or APK binaries are committed.
+- Added repository-integrity checks for the export preset and workflow.
+- **Status:** work is isolated on `build/android-debug-apk`; the first Actions run must pass before treating an APK as available.
