@@ -4,7 +4,7 @@
 
 ## Core feeling
 
-The New Eclipse should feel **dark, soothing, uncanny and comfortable**. The player should want to remain in the world and explore, even when its mysteries are unsettling.
+The Last Eclipse should feel **dark, soothing, uncanny and comfortable**. The player should want to remain in the world and explore, even when its mysteries are unsettling.
 
 This is not constant horror and not a uniformly bleak world. Quiet beauty, shelter, warmth and ordinary life are essential contrasts to the strange elements.
 
@@ -61,3 +61,25 @@ After reviewing the supplied short visual-reference clip, the forest source now 
 ## Approval rule
 
 The supplied reference clip informs colour and mood only; it does not establish final world assets, architecture, camera scale or scene layout. Review the owner's forthcoming gameplay/environment capture before locking final art assets or making large-scale visual changes.
+
+
+## Owner-supplied environment video — 2026-12-05
+
+The owner shared a short, approximately 15-second visual mood reference. Preserve these observable qualities as the current target:
+- deep cobalt / moonlit blue night palette;
+- luminous water and lantern accents;
+- enormous old trees and moss-covered gothic architecture;
+- strong moonlight balanced by small pockets of warm firelight;
+- an inviting, beautiful strangeness rather than uninterrupted horror.
+
+The intended emotional result is **dark, soothing, uncanny and comfortable**: soft mist, cool muted surroundings, gentle drifting motes, quiet exploration and warm safe points inside the cool night. Treat the clip as a mood and colour reference only. Do not reproduce its exact shots, assets, composition or any embedded music.
+
+## Music mood references
+
+The owner has named these tracks as creative references for later scene timing and mood:
+- “Brutus” — Buttress
+- “Hide” — Dorian Concept
+- “Around the World” — ATC
+- “Resident Evil Drive” — Capcom
+
+These are reference markers, not cleared game assets. Until an appropriate licence is obtained, use original/licensed alternatives or explicit timed placeholders in the audio cue sheet. Never bundle the recordings or assume that a reference mention grants usage rights.
