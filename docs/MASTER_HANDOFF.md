@@ -919,3 +919,12 @@ After validating the twin-stick source, prepare an Android debug export and test
 - tools/validate_project.py now checks the shared building inspection contract and facade/collision features.
 - Latest CI for the source update: repository validation passed; Godot import/smoke-test job was still running at last check. Do not claim full CI until it completes.
 - Still blockout only: house shells are not enterable; inspection descriptions are not dialogue/quest systems; runtime visibility, collision and mobile performance remain untested.
+
+
+## 2026-12-06 — Edrath civic/craft fixture increment
+
+- Added an inspectable Crown Registry Petition Chest beside the registry annex, with a sealed drop slot, Crown seal detail and static collision.
+- Added an inspectable Lanternwright Workbench beside Lanternwright Hall, with a tool rack, spare lantern housing and fittings tray; static collision covers the work area.
+- Extended tools/validate_project.py to require both builders, interaction registration, descriptions and collision hooks.
+- These are static greybox props, not functional inventory, crafting, repair or quest systems.
+- Next: check CI, then continue with distinct architectural silhouettes and a small set of meaningful public-space interactions. Visual and Samsung A04s testing remain outstanding.
