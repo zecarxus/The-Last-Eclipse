@@ -866,7 +866,7 @@ After validating the twin-stick source, prepare an Android debug export and test
 1. Check GitHub Actions for the crew-chat code and validator commits; fix any parser or repository-validation failures.
 2. Test crew text chat with two actual devices on the same Wi-Fi before expanding it.
 3. Continue multiplayer reliability: disconnect/reconnect, host departure, roster correctness and shared state.
-4. Evaluate Android-capable voice chat options, NAT traversal, latency, voice activity, mute controls, privacy and ongoing cost before selecting a provider. Do not claim voice chat exists yet.
+4. Evaluate Android-capable voice chat options for **proximity-first spatial voice**: NAT traversal, latency, distance attenuation, mute controls, privacy and ongoing cost. The forest should not default to party-wide voice. Do not claim voice chat exists yet.
 5. Finish opening-flight emergency sequence and the glider-to-forest transition.
 6. Manually verify forest and Edrath entry geometry, interaction ranges and performance once an Android build is available.
 7. Write and approve The Last Witness script in full Shakespearean style; only then audition and generate the distinct NPC voices.
@@ -876,6 +876,13 @@ After validating the twin-stick source, prepare an Android debug export and test
 - No APK has been built; the Samsung A04s has not yet been asked to test.
 - The current text chat is not production-ready moderation or voice infrastructure.
 
+
+### 2026-12-06 — Proximity voice requirement clarified
+
+- Owner clarified that proximity communication is important to the forest experience. The voice plan now treats proximity voice as a core requirement rather than an optional later feature.
+- Default in-world behaviour: hear nearby party members with smooth distance attenuation and a maximum hearing radius; distant players are not audible merely because they are in the same party. Global party voice may be a separate explicit mode later.
+- Keep the voice subsystem separate from ENet gameplay replication. Use trusted session membership and world positions; retain local/per-player mute, push-to-talk option, Android permission gating and text fallback.
+- No microphone capture, provider, spatial voice transport or audio transmission has been implemented. Range/attenuation values remain untuned until the forest scale and Android runtime can be tested.
 
 ### 2026-12-06 — Voice chat evaluation plan
 
