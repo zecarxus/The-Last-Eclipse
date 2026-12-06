@@ -133,6 +133,10 @@ Record exact error text and the script/line number for every failure.
 - [ ] The right virtual stick is visible at rest and its knob follows the thumb within the circular base.
 - [ ] Left stick supports gradual movement speed; diagonal movement is not faster than straight movement.
 - [ ] Right stick rotates yaw and pitch smoothly while held; releasing it stops camera motion immediately.
+- [ ] A drag beginning anywhere on the unobstructed right half of the screen rotates the camera by finger displacement.
+- [ ] A touch beginning near the visible right pad uses stick behaviour; a touch farther away uses swipe behaviour.
+- [ ] Right-side swipe look and left-stick movement work simultaneously with two fingers.
+- [ ] Swiping over A/B/X/Y or pause does not rotate the camera or activate the wrong control.
 - [ ] Move and look simultaneously with two fingers without either input stealing the other's touch.
 - [ ] Releasing the movement finger stops movement.
 - [ ] A/B/X/Y buttons form a reachable circular-button diamond beside the right stick and do not trigger stick input.
