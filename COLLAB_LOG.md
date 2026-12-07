@@ -1187,3 +1187,13 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Updated README, Master Handoff, COLLAB.md and AI Collaboration Protocol to state that `main` is canonical and `build/android-debug-apk` is the single retained safety branch. Corrected the repository URL in COLLAB.md.
 - **Branch deletion was not performed:** the GitHub connection available in this session has no branch-delete action. Current branch list still contains `Claude-File-Drop`, `automation/collaboration-protocol-2026-12-07`, `diag/render-probe-r2-20261207`, `diag/render-probe-r2`, `prototype/character-presence`, `prototype/forest-exploration-slice` and `prototype/forest-slice-polish`. Delete those seven from GitHub's Branches page; keep only `main` and `build/android-debug-apk`.
 - The two branches to retain are now documented. Do not delete or rewrite the safety branch.
+
+
+## 2026-12-07 — Outer woodland expansion branch
+
+- Created isolated branch `world/forest-expansion-2026-12-07` from canonical main so environment work stays separate from Claude's in-progress character models.
+- Added `scripts/forest_expansion.gd` and integrated it into the main forest scene. Terrain footprint is now 136 × 136 units at 64 × 64 grid resolution; subtle terrain undulation was added without moving existing story anchors.
+- Added 164 outer-woodland trees with batched trunk/canopy visuals and individual trunk collision, plus batched moss, fern-like undergrowth, rocks and two distant waystones.
+- Extended the southbound trail to Z +65 and shifted the embedded northern-approach region to +123 so approach terrain begins at world Z +69, beyond the forest's +68 edge. This prevents a terrain/collision overlap that a naive footprint-only expansion would create.
+- Updated forest/blockout/handoff documentation and enabled the branch in Godot validation workflow filters.
+- Validation and visual/device acceptance remain pending.
