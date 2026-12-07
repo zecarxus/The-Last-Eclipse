@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main`; current Android/build work: `build/android-debug-apk`  
-**Last refreshed:** 2026-12-06 — Android ARM64 debug APK successfully exported and verified in CI on `build/android-debug-apk` (run #47667431915; follow-up runs #47668361274–#47668371492 passed). APK still requires manual installation/launch on Samsung Galaxy A04s. Latest source change fixes story-clue gating and awaits CI validation. Multiplayer and voice remain untested  
+**Last refreshed:** 2026-12-07 — Owner confirms the grey-screen issue is fixed on the Samsung Galaxy A04s. Current priority is the owner-directed rework in `docs/OWNER_DIRECTED_REWORK.md`: knight-like character and controller-inspired mobile HUD, authored Blender environment art and larger forest, reunion-triggered portable camp, stronger NPCs, and a quest-gated covert entry into Edrath.
 **Latest green Android-branch CI before the current clue-gating fix:** Actions run #47668371492 passed on commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`; this branch's Android export workflow and its docs updates passed. New source/validator commits `eca4ac37` and `ef052d76` now require a fresh run. The main-branch run #355/#356 history below is retained as historical context; always inspect the latest run on the active branch before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -1055,3 +1055,28 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 - Godot validation run #530 (ID `47826940710`) **passed** on code commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Repository validation, Godot 4.4.1 import/script parsing, RenderProbe parse/launch, main scene launch, the new player/camera/terrain startup check, northern approach preview, flying lighthouse preview, pilot station preview and opening-flight prototype all passed.
 - Android debug APK run #42 (ID `47826940674`) **passed** on the same code commit. APK package/ARM64 library verification and artifact upload passed. Artifact ID: `16061423951`; compressed artifact size: 26,888,804 bytes; expires 2026-12-21T13:07:57Z. [Actions artifact](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47826940674/artifacts/16061423951).
 - This confirms the source parses, headless startup assertions pass and a new Android ARM64 debug APK was exported. It does **not** confirm visible rendering on the Samsung Galaxy A04s. The owner must install and test this artifact; keep the grey-screen blocker open until a visible 3D frame is confirmed.
+
+
+## Current continuation checkpoint — 2026-12-07 (owner-directed visual and gameplay rework)
+
+**Device status correction:** The owner has now explicitly confirmed that the grey-screen issue is fixed on the Samsung Galaxy A04s. Treat the blocker as resolved according to the owner's device report. Earlier notes saying the grey screen remains open are historical and superseded by this checkpoint. Do not claim independent visual verification beyond the owner's confirmation.
+
+**New owner priorities — source of truth:** `docs/OWNER_DIRECTED_REWORK.md`.
+1. Replace the robotic procedural placeholder with a believable knight/adventurer character, proper humanoid proportions, rigging and intentional locomotion animation.
+2. Replace the current twin-stick proof-of-concept presentation with a landscape Xbox/cloud-gaming-inspired touch HUD: left movement, right camera-look, A/B/X/Y cluster and context-appropriate controls. Keep touch targets large and configurable; physical controller support is supplementary.
+3. Expand the forest substantially with denser, varied trees and layered natural detail. Build authored structures and reusable environment assets in Blender and integrate GLB assets into Godot after scale/material/collision/performance checks.
+4. Remove the pre-placed barbecue/grill. The six characters must reunite first; only then deploy and assemble the portable camp/barbecue kit at the actual reunion location.
+5. Upgrade NPC art and behaviour. Edrath guards/soldiers should read as knights; use a mix of face-visible and masked/helmeted NPCs. Any downloaded face/model asset needs a checked licence and attribution record.
+6. Edrath must not welcome the party at the gate. Main-gate access is blocked initially; the group must discover and complete a quest/investigation to enter covertly. Exact quest and route remain open for owner story input.
+
+**Implementation status:** These are newly approved design requirements, not yet implemented. Existing primitive character, twin-stick HUD, fixed reunion-camp/barbecue and welcoming Edrath greybox are prototypes to be replaced or revised, not accepted final direction.
+
+**Work sequencing:** P0 preserve the now-working Android baseline; P1 character + controls; P2 forest/Blender asset production; P3 reunion/camp; P4 NPCs; P5 covert Edrath entry. Work in isolated, reviewable increments. Claude-provided files must be inspected and diffed before integration. Keep integration on `build/android-debug-apk`; do not merge to `main` without explicit owner approval.
+
+**Current next actions:**
+- Create a character/control vertical slice specification and implement/test a knight silhouette plus controller-style touch HUD.
+- Establish a reusable Blender-to-GLB pipeline for forest assets and architectural modules; execute the existing generator when Blender is available and verify the exported assets in Godot.
+- Rework forest layout and tree distribution while preserving navigation, landmark readability and mobile performance.
+- Replace fixed barbecue logic with a six-member reunion condition and deployable camp placement at the reunion point.
+- Redesign Edrath approach progression so a quest is required for covert entry; revise NPC guard posture/dialogue accordingly.
+- Update this handoff and relevant specialist docs after each accepted increment. CI is necessary but not sufficient: visual and Samsung A04s acceptance are required.
