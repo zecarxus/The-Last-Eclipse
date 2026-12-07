@@ -123,3 +123,21 @@ The northern approach is no longer only a standalone preview. The main forest sc
 - The route continues past roadside building placeholders and a patrol shelter toward the distant Edrath gate silhouette.
 
 This is a continuous greybox in the main scene, not a finished region transition system. The party is not transferred between scenes, and no gate interaction, NPC behaviour, interiors, streaming or save-state handoff exists yet. Terrain seam, collision continuity and visual readability still require a manual editor/device run.
+
+
+## Owner correction — 2026-12-07: reunion camp must be portable
+
+The earlier prototype section describing a pre-staged barbecue grill beside a fixed reunion camp is superseded. The owner does not want the barbecue waiting in the forest before the six meet.
+
+Required flow:
+1. The six crew members land separately and search/reunite through the forest.
+2. The reunion completes only when all six are physically present together.
+3. Record the actual reunion position as the camp-placement anchor.
+4. Only then may the group unpack and assemble its portable camp/barbecue kit at that location.
+5. The camp remains a social/rest point and must not block clues, paths or landmarks.
+
+Remove or disable the existing pre-placed grill and any barbecue interaction that can be reached before the full reunion. The six loadouts and communicator concept may remain, subject to later art and gameplay review. This is an approved design change; source implementation is still pending.
+
+## Owner correction — 2026-12-07: forest scale and visual quality
+
+The existing procedural forest is a small prototype, not the intended finished region. Expand it substantially with more varied trees and layered natural detail, and replace important primitive structures with Blender-authored assets. Preserve clear paths, sightlines and clue readability while increasing density. See docs/OWNER_DIRECTED_REWORK.md and docs/VISUAL_DIRECTION.md for production and mobile acceptance requirements.
