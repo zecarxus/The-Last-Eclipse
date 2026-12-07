@@ -169,3 +169,14 @@ The current forest HUD includes a read-only roster inventory viewer. Item pickup
 The campaign target is 2–6 hours: a 2–3.5-hour main route, extended by optional exploration, conversations, contracts and alternate puzzle solutions. It should support 2–6 human players; critical puzzles must remain solvable with two players and must not require all six human players to be online simultaneously.
 
 The first game builds toward a ritual encounter in which the crew glimpses a being hidden by light, photographs it and is pursued. The escape route leads to an abandoned castle. At least one of the six is unable to leave Edrath by the ending, setting up The Last Eclipse 2. This is a narrative target, not an implemented campaign.
+
+
+## 2026-12-07 — Owner-directed character, controls and entry progression
+
+The player character should visually read as a grounded fantasy knight/adventurer rather than a robotic primitive humanoid. The six protagonists should eventually have distinct silhouettes and equipment, with their individual identities still owner-directed. Edrath guards and soldiers should read as knights; other NPCs should vary between visible faces and hooded/helmeted/masked appearances.
+
+Mobile input should move toward a landscape controller-inspired touch layout similar in logic to Xbox/cloud-gaming controls: left movement stick, right camera-look area and a prominent A/B/X/Y action cluster. Suggested initial mapping is A interact, B back/cancel, X inventory/crew pack and Y journal/field notes; mapping remains configurable and can change with gameplay. Physical gamepad support is desirable where Android/Godot support permits, but touch remains primary.
+
+The forest should be substantially larger and denser, with varied tree families, layered natural detail and authored Blender-built structures/props. The reunion barbecue is not a fixed pre-existing forest prop: the six must first reunite, then deploy and assemble their portable camp kit at the actual reunion location.
+
+The party must not be welcomed into Edrath automatically. Main-gate entry is restricted on first arrival; a quest or investigation must reveal a credible covert route. The precise quest chain and route remain open for the owner to define. See docs/OWNER_DIRECTED_REWORK.md for acceptance criteria.
