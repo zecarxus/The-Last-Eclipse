@@ -141,3 +141,15 @@ Remove or disable the existing pre-placed grill and any barbecue interaction tha
 ## Owner correction — 2026-12-07: forest scale and visual quality
 
 The existing procedural forest is a small prototype, not the intended finished region. Expand it substantially with more varied trees and layered natural detail, and replace important primitive structures with Blender-authored assets. Preserve clear paths, sightlines and clue readability while increasing density. See docs/OWNER_DIRECTED_REWORK.md and docs/VISUAL_DIRECTION.md for production and mobile acceptance requirements.
+
+
+## 2026-12-07 — Outer woodland expansion (implementation branch)
+
+The first forest-scale expansion is implemented on branch `world/forest-expansion-2026-12-07`:
+- Forest terrain footprint increased from 90 × 90 to 136 × 136 units; terrain grid increased from 40 × 40 to 64 × 64 cells.
+- Added low-amplitude layered terrain undulation while retaining the camp bowl, watchtower ridge and western drainage hollow.
+- Added 164 outer-woodland trees using MultiMesh batches for trunks and two canopy families; tree trunks retain static collision.
+- Added batched moss/ground cover, fern-like understory and rock scatter with route clearance, plus two distant non-story waystones.
+- Extended the southbound forest trail to Z +65 and shifted the embedded northern-approach terrain start to Z +69, preserving a narrow transition seam without overlapping the two terrain collision surfaces.
+
+This is still procedural greybox work. It has not yet passed Godot CI, Android export, editor visual review or Samsung Galaxy A04s performance testing. The inner forest's original 42 trees remain separate from the 164-tree outer extension. No Blender-generated assets are claimed.
