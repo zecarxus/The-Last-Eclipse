@@ -1117,6 +1117,12 @@ func _build_player() -> void:
 	camera.current = true
 	pivot.add_child(camera)
 	add_child(player)
+	# Activate the camera only after it is inside the active scene tree.
+	# Setting `current` before the player is attached can leave some mobile
+	# Viewports without an active 3D camera, producing a blank/grey screen.
+	camera.make_current()
+	if not camera.current:
+		push_error("Forest startup failed: the player camera is not current.")
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
