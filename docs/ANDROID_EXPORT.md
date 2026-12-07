@@ -55,3 +55,13 @@ The Godot documentation states that Android exports require OpenJDK 17, Android 
 - Latest artifact after the clue-progression fix: [Actions run #47669322051](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47669322051/artifacts/15994994461) — 26,846,258 bytes compressed; expires 2026-12-20T15:51:46Z. This build passed Android export/package checks and the corresponding commit passed the full Godot validation workflow.
 - Not verified: installation, first launch, touch input, rendering, frame rate, heat or multiplayer on physical hardware.
 - The artifact archive size is not the final installed game size; measure the APK itself and installed footprint separately when downloaded.
+
+
+## 2026-12-07 — Camera activation follow-up build
+
+- Previous Android APK run #37 was tested on Samsung A04s and still showed a grey screen; terrain winding was not the root cause or at least was insufficient.
+- Camera activation ordering fix: `scripts/main.gd::_build_player()` now calls `camera.make_current()` after the player is added to the scene tree. Commit: `bb85f4fad409c398b66e4a8a5769dd2bfc0e5967`.
+- Android debug export run #38: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47818107558
+- Matching Godot validation run #521: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47818107680
+- Build is pending; no new APK artifact is available at this checkpoint. Do not ask the owner to test run #37 again. Only test the APK from run #38 once its export and artifact upload succeed.
+- Grey-screen status remains OPEN until a real Samsung A04s test confirms visible world geometry and HUD.
