@@ -494,3 +494,11 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - [ ] Create a minimal high-contrast 3D rendering diagnostic scene and compare it against the forest scene on the same device.
 - [ ] Add camera/world/terrain assertions to validation; consider a render-capable automated test because headless smoke tests cannot inspect rendered frames.
 - [ ] Resume Chapter One content only after a visible 3D scene is confirmed on device.
+
+
+## 2026-12-07 — Render diagnostic patch integration
+
+- Added the typed-player startup correction, explicit player camera naming, terrain backface collision hardening, and runtime render-profile diagnostics on `build/android-debug-apk`.
+- Added the headless gameplay-start check to the existing Godot validation workflow. It checks player creation, active player camera and terrain support; it does not inspect actual rendered pixels.
+- The on-device RenderSafety control cycles SAFE, +FOG, +SKY, +SHADOWS, FULL and DIAG. Android starts in SAFE. Capture the overlay and test profiles in order on the Samsung Galaxy A04s.
+- **Acceptance remains pending:** CI validation and Android export do not prove that the world renders on the phone. Keep the grey-screen issue open until the owner confirms a visible 3D scene.
