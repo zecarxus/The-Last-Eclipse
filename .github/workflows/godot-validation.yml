@@ -7,11 +7,13 @@ on:
       - prototype/character-presence
       - main
       - build/android-debug-apk
+      - diag/render-probe-r2-20261207
   push:
     branches:
       - prototype/character-presence
       - main
       - build/android-debug-apk
+      - diag/render-probe-r2-20261207
   workflow_dispatch:
 
 permissions:
@@ -44,6 +46,12 @@ jobs:
 
       - name: Import project and parse scripts
         run: godot --headless --editor --path . --quit
+
+      - name: Parse render probe (GDScript syntax check)
+        run: godot --headless --path . --check-only --script res://diagnostics/render_probe.gd
+
+      - name: Launch render probe briefly (headless, dummy renderer)
+        run: godot --headless --path . res://diagnostics/render_probe.tscn --quit-after 5
 
       - name: Launch main scene briefly
         run: godot --headless --path . --quit-after 5
