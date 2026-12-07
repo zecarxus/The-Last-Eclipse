@@ -1098,8 +1098,7 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 The owner has approved six optional side-quest concepts and explicitly required genuinely elevated world terrain. See [SIDE_QUESTS.md](SIDE_QUESTS.md) for the complete concept record.
 
 - Side Quest 1: Brutus historical vision (exact moment and supporting figures still need confirmation).
-- Side Quest 2: optional baby-dragon taming, inspired at a high level by Clash of Clans; original creature design required. A tamed dragon grows into a rideable companion, with two riders per grown dragon as the owner's requested arrangement.
-- Side Quests 3–5: same broad optional encounter/vision format; subjects remain intentionally undecided.
+- Side Quests 2–5: one connected four-part baby-dragon arc using the same baby-dragon concept/design inspired at a high level by Clash of Clans (not four unrelated creatures). Taming is optional; a tamed dragon grows into a rideable companion, with two riders per grown dragon as the owner's requested arrangement. Exact plots for quests 3–5 remain open.
 - Side Quest 6: Napoleon historical vision associated with “There's nothing we can do”; player chooses to interfere or stand back. Exact historical event/source must be confirmed before scripting.
 - The world cannot remain a flat 3D plane. Forest, routes and kingdom require meaningful hills, ridges, valleys, ravines, cliffs, terraces, sloped streets and terrain-following waterways. The kingdom must be a real playable region with elevated geography and skyline.
 
