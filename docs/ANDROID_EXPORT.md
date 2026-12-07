@@ -29,13 +29,15 @@
 
 ## Current blockers
 
+> **Current device status — 2026-12-07:** The owner has confirmed that the grey-screen issue is fixed on the Samsung Galaxy A04s. Older blocker notes below are historical. Preserve the working render/camera baseline while making further changes; every significant art/rendering change still needs a fresh device check.
+
 - [x] Add an Android ARM64 debug preset (`export_presets.cfg`); verify it with Godot 4.4.1 CI export.
 - [x] Pin the Godot 4.4.1 documented Android SDK / NDK / CMake package set in CI.
 - [x] Add a manual-dispatch Android debug-export workflow (also runs on pushes to its working branch).
 - [x] Produce the first APK artifact; CI export, APK ZIP integrity, and ARM64 native-library checks passed. Artifact: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655
 - [x] Owner installed/launched the APK on Samsung Galaxy A04s; the mobile MOVE/LOOK joysticks appear, but the 3D view is a flat grey screen with no visible world.
-- [ ] Diagnose and fix the grey 3D view; device acceptance is FAILED/BLOCKED until a visible world renders.
-- [ ] After rendering is fixed, record touch input, visual readability, frame pacing and thermal observations.
+- [x] Grey-screen issue resolved according to the owner's Samsung Galaxy A04s confirmation (2026-12-07).
+- [ ] Continue device acceptance for character readability, redesigned touch controls, expanded forest rendering, frame pacing and thermal behaviour.
 
 ## References
 
@@ -79,3 +81,10 @@ A new headless startup check is wired into Godot validation, but headless checks
 - Godot validation run #530 (ID `47826940710`) **passed** on code commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Repository validation, Godot 4.4.1 import/script parsing, RenderProbe parse/launch, main scene launch, the new player/camera/terrain startup check, northern approach preview, flying lighthouse preview, pilot station preview and opening-flight prototype all passed.
 - Android debug APK run #42 (ID `47826940674`) **passed** on the same code commit. APK package/ARM64 library verification and artifact upload passed. Artifact ID: `16061423951`; compressed artifact size: 26,888,804 bytes; expires 2026-12-21T13:07:57Z. [Actions artifact](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47826940674/artifacts/16061423951).
 - This confirms the source parses, headless startup assertions pass and a new Android ARM64 debug APK was exported. It does **not** confirm visible rendering on the Samsung Galaxy A04s. The owner must install and test this artifact; keep the grey-screen blocker open until a visible 3D frame is confirmed.
+
+
+## Owner-confirmed rendering recovery — 2026-12-07
+
+The owner has explicitly reported that Claude's correction fixed the grey-screen problem on the Samsung Galaxy A04s. Mark the grey-screen blocker resolved based on that device confirmation. Earlier entries describing the screen as grey or blocked remain as historical records and are superseded by this status. This does not mean the current placeholder art or controls are accepted as final.
+
+Next Android acceptance focus is the new knight character, controller-inspired touch HUD, denser Blender-authored forest assets, NPCs and covert Edrath approach. Re-export and test after meaningful rendering, asset, input or scene changes. Keep the last known working APK/source state available for comparison.
