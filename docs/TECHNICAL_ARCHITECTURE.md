@@ -131,15 +131,19 @@ Do not implement voice by streaming raw audio through ordinary gameplay RPCs. Us
 
 ## 9. Mobile controls
 
-The first mobile prototype should support:
-- Touch movement input.
-- Camera look input.
-- A context-sensitive interact control.
-- Responsive UI at common phone aspect ratios.
-- Adjustable sensitivity.
-- Optional controller support later if it is useful.
+The owner has approved a controller-inspired landscape touch layout, similar in logic to Xbox/cloud-gaming overlays. The current twin-stick HUD is a temporary proof of concept and should be replaced in the next input milestone.
 
-Keep touch controls unobtrusive and ensure they do not cover important interactions.
+Required layout:
+- Left virtual movement stick.
+- Right-side camera-look region with independent swipe handling.
+- Large A/B/X/Y face-button cluster for contextual actions.
+- Suggested initial mapping: A interact, B back/cancel, X inventory/crew pack, Y journal/field notes. Keep bindings configurable as gameplay evolves.
+- Shoulder/trigger-style controls only when a real gameplay action requires them; avoid crowding the screen with unused buttons.
+- Pause/settings separated from movement and action hit regions.
+- Landscape aspect-ratio adaptation, adjustable sensitivity and later HUD scale/opacity/handedness settings.
+- Physical gamepad support where Android/Godot permit it; touch remains a complete primary input method.
+
+Input layers must not steal each other's touches: pressing A/B/X/Y must not rotate the camera, and camera look must not activate a nearby action button. Keep large targets and avoid requiring excessive simultaneous finger holds.
 
 ## 10. Performance and quality
 
