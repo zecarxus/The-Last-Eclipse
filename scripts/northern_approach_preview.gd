@@ -107,8 +107,9 @@ func _build_terrain() -> void:
 			var b := Vector3(x0, _terrain_height(x0, z1), z1)
 			var c := Vector3(x1, _terrain_height(x1, z0), z0)
 			var d := Vector3(x1, _terrain_height(x1, z1), z1)
-			_add_triangle(surface, a, b, c)
-			_add_triangle(surface, c, b, d)
+			# Clockwise from above: terrain front faces point toward the player.
+			_add_triangle(surface, a, c, b)
+			_add_triangle(surface, c, d, b)
 	var mesh := surface.commit()
 	var ground := StaticBody3D.new()
 	ground.name = "ApproachTerrain"
