@@ -544,3 +544,24 @@ The owner has confirmed that the grey-screen problem is fixed on the Samsung Gal
 - [ ] Add consequences for the route, local contact, evidence and guard suspicion. Exact quest route remains open for owner story input.
 
 **Sequencing rule:** build vertical slices and test each one. Do not combine character, forest, camp, NPC and quest rewrites into one risky patch. CI parser/headless checks do not replace visual/editor/Android acceptance.
+
+
+## Owner-approved story expansion and elevated-world requirement — 2026-12-07
+
+### Optional side-quest collection
+- [ ] Design and implement Side Quest 1: Brutus historical vision; confirm exact historical moment and cast first.
+- [ ] Design and implement Side Quest 2: discoverable baby dragon; optional trust/taming path; persistent companion state; growth stages; two-rider grown mount design and co-op synchronisation.
+- [ ] Reserve Side Quests 3–5 for owner-selected encounters; do not invent subjects.
+- [ ] Design and implement Side Quest 6: Napoleon historical vision with meaningful **Interfere / Stand Back** choice; verify the intended historical event and phrase source before scripting.
+- [ ] Add save persistence, co-op state synchronisation, subtitles and accessible visual cues for all side quests.
+- [ ] Keep all six quests optional and separate from main-campaign completion requirements.
+
+### Elevated terrain and complete kingdom
+- [ ] Replace the flat-world layout with authored terrain topology: hills, ridges, valleys, ravines, cliffs, plateaus, sloped forest paths, stream cuts and distant mountain silhouettes.
+- [ ] Shape the forest route around meaningful elevation and scenic sightlines; test traversal, slope collision and camera behaviour.
+- [ ] Build the northern approach and Edrath on coherent elevation, including terraces, stepped streets, retaining walls, bridges, raised civic areas and lower riverside districts.
+- [ ] Make Edrath a substantial playable kingdom region, not just a placeholder gate or isolated building cluster.
+- [ ] Add terrain cross-sections/elevation views to map milestones; verify the result from normal player camera height.
+- [ ] Profile terrain chunking/LOD, collision, draw calls, memory and frame pacing on Samsung Galaxy A04s.
+
+**Status:** All items above are owner-approved design targets only. They are not implemented or device-verified as of this handoff update. See [SIDE_QUESTS.md](SIDE_QUESTS.md) and the elevated-terrain section in [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
