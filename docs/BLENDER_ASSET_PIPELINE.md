@@ -28,3 +28,29 @@ The generated kit is a first authored-art pass, not yet wired into the Godot sce
 ## Mobile budget
 
 The generator uses simple low-poly meshes and a small shared material set. Before broad use, inspect triangle count, draw calls, texture memory and shadow cost in Godot. Avoid per-object real-time lights; use baked/emissive material cues where practical.
+
+
+## Expanded production scope — 2026-12-07
+
+The original Edrath north-ward kit generator is only a small pipeline proof. The owner has now directed that Blender become a core production tool for the larger forest, distinctive architecture, props and selected character/NPC assets. The existing generator does not satisfy that broader target by itself.
+
+### Asset families to produce
+1. **Forest environment:** modular tree families with varied trunks/canopies, roots, fallen trees, rocks, moss/ferns, ground details, stream banks and old-road pieces.
+2. **Landmarks and architecture:** watchtower, ruins, stone monuments, underground chamber details, Edrath gate structures, modular walls, doors, windows, roofs and street fixtures.
+3. **Props:** camp kit, bedrolls, packs, lanterns, tools, caravan details, market/workshop fixtures and quest objects.
+4. **Characters/NPCs:** knight armour/clothing components, helmets, shields and face/head assets. Character models need rig/animation compatibility; static prop export is not a substitute for a character pipeline.
+
+### External asset intake
+- Prefer original Blender work where feasible.
+- For free models from external sites, check the actual licence for commercial/game use, redistribution and modification; record creator, source URL, licence identifier, attribution text and modifications in an asset manifest.
+- Prefer CC0 or licences that explicitly permit the intended use. Do not assume "free", "downloadable" or "no account required" means unrestricted.
+- Avoid assets with unclear provenance or incompatible licences. Do not commit unlicensed face models or ripped game assets.
+
+### Production gates
+- Model at consistent player-relative scale with clean origins and sensible pivots.
+- Keep UVs/material slots deliberate; use shared materials and texture atlases where appropriate.
+- Export GLB, import in Godot, inspect normals/materials/scale, add collision and navigation intentionally, then verify in the scene.
+- Use LODs/visibility ranges for large forests and distant architecture where needed.
+- Record triangle counts, texture sizes, draw calls, memory and loading costs; test long-session performance on the A04s.
+
+**Current status:** Blender is not available in this assistant execution environment. The existing generator is documented source, but no new Blender-generated .blend or .glb is claimed by this update. Claude or another contributor may supply generated assets; review their source, licence, export settings and Godot integration before accepting them.
