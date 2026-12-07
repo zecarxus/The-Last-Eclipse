@@ -94,3 +94,29 @@ The opening vessel must read as a lighthouse before it reads as an aircraft:
 - Cool moonlit metal and stone, a blue-white lantern glow and a few warm windows to make the vessel feel inhabited.
 
 Keep the silhouette clean at a distance. Do not bury the four rotors in cables, fins or decorative machinery. The current procedural scene is a low-poly greybox for scale and composition, not the final art asset.
+
+
+## Owner-directed visual upgrade — 2026-12-07
+
+The current procedural forest and primitive structures are only blockout material. The owner wants a substantially richer authored 3D presentation, using Blender as the primary modelling workflow and reusable GLB assets in Godot. This is a production direction, not a claim that the assets have already been created.
+
+### Forest scale and composition
+- Make the forest a genuinely large explorable region with much greater tree density and varied species/age/silhouette. Avoid repeating identical tree meshes in visible patterns.
+- Layer canopy, understory, roots, ferns, shrubs, fallen trunks, moss, stones, streams, old paths and ruins. Use clearings and sightlines to preserve orientation and landmark readability.
+- Use enormous old trees and moss-covered gothic structures as scale anchors. Let the forest feel deep and inhabited by natural history, not like a small clearing surrounded by repeated props.
+- Preserve the cobalt moonlight, blue-grey atmosphere, luminous water/lantern details and small warm-light pockets. Do not turn the scene into generic high-contrast horror.
+
+### Authored structures and asset workflow
+- Model modular buildings, stonework, timber details, props and selected natural assets in Blender.
+- Export reusable GLB assets with consistent scale/origins, sensible material slots and collision handled deliberately in Godot.
+- Build landmarks with distinct silhouettes and readable approach views. Replace greybox assets in batches only after import and target-device checks.
+- Use scalable LOD/visibility and shared materials where useful; quality should come from authored art, composition and materials, not indiscriminate mesh density.
+
+### Character and NPC visual language
+- Player character target: a grounded fantasy knight/adventurer with proper humanoid anatomy, layered armour/clothing and readable equipment. Avoid the current robotic primitive mannequin.
+- Edrath guards and soldiers should have coherent knightly armour and faction variation. Civilians, scholars and merchants need distinct clothing and posture.
+- Mix face-visible NPCs with helmeted, hooded and masked figures. Faces must be selected for character/context, not randomly applied to every NPC.
+- Downloaded models/faces require a recorded licence and attribution; "free download" alone is not a usage licence.
+
+### Mobile visual acceptance
+Every major asset batch must be checked in Godot and on the Samsung Galaxy A04s for scale, normals, materials, collision, visibility, draw calls, memory, frame pacing and thermal behaviour. The owner has confirmed the grey-screen issue is fixed; preserve that baseline while increasing visual quality.
