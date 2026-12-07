@@ -56,6 +56,9 @@ jobs:
       - name: Launch main scene briefly
         run: godot --headless --path . --quit-after 5
 
+      - name: Gameplay start check (player exists, one camera, ground holds)
+        run: godot --headless --path . --script res://tools/headless_check.gd
+
       - name: Launch northern approach preview briefly
         run: godot --headless --path . res://scenes/northern_approach_preview.tscn --quit-after 5
 
