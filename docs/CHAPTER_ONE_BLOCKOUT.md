@@ -4,7 +4,7 @@
 **Parent geography:** `docs/WORLD_ATLAS.md` (regional Atlas A).  
 **Source reference:** Current procedural layout in `scripts/main.gd` on main, audited 2026-12-05.  
 **Coordinate convention:** Local Godot X/Z plane; +X east, -X west, -Z north, +Z south. Y is elevation.  
-**Prototype footprint:** 90 × 90 units, currently centred on (0, 0), approximately X/Z -45…+45.
+**Current prototype footprint:** 136 × 136 units, centred on (0, 0), approximately X/Z -68…+68. The northern-approach terrain begins beyond the forest's southern edge.
 
 > **Preservation rule:** Keep the existing story beats and the current source coordinates as the starting reference. This document organizes them into routes and readable spaces; it does not declare the current prototype geometry final. Any future coordinate changes should be recorded here and in the source audit in `WORLD_ATLAS.md`.
 
@@ -39,7 +39,7 @@ The atmosphere is cold, moonlit and quietly uncanny, but the camp and some fores
 | Crew search 4 | (+16, 0, -27) | Outer east search |
 | Crew search 5 | (+1, 0, -35) | Far north search |
 
-The terrain footprint remains 90 × 90 units. Tree scatter uses deterministic placement with route-corridor and story-anchor clearance. The first terrain pass adds a low ridge around the watchtower and a shallow western stream hollow; the stream is a visual blockout, not a navigable water simulation.
+The original 90 × 90 terrain blockout has been expanded to 136 × 136 units with a 64 × 64 terrain grid and subtle layered elevation. The original 42-tree inner story area remains; an additional 164-tree outer woodland uses batched trunk/canopy visuals, individual trunk collision, and batched moss, fern-like ground cover and rocks. The western stream remains a visual blockout, not a navigable water simulation. See `docs/FOREST_EXPANSION_IMPLEMENTATION.md`.
 
 ## 3. Top-down spatial reading
 
@@ -156,7 +156,7 @@ These are blockout zones, not new named locations or story canon.
 **Purpose:** A gradual transition from wilderness toward the northern approach and Edrath.
 
 - The current prototype does not yet contain a designed road-to-gate region.
-- Do not simply place the northern gate at the south edge of this 90 × 90 patch.
+- Do not simply place the northern gate at the south edge of the forest patch.
 - Build a distinct northern-approach region with a maintained road, roadside life, patrol/checkpoint and a view of Edrath's gate.
 - Connect the forest's old road to the approach through a natural threshold: a ridge gap, stream crossing or change in road construction.
 - Preserve the guards' unease about this route without deciding yet whether the road is officially closed, forgotten or merely unused.
@@ -201,14 +201,14 @@ The source now builds a deterministic route network over the prototype ground:
 
 A separate southbound trail now leaves the camp-side clearing and runs toward the forest's southern boundary. It is deliberately distinct from the northbound watchtower/caravan spine: the northern route supports exploration and the caravan clue, while the southern route establishes the eventual exit toward the northern approach to Edrath. The trail is a provisional corridor, not a finished region transition.
 
-Trail ribbons are low-profile visual blockout strips. Each authored route span is subdivided into pieces no longer than approximately 1.5 world units, with each piece sampling the shared terrain height function. Tree placement rejects the trail corridors and keeps a buffer around existing story anchors; it continues sampling until it places up to 42 trees or reaches a bounded attempt limit.
+Trail ribbons are low-profile visual blockout strips. Each authored route span is subdivided into pieces no longer than approximately 1.5 world units, with each piece sampling the shared terrain height function. Tree placement rejects the trail corridors and keeps a buffer around existing story anchors; the inner story-area scatter places up to 42 trees; the outer woodland extension adds 164 batched trees beyond the original footprint.
 
-**Still not implemented:** real terrain elevation, stream geometry, path-edge dressing, final path collision, authored landing clearings, and the southern forest-to-northern-approach transition. The prototype ground remains flat. These strips are a route-readability pass, not final art.
+**Still not implemented:** final sculpted terrain, stream physics, path-edge dressing, final path collision, authored landing clearings and final Blender environment art. The generated terrain now has static triangle collision and gentle elevation. The trail ribbons remain visual-only route-readability geometry.
 
 
 ## 9. Terrain and western stream pass — 2026-12-06
 
-The flat ground plane has been replaced by a generated 90 × 90 terrain mesh with static triangle collision. The first height field is deliberately subtle: a broad low ridge supports the watchtower area, a shallow bowl keeps the reunion camp readable, and a western drainage hollow provides a natural route for a narrow tributary.
+The flat ground plane was replaced by a generated 90 × 90 terrain mesh with static triangle collision, then expanded on 2026-12-07 to 136 × 136 units with a 64 × 64 grid and a second low-amplitude elevation layer. The first height field is deliberately subtle: a broad low ridge supports the watchtower area, a shallow bowl keeps the reunion camp readable, and a western drainage hollow provides a natural route for a narrow tributary.
 
 A low-profile visual stream ribbon follows the western hollow. Existing trails, tree trunks, ground accents, the camp, crew-search markers, clue anchors, watchtower, stairwell, caravan and player spawn now sample the same height function so they sit on the shaped ground rather than remaining at the old flat Y level.
 
@@ -289,13 +289,13 @@ This is still a low-cost greybox treatment: no water simulation, wading, crossin
 
 Added a separate route from the camp-side clearing toward the southern edge of the forest. This reconciles the local blockout with the world atlas: the northbound trail still serves the watchtower and caravan exploration loop, while the southbound corridor points toward the northern approach and Edrath's northern gate.
 
-The route currently ends near the southern edge of the 90 × 90 prototype terrain. It does not yet load or connect to a separate northern-approach region, and its final shape remains provisional until in-editor navigation review.
+The forest's southbound route now extends to local Z +65. The forest terrain ends at Z +68, and the embedded northern-approach terrain begins at world Z +69; the approach roadhead begins at Z +65 and crosses the seam. The continuous connection remains greybox and still requires in-editor/device navigation review.
 
 
 ## 14. Northern approach region preview — 2026-12-06
 
 A separate preview scene now provides the first spatial greybox for the region beyond the forest:
-- A gently rolling terrain field with collision, bounded to a distinct region rather than extending the forest's 90 × 90 patch.
+- A gently rolling terrain field with collision, bounded to a distinct region beyond the forest's expanded 136 × 136 patch.
 - A southbound road that begins as a rough old track and reads as more maintained toward Edrath.
 - Three provisional roadside buildings to suggest farms/hamlets and ordinary life.
 - A patrol shelter/checkpoint placed beside the road, not as an impassable barrier.
