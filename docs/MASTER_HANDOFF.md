@@ -1091,3 +1091,16 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 **History note:** `main` and `build/android-debug-apk` had diverged, so the ordinary pull request path reported conflicts. The owner requested consolidation; `main` was explicitly moved to the already-validated build commit using an expected-head check. The safety branch was not changed. Earlier instructions in this handoff saying not to merge to main or to continue all work on the build branch are historical and superseded by this checkpoint.
 
 **Remaining cleanup limitation:** the available GitHub connection in this session can list and update refs but does not expose a branch-delete operation. No extra branches have been deleted in this pass. The remaining old branches are listed in the current cleanup note in `COLLAB_LOG.md`; delete them from GitHub's Branches page when branch deletion is available. Keep only `main` and `build/android-debug-apk` after that manual cleanup.
+
+
+## Owner story and terrain update — 2026-12-07
+
+The owner has approved six optional side-quest concepts and explicitly required genuinely elevated world terrain. See [SIDE_QUESTS.md](SIDE_QUESTS.md) for the complete concept record.
+
+- Side Quest 1: Brutus historical vision (exact moment and supporting figures still need confirmation).
+- Side Quest 2: optional baby-dragon taming, inspired at a high level by Clash of Clans; original creature design required. A tamed dragon grows into a rideable companion, with two riders per grown dragon as the owner's requested arrangement.
+- Side Quests 3–5: same broad optional encounter/vision format; subjects remain intentionally undecided.
+- Side Quest 6: Napoleon historical vision associated with “There's nothing we can do”; player chooses to interfere or stand back. Exact historical event/source must be confirmed before scripting.
+- The world cannot remain a flat 3D plane. Forest, routes and kingdom require meaningful hills, ridges, valleys, ravines, cliffs, terraces, sloped streets and terrain-following waterways. The kingdom must be a real playable region with elevated geography and skyline.
+
+These are design requirements, not implemented features. Do not report the quests, dragon taming/mount, or elevated world as completed. Do not invent the unassigned subjects for quests 3–5. Do not copy Clash of Clans dragon assets; create an original dragon with only high-level inspiration. See the terrain requirements appended to [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
