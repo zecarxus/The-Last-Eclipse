@@ -502,3 +502,10 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - Added the headless gameplay-start check to the existing Godot validation workflow. It checks player creation, active player camera and terrain support; it does not inspect actual rendered pixels.
 - The on-device RenderSafety control cycles SAFE, +FOG, +SKY, +SHADOWS, FULL and DIAG. Android starts in SAFE. Capture the overlay and test profiles in order on the Samsung Galaxy A04s.
 - **Acceptance remains pending:** CI validation and Android export do not prove that the world renders on the phone. Keep the grey-screen issue open until the owner confirms a visible 3D scene.
+
+
+## Follow-up verification — 2026-12-07
+
+- Godot validation run #530 (ID `47826940710`) **passed** on code commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Repository validation, Godot 4.4.1 import/script parsing, RenderProbe parse/launch, main scene launch, the new player/camera/terrain startup check, northern approach preview, flying lighthouse preview, pilot station preview and opening-flight prototype all passed.
+- Android debug APK run #42 (ID `47826940674`) **passed** on the same code commit. APK package/ARM64 library verification and artifact upload passed. Artifact ID: `16061423951`; compressed artifact size: 26,888,804 bytes; expires 2026-12-21T13:07:57Z. [Actions artifact](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47826940674/artifacts/16061423951).
+- This confirms the source parses, headless startup assertions pass and a new Android ARM64 debug APK was exported. It does **not** confirm visible rendering on the Samsung Galaxy A04s. The owner must install and test this artifact; keep the grey-screen blocker open until a visible 3D frame is confirmed.
