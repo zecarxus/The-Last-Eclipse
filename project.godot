@@ -3,6 +3,7 @@ config_version=5
 [application]
 
 config/name="The Last Eclipse"
+; Diagnostic-only override on this branch. Restore the normal scene after device testing.
 run/main_scene="res://diagnostics/render_probe.tscn"
 
 [display]
