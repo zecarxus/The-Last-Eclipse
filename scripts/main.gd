@@ -6,6 +6,7 @@ const INTERACTABLE_SCRIPT := preload("res://scripts/interactable.gd")
 const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
 const NORTHERN_APPROACH_SCENE := preload("res://scenes/northern_approach_preview.tscn")
+const RENDER_SAFETY_SCRIPT := preload("res://scripts/render_safety.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -71,8 +72,19 @@ func _ready() -> void:
 	_build_hud()
 	get_viewport().size_changed.connect(_layout_hud)
 	_layout_hud()
+	_build_render_safety()
 	player.interactable_inspected.connect(_on_interactable_inspected)
 	print("The Last Eclipse — Forest Exploration Slice loaded.")
+
+
+func _build_render_safety() -> void:
+	# Runtime render profiles, diagnostic read-out and fall-through rescue.
+	var safety := Node.new()
+	safety.name = "RenderSafety"
+	safety.set_script(RENDER_SAFETY_SCRIPT)
+	safety.set("host", self)
+	safety.set("player", player)
+	add_child(safety)
 
 func _cache_atmosphere_nodes() -> void:
 	# These groups are static after scene construction. Cache them once rather
@@ -192,11 +204,15 @@ func _build_environment() -> void:
 	var ground_material := StandardMaterial3D.new()
 	ground_material.albedo_color = Color(0.075, 0.105, 0.09)
 	ground_material.roughness = 1.0
+	# Keep terrain visible even if a generated triangle has reversed winding.
+	ground_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	ground_mesh.mesh = _create_forest_terrain_mesh(ground_material)
 	ground.add_child(ground_mesh)
 	var ground_collision := CollisionShape3D.new()
 	ground_collision.name = "TerrainCollision"
-	ground_collision.shape = ground_mesh.mesh.create_trimesh_shape()
+	var terrain_shape := ground_mesh.mesh.create_trimesh_shape() as ConcavePolygonShape3D
+	terrain_shape.backface_collision = true
+	ground_collision.shape = terrain_shape
 	ground.add_child(ground_collision)
 	add_child(ground)
 	_build_forest_trails()
@@ -1088,7 +1104,7 @@ func _build_caravan_wreck(at: Vector3) -> void:
 	caravan_wreck.add_child(marker)
 	add_child(caravan_wreck)
 func _build_player() -> void:
-	player = CharacterBody3D.new()
+	player = PLAYER_SCRIPT.new()
 	player.name = "Player"
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.set_script(PLAYER_SCRIPT)
@@ -1113,6 +1129,8 @@ func _build_player() -> void:
 	pivot.position.y = 0.55
 	player.add_child(pivot)
 	var camera := Camera3D.new()
+	camera.name = "Camera3D"
+	camera.far = 400.0
 	camera.position = Vector3(0, 1.1, 5.2)
 	camera.current = true
 	pivot.add_child(camera)
