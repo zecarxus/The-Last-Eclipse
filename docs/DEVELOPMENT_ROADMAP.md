@@ -551,7 +551,7 @@ The owner has confirmed that the grey-screen problem is fixed on the Samsung Gal
 ### Optional side-quest collection
 - [ ] Design and implement Side Quest 1: Brutus historical vision; confirm exact historical moment and cast first.
 - [ ] Design and implement Side Quest 2: discoverable baby dragon; optional trust/taming path; persistent companion state; growth stages; two-rider grown mount design and co-op synchronisation.
-- [ ] Reserve Side Quests 3–5 for owner-selected encounters; do not invent subjects.
+- [ ] Continue the same baby-dragon storyline through Side Quests 3–5, retaining one consistent creature concept/design; exact events need owner approval.
 - [ ] Design and implement Side Quest 6: Napoleon historical vision with meaningful **Interfere / Stand Back** choice; verify the intended historical event and phrase source before scripting.
 - [ ] Add save persistence, co-op state synchronisation, subtitles and accessible visual cues for all side quests.
 - [ ] Keep all six quests optional and separate from main-campaign completion requirements.
