@@ -1091,3 +1091,23 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 **History note:** `main` and `build/android-debug-apk` had diverged, so the ordinary pull request path reported conflicts. The owner requested consolidation; `main` was explicitly moved to the already-validated build commit using an expected-head check. The safety branch was not changed. Earlier instructions in this handoff saying not to merge to main or to continue all work on the build branch are historical and superseded by this checkpoint.
 
 **Remaining cleanup limitation:** the available GitHub connection in this session can list and update refs but does not expose a branch-delete operation. No extra branches have been deleted in this pass. The remaining old branches are listed in the current cleanup note in `COLLAB_LOG.md`; delete them from GitHub's Branches page when branch deletion is available. Keep only `main` and `build/android-debug-apk` after that manual cleanup.
+
+
+## Current implementation checkpoint — 2026-12-07 (outer woodland expansion branch)
+
+- Canonical base: `main` at `d452c6ee27bd8dd751660e64298b843341a13750` when this work branch was created.
+- Isolated work branch: `world/forest-expansion-2026-12-07`. Claude's character-model work should remain separate; review and integrate only after comparing its current branch and changed files.
+- Added `scripts/forest_expansion.gd`, integrated into `scripts/main.gd`: expanded terrain from 90 × 90 to 136 × 136, increased grid from 40 × 40 to 64 × 64, added subtle terrain undulation, 164 outer woodland trees using MultiMesh batches, individual trunk collision, batched ground cover/ferns/rocks and two ambient waystones.
+- Extended the southbound forest trail to Z +65. Shifted the embedded northern-approach region from +100 to +123 so its terrain starts at world Z +69, just beyond the expanded forest boundary at +68. The approach roadhead begins at world Z +65 and crosses the seam. This avoids the previous +46 terrain overlap that would have occurred if the forest were expanded without moving the approach.
+- Existing player spawn, camp, clues, watchtower, stairwell, caravan and crew-search anchors remain unchanged.
+- Added `docs/FOREST_EXPANSION_IMPLEMENTATION.md` and updated `docs/CHAPTER_ONE_BLOCKOUT.md` / `docs/FOREST_SLICE.md`.
+- Added this branch to the Godot validation workflow's push and pull-request branch filters.
+- **Validation pending:** do not claim parser/runtime success, Android export, visual acceptance or A04s performance until Actions and device results are checked. CI headless tests cannot validate the actual look or frame pacing.
+- **Known limits:** the outer tree visuals are static (inner trees keep their current sway); ground cover and rocks are visual-only; this is not Blender-authored art; the new outer collision and expanded terrain need device profiling.
+
+### Next actions
+1. Check the first Godot validation run on this branch; fix all parser, import, validator or startup failures.
+2. Review the rendered scene and check the forest-to-approach terrain seam; CI alone is insufficient.
+3. Confirm the forest boundary and new route read naturally, and ensure no new props obscure existing clues or story anchors.
+4. Run Android export only after Godot validation passes; request an A04s test only when the artifact is ready.
+5. Compare Claude's model branch before integration so character/model files are not overwritten.
