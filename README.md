@@ -44,9 +44,9 @@ The repository is the shared source of truth. The handoff is updated after meani
 
 The `main` branch contains the earlier forest and multiplayer prototype. The working branch `build/android-debug-apk` carries the current Edrath north-ward blockout, Blender asset-generator foundation, Android export workflow and subsequent fixes. Source implementations include forest exploration, the flying-lighthouse/pilot prototype, the northern approach and first Edrath street/district greyboxes, plus an initial ENet and text-chat foundation. These remain subject to visual, device and multiplayer runtime acceptance.
 
-GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. On the working branch, Actions run #47668371492 passed after the first Android debug APK export. The APK package and ARM64 libraries were checked in CI; installation and gameplay on the Samsung Galaxy A04s remain unverified.
+GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. The latest documentation update on build/android-debug-apk has a fresh Godot validation run in progress; check the branch's current Actions state before relying on CI status. CI does not replace device acceptance.
 
-**Android build status:** a private debug APK artifact has been produced and installed on the target Samsung Galaxy A04s. The touch HUD appears, but the 3D view is flat grey with no visible world. Rendering is currently blocked; this is not a playable device-verified build. Download it from [Actions run #47667431915](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47667431915/artifacts/15994908655). The 26.8 MB figure is the compressed artifact archive, not the measured APK or installed game size. The build uses an ephemeral CI debug key and may require uninstalling an older build before installing a later one.
+**Android build status:** the owner has confirmed that the grey-screen issue is fixed on the Samsung Galaxy A04s (2026-12-07), following Claude's correction. Older grey-screen notes are historical and superseded. Preserve the working render baseline and repeat device checks after significant art/input changes. The next Android acceptance work is the knight-like character, controller-inspired touch HUD, expanded Blender-authored forest, improved NPCs and covert Edrath entry.
 
 ## Audio and licensing
 
