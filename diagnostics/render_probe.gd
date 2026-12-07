@@ -84,7 +84,7 @@ const STAGES: Array = [
 	},
 	{
 		"title": "8 / 9  WINDING + COLLISION - four terrain patches, same bumpy 6x6 grid",
-		"see": "Left to right: RED post = project vertex order, cull ON. GREEN = reversed order. BLUE = project order, cull OFF. YELLOW = project order, backface_collision ON. Sky background, no fog. A white ball drops on each. Expected IF the winding hypothesis is right: RED patch invisible (sky shows through), GREEN/BLUE/YELLOW visible. Expected ball results IF one-sided collision is right: RED falls, GREEN holds, BLUE falls (culling does not change collision), YELLOW holds.",
+		"see": "Left to right: RED post = project vertex order, cull ON. GREEN = reversed order. BLUE = project order, cull OFF. YELLOW = project order, backface_collision ON. Sky background, no fog. A white ball drops on each. Expected with the current material settings: RED and YELLOW patches are invisible (back-face culled); GREEN and BLUE are visible. Expected ball results IF one-sided collision is right: RED falls, GREEN holds, BLUE falls (visual culling does not change collision), YELLOW holds (backface_collision is enabled). The YELLOW ball can look like it is floating because its collision surface is present while its visual surface is culled.",
 		"fail": "These are expectations under a hypothesis, not results. If RED is visible, or all four look alike, the winding hypothesis is wrong. If the RED ball holds, the one-sided-collision hypothesis is wrong."
 	},
 	{
