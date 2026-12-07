@@ -42,3 +42,10 @@ This is intentionally a small first pass:
 - LAN testing on two devices is still required; source presence and a passing headless import are not proof of working network play.
 
 The next network milestone is to test two devices on the same Wi-Fi, correct any real runtime issues, then move shared interaction/checkpoint state behind host authority.
+
+
+## Host visibility correction — 2026-12-07
+
+A source-level defect was found in the client-side transform relay handler: it rejected every peer ID less than or equal to 1. In Godot ENet, peer ID 1 is the server/host, so clients discarded the host's position snapshots even though the host was publishing them. The guard now rejects only IDs below 1, allowing the valid host ID through while retaining finite position/yaw checks.
+
+A repository validator assertion now protects this specific contract. This is a source fix, not proof of runtime networking. The next verification still requires Godot parser/headless validation followed by a two-device LAN session checking host and client visibility in both directions, roster updates, chat delivery and disconnect cleanup.
