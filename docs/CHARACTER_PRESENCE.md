@@ -1,7 +1,7 @@
 # Character Presence — Prototype Milestone
 
 **Branch:** `prototype/character-presence`  
-**Status:** Procedural source implementation added; Godot import/runtime and Android tests pending.
+**Status:** Existing procedural humanoid is a temporary prototype and does not meet the owner's approved visual target. Rework approved 2026-12-07; see `docs/OWNER_DIRECTED_REWORK.md`.
 
 ## Purpose
 
@@ -47,3 +47,23 @@ Replace the forest slice's capsule-only visual with a readable humanoid placehol
 ## Next step
 
 Validate this presentation in Godot before expanding it. If the silhouette and movement are acceptable, the next focused pass should add reliable idle / walk / run state transitions and terrain-aware foot contact, while keeping the six protagonists' individual appearances undecided.
+
+
+## Owner correction — 2026-12-07: replace the robotic placeholder
+
+The owner rejected the current primitive humanoid presentation as too robotic. Do not treat the existing procedural rig or its sine-wave arm/leg swing as an accepted character design. The player should read as a believable fantasy knight/adventurer with proper humanoid proportions, layered clothing/armour, boots, hands, a readable head and intentional silhouette.
+
+### Required next character slice
+- Create or source a properly licensed humanoid base model with a compatible rig; record provenance and licence for any external asset.
+- Establish a clean animation state machine for idle, walk, run, start/stop, turning and later action states. Use authored clips or retargeted animations rather than mechanical procedural limb swinging.
+- Add sensible foot contact/planting and responsive movement acceleration/deceleration.
+- Keep the visual skeleton separate from collision and camera systems. Animation must not alter the gameplay collision capsule or cause the camera to follow bone rotations.
+- Give the six protagonists distinct silhouettes/equipment as their individual designs are approved; do not invent canonical faces or biographies.
+
+### Acceptance
+- The model visibly reads as a knight/adventurer, not a robot or placeholder mannequin.
+- Idle, walking, running, stopping and turning look deliberate and grounded.
+- No obvious foot sliding/floating, limb clipping or camera coupling.
+- Performance and readability are checked on the Samsung Galaxy A04s.
+
+The existing source remains useful as a movement/collision scaffold until the authored character passes acceptance. A successful parser/CI run is not visual approval.
