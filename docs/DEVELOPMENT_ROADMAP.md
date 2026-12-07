@@ -509,3 +509,38 @@ Do not mark a feature complete because a script or scene exists. Mark it complet
 - Godot validation run #530 (ID `47826940710`) **passed** on code commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Repository validation, Godot 4.4.1 import/script parsing, RenderProbe parse/launch, main scene launch, the new player/camera/terrain startup check, northern approach preview, flying lighthouse preview, pilot station preview and opening-flight prototype all passed.
 - Android debug APK run #42 (ID `47826940674`) **passed** on the same code commit. APK package/ARM64 library verification and artifact upload passed. Artifact ID: `16061423951`; compressed artifact size: 26,888,804 bytes; expires 2026-12-21T13:07:57Z. [Actions artifact](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47826940674/artifacts/16061423951).
 - This confirms the source parses, headless startup assertions pass and a new Android ARM64 debug APK was exported. It does **not** confirm visible rendering on the Samsung Galaxy A04s. The owner must install and test this artifact; keep the grey-screen blocker open until a visible 3D frame is confirmed.
+
+
+## Owner-directed rework priorities — 2026-12-07 (supersedes conflicting prototype choices)
+
+The owner has confirmed that the grey-screen problem is fixed on the Samsung Galaxy A04s. Preserve the working Android baseline. The next milestone is a quality and progression rework, not more disconnected greybox props. Full requirements and acceptance criteria: [Owner-Directed Rework](OWNER_DIRECTED_REWORK.md).
+
+### Priority 1 — Knight character and controller-inspired mobile input
+- [ ] Replace the primitive robotic humanoid with a properly proportioned knight/adventurer model and production rig.
+- [ ] Add intentional idle, walk, run, start/stop, turning and terrain-aware foot contact; remove mechanical sine-wave limb presentation.
+- [ ] Replace twin-stick-first HUD with landscape controller-inspired touch controls: left movement, right camera-look and clear A/B/X/Y face buttons; keep camera and movement independent.
+- [ ] Add responsive touch targets, no input-region conflicts, sensitivity/HUD options and supplementary physical-gamepad mapping.
+- [ ] Verify visually and on the Samsung Galaxy A04s.
+
+### Priority 2 — Larger forest and Blender-authored assets
+- [ ] Expand the forest footprint and increase varied tree density, ecological layers and meaningful natural landmarks.
+- [ ] Build modular trees, rocks, ruins, props and distinctive architecture in Blender; export GLB assets and replace greyboxes in controlled groups.
+- [ ] Record licences/attributions for any external free assets, including NPC face/head models.
+- [ ] Profile imported assets for draw calls, triangles, texture memory, load time, frame pacing and heat on the target phone.
+
+### Priority 3 — Reunion-triggered portable camp
+- [ ] Remove the fixed/pre-placed barbecue and any early barbecue interaction.
+- [ ] Detect the actual location where all six crew members reunite.
+- [ ] Deploy/assemble the portable camp and barbecue kit only after all six are together, at that reunion location.
+
+### Priority 4 — NPC art and behaviour
+- [ ] Give Edrath guards and soldiers a coherent knight/armour visual language.
+- [ ] Add varied civilian/faction silhouettes and a mix of visible faces, helmets, hoods and masks.
+- [ ] Add believable idle, patrol, work, conversation and contextual reaction behaviours.
+
+### Priority 5 — Covert entry into Edrath
+- [ ] Block effortless main-gate entry on first arrival; guards should be cautious, not welcoming hosts.
+- [ ] Design and implement a quest/investigation chain that gives the six a credible covert route into the kingdom.
+- [ ] Add consequences for the route, local contact, evidence and guard suspicion. Exact quest route remains open for owner story input.
+
+**Sequencing rule:** build vertical slices and test each one. Do not combine character, forest, camp, NPC and quest rewrites into one risky patch. CI parser/headless checks do not replace visual/editor/Android acceptance.
