@@ -1144,3 +1144,15 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - This disproves the earlier assumption that a successful headless scene smoke test plus APK export was sufficient to call the device build usable.
 - Updated Android export notes, roadmap, README and master handoff. Current status is a blocking rendering failure; root cause unknown.
 - Next: request a screenshot, build a minimal high-contrast 3D rendering diagnostic scene, compare it against the forest scene on the same device, then isolate camera/environment/mesh/renderer issues with evidence. No more content expansion until rendering works.
+
+
+## 2026-12-07 — Claude grey-screen patch recovered and integrated
+
+- The owner accidentally uploaded Claude's extracted patch files to the repository root on `main`. The upload commit added root-level `main.gd`, `northern_approach_preview.gd`, `godot-validation.yml`, `headless_check.gd`, `render_safety.gd`, `COLLAB_LOG_ENTRY.md`, and the ZIP archive. The ZIP and misplaced root-level files have now been removed from `main`; the existing `.github/`, `scripts/` and `tools/` directories were not deleted.
+- Reviewed the extracted source against the active `build/android-debug-apk` branch and applied focused changes there rather than replacing the branch's larger, newer scripts with stale root-level copies.
+- `scripts/main.gd`: instantiate the typed `ForestPlayer` with `PLAYER_SCRIPT.new()` instead of assigning a bare `CharacterBody3D` and attaching its script afterwards; explicitly name the player camera `Camera3D`, extend its far plane, add conservative terrain culling/collision settings, and attach the new runtime `RenderSafety` diagnostic node.
+- Added `scripts/render_safety.gd`: on-device render profiles (SAFE, +FOG, +SKY, +SHADOWS, FULL, DIAG), camera/player/FPS/draw diagnostics, and a fall-through rescue. Android starts in SAFE; the on-screen R control cycles profiles.
+- `scripts/northern_approach_preview.gd`: add the preview camera to the scene tree before `look_at()` and `make_current()`.
+- Added `tools/headless_check.gd` and wired it into `.github/workflows/godot-validation.yml`. The check asserts a player exists, the player camera is current, and the player remains on the terrain after physics frames.
+- **Verification boundary:** GitHub Actions validation run #530 (ID `47826940710`) was triggered for commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`; check its final conclusion before claiming CI success. The extracted Claude note reported headless verification, but this integration has not yet been independently confirmed by this run. No new APK has yet been confirmed on the Samsung Galaxy A04s. The grey-screen issue remains open until the owner sees the world render on-device.
+- Next: resolve any CI failures, trigger/inspect an Android debug export, then ask the owner to test the on-screen render profiles and send a screenshot. Do not merge to `main` without owner approval.
