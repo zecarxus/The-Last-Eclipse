@@ -6,6 +6,7 @@ on:
       - prototype/forest-slice-polish
       - prototype/character-presence
       - main
+      - world/forest-expansion-2026-12-07
       - build/android-debug-apk
       - diag/render-probe-r2-20261207
   push:
