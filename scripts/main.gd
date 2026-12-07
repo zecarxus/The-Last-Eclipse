@@ -7,6 +7,7 @@ const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
 const NORTHERN_APPROACH_SCENE := preload("res://scenes/northern_approach_preview.tscn")
 const RENDER_SAFETY_SCRIPT := preload("res://scripts/render_safety.gd")
+const FOREST_EXPANSION_SCRIPT := preload("res://scripts/forest_expansion.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -221,6 +222,7 @@ func _build_environment() -> void:
 	_build_ground_accents()
 
 	_build_tree_line()
+	FOREST_EXPANSION_SCRIPT.build(self)
 	_build_atmosphere_details()
 	_build_reunion_camp()
 	_build_reunion_search()
@@ -308,14 +310,18 @@ func _terrain_height(x: float, z: float) -> float:
 	var western_shelf := 0.20 * exp(-western_shelf_distance / 180.0)
 	var camp_bowl := -0.10 * exp(-camp_bowl_distance / 95.0)
 	var stream_cut := -0.24 * exp(-(stream_offset * stream_offset) / 3.2)
-	return ridge + western_shelf + camp_bowl + stream_cut
+	# Low-amplitude layered undulation gives the expanded woodland a natural
+	# rolling profile without making slopes awkward for a six-player group.
+	var broad_undulation := 0.16 * sin(x * 0.045 + z * 0.028) + 0.11 * cos(z * 0.061 - x * 0.022)
+	var local_ripple := 0.045 * sin(x * 0.17) * cos(z * 0.14)
+	return ridge + western_shelf + camp_bowl + stream_cut + broad_undulation + local_ripple
 
 func _create_forest_terrain_mesh(material: StandardMaterial3D) -> ArrayMesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_material(material)
-	var divisions := 40
-	var half_extent := 45.0
+	var divisions := 64
+	var half_extent := 68.0
 	var step := (half_extent * 2.0) / float(divisions)
 	for z_index in range(divisions):
 		for x_index in range(divisions):
