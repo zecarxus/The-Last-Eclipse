@@ -72,3 +72,20 @@ projection model only; it is not a Godot render and does not justify applying th
 
 A successful headless run proves only parsing and headless startup. It does not prove a visible frame
 on Android or resolve the grey-screen blocker.
+
+
+## Post-merge update — 2026-12-07
+
+The integration branch was merged into `build/android-debug-apk` through PR #4.
+Merge commit: `159ed85c54899f562a5e93f97aac3ea028270421`.
+
+- Godot validation run #498 passed, including RenderProbe parse and headless startup.
+- Post-merge Godot validation run #504 passed.
+- Android debug export run #32 passed:
+  https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47808690539
+- Artifact: `The-Last-Eclipse-Android-debug`, artifact ID `16054637188`, expires 2026-12-21.
+- APK size: 27,139,864 bytes.
+- APK SHA-256: `c517fb21f39bb5bb72c0cc3101a3f6ee12e7471515e5751520094e10fe053a1e`.
+- Static APK inspection confirms the embedded main scene is `res://diagnostics/render_probe.tscn` and the package contains ARM64 native libraries.
+
+**Current state:** diagnostic APK is built and ready for the owner's Samsung Galaxy A04s test. No visual or device result exists yet. The temporary scene override remains active on this branch. Restore `res://scenes/main.tscn` after the report is collected. The proposed terrain patch remains unapplied.
