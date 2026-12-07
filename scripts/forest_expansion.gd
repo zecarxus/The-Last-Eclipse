@@ -42,7 +42,6 @@ static func build(host: Node3D) -> void:
 	var trunk_batch := _new_batch(trunk_mesh)
 	var broad_batch := _new_batch(broad_mesh)
 	var pine_batch := _new_batch(pine_mesh)
-	var tree_collisions: Array[StaticBody3D] = []
 	var broad_transforms: Array[Transform3D] = []
 	var pine_transforms: Array[Transform3D] = []
 	var trunk_transforms: Array[Transform3D] = []
@@ -94,8 +93,6 @@ static func build(host: Node3D) -> void:
 	root.add_child(trunk_batch)
 	root.add_child(broad_batch)
 	root.add_child(pine_batch)
-	for body in tree_collisions:
-		root.add_child(body)
 
 	_add_ground_cover(root, host, rng, undergrowth_material, fern_material, rock_material)
 
