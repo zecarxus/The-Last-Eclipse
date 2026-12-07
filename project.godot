@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="The Last Eclipse"
-; Diagnostic-only override on this branch. Restore the normal scene after device testing.
-run/main_scene="res://diagnostics/render_probe.tscn"
+; RenderProbe remains available under diagnostics/, but the normal game is restored as the launch scene.
+run/main_scene="res://scenes/main.tscn"
 
 [display]
 
