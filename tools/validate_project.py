@@ -381,6 +381,8 @@ if "func _submit_player_transform(world_position: Vector3, yaw: float) -> void:"
     errors.append("scripts/network_session.gd: host transform receiver is missing")
 if "func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) -> void:" not in network_script:
     errors.append("scripts/network_session.gd: host transform relay is missing")
+if "if peer_id < 1 or not world_position.is_finite() or not is_finite(yaw):" not in network_script:
+    errors.append("scripts/network_session.gd: client relay must accept the host peer ID (1)")
 if "func _sync_remote_player_roster(roster: Dictionary) -> void:" not in main_script or "func _create_remote_player(peer_id: int, display_name: String) -> void:" not in main_script:
     errors.append("scripts/main.gd: remote player presence proxies are missing")
 if "func _on_remote_transform_received(peer_id: int, world_position: Vector3, yaw: float) -> void:" not in main_script:
