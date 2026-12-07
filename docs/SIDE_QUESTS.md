@@ -17,13 +17,13 @@ The encounter should stage a dramatic moment around Brutus and the political/hum
 
 **Open design work:** Confirm which historical moment and which supporting figures are intended before scripting dialogue. The earlier concept mentioned Brutus and Strato/Antony; their exact roles and chronology must be checked before finalising the scene.
 
-## Side Quest 2 — The Little Dragon: A Companion Earned
+## Side Quests 2–5 — The Little Dragon: A Four-Part Companion Arc
 
 **Owner's anchor:** The player discovers a baby dragon inspired by the small dragon familiar from Clash of Clans. The player may choose to approach and tame it. A successfully tamed dragon grows into a rideable companion. The owner's note specifies two riders on each grown dragon.
 
 **Originality boundary:** Treat Clash of Clans as a high-level reference for the idea of a recognisable baby dragon companion only. Create an original dragon species, silhouette, face, colours, animations, sounds, name and lore. Do not copy the game's dragon model, textures, iconography, exact proportions or other protected assets.
 
-**Proposed progression:**
+**Proposed progression across Side Quests 2–5:**
 1. The player finds the young dragon in a place that explains why it is alone, without making it a disposable collectible.
 2. The player can choose to approach, observe, offer help and build trust. Taming should be earned through patient interaction and a small readable gameplay sequence, not a single instant button press.
 3. The player may leave it alone. Declining must not punish or block the main story.
@@ -36,11 +36,7 @@ The encounter should stage a dramatic moment around Brutus and the political/hum
 
 **Emotional goal:** The creature should feel like a living companion the player chose to trust, not a mount vending machine.
 
-## Side Quests 3–5 — Further Echoes
-
-**Owner's anchor:** Quests 3, 4 and 5 should follow the same broad optional side-quest / unusual encounter format as the other visions.
-
-Their subjects, historical figures, time periods, settings and player choices are intentionally unassigned. Do not invent or canonise these without the owner's direction. They should each have a distinct theme and gameplay form so the collection does not become five copies of the same cutscene.
+Side Quests 3, 4 and 5 continue this same baby-dragon storyline rather than introducing separate historical figures or unrelated visions. Their exact events are still open: they could represent further stages in discovering, building trust with, protecting and growing the companion, but do not lock in specific quest plots without the owner's approval. Keep the same original dragon design and continuity throughout all four quests.
 
 ## Side Quest 6 — Napoleon: “There's Nothing We Can Do”
 
@@ -71,7 +67,7 @@ Their subjects, historical figures, time periods, settings and player choices ar
 
 - [x] Owner established Brutus as Side Quest 1.
 - [x] Owner established the baby-dragon taming and two-rider grown-mount concept as Side Quest 2.
-- [x] Owner reserved Side Quests 3–5 for the same broad encounter format.
+- [x] Owner clarified that Side Quests 3–5 continue the same baby-dragon concept from Side Quest 2.
 - [x] Owner established the Napoleon vision and interfere / stand-back choice as Side Quest 6.
 - [ ] Confirm the exact Brutus historical moment and supporting figures.
 - [ ] Confirm the Napoleon moment and historical source behind the phrase.
