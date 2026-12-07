@@ -42,9 +42,9 @@ The repository is the shared source of truth. The handoff is updated after meani
 
 ## Current implementation status
 
-The `main` branch contains the earlier forest and multiplayer prototype. The working branch `build/android-debug-apk` carries the current Edrath north-ward blockout, Blender asset-generator foundation, Android export workflow and subsequent fixes. Source implementations include forest exploration, the flying-lighthouse/pilot prototype, the northern approach and first Edrath street/district greyboxes, plus an initial ENet and text-chat foundation. These remain subject to visual, device and multiplayer runtime acceptance.
+`main` is now the canonical project branch and contains the current validated Android build baseline, Edrath north-ward blockout, Blender asset-generator foundation, Android export workflow, rendering fixes and latest project documentation. `build/android-debug-apk` is retained as the single safety/staging branch at the promotion checkpoint. Source implementations include forest exploration, the flying-lighthouse/pilot prototype, the northern approach and first Edrath street/district greyboxes, plus an initial ENet and text-chat foundation. These remain subject to visual, device and multiplayer runtime acceptance.
 
-GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. The latest documentation update on build/android-debug-apk has a fresh Godot validation run in progress; check the branch's current Actions state before relying on CI status. CI does not replace device acceptance.
+GitHub Actions validates repository integrity and headless Godot 4.4.1 import/scene startup. The promotion checkpoint passed Godot validation (Actions run #557). CI does not replace device acceptance. Future accepted work should target `main`; use `build/android-debug-apk` as the one retained safety/staging branch.
 
 **Android build status:** the owner has confirmed that the grey-screen issue is fixed on the Samsung Galaxy A04s (2026-12-07), following Claude's correction. Older grey-screen notes are historical and superseded. Preserve the working render baseline and repeat device checks after significant art/input changes. The next Android acceptance work is the knight-like character, controller-inspired touch HUD, expanded Blender-authored forest, improved NPCs and covert Edrath entry.
 
