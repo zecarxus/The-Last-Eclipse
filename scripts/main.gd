@@ -236,16 +236,15 @@ func _build_environment() -> void:
 
 
 func _integrate_northern_approach() -> void:
-	# The forest ends at Z +45. The approach road begins at local Z -58;
-	# offsetting its region root by +100 aligns the roadhead with the forest's
-	# southern trail while keeping the new terrain beyond the forest boundary.
+	# The expanded forest ends at Z +68. The embedded approach terrain begins
+	# at world Z +69; its roadhead begins at +65 and continues across the seam.
 	var approach := NORTHERN_APPROACH_SCENE.instantiate() as Node3D
 	if approach == null:
 		push_error("Could not instantiate the northern approach region.")
 		return
 	approach.name = "NorthernApproachRegion"
 	approach.set_meta("embedded_region", true)
-	approach.position = Vector3(0.0, 0.0, 100.0)
+	approach.position = Vector3(0.0, 0.0, 123.0)
 	add_child(approach)
 
 func _build_reunion_camp() -> void:
@@ -631,7 +630,7 @@ func _build_forest_trails() -> void:
 		# Western trace route now reaches a deliberate crossing over the stream.
 		[Vector2(-18.0, -20.0), Vector2(-20.5, -20.0), Vector2(-24.7, -20.0), Vector2(-29.0, -20.0), Vector2(-33.0, -17.0)],
 		# Separate southbound route toward the forest's eventual Edrath-side exit.
-		[Vector2(0.0, 2.0), Vector2(1.2, 7.0), Vector2(3.4, 13.0), Vector2(4.8, 20.0), Vector2(3.6, 27.0), Vector2(1.5, 34.0), Vector2(0.0, 41.0)]
+		[Vector2(0.0, 2.0), Vector2(1.2, 7.0), Vector2(3.4, 13.0), Vector2(4.8, 20.0), Vector2(3.6, 27.0), Vector2(1.5, 34.0), Vector2(0.0, 41.0), Vector2(0.0, 49.0), Vector2(0.5, 57.0), Vector2(0.0, 65.0)]
 	]
 	var trail_root := Node3D.new()
 	trail_root.name = "AuthoredForestTrails"
