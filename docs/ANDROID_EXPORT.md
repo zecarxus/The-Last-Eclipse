@@ -72,3 +72,10 @@ The Godot documentation states that Android exports require OpenJDK 17, Android 
 The active `build/android-debug-apk` branch now includes `scripts/render_safety.gd`. On Android it starts with the SAFE render profile and displays a small diagnostic overlay. Tap the on-screen **R** button to cycle through SAFE, +FOG, +SKY, +SHADOWS, FULL and DIAG. The overlay reports FPS, draw calls, object count, active camera and player/ground state. This is a diagnostic build, not the final presentation.
 
 A new headless startup check is wired into Godot validation, but headless checks cannot prove that the GPU renders the world correctly. After CI passes, export/install the APK and send a screenshot of the overlay. If SAFE displays the world, test the other profiles one at a time; if SAFE is still grey, send the screenshot without changing profiles so the camera/player/renderer read-out is preserved. The issue is not considered fixed until the Samsung Galaxy A04s visibly renders the scene.
+
+
+## Follow-up verification — 2026-12-07
+
+- Godot validation run #530 (ID `47826940710`) **passed** on code commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Repository validation, Godot 4.4.1 import/script parsing, RenderProbe parse/launch, main scene launch, the new player/camera/terrain startup check, northern approach preview, flying lighthouse preview, pilot station preview and opening-flight prototype all passed.
+- Android debug APK run #42 (ID `47826940674`) **passed** on the same code commit. APK package/ARM64 library verification and artifact upload passed. Artifact ID: `16061423951`; compressed artifact size: 26,888,804 bytes; expires 2026-12-21T13:07:57Z. [Actions artifact](https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47826940674/artifacts/16061423951).
+- This confirms the source parses, headless startup assertions pass and a new Android ARM64 debug APK was exported. It does **not** confirm visible rendering on the Samsung Galaxy A04s. The owner must install and test this artifact; keep the grey-screen blocker open until a visible 3D frame is confirmed.
