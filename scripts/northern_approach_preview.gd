@@ -530,7 +530,8 @@ func _build_preview_camera() -> void:
 	var camera := Camera3D.new()
 	camera.name = "ApproachPreviewCamera"
 	camera.position = Vector3(0.0, 13.0, -48.0)
-	camera.look_at(Vector3(0.0, 2.0, 78.0), Vector3.UP)
-	camera.current = true
 	camera.fov = 62.0
 	add_child(camera)
+	# look_at() and make_current() are safest after the camera enters the tree.
+	camera.look_at(Vector3(0.0, 2.0, 78.0), Vector3.UP)
+	camera.make_current()
