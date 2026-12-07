@@ -1037,3 +1037,14 @@ The owner proposed multiple numbered ChatGPT chats with separate specialisations
 Use separate branches and non-overlapping file ownership. The Android/rendering lane currently has priority over content lanes. A "continue" loop must stop on failed CI, unresolved device bugs, missing user decisions, or a task requiring physical/editor validation; never auto-continue through a failed acceptance gate.
 
 **Latest user-facing truth:** the current APK is a booting control-HUD shell with a grey 3D view on the owner's phone. It is not yet a playable game build.
+
+
+## Current continuation checkpoint — 2026-12-07 (Claude patch recovery)
+
+The Claude grey-screen patch was accidentally extracted into the repository root on `main`. Those misplaced root-level files and the duplicate ZIP were removed from `main`. The active integration is isolated on `build/android-debug-apk`.
+
+The patch was reviewed and applied selectively to the current build-branch source: typed player creation now uses `PLAYER_SCRIPT.new()`; the player camera is explicitly named `Camera3D`; terrain visibility/collision are hardened; runtime render diagnostics/profiles are in `scripts/render_safety.gd`; the northern preview camera is activated only after insertion into the scene tree; and `tools/headless_check.gd` is included in Godot validation.
+
+**Current verification:** Actions Godot validation run #530 (ID `47826940710`) was triggered on commit `9d3a353ca46975b839c7e9d67ff730b0e4bc2847`. Its final result must be checked before claiming validation. This is not yet device acceptance: no new APK has been confirmed on the Samsung Galaxy A04s, and the grey-screen blocker remains open until the owner confirms visible 3D rendering.
+
+**Next:** check run #530, fix any parse/smoke-test failures, inspect the Android export run, then test SAFE and the other render profiles on the A04s. Keep changes on `build/android-debug-apk`; do not merge to `main` without owner approval.
