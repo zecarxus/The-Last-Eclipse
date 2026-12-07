@@ -1176,3 +1176,14 @@ Import the branch in Godot 4, run the acceptance checks in `docs/FOREST_SLICE.md
 - Added docs/OWNER_DIRECTED_REWORK.md and updated the Master Handoff, Roadmap, Character Presence, Visual Direction, Blender Asset Pipeline, Forest Slice, Android Export, Game Design and README.
 - **No gameplay implementation is claimed in this documentation pass.** The next implementation work should be split into small, reviewable slices, starting with character + mobile controls, followed by forest asset production, reunion/camp, NPCs and covert entry.
 - Continue to review Claude's future file drops on their source branch and integrate only after inspecting diffs, licences, Godot compatibility and tests. Keep accepted work on build/android-debug-apk; do not merge to main without owner approval.
+
+
+## 2026-12-07 — Promote validated build to main and consolidate branch policy
+
+- Owner requested that working project files be promoted to `main`, old branches removed, and only one extra safety branch retained.
+- `main` and `build/android-debug-apk` had diverged; GitHub marked the normal promotion PR conflicted. Promoted the validated build checkpoint by moving `main` to commit `63af2442a2bf41d52fec64789d11e4a9acde6263` with an expected-old-head check. The `build/android-debug-apk` branch remains unchanged at the same checkpoint as the safety/staging copy.
+- The promotion checkpoint had passing Godot validation (Actions run #557), and the owner confirmed the grey-screen fix on the Samsung Galaxy A04s. The Android export pipeline had passed at the earlier integration checkpoint.
+- Closed the stale forest prototype draft PR #2. The temporary promotion PR #6 became redundant once `main` was moved to the exact same commit as its head and was closed.
+- Updated README, Master Handoff, COLLAB.md and AI Collaboration Protocol to state that `main` is canonical and `build/android-debug-apk` is the single retained safety branch. Corrected the repository URL in COLLAB.md.
+- **Branch deletion was not performed:** the GitHub connection available in this session has no branch-delete action. Current branch list still contains `Claude-File-Drop`, `automation/collaboration-protocol-2026-12-07`, `diag/render-probe-r2-20261207`, `diag/render-probe-r2`, `prototype/character-presence`, `prototype/forest-exploration-slice` and `prototype/forest-slice-polish`. Delete those seven from GitHub's Branches page; keep only `main` and `build/android-debug-apk`.
+- The two branches to retain are now documented. Do not delete or rewrite the safety branch.
