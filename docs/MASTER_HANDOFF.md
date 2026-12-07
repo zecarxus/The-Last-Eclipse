@@ -5,7 +5,7 @@
 **Default branch:** `main` (canonical current project). **Safety/staging branch:** `build/android-debug-apk` (retained promotion checkpoint).
 **Last refreshed:** 2026-12-07 — Owner confirms the grey-screen issue is fixed on the Samsung Galaxy A04s. Current priority is the owner-directed rework in `docs/OWNER_DIRECTED_REWORK.md`: knight-like character and controller-inspired mobile HUD, authored Blender environment art and larger forest, reunion-triggered portable camp, stronger NPCs, and a quest-gated covert entry into Edrath.
 **Latest green Android-branch CI before the current clue-gating fix:** Actions run #47668371492 passed on commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`; this branch's Android export workflow and its docs updates passed. New source/validator commits `eca4ac37` and `ef052d76` now require a fresh run. The main-branch run #355/#356 history below is retained as historical context; always inspect the latest run on the active branch before claiming validation.  
-**Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
+**Project title / repository:** The Last Eclipse (`zecarxus/The-Last-Eclipse`)
 
 > **START HERE — mandatory continuation rule**
 >
