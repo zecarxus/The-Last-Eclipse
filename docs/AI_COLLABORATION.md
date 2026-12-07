@@ -58,8 +58,10 @@ Do not let two agents edit the same file concurrently. Assign separate files or 
 
 ## 6. Git rules
 
-- Keep the default branch stable.
-- Use focused branches or pull requests for substantial changes.
+- `main` is the canonical project branch. Accepted, tested work is promoted there.
+- `build/android-debug-apk` is the single retained safety/staging branch at the 2026-12-07 promotion checkpoint; do not repurpose it as a long-lived competing development line.
+- Use short-lived contributor branches only for isolated changes. Review the diff, verify licences and run the relevant tests before integrating; remove the temporary branch after successful integration.
+- Do not create permanent branches for each experiment or agent. Keep the branch list to `main` plus the one safety branch.
 - Commit related changes together with clear messages.
 - Never commit API keys, passwords, private tokens, personal data or private chat exports.
 - Do not overwrite a file without fetching its current version first.
