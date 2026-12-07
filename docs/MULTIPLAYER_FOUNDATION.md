@@ -14,17 +14,17 @@
 
 ## Explicit limitations
 
-This is **not yet a complete multiplayer game**. The current forest still creates one local player. No remote character scene, player spawning, movement replication, authority-checked interaction, shared quest state, reconnection token, invite-code flow, relay service or internet matchmaking is implemented. The current host/join panel is a first LAN-oriented interface, not a finished lobby.
+This is **not yet a complete multiplayer game**. The current forest still creates one locally controlled player per running instance; other peers appear as lightweight remote capsule proxies rather than full replicated character scenes. The host/join panel is a first LAN-oriented interface, not a finished lobby. Shared interaction authority, shared quest state, reconnection tokens, invite-code flow, relay service and internet matchmaking are not implemented.
 
 The first connection test should use two devices on the same Wi-Fi network. Direct address joining may require router/firewall configuration across different networks; it is not an invite-code or relay solution.
 
 ## Next implementation steps
 
-1. Add a small host/join lobby interface and expose connection status.
-2. Spawn one player per connected peer with stable multiplayer authority.
-3. Replicate remote movement and facing at a controlled update rate.
-4. Make important interactions host-authoritative and synchronize shared progress.
-5. Test two devices on LAN, then scale to six and exercise disconnect cases.
+1. Validate the existing host/join, roster, chat and remote-proxy foundation on two devices on the same Wi-Fi.
+2. Replace capsule proxies with the same character scene used by local players, with per-peer authority and ownership-safe input.
+3. Move important interactions and shared quest/checkpoint state behind host authority.
+4. Add reconnect-safe session handling and explicit connection timeout/error states.
+5. Test two devices on LAN, then scale to six and exercise disconnect/rejoin cases.
 
 A green headless import/smoke check does not prove network behaviour. Network acceptance requires multiple running game instances and, ultimately, physical Android devices.
 
@@ -42,3 +42,10 @@ This is intentionally a small first pass:
 - LAN testing on two devices is still required; source presence and a passing headless import are not proof of working network play.
 
 The next network milestone is to test two devices on the same Wi-Fi, correct any real runtime issues, then move shared interaction/checkpoint state behind host authority.
+
+
+## Host visibility correction — 2026-12-07
+
+A source-level defect was found in the client-side transform relay handler: it rejected every peer ID less than or equal to 1. In Godot ENet, peer ID 1 is the server/host, so clients discarded the host's position snapshots even though the host was publishing them. The guard now rejects only IDs below 1, allowing the valid host ID through while retaining finite position/yaw checks.
+
+A repository validator assertion now protects this specific contract. This is a source fix, not proof of runtime networking. The next verification still requires Godot parser/headless validation followed by a two-device LAN session checking host and client visibility in both directions, roster updates, chat delivery and disconnect cleanup.

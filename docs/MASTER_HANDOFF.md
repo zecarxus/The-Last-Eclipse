@@ -3,7 +3,7 @@
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Default branch:** `main` (canonical current project). **Safety/staging branch:** `build/android-debug-apk` (retained promotion checkpoint).
-**Last refreshed:** 2026-12-07 — Owner confirms the grey-screen issue is fixed on the Samsung Galaxy A04s. Current priority is the owner-directed rework in `docs/OWNER_DIRECTED_REWORK.md`: knight-like character and controller-inspired mobile HUD, authored Blender environment art and larger forest, reunion-triggered portable camp, stronger NPCs, and a quest-gated covert entry into Edrath.
+**Last refreshed:** 2026-12-07 — Latest owner instruction: focus implementation exclusively on multiplayer; pause map/Blender/environment work while Claude handles any separate model work. The Samsung Galaxy A04s grey-screen issue is owner-confirmed fixed. Current multiplayer work is tracked on `multiplayer/session-reliability-2026-12-07`; do not merge until CI and review pass.
 **Latest green Android-branch CI before the current clue-gating fix:** Actions run #47668371492 passed on commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`; this branch's Android export workflow and its docs updates passed. New source/validator commits `eca4ac37` and `ef052d76` now require a fresh run. The main-branch run #355/#356 history below is retained as historical context; always inspect the latest run on the active branch before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
 
@@ -1091,3 +1091,35 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 **History note:** `main` and `build/android-debug-apk` had diverged, so the ordinary pull request path reported conflicts. The owner requested consolidation; `main` was explicitly moved to the already-validated build commit using an expected-head check. The safety branch was not changed. Earlier instructions in this handoff saying not to merge to main or to continue all work on the build branch are historical and superseded by this checkpoint.
 
 **Remaining cleanup limitation:** the available GitHub connection in this session can list and update refs but does not expose a branch-delete operation. No extra branches have been deleted in this pass. The remaining old branches are listed in the current cleanup note in `COLLAB_LOG.md`; delete them from GitHub's Branches page when branch deletion is available. Keep only `main` and `build/android-debug-apk` after that manual cleanup.
+
+
+## Latest owner direction and multiplayer work — 2026-12-07
+
+The owner explicitly redirected the active workstream to **multiplayer only**. Do not spend implementation time on map expansion, Blender assets, NPCs or character art in this workstream. Claude may work separately on models; avoid overlapping those files.
+
+### Multiplayer source audit
+- Existing `NetworkSession` autoload uses Godot high-level multiplayer with ENet, a six-player cap, bounded names, roster join/leave handling, text chat relay and position/yaw snapshots.
+- The main scene creates remote capsule proxies and smooths their transforms. These are placeholders, not the final knight character.
+- No real multi-device runtime test has been independently verified by ChatGPT in this checkpoint.
+- Shared interactions/objectives are not yet host-authoritative; reconnect, host migration, invite codes and relay are not implemented.
+
+### Fix in isolated branch
+- Branch: `multiplayer/session-reliability-2026-12-07`
+- Fixed a client-side relay guard that rejected peer ID 1, which is the ENet host/server. Clients now accept the host's valid transform snapshots.
+- Added a repository-integrity assertion to prevent the host-peer regression.
+- Updated `docs/MULTIPLAYER_FOUNDATION.md` to reflect actual current scope and next steps.
+- The change is not yet merged to `main`; CI and runtime LAN testing remain required.
+
+### Immediate multiplayer priorities
+1. Run repository/Godot validation on the isolated branch.
+2. Verify bidirectional host/client visibility, roster changes, chat delivery and clean disconnect on two devices.
+3. Replace capsule proxies with the same character scene Claude is preparing, without taking ownership of Claude's files.
+4. Make shared interaction and clue progression host-authoritative.
+5. Add robust reconnect/error handling before attempting six-device scale tests.
+
+### External atlas research (discovery only; no map implementation in this multiplayer branch)
+Potential editable world-map references found:
+- Azgaar's Fantasy Map Generator: open-source browser map generator with editable terrain, settlements and routes.
+- Worldspinner: downloadable pre-generated fantasy atlases; large downloads and intended for desktop use.
+- Norphy World Map Generator: paid desktop-browser editor with editable example maps and experimental Godot exports.
+These are candidates for a later geography workstream only. They have not been imported, selected or adapted for The Last Eclipse.

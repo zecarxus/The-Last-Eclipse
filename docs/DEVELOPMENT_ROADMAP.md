@@ -19,7 +19,7 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 ## Stage 1A — World and narrative foundations
 
-**Goal:** Establish the connected world structure and campaign mystery before expanding into additional regions. The current active priority is the world atlas; further multiplayer feature expansion is paused until the map milestone is complete.
+**Goal:** Establish the connected world structure and campaign mystery before expanding into additional regions. The default geography milestone remains documented below, but the latest owner instruction (2026-12-07) overrides sequencing: the active implementation workstream is multiplayer only. Map/Blender work is paused until the owner redirects the priority.
 
 - [x] Add a working world atlas draft (`docs/WORLD_ATLAS.md`).
 - [x] Add a main-story framework proposal (`docs/MAIN_STORY_FRAMEWORK.md`).
