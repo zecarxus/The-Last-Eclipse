@@ -2,7 +2,7 @@
 
 **Purpose:** This is the first document every new ChatGPT session or contributor must read. It is the durable working memory for the project and its owner.  
 **Repository:** https://github.com/zecarxus/The-Last-Eclipse  
-**Default branch:** `main`; current Android/build work: `build/android-debug-apk`  
+**Default branch:** `main` (canonical current project). **Safety/staging branch:** `build/android-debug-apk` (retained promotion checkpoint).
 **Last refreshed:** 2026-12-07 — Owner confirms the grey-screen issue is fixed on the Samsung Galaxy A04s. Current priority is the owner-directed rework in `docs/OWNER_DIRECTED_REWORK.md`: knight-like character and controller-inspired mobile HUD, authored Blender environment art and larger forest, reunion-triggered portable camp, stronger NPCs, and a quest-gated covert entry into Edrath.
 **Latest green Android-branch CI before the current clue-gating fix:** Actions run #47668371492 passed on commit `0fa94cc4e46b807fb93f4572569f3ea2ae07988f`; this branch's Android export workflow and its docs updates passed. New source/validator commits `eca4ac37` and `ef052d76` now require a fresh run. The main-branch run #355/#356 history below is retained as historical context; always inspect the latest run on the active branch before claiming validation.  
 **Project title:** The Last Eclipse (repository name remains The-New-Eclipse)
@@ -1080,3 +1080,14 @@ The patch was reviewed and applied selectively to the current build-branch sourc
 - Replace fixed barbecue logic with a six-member reunion condition and deployable camp placement at the reunion point.
 - Redesign Edrath approach progression so a quest is required for covert entry; revise NPC guard posture/dialogue accordingly.
 - Update this handoff and relevant specialist docs after each accepted increment. CI is necessary but not sufficient: visual and Samsung A04s acceptance are required.
+
+
+## Branch consolidation checkpoint — 2026-12-07
+
+**Canonical branch:** `main` now points to the validated project checkpoint previously on `build/android-debug-apk`, commit `63af2442a2bf41d52fec64789d11e4a9acde6263`. This promotes the Android rendering fixes, export/validation workflows and current owner-directed documentation into the default branch. The owner confirmed the grey-screen issue is fixed on the Samsung Galaxy A04s; Actions run #557 passed for this checkpoint.
+
+**Single retained safety/staging branch:** `build/android-debug-apk` remains at the same promotion checkpoint and is intentionally retained as the recovery copy. Future accepted changes should be made on `main` or a temporary contributor branch that is reviewed and removed after integration. Do not keep accumulating long-lived prototype branches.
+
+**History note:** `main` and `build/android-debug-apk` had diverged, so the ordinary pull request path reported conflicts. The owner requested consolidation; `main` was explicitly moved to the already-validated build commit using an expected-head check. The safety branch was not changed. Earlier instructions in this handoff saying not to merge to main or to continue all work on the build branch are historical and superseded by this checkpoint.
+
+**Remaining cleanup limitation:** the available GitHub connection in this session can list and update refs but does not expose a branch-delete operation. No extra branches have been deleted in this pass. The remaining old branches are listed in the current cleanup note in `COLLAB_LOG.md`; delete them from GitHub's Branches page when branch deletion is available. Keep only `main` and `build/android-debug-apk` after that manual cleanup.
