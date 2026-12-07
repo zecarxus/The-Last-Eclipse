@@ -65,3 +65,10 @@ The Godot documentation states that Android exports require OpenJDK 17, Android 
 - Matching Godot validation run #521: https://github.com/zecarxus/The-Last-Eclipse/actions/runs/47818107680
 - Build is pending; no new APK artifact is available at this checkpoint. Do not ask the owner to test run #37 again. Only test the APK from run #38 once its export and artifact upload succeed.
 - Grey-screen status remains OPEN until a real Samsung A04s test confirms visible world geometry and HUD.
+
+
+## 2026-12-07 — Render diagnostic build notes
+
+The active `build/android-debug-apk` branch now includes `scripts/render_safety.gd`. On Android it starts with the SAFE render profile and displays a small diagnostic overlay. Tap the on-screen **R** button to cycle through SAFE, +FOG, +SKY, +SHADOWS, FULL and DIAG. The overlay reports FPS, draw calls, object count, active camera and player/ground state. This is a diagnostic build, not the final presentation.
+
+A new headless startup check is wired into Godot validation, but headless checks cannot prove that the GPU renders the world correctly. After CI passes, export/install the APK and send a screenshot of the overlay. If SAFE displays the world, test the other profiles one at a time; if SAFE is still grey, send the screenshot without changing profiles so the camera/player/renderer read-out is preserved. The issue is not considered fixed until the Samsung Galaxy A04s visibly renders the scene.
