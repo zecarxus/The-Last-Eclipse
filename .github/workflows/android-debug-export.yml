@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - build/android-debug-apk
+      - diag/render-probe-r2-20261207
     paths:
       - '.github/workflows/android-debug-export.yml'
       - '.github/workflows/godot-validation.yml'
@@ -13,6 +14,7 @@ on:
       - 'scenes/**'
       - 'assets/**'
       - 'addons/**'
+      - 'diagnostics/**'
       - 'tools/validate_project.py'
   workflow_dispatch:
 

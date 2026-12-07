@@ -1,0 +1,32 @@
+--- a/scripts/main.gd
++++ b/scripts/main.gd
+@@ -311,12 +311,13 @@
+ 			var b := Vector3(x0, _terrain_height(x0, z1), z1)
+ 			var c := Vector3(x1, _terrain_height(x1, z0), z0)
+ 			var d := Vector3(x1, _terrain_height(x1, z1), z1)
++			# Clockwise seen from above = front face in Godot (normal +Y).
+ 			surface.add_vertex(a)
+-			surface.add_vertex(b)
+-			surface.add_vertex(c)
+ 			surface.add_vertex(c)
+ 			surface.add_vertex(b)
++			surface.add_vertex(c)
+ 			surface.add_vertex(d)
++			surface.add_vertex(b)
+ 	surface.generate_normals()
+ 	return surface.commit()
+ 
+--- a/scripts/northern_approach_preview.gd
++++ b/scripts/northern_approach_preview.gd
+@@ -107,8 +107,9 @@
+ 			var b := Vector3(x0, _terrain_height(x0, z1), z1)
+ 			var c := Vector3(x1, _terrain_height(x1, z0), z0)
+ 			var d := Vector3(x1, _terrain_height(x1, z1), z1)
+-			_add_triangle(surface, a, b, c)
+-			_add_triangle(surface, c, b, d)
++			# Clockwise seen from above = front face in Godot.
++			_add_triangle(surface, a, c, b)
++			_add_triangle(surface, c, d, b)
+ 	var mesh := surface.commit()
+ 	var ground := StaticBody3D.new()
+ 	ground.name = "ApproachTerrain"
