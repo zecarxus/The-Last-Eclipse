@@ -311,12 +311,13 @@ func _create_forest_terrain_mesh(material: StandardMaterial3D) -> ArrayMesh:
 			var b := Vector3(x0, _terrain_height(x0, z1), z1)
 			var c := Vector3(x1, _terrain_height(x1, z0), z0)
 			var d := Vector3(x1, _terrain_height(x1, z1), z1)
+			# Clockwise from above: front-facing terrain with upward generated normals.
 			surface.add_vertex(a)
-			surface.add_vertex(b)
-			surface.add_vertex(c)
 			surface.add_vertex(c)
 			surface.add_vertex(b)
+			surface.add_vertex(c)
 			surface.add_vertex(d)
+			surface.add_vertex(b)
 	surface.generate_normals()
 	return surface.commit()
 
