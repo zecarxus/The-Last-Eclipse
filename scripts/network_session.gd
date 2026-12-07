@@ -106,7 +106,7 @@ func _submit_player_transform(world_position: Vector3, yaw: float) -> void:
 
 @rpc("authority", "call_remote", "unreliable")
 func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) -> void:
-	if peer_id <= 1 or not world_position.is_finite() or not is_finite(yaw):
+	if peer_id < 1 or not world_position.is_finite() or not is_finite(yaw):
 		return
 	transform_received.emit(peer_id, world_position, yaw)
 
