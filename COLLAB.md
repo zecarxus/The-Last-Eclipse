@@ -2,7 +2,7 @@
 
 This file is the entry point for any AI or human joining **The Last Eclipse**.
 
-**Repository:** https://github.com/zecarxus/The-New-Eclipse  
+**Repository:** https://github.com/zecarxus/The-Last-Eclipse  
 **Project owner:** the human creator of the game  
 **Current engine:** Godot 4.4.1 stable + GDScript  
 **Target:** Android first; private co-op for up to six players  
@@ -42,8 +42,8 @@ Keep the handoff concise enough to navigate but detailed enough for a fresh cont
 
 ## Current working mode
 
-The owner currently wants ChatGPT to lead implementation independently; no external AI collaborator is required. The owner has previously asked for direct, focused commits to `main` rather than leaving progress stranded in a pull request. Follow that preference unless repository protections or a later owner instruction requires another approach. Never force-push.
+`main` is the canonical branch. `build/android-debug-apk` is the only retained safety/staging branch. Make accepted project changes on `main`; use short-lived contributor branches only when necessary, review and integrate them, then delete them. Do not create more permanent prototype branches. Do not force-push without explicit owner direction.
 
-**Current strategic priority:** complete the world atlas/geographical map first. Pause new multiplayer feature expansion; retain existing network source. See `docs/MASTER_HANDOFF.md` for detailed scope and current status.
+The owner currently wants Claude to contribute source files and ChatGPT to inspect, review and integrate accepted work. Check the actual branch heads and latest CI runs before editing.
 
-See the latest dated entry in `COLLAB_LOG.md` for the most recent handoff.
+**Current strategic priority:** replace the robotic placeholder character and twin-stick-first controls with a knight character and controller-inspired mobile HUD, then expand the forest with Blender-authored assets. Follow `docs/OWNER_DIRECTED_REWORK.md` and `docs/MASTER_HANDOFF.md`.
