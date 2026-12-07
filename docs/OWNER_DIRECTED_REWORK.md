@@ -102,3 +102,30 @@ Use original Blender-made assets first where practical. Free internet models may
 - Keep Claude's drop/working branch separate until reviewed. Integrate accepted changes into `build/android-debug-apk` in small commits; do not merge to `main` without the owner's explicit approval.
 - A source file or CI pass does not equal visual acceptance. Use editor/device screenshots and target-phone tests for art, controls, scale and performance.
 - Keep this document and the Master Handoff current after every accepted design or implementation change.
+
+
+## Owner direction update — terrain must have real elevation (2026-12-07)
+
+The owner explicitly rejected a flat 3D world. The world must have readable, continuous topography and the sense of scale seen in the previously shared fantasy-environment videos. Treat this as a core world-design requirement, not optional decoration.
+
+### Terrain and world-shape requirements
+
+- Replace the flat-world impression with substantial, authored elevation changes: rolling ridges, hills, valleys, sloped forest floors, ravines, cliffs, plateaus, river cuts, raised roots/stone shelves and distant mountain silhouettes where appropriate.
+- Forest paths should climb, descend, bend around landforms and reveal changing views. Avoid a uniformly level ground plane with trees placed on top.
+- Use natural transitions between terrain zones: forest floor to stream bank, valley to ridge, ridge to ruin, northern approach to elevated gate/city ground.
+- Establish a readable large-scale horizon and layered depth. Distant ridgelines, canopy layers, fog bands and silhouettes should create the impression of a much larger landscape without requiring the entire world to be loaded at once.
+- Give the kingdom its own elevated geography and skyline: walls and districts should follow the land, with terraces, stepped streets, retaining walls, stairways, bridges, raised civic sites and lower working/riverside areas. The capital must be present as a real playable region, not merely a mention on a map.
+- Keep terrain traversable and legible. Slopes need sensible collision, player navigation and camera clearance. Steep faces should be deliberate cliffs, not accidental inaccessible bumps.
+- Rivers and streams must follow low ground. Waterfalls, pools and bridges should be placed where the terrain supports them.
+- Landmarks should be visible from meaningful vantage points and help players orient themselves.
+- Use connected, authored regions with intentional transitions rather than a single unbounded expensive world.
+
+### Production and mobile constraints
+
+- Build a coherent height/topology plan before adding decorative clutter. Use terrain meshes/heightmaps or modular sculpted terrain where they provide better control; do not rely on random per-vertex noise as a substitute for authored geography.
+- Use terrain LOD/chunking, sensible collision simplification, shared materials and fog-based distance composition. Profile the Samsung Galaxy A04s early.
+- Test the actual player route over slopes, steps, bridges and uneven ground. Verify that animation foot placement, camera, collision and mobile movement remain stable.
+- Every map milestone must include a terrain cross-section or elevation/contour view plus an in-game route test. A top-down flat blockout alone is not sufficient for acceptance.
+- The fantasy videos previously shared are the owner's intended visual reference, but the original video frames are not currently available in this session. Preserve the previously recorded broad direction (natural forest atmosphere combined with selective stylised fantasy lighting/architecture) and do not invent exact reference details.
+
+**Acceptance gate:** The forest, approach and kingdom must visibly read as three-dimensional landscapes with meaningful elevation from normal player camera height. A flat plane with decorative trees/buildings does not pass.
