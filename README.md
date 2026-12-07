@@ -20,7 +20,8 @@ The repository is the shared source of truth. The handoff is updated after meani
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — staged milestones and acceptance criteria.
 - [Forest Slice Guide](docs/FOREST_SLICE.md) — current prototype controls, scope and limitations.
 - [Visual Direction](docs/VISUAL_DIRECTION.md) — dark, soothing, uncanny and comfortable art-direction guidance.
-- [Character Presence](docs/CHARACTER_PRESENCE.md) — procedural humanoid placeholder, movement response and validation plan.
+- [Character Presence](docs/CHARACTER_PRESENCE.md) — character prototype status and knight-model rework requirements.
+- [Owner-Directed Rework](docs/OWNER_DIRECTED_REWORK.md) — approved priorities and acceptance criteria for character, mobile controls, forest, reunion camp, NPCs and covert Edrath entry.
 - [Forest Testing Checklist](docs/FOREST_TESTING_CHECKLIST.md) — automated CI, editor, desktop, Android and performance checks.
 - [Android Export](docs/ANDROID_EXPORT.md) — APK prerequisites and blockers.
 - [AI Collaboration Protocol](docs/AI_COLLABORATION.md) — contributor workflow.
@@ -37,7 +38,7 @@ The repository is the shared source of truth. The handoff is updated after meani
 
 ## Current strategic priority
 
-**Current focus: make the first chapter coherent and testable.** Keep the world atlas as the geographic source of truth, refine the forest-to-Edrath route and first inhabited district, and fix progression bugs before adding more disconnected content. Existing ENet/text-chat prototypes remain in source but require real multi-device testing before expansion. See `docs/MASTER_HANDOFF.md`.
+**Current focus: upgrade the playable slice to the owner's intended quality.** The owner confirms the grey-screen issue is fixed on the Samsung Galaxy A04s. Priorities are a knight-like character and controller-inspired mobile HUD, a larger Blender-authored forest, reunion-triggered portable camp, stronger NPCs and a quest-gated covert entry into Edrath. See `docs/OWNER_DIRECTED_REWORK.md` and `docs/MASTER_HANDOFF.md`.
 
 ## Current implementation status
 
