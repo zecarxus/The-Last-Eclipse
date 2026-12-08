@@ -1,7 +1,7 @@
 # Opening Flow — Private Crew to Flying Lighthouse
 
 **Implementation branch:** `owner/opening-lobby-fpp-visual-reset` (draft PR #10; not merged into `main`).  
-**Automated validation:** GitHub Actions runs #588 and #591 passed on this branch. Both jobs passed: repository/reference validation and Godot 4.4.1 import, script parsing, main-scene smoke test, gameplay start check, and headless launches of the lighthouse, pilot station and opening-flight scenes. A new run is triggered by the session-cleanup changes and must pass before those latest edits are called validated.  
+**Automated validation:** GitHub Actions run #599 passed both jobs on the session-cleanup revision: repository/reference validation plus Godot 4.4.1 import, script parsing, gameplay-start check, and headless launches of the main scene, lighthouse preview, pilot station and opening-flight prototype. The flying-lighthouse visual refinement and its new regression assertions are newer changes; they require a fresh run before being called validated.  
 **Manual acceptance:** Not yet complete. CI does not prove two-device multiplayer, visual quality, phone layout or Samsung A04s performance.
 
 ## Approved player flow
@@ -51,10 +51,19 @@ The current implementation uses direct ENet host addressing. The host displays a
 - [ ] Six-player roster cap is verified in a live session.
 - [ ] Android build installs and opens on Samsung Galaxy A04s.
 - [ ] Opening fade is visually smooth and does not hide or delay input unexpectedly.
+- [ ] Flying-lighthouse silhouette, rotor clearance, lantern framing and six glider silhouettes are visually reviewed from multiple angles.
+- [ ] Pilot camera sightline is checked in a rendered frame; headless launch does not prove the view is unobstructed.
+- [ ] Pilot controls and telemetry fit the Galaxy A04s landscape viewport without clipped or undersized touch targets.
 
 ## First-person-only policy
 
 Exploration is first-person only. There is no third-person toggle. Tune movement, camera height, look sensitivity and interaction reach for first-person play. Remote players and NPCs remain visible in the world and require complete authored models and animation.
+
+## Flying-lighthouse visual pass — 2026-12-08
+
+The procedural vessel received a structural art pass: layered stone/iron collars, circular deck and lantern rails, lantern seals, tower buttresses, elevated rotor support arms, sculpted glider hull forms, raised bows and wing ribs. This improves the authored silhouette and material layering while keeping geometry procedural and relatively inexpensive. It is still not a final authored Blender model or a verified rendered result. The source-level regression validator now checks for these defining features.
+
+The flight controller, forced fuel-shortage narrative, weather escalation, instrument anomaly, pilot camera and fade remain in place. No cinematic crew dialogue, emergency release/landing sequence, final character models, final soundscape or device-tested control layout is claimed complete.
 
 ## Not yet included
 
