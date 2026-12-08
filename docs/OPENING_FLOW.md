@@ -1,6 +1,8 @@
 # Opening Flow — Private Crew to Flying Lighthouse
 
-**Status:** First source implementation exists on `owner/opening-lobby-fpp-visual-reset`. It has not yet passed Godot parsing, runtime multiplayer or Android visual testing.
+**Implementation branch:** `owner/opening-lobby-fpp-visual-reset` (draft PR #10; not merged into `main`).  
+**Automated validation:** GitHub Actions run #588 passed on this branch. Both jobs passed: repository/reference validation and Godot 4.4.1 import, script parsing, main-scene smoke test, gameplay start check, and headless launches of the lighthouse, pilot station and opening-flight scenes.  
+**Manual acceptance:** Not yet complete. CI does not prove two-device multiplayer, visual quality, phone layout or Samsung A04s performance.
 
 ## Approved player flow
 
@@ -25,22 +27,26 @@
 - FPP controller: `scripts/player_controller.gd`.
 - Project launch setting: `project.godot`.
 
-## Important multiplayer boundary
+## Multiplayer boundary
 
-The current implementation uses direct ENet host addressing. It is suitable as an early same-network/LAN test path, not a polished internet invitation system. The local address displayed by the host may not be reachable from outside that Wi-Fi network. Internet multiplayer needs an explicit relay/dedicated-server or NAT traversal design, hosting/deployment, security and connection-loss handling.
+The current implementation uses direct ENet host addressing. The host displays a local address for same-Wi-Fi/LAN testing. This is not an internet invite code and may not be reachable outside the host's network. Internet multiplayer needs an explicit relay/dedicated-server or NAT traversal design, hosting/deployment, security and connection-loss handling.
 
 ## Acceptance checklist
 
-- [ ] Main menu fits 16:9 landscape and common phone safe areas.
-- [ ] Host can create a session and sees their own lobby slot.
+- [x] Main scene is configured to launch the private crew menu.
+- [x] Host and join actions are connected to the session manager.
+- [x] Lobby Ready state and host-only Play gate are connected to the session manager.
+- [x] Godot 4.4.1 import and script parsing pass in CI.
+- [x] CI headlessly launches the main scene and opening-flight prototype.
+- [ ] Main menu fits 16:9 landscape and common phone safe areas when visually checked.
+- [ ] Host can create a session and sees their own lobby slot on device.
 - [ ] Two devices on the same Wi-Fi can join using the host address.
-- [ ] Each player sees the same roster and ready-state changes.
-- [ ] A player cannot start the game unless every connected player is Ready.
-- [ ] Only the host has the Play control.
-- [ ] Host launch moves all peers to the same opening flight scene.
-- [ ] Host disconnect and client disconnect return to a clear, safe state.
-- [ ] Six-player roster cap is enforced.
-- [ ] Godot 4.4.1 parser/import succeeds.
+- [ ] Each player sees the same roster and ready-state changes in a live session.
+- [ ] A player cannot start the game unless every connected player is Ready in a live session.
+- [ ] Only the host has the Play control on device.
+- [ ] Host launch moves all peers to the same opening flight scene in a live session.
+- [ ] Host disconnect and client disconnect return to a clear, safe state in a live session.
+- [ ] Six-player roster cap is verified in a live session.
 - [ ] Android build installs and opens on Samsung Galaxy A04s.
 - [ ] Opening fade is visually smooth and does not hide or delay input unexpectedly.
 
@@ -56,7 +62,6 @@ Exploration is first-person only. There is no third-person toggle. Tune movement
 - Reconnect tokens, host migration or session persistence.
 - Final cinematic cutscene, final lighthouse model, authored character assets or final audio.
 
+## Flight camera
 
-## Flight camera update — first-person pilot viewpoint
-
-The opening flight now creates a camera at the pilot position and parents it to the flying lighthouse, so the view follows vessel heading, pitch and roll. A subtle speed-linked FOV shift communicates acceleration. This is not visually accepted yet: check sightlines, deck/hull occlusion, camera comfort and mobile performance in Godot and on the target phone.
+The opening flight creates a camera at the pilot position and parents it to the flying lighthouse, so the view follows vessel heading, pitch and roll. A subtle speed-linked FOV shift communicates acceleration. This has only passed a headless scene launch; sightlines, hull occlusion, camera comfort and mobile performance still need visual testing.
