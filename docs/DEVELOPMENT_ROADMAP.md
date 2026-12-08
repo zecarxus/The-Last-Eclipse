@@ -600,3 +600,11 @@ The owner rejected the current in-game visual presentation after device testing.
 - [ ] Profile all asset/lighting changes on Samsung Galaxy A04s.
 
 **Active branch:** `owner/opening-lobby-fpp-visual-reset`. The menu/lobby/FPP/black-fade source changes are not yet parser-tested or device-tested. The main branch has not been changed by this work. See `docs/OPENING_FLOW.md` and the matching section in `docs/MASTER_HANDOFF.md`.
+
+
+### Forest floor dressing — 2026-12-08
+
+- [x] Add a deterministic, low-overhead understory pass using two static MultiMeshes: 96 fern clumps and 72 low-poly stones. The batches use shared materials and have no per-frame update or collision work.
+- [x] Exclude authored trail corridors, stream banks and story-anchor clearings from placement; seed placement for repeatable review.
+- [ ] Inspect in Godot at player height for scale, clipping, visual density and silhouette readability; profile scene-load cost and draw calls on Samsung Galaxy A04s.
+- [ ] If density is visually successful, extend the same batched approach selectively to roots and fallen timber rather than raising the global instance count blindly.
