@@ -1186,3 +1186,21 @@ The opening-flight camera was changed from an external chase view to a pilot-pos
 - Added validator assertions for the new vessel structure in `tools/validate_project.py` and updated `docs/OPENING_FLOW.md` plus this roadmap.
 - The visual refinement commits are newer than run #599; recheck the latest Actions run before claiming they pass.
 - Remaining acceptance: inspect multiple rendered angles, confirm rotor/rail clearances and pilot sightline, test the pilot UI in landscape on Samsung A04s, tune touch targets, and implement the actual emergency glider release/landing transition. Do not call the opening scene finished until those visual/device checks are completed.
+
+
+## 2026-12-08 — forest graphics continuation checkpoint
+
+- Working branch: `graphics/forest-understory-multimesh`, based on the latest opening/graphics checkpoint `80899c9e1ba45a158ec875a3da6a5f4389a7441e` (35 commits ahead of main at branch creation). The earlier opening PR branch was left untouched; no changes were made to Claude character assets or session/network code.
+- Verified previous checkpoint's Godot validation run #611 completed successfully on the prior commit. The run did not include today's new understory changes.
+- Added `_build_forest_understory()` to the forest environment build: one 96-instance fern-clump MultiMesh and one 72-instance low-poly stone MultiMesh, with shared static materials and deterministic placement. No per-instance nodes, collision or frame processing are created.
+- Placement rejects authored trails, the stream corridor and story-anchor clearings. Source-level assertions were added to `tools/validate_project.py`.
+- New commit sequence begins with `17dc9706e048525c02c64fce704fd67cd38d8886` (main.gd), followed by the validator update. Documentation commits follow in this branch. Fresh Godot CI must pass before source is called validated.
+- No GLB was generated and no rendered screenshot/device profile is available in this environment. This is an efficient forest-floor composition layer, not a replacement for the still-required authored hero assets and major tree/architecture art.
+- **Tomorrow's first step:** inspect the latest Actions run for this branch; if green, open the forest scene in Godot and capture the fern/stone density at player eye height and from the stream crossing. Adjust scatter spacing/scale from that visual evidence, then profile the same build on the A04s. Do not add more prop classes until this pass is visually accepted.
+
+
+### Review and CI tracking — 2026-12-08
+
+- Incremental graphics PR: [#11](https://github.com/zecarxus/The-Last-Eclipse/pull/11), draft, targeting `owner/opening-lobby-fpp-visual-reset` so the PR contains only the seven incremental graphics/documentation/workflow files. It is not merged.
+- The base checkpoint is 35 commits ahead of `main`; those earlier opening/lobby changes remain isolated in PR #10. PR #11 is intentionally stacked on that branch to avoid re-bundling its unrelated changes.
+- At the time of this handoff update, GitHub had not yet reported a new status check for the PR #11 head. The workflow trigger now includes this graphics branch; verify the resulting Actions run before considering code validated.

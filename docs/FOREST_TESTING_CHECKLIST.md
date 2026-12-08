@@ -201,3 +201,13 @@ Do not mark a section passed based only on reading the source. Attach screenshot
 - [ ] Inspect the same inscription again and confirm it does not create duplicate entries.
 - [ ] Confirm evidence currently resets after a new session; do not mistake runtime-only state for save persistence.
 - [ ] In future co-op testing, verify one peer's discovery is shared consistently with the rest of the party.
+
+
+## 2026-12-08 — batched understory review
+
+- [ ] Confirm fern clumps read as small fern silhouettes rather than flat spikes at player height.
+- [ ] Confirm stones sit on the terrain without obvious floating or deep burial on slopes.
+- [ ] Confirm authored trail corridors, clue approaches, camp clearing and stream/bridge remain visually clear.
+- [ ] Rotate the camera through the forest and check that repeated placements do not form obvious rows or clumps.
+- [ ] Compare scene startup and camera-turn frame pacing before/after the understory pass on Samsung Galaxy A04s.
+- [ ] Record approximate draw-call, memory and frame-pacing observations; do not infer performance from instance count alone.
