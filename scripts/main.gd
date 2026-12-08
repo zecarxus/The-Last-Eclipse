@@ -55,6 +55,8 @@ var network_address_input: LineEdit
 var network_port_input: SpinBox
 var network_chat_log: Label
 var network_chat_input: LineEdit
+var network_role_option: OptionButton
+var network_role_status_label: Label
 var wind_clock: float = 0.0
 var forest_trail_segments: Array[Vector4] = []
 var wind_sway_nodes: Array[Node3D] = []
@@ -1233,6 +1235,7 @@ func _build_hud() -> void:
 	NetworkSession.roster_changed.connect(_on_network_roster_changed)
 	NetworkSession.transform_received.connect(_on_remote_transform_received)
 	NetworkSession.chat_message_received.connect(_on_network_chat_message_received)
+	NetworkSession.roles_changed.connect(_on_network_roles_changed)
 	_on_network_roster_changed(NetworkSession.players)
 
 func _style_face_button(button: Button, accent: Color) -> void:
@@ -1774,6 +1777,32 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	network_roster_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(network_roster_label)
 
+	var role_heading := Label.new()
+	role_heading.text = "CREW ROLE — ONE PER PLAYER"
+	role_heading.add_theme_font_size_override("font_size", 16)
+	layout.add_child(role_heading)
+
+	network_role_option = OptionButton.new()
+	network_role_option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for profile in CREW_LOADOUTS_SCRIPT.CREW:
+		var role_data: Dictionary = profile
+		var role_name := str(role_data.get("name", "Crew role"))
+		var role_id := str(role_data.get("id", ""))
+		network_role_option.add_item(role_name)
+		network_role_option.set_item_metadata(network_role_option.item_count - 1, role_id)
+	layout.add_child(network_role_option)
+
+	var claim_role_button := Button.new()
+	claim_role_button.text = "CLAIM SELECTED ROLE"
+	claim_role_button.custom_minimum_size.y = 40
+	claim_role_button.pressed.connect(_on_claim_role_pressed)
+	layout.add_child(claim_role_button)
+
+	network_role_status_label = Label.new()
+	network_role_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	network_role_status_label.text = "Choose one available crew role after joining or hosting."
+	layout.add_child(network_role_status_label)
+
 	var chat_heading := Label.new()
 	chat_heading.text = "CREW TEXT CHAT"
 	chat_heading.add_theme_font_size_override("font_size", 16)
@@ -1806,6 +1835,37 @@ func _build_network_panel(layer: CanvasLayer) -> void:
 	layout.add_child(close_button)
 
 
+func _on_claim_role_pressed() -> void:
+	if not network_role_option or network_role_option.item_count == 0:
+		return
+	var role_id := str(network_role_option.get_item_metadata(network_role_option.selected))
+	if not NetworkSession.claim_role(role_id):
+		network_role_status_label.text = "Join or host a session before claiming a role."
+
+
+func _on_network_roles_changed(roles: Dictionary) -> void:
+	if not network_role_status_label:
+		return
+	var lines: Array[String] = []
+	var local_peer_id := multiplayer.get_unique_id() if NetworkSession.state != NetworkSession.SessionState.OFFLINE else 1
+	var local_role := str(roles.get(local_peer_id, ""))
+	lines.append("Your role: %s" % (local_role if not local_role.is_empty() else "Not selected"))
+	for profile in CREW_LOADOUTS_SCRIPT.CREW:
+		var role_data: Dictionary = profile
+		var role_id := str(role_data.get("id", ""))
+		var role_name := str(role_data.get("name", role_id))
+		var owner_name := ""
+		for peer_id in roles:
+			if str(roles[peer_id]) == role_id:
+				owner_name = str(NetworkSession.players.get(peer_id, "Player"))
+				break
+		if owner_name.is_empty():
+			lines.append("%s — available" % role_name)
+		else:
+			lines.append("%s — %s" % [role_name, owner_name])
+	network_role_status_label.text = "\n".join(lines)
+
+
 func _on_network_chat_submitted(_text: String) -> void:
 	_on_network_chat_send_pressed()
 
@@ -1831,6 +1891,7 @@ func _open_network_panel() -> void:
 	network_panel.visible = true
 	pause_panel.visible = false
 	_on_network_roster_changed(NetworkSession.players)
+	_on_network_roles_changed(NetworkSession.player_roles)
 
 
 func _close_network_panel() -> void:

@@ -1103,3 +1103,16 @@ The owner has approved six optional side-quest concepts and explicitly required 
 - The world cannot remain a flat 3D plane. Forest, routes and kingdom require meaningful hills, ridges, valleys, ravines, cliffs, terraces, sloped streets and terrain-following waterways. The kingdom must be a real playable region with elevated geography and skyline.
 
 These are design requirements, not implemented features. Do not report the quests, dragon taming/mount, or elevated world as completed. Do not invent the unassigned subjects for quests 3–5. Do not copy Clash of Clans dragon assets; create an original dragon with only high-level inspiration. See the terrain requirements appended to [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
+
+
+## 2026-12-08 — Multiplayer M1 role-selection checkpoint
+
+- Work is isolated on branch `multiplayer/m1-network-session-integration`; draft PR #9: https://github.com/zecarxus/The-Last-Eclipse/pull/9.
+- Added a crew-role picker to the private session panel and host-arbitrated role claims.
+- Owner rule: **one role per player and one player per role**. A player's new available selection replaces their previous role; a role already held by someone else cannot be claimed.
+- Role ownership is shown in the panel, late joiners receive current assignments, and disconnecting players release their roles.
+- Fixed host transform relay acceptance for peer ID 1 on clients and stopped echoing a client's transform back to that same client.
+- Added `docs/MULTIPLAYER_M1.md` with scope and a manual validation checklist.
+- Validation is still source-level only. Godot 4.4.1 parsing/import and two-device LAN tests have NOT been performed. Keep PR #9 in draft and do not merge until those checks pass.
+- The user's uploaded 518-line Claude `network_session.gd` was reviewed for completeness, but its full contents have NOT yet been transplanted wholesale. This checkpoint integrates the role-selection behavior and host-transform correction into the repository's existing networking script; protocol handshake, join timeout, shared campaign flags and other additional upload-only features remain unintegrated unless separately implemented and tested.
+- Next: run Godot parser/headless checks, inspect the full Claude upload against the branch implementation, then test host/client role conflicts and host transform visibility on two devices.
