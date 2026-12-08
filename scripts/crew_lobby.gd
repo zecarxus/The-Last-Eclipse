@@ -101,4 +101,3 @@ func _start_flight() -> void:
 
 func _leave() -> void:
 	NetworkSession.leave_session()
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
