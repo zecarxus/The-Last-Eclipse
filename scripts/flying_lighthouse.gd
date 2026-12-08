@@ -1,6 +1,6 @@
 extends Node3D
-## Reusable low-poly flying lighthouse blockout.
-## This is a visual vehicle prototype; flight physics and cockpit controls are separate work.
+## Procedural art pass for the flying-lighthouse opening vessel.
+## Flight physics and cockpit controls remain in the opening-flight controller.
 
 @export var rotor_speed := 0.72
 @export var animate_rotors := true
@@ -46,6 +46,14 @@ func _build_vessel() -> void:
 	_add_box("MainDeck", Vector3(7.2, 0.38, 5.2), Vector3(0.0, -1.65, 0.0), old_stone)
 	_add_cylinder("CentralTower", 1.45, 1.85, 6.4, Vector3(0.0, 1.55, 0.0), old_stone)
 	_add_cylinder("TowerFoot", 2.15, 1.72, 0.72, Vector3(0.0, -1.1, 0.0), dark_iron)
+	_add_cylinder("LowerStoneCollar", 1.68, 1.92, 0.28, Vector3(0.0, -0.58, 0.0), warm_brass)
+	_add_cylinder("UpperStoneCollar", 1.52, 1.68, 0.22, Vector3(0.0, 3.05, 0.0), dark_iron)
+	_add_cylinder("LanternShoulder", 1.58, 1.84, 0.32, Vector3(0.0, 4.92, 0.0), old_stone)
+	_add_torus("DeckPerimeterRail", 2.55, 2.68, 0.10, Vector3(0.0, -1.34, 0.0), warm_brass)
+	_add_torus("LanternGalleryRail", 2.04, 2.14, 0.075, Vector3(0.0, 4.98, 0.0), warm_brass)
+	_add_torus("LanternGlassLowerSeal", 1.39, 1.48, 0.07, Vector3(0.0, 5.18, 0.0), warm_brass)
+	_add_torus("LanternGlassUpperSeal", 1.39, 1.48, 0.07, Vector3(0.0, 6.82, 0.0), warm_brass)
+	_add_torus("KeelBraceRing", 2.78, 2.9, 0.12, Vector3(0.0, -2.38, 0.0), warm_brass)
 
 	# Narrow vertical ribs and a projecting gallery give the structure its
 	# unmistakable lighthouse profile.
@@ -60,6 +68,15 @@ func _build_vessel() -> void:
 		var angle := TAU * float(post_index) / 8.0
 		var post := _add_box("LanternFrame_%02d" % post_index, Vector3(0.13, 1.75, 0.13), Vector3(cos(angle) * 1.42, 6.0, sin(angle) * 1.42), warm_brass)
 		post.rotation.y = -angle
+		var gallery_support := _add_box("GallerySupport_%02d" % post_index, Vector3(0.11, 0.62, 0.11), Vector3(cos(angle) * 1.78, 4.48, sin(angle) * 1.78), dark_iron)
+		gallery_support.rotation.y = -angle
+
+	# Subtle structural braces make the central tower feel anchored to the hull.
+	for brace_index in range(6):
+		var brace_angle := TAU * float(brace_index) / 6.0
+		var brace := _add_box("TowerButtress_%02d" % brace_index, Vector3(0.22, 2.1, 0.32), Vector3(cos(brace_angle) * 1.38, -0.25, sin(brace_angle) * 1.38), dark_iron)
+		brace.rotation.z = cos(brace_angle) * -0.12
+		brace.rotation.x = sin(brace_angle) * 0.12
 
 	# Four clearly separated windmill-like flight mechanisms. Their opposite
 	# rotation directions make the machine feel engineered, not decorative.
@@ -70,7 +87,10 @@ func _build_vessel() -> void:
 		Vector3(0.0, 4.05, -3.65)
 	]
 	for rotor_index in range(rotor_positions.size()):
-		_build_rotor(rotor_index, rotor_positions[rotor_index], warm_brass, dark_iron, sailcloth)
+		var rotor_position := rotor_positions[rotor_index]
+		var support := _add_box("RotorArm_%02d" % rotor_index, Vector3(0.42, 0.42, 3.0), Vector3(rotor_position.x * 0.55, 2.45, rotor_position.z * 0.55), dark_iron)
+		support.rotation.y = atan2(rotor_position.x, rotor_position.z)
+		_build_rotor(rotor_index, rotor_position, warm_brass, dark_iron, sailcloth)
 
 	# Six small gliding boats are attached below the platform, one for each
 	# member of the crew. They are emergency craft, not ordinary lifeboats.
@@ -131,12 +151,50 @@ func _build_glider_boat(index: int, boat_position: Vector3, iron: Material, clot
 	boat.rotation.y = atan2(-boat_position.x, -boat_position.z)
 	add_child(boat)
 
-	_add_child_box(boat, "GliderHull", Vector3(1.15, 0.34, 2.65), Vector3.ZERO, iron)
-	_add_child_box(boat, "GliderRim", Vector3(1.3, 0.12, 2.82), Vector3(0.0, 0.22, 0.0), brass)
-	_add_child_box(boat, "FoldedWing", Vector3(3.4, 0.10, 0.72), Vector3(0.0, 0.48, -0.12), cloth)
+	var hull := _add_child_sphere(boat, "CarvedGliderHull", Vector3(0.78, 0.24, 1.52), Vector3(0.0, 0.0, 0.0), iron)
+	hull.rotation.x = 0.04
+	_add_child_sphere(boat, "RaisedBow", Vector3(0.38, 0.2, 0.58), Vector3(0.0, 0.08, -1.02), brass)
+	_add_child_box(boat, "GliderRim", Vector3(1.12, 0.09, 2.5), Vector3(0.0, 0.19, 0.0), brass)
+	_add_child_box(boat, "FoldedWing", Vector3(3.55, 0.10, 0.72), Vector3(0.0, 0.48, -0.12), cloth)
+	for rib_index in range(7):
+		var rib_x := -1.5 + float(rib_index) * 0.5
+		_add_child_box(boat, "WingRib_%02d" % rib_index, Vector3(0.07, 0.13, 0.78), Vector3(rib_x, 0.53, -0.12), brass)
 	_add_child_box(boat, "Seat", Vector3(0.72, 0.3, 0.55), Vector3(0.0, 0.48, 0.42), iron)
 	var tether := _add_child_box(boat, "ReleaseTether", Vector3(0.07, 1.15, 0.07), Vector3(0.0, 0.85, 0.0), brass)
 	tether.rotation.z = 0.12 if index % 2 == 0 else -0.12
+
+
+func _add_torus(node_name: String, inner_radius: float, outer_radius: float, thickness: float, node_position: Vector3, material: Material) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = node_name
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = inner_radius
+	mesh.outer_radius = outer_radius
+	mesh.rings = 32
+	mesh.ring_segments = 8
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.position = node_position
+	instance.rotation.x = PI * 0.5
+	instance.scale.y = thickness / maxf(outer_radius - inner_radius, 0.01)
+	add_child(instance)
+	return instance
+
+
+func _add_child_sphere(parent: Node3D, node_name: String, dimensions: Vector3, node_position: Vector3, material: Material) -> MeshInstance3D:
+	var instance := MeshInstance3D.new()
+	instance.name = node_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 1.0
+	mesh.height = 2.0
+	mesh.radial_segments = 16
+	mesh.rings = 8
+	instance.mesh = mesh
+	instance.material_override = material
+	instance.scale = dimensions
+	instance.position = node_position
+	parent.add_child(instance)
+	return instance
 
 
 func _material(color: Color, roughness: float, metallic: float = 0.0, transparent: bool = false, emission: bool = false) -> StandardMaterial3D:
