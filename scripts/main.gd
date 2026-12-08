@@ -7,6 +7,8 @@ const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
 const NORTHERN_APPROACH_SCENE := preload("res://scenes/northern_approach_preview.tscn")
 const RENDER_SAFETY_SCRIPT := preload("res://scripts/render_safety.gd")
+const FOREST_ART_SCRIPT := preload("res://scripts/forest_art.gd")
+const OZAVRY_ATMOSPHERE_SCRIPT := preload("res://scripts/ozavry_atmosphere.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -196,6 +198,7 @@ func _build_environment() -> void:
 	sun.light_color = Color(0.48, 0.59, 0.92)
 	sun.shadow_enabled = true
 	add_child(sun)
+	OZAVRY_ATMOSPHERE_SCRIPT.apply_eclipse_atmosphere(self, world_environment, sun, Callable(self, "_terrain_height"))
 
 	var ground := StaticBody3D.new()
 	ground.name = "ForestGround"
@@ -689,74 +692,54 @@ func _build_tree_line() -> void:
 	rng.seed = 41027
 	var placed := 0
 	var attempts := 0
-	while placed < 42 and attempts < 420:
+	var story_anchors: Array[Vector2] = [
+		Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
+		Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
+		Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
+		Vector2(1.0, -35.0), Vector2(-1.4, -8.5), Vector2(2.2, -3.5),
+		Vector2(-6.2, -23.5)
+	]
+	while placed < 56 and attempts < 520:
 		attempts += 1
-		var x := rng.randf_range(-38.0, 38.0)
-		var z := rng.randf_range(-38.0, 38.0)
+		var x := rng.randf_range(-39.0, 39.0)
+		var z := rng.randf_range(-39.0, 39.0)
 		var point := Vector2(x, z)
-		if point.length() < 8.0:
+		if point.length() < 8.0 or _is_near_forest_route(point, 3.2):
 			continue
-		if _is_near_forest_route(point, 3.2):
-			continue
-		var story_anchors: Array[Vector2] = [
-			Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
-			Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
-			Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
-			Vector2(1.0, -35.0)
-		]
 		var blocks_anchor := false
 		for anchor in story_anchors:
-			if point.distance_to(anchor) < 3.0:
+			if point.distance_to(anchor) < 3.2:
 				blocks_anchor = true
 				break
 		if blocks_anchor:
 			continue
-		var tree_height := rng.randf_range(3.0, 4.5)
-		var trunk_body := StaticBody3D.new()
-		trunk_body.position = Vector3(x, _terrain_height(x, z), z)
-		var trunk_collision := CollisionShape3D.new()
-		var trunk_shape := CylinderShape3D.new()
-		trunk_shape.radius = 0.34
-		trunk_shape.height = tree_height
-		trunk_collision.shape = trunk_shape
-		trunk_collision.position.y = tree_height * 0.5
-		trunk_body.add_child(trunk_collision)
-		add_child(trunk_body)
-		var tree_visual := Node3D.new()
-		tree_visual.name = "WindSwayTree"
-		tree_visual.position = Vector3(x, _terrain_height(x, z), z)
-		tree_visual.set_meta("wind_phase", rng.randf_range(0.0, TAU))
-		tree_visual.set_meta("wind_strength", rng.randf_range(0.008, 0.018))
-		tree_visual.add_to_group("wind_sway")
-		var trunk := MeshInstance3D.new()
-		var trunk_mesh := CylinderMesh.new()
-		trunk_mesh.top_radius = 0.22
-		trunk_mesh.bottom_radius = 0.34
-		trunk_mesh.height = tree_height
-		var bark := StandardMaterial3D.new()
-		bark.albedo_color = Color(0.16, 0.12, 0.095)
-		trunk_mesh.material = bark
-		trunk.mesh = trunk_mesh
-		trunk.position.y = trunk_mesh.height * 0.5
-		tree_visual.add_child(trunk)
-
-		var crown := MeshInstance3D.new()
-		var crown_mesh := SphereMesh.new()
-		crown_mesh.radius = rng.randf_range(1.15, 1.75)
-		crown_mesh.height = crown_mesh.radius * rng.randf_range(1.45, 2.0)
-		var leaves := StandardMaterial3D.new()
-		var leaf_tone := rng.randf_range(-0.012, 0.018)
-		leaves.albedo_color = Color(0.045 + leaf_tone, 0.082 + leaf_tone, 0.135 + leaf_tone * 0.5)
-		leaves.roughness = 1.0
-		crown_mesh.material = leaves
-		crown.mesh = crown_mesh
-		# Break the repeated ball-like silhouette without adding extra draw calls.
-		crown.scale = Vector3(rng.randf_range(0.78, 1.22), rng.randf_range(0.82, 1.28), rng.randf_range(0.78, 1.18))
-		crown.rotation = Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
-		crown.position = Vector3(rng.randf_range(-0.22, 0.22), tree_height + rng.randf_range(0.45, 0.95), rng.randf_range(-0.22, 0.22))
-		tree_visual.add_child(crown)
-		add_child(tree_visual)
+		var tree_height := rng.randf_range(3.6, 6.2)
+		FOREST_ART_SCRIPT.build_gothic_pine_tree(self, Vector3(x, _terrain_height(x, z), z), tree_height, rng)
 		placed += 1
+
+	# The elder trees form a sparse cathedral-scale outer canopy. Their trunks
+	# stay outside the central camp and authored story routes.
+	var elders_placed := 0
+	var elder_attempts := 0
+	while elders_placed < 9 and elder_attempts < 180:
+		elder_attempts += 1
+		var angle := rng.randf_range(0.0, TAU)
+		var radius := rng.randf_range(29.0, 40.0)
+		var x := cos(angle) * radius
+		var z := sin(angle) * radius
+		var point := Vector2(x, z)
+		if _is_near_forest_route(point, 7.0):
+			continue
+		var blocks_anchor := false
+		for anchor in story_anchors:
+			if point.distance_to(anchor) < 7.0:
+				blocks_anchor = true
+				break
+		if blocks_anchor:
+			continue
+			var elder_height := rng.randf_range(18.0, 30.0)
+		OZAVRY_ATMOSPHERE_SCRIPT.build_cathedral_elder_tree(self, Vector3(x, _terrain_height(x, z), z), elder_height, rng)
+		elders_placed += 1
 
 func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
