@@ -50,16 +50,18 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 
 
-### Opening-flight visual milestone — 2026-12-06
+### Opening-flight visual milestone — updated 2026-12-08
 
 - [x] Add reusable procedural flying-lighthouse vessel scene and a standalone preview scene.
 - [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
-- [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI now launches the preview scene headlessly as a runtime smoke test.
+- [x] Add a structural procedural art pass: layered collars, deck/gallery rails, lantern seals, tower buttresses, rotor support arms, sculpted glider hulls, raised bows and wing ribs (source and regression checks added; rendered appearance not yet visually accepted).
+- [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI launches the preview scene headlessly but cannot judge composition or visual quality.
 - [x] Add a reusable mobile-first pilot-station UI prototype with primary controls, collapsible secondary systems and telemetry hooks (UI only; no flight model or vessel wiring yet).
 - [x] Connect pilot-station signals to a first deterministic arcade flight controller; thrust, lift, steering, stabilisation, rotor balance, trim, lantern output and reserve routing affect the prototype state (initial implementation; gameplay tuning pending).
 - [x] Add live heading, altitude, speed, fuel, wind and lantern telemetry; story fuel reserve drains even with careful piloting.
 - [x] Add a short interactive familiarisation sequence: thrust, lift/climb, gentle steering return-to-centre, and stabilisation toggle.
-- [ ] Tune mobile touch layout and handling after visual/device testing; implement weather escalation, instrument anomaly and emergency glider sequence.
+- [x] Implement weather escalation and a timed instrument anomaly in the opening flight controller (source-level only; visual tuning pending).
+- [ ] Tune mobile touch layout and handling after visual/device testing; implement the emergency glider release/landing sequence.
 
 ## Stage 1 — First playable forest slice
 
