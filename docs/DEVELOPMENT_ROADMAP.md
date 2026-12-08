@@ -50,16 +50,18 @@ This roadmap is deliberately staged. Dates are not promised until the team knows
 
 
 
-### Opening-flight visual milestone — 2026-12-06
+### Opening-flight visual milestone — updated 2026-12-08
 
 - [x] Add reusable procedural flying-lighthouse vessel scene and a standalone preview scene.
 - [x] Establish the defining silhouette: lighthouse tower and great lantern above, four animated windmill-like flight rotors, lower platform and six attached emergency glider boats.
-- [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI now launches the preview scene headlessly as a runtime smoke test.
+- [x] Add a structural procedural art pass: layered collars, deck/gallery rails, lantern seals, tower buttresses, rotor support arms, sculpted glider hulls, raised bows and wing ribs (source and regression checks added; rendered appearance not yet visually accepted).
+- [ ] Inspect the lighthouse silhouette from multiple angles in the Godot editor; CI launches the preview scene headlessly but cannot judge composition or visual quality.
 - [x] Add a reusable mobile-first pilot-station UI prototype with primary controls, collapsible secondary systems and telemetry hooks (UI only; no flight model or vessel wiring yet).
 - [x] Connect pilot-station signals to a first deterministic arcade flight controller; thrust, lift, steering, stabilisation, rotor balance, trim, lantern output and reserve routing affect the prototype state (initial implementation; gameplay tuning pending).
 - [x] Add live heading, altitude, speed, fuel, wind and lantern telemetry; story fuel reserve drains even with careful piloting.
 - [x] Add a short interactive familiarisation sequence: thrust, lift/climb, gentle steering return-to-centre, and stabilisation toggle.
-- [ ] Tune mobile touch layout and handling after visual/device testing; implement weather escalation, instrument anomaly and emergency glider sequence.
+- [x] Implement weather escalation and a timed instrument anomaly in the opening flight controller (source-level only; visual tuning pending).
+- [ ] Tune mobile touch layout and handling after visual/device testing; implement the emergency glider release/landing sequence.
 
 ## Stage 1 — First playable forest slice
 
@@ -565,3 +567,36 @@ The owner has confirmed that the grey-screen problem is fixed on the Samsung Gal
 - [ ] Profile terrain chunking/LOD, collision, draw calls, memory and frame pacing on Samsung Galaxy A04s.
 
 **Status:** All items above are owner-approved design targets only. They are not implemented or device-verified as of this handoff update. See [SIDE_QUESTS.md](SIDE_QUESTS.md) and the elevated-terrain section in [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
+
+
+## Owner reset — 2026-12-08: opening flow, first-person and visual quality
+
+The owner rejected the current in-game visual presentation after device testing. The primitive forest, cube-like structures, placeholder NPCs and colour treatment are not accepted production art. The previous assumption that the flying lighthouse scene was “done” is corrected: it is a low-poly blockout plus a separate flight-controller prototype, not a finished opening sequence.
+
+### New launch-to-game flow
+- [x] Add a main menu scene as the project launch target (source added on `owner/opening-lobby-fpp-visual-reset`; runtime validation pending).
+- [x] Add a crew lobby scene with roster, Ready state and host Play control (source added; runtime validation pending).
+- [x] Add host-authoritative Ready-state replication and synchronized start request (source added; two-peer validation pending).
+- [x] Route the host and peers into the opening flight prototype after launch (source added; runtime validation pending).
+- [x] Add a black-screen fade-in at the start of the flight scene (source added; visual timing review pending).
+- [ ] Replace direct LAN address sharing with a reliable internet invite/relay or dedicated-server solution.
+- [ ] Add reconnect, lobby timeout, host disconnect handling, session privacy/security and abuse protection.
+- [ ] Verify six-player lobby, Ready gating, host-only Play, late join policy and launch synchronisation.
+
+### First-person-only decision
+- [x] Lock the forest exploration controller to first-person (source added; runtime validation pending).
+- [x] Hide the old third-person switch control (source added; runtime validation pending).
+- [ ] Tune FPP camera height, interaction reach, head bob, touch look and accessibility on the A04s.
+- [ ] Build final first-person hands/arms only after the protagonist art direction and rig are approved.
+- [ ] Keep remote players/NPCs as fully modelled visible characters; FPP does not remove their art requirements.
+
+### Visual reset — highest art priority
+- [ ] Replace the flying-lighthouse primitive blockout with a coherent authored vehicle asset and detailed readable silhouette.
+- [ ] Build the opening flight as a complete atmospheric scene, not just a vehicle preview or telemetry prototype.
+- [ ] Replace procedural mannequin NPCs with rigged, expressive, individually designed characters.
+- [ ] Replace primitive cube/cylinder environment placeholders and repeated tree silhouettes with authored/licensed GLB assets.
+- [ ] Match the owner's visual references: deep cobalt moonlight, natural material colour, enormous old trees, mossy gothic architecture, luminous water, cool mist and small warm firelight pockets.
+- [ ] Make the forest and kingdom genuinely elevated and geographically coherent.
+- [ ] Profile all asset/lighting changes on Samsung Galaxy A04s.
+
+**Active branch:** `owner/opening-lobby-fpp-visual-reset`. The menu/lobby/FPP/black-fade source changes are not yet parser-tested or device-tested. The main branch has not been changed by this work. See `docs/OPENING_FLOW.md` and the matching section in `docs/MASTER_HANDOFF.md`.

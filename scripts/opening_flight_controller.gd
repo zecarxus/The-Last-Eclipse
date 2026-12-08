@@ -51,6 +51,7 @@ func _ready() -> void:
 	_build_station()
 	_update_telemetry()
 	_update_tutorial()
+	_start_from_black()
 
 
 func _physics_process(delta: float) -> void:
@@ -216,13 +217,15 @@ func _build_vessel() -> void:
 
 
 func _build_camera() -> void:
+	# The opening is experienced from the pilot's position, not as a detached
+	# third-person chase camera. The camera inherits vessel pitch, roll and yaw.
 	camera = Camera3D.new()
-	camera.name = "FlightCamera"
-	camera.position = Vector3(17.0, 10.0, 22.0)
-	camera.fov = 52.0
-	camera.far = 180.0
-	add_child(camera)
-	camera.look_at(Vector3(0.0, 1.8, 0.0), Vector3.UP)
+	camera.name = "PilotViewCamera"
+	camera.position = Vector3(0.0, -0.82, -2.55)
+	camera.fov = 76.0
+	camera.near = 0.06
+	camera.far = 260.0
+	vessel.add_child(camera)
 	camera.current = true
 
 
@@ -243,9 +246,11 @@ func _build_station() -> void:
 
 
 func _update_camera(delta: float) -> void:
-	var desired_position := vessel.global_position + Vector3(17.0, 10.0, 22.0).rotated(Vector3.UP, flight_heading)
-	camera.global_position = camera.global_position.lerp(desired_position, clampf(delta * 1.8, 0.0, 1.0))
-	camera.look_at(vessel.global_position + Vector3(0.0, 1.8, 0.0), Vector3.UP)
+	# PilotViewCamera is parented to the vessel and follows its attitude directly.
+	# A small speed-linked FOV shift adds motion without a costly post-process.
+	if camera:
+		var target_fov := 76.0 + clampf(speed / maximum_speed, 0.0, 1.0) * 3.0
+		camera.fov = lerpf(camera.fov, target_fov, clampf(delta * 2.0, 0.0, 1.0))
 
 
 func _update_telemetry() -> void:
@@ -346,3 +351,18 @@ func _on_lantern_output_changed(value: float) -> void:
 
 func _on_reserve_routing_changed(value: float) -> void:
 	reserve_routing = clampf(value, 0.0, 1.0)
+
+func _start_from_black() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "OpeningFade"
+	layer.layer = 100
+	add_child(layer)
+	var cover := ColorRect.new()
+	cover.name = "BlackOpeningFrame"
+	cover.color = Color.BLACK
+	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(cover)
+	var tween := create_tween()
+	tween.tween_property(cover, "color:a", 0.0, 2.4)
+	tween.tween_callback(layer.queue_free)

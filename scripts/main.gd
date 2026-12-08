@@ -7,6 +7,9 @@ const REUNION_CAMP_SCRIPT := preload("res://scripts/reunion_camp.gd")
 const CREW_LOADOUTS_SCRIPT := preload("res://scripts/crew_loadouts.gd")
 const NORTHERN_APPROACH_SCENE := preload("res://scenes/northern_approach_preview.tscn")
 const RENDER_SAFETY_SCRIPT := preload("res://scripts/render_safety.gd")
+const FOREST_ART_SCRIPT := preload("res://scripts/forest_art.gd")
+const OZAVRY_ATMOSPHERE_SCRIPT := preload("res://scripts/ozavry_atmosphere.gd")
+const PROPS_CHAMBER_SCRIPT := preload("res://scripts/props_and_chamber.gd")
 
 var player: ForestPlayer
 var status_label: Label
@@ -196,6 +199,7 @@ func _build_environment() -> void:
 	sun.light_color = Color(0.48, 0.59, 0.92)
 	sun.shadow_enabled = true
 	add_child(sun)
+	OZAVRY_ATMOSPHERE_SCRIPT.apply_eclipse_atmosphere(self, world_environment, sun, Callable(self, "_terrain_height"))
 
 	var ground := StaticBody3D.new()
 	ground.name = "ForestGround"
@@ -689,74 +693,54 @@ func _build_tree_line() -> void:
 	rng.seed = 41027
 	var placed := 0
 	var attempts := 0
-	while placed < 42 and attempts < 420:
+	var story_anchors: Array[Vector2] = [
+		Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
+		Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
+		Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
+		Vector2(1.0, -35.0), Vector2(-1.4, -8.5), Vector2(2.2, -3.5),
+		Vector2(-6.2, -23.5)
+	]
+	while placed < 56 and attempts < 520:
 		attempts += 1
-		var x := rng.randf_range(-38.0, 38.0)
-		var z := rng.randf_range(-38.0, 38.0)
+		var x := rng.randf_range(-39.0, 39.0)
+		var z := rng.randf_range(-39.0, 39.0)
 		var point := Vector2(x, z)
-		if point.length() < 8.0:
+		if point.length() < 8.0 or _is_near_forest_route(point, 3.2):
 			continue
-		if _is_near_forest_route(point, 3.2):
-			continue
-		var story_anchors: Array[Vector2] = [
-			Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
-			Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
-			Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
-			Vector2(1.0, -35.0)
-		]
 		var blocks_anchor := false
 		for anchor in story_anchors:
-			if point.distance_to(anchor) < 3.0:
+			if point.distance_to(anchor) < 3.2:
 				blocks_anchor = true
 				break
 		if blocks_anchor:
 			continue
-		var tree_height := rng.randf_range(3.0, 4.5)
-		var trunk_body := StaticBody3D.new()
-		trunk_body.position = Vector3(x, _terrain_height(x, z), z)
-		var trunk_collision := CollisionShape3D.new()
-		var trunk_shape := CylinderShape3D.new()
-		trunk_shape.radius = 0.34
-		trunk_shape.height = tree_height
-		trunk_collision.shape = trunk_shape
-		trunk_collision.position.y = tree_height * 0.5
-		trunk_body.add_child(trunk_collision)
-		add_child(trunk_body)
-		var tree_visual := Node3D.new()
-		tree_visual.name = "WindSwayTree"
-		tree_visual.position = Vector3(x, _terrain_height(x, z), z)
-		tree_visual.set_meta("wind_phase", rng.randf_range(0.0, TAU))
-		tree_visual.set_meta("wind_strength", rng.randf_range(0.008, 0.018))
-		tree_visual.add_to_group("wind_sway")
-		var trunk := MeshInstance3D.new()
-		var trunk_mesh := CylinderMesh.new()
-		trunk_mesh.top_radius = 0.22
-		trunk_mesh.bottom_radius = 0.34
-		trunk_mesh.height = tree_height
-		var bark := StandardMaterial3D.new()
-		bark.albedo_color = Color(0.16, 0.12, 0.095)
-		trunk_mesh.material = bark
-		trunk.mesh = trunk_mesh
-		trunk.position.y = trunk_mesh.height * 0.5
-		tree_visual.add_child(trunk)
-
-		var crown := MeshInstance3D.new()
-		var crown_mesh := SphereMesh.new()
-		crown_mesh.radius = rng.randf_range(1.15, 1.75)
-		crown_mesh.height = crown_mesh.radius * rng.randf_range(1.45, 2.0)
-		var leaves := StandardMaterial3D.new()
-		var leaf_tone := rng.randf_range(-0.012, 0.018)
-		leaves.albedo_color = Color(0.045 + leaf_tone, 0.082 + leaf_tone, 0.135 + leaf_tone * 0.5)
-		leaves.roughness = 1.0
-		crown_mesh.material = leaves
-		crown.mesh = crown_mesh
-		# Break the repeated ball-like silhouette without adding extra draw calls.
-		crown.scale = Vector3(rng.randf_range(0.78, 1.22), rng.randf_range(0.82, 1.28), rng.randf_range(0.78, 1.18))
-		crown.rotation = Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(0.0, TAU), rng.randf_range(-0.12, 0.12))
-		crown.position = Vector3(rng.randf_range(-0.22, 0.22), tree_height + rng.randf_range(0.45, 0.95), rng.randf_range(-0.22, 0.22))
-		tree_visual.add_child(crown)
-		add_child(tree_visual)
+		var tree_height := rng.randf_range(3.6, 6.2)
+		FOREST_ART_SCRIPT.build_gothic_pine_tree(self, Vector3(x, _terrain_height(x, z), z), tree_height, rng)
 		placed += 1
+
+	# The elder trees form a sparse cathedral-scale outer canopy. Their trunks
+	# stay outside the central camp and authored story routes.
+	var elders_placed := 0
+	var elder_attempts := 0
+	while elders_placed < 9 and elder_attempts < 180:
+		elder_attempts += 1
+		var angle := rng.randf_range(0.0, TAU)
+		var radius := rng.randf_range(29.0, 40.0)
+		var x := cos(angle) * radius
+		var z := sin(angle) * radius
+		var point := Vector2(x, z)
+		if _is_near_forest_route(point, 7.0):
+			continue
+		var blocks_anchor := false
+		for anchor in story_anchors:
+			if point.distance_to(anchor) < 7.0:
+				blocks_anchor = true
+				break
+		if blocks_anchor:
+			continue
+		var elder_height := rng.randf_range(18.0, 30.0)
+		OZAVRY_ATMOSPHERE_SCRIPT.build_cathedral_elder_tree(self, Vector3(x, _terrain_height(x, z), z), elder_height, rng)
+		elders_placed += 1
 
 func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
@@ -807,63 +791,9 @@ func _build_stairwell(at: Vector3) -> StaticBody3D:
 	entrance.set("interaction_enabled", false)
 	entrance.add_to_group("interactables")
 	entrance.position = at
-
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color(0.24, 0.25, 0.23)
-	stone.roughness = 1.0
-	var dark := StandardMaterial3D.new()
-	dark.albedo_color = Color(0.018, 0.025, 0.028)
-	dark.roughness = 1.0
-
-	for side in [-1.0, 1.0]:
-		var post := MeshInstance3D.new()
-		var post_mesh := BoxMesh.new()
-		post_mesh.size = Vector3(0.55, 2.2, 0.7)
-		post_mesh.material = stone
-		post.mesh = post_mesh
-		post.position = Vector3(side * 1.15, 1.1, 0)
-		entrance.add_child(post)
-
-	var lintel := MeshInstance3D.new()
-	var lintel_mesh := BoxMesh.new()
-	lintel_mesh.size = Vector3(2.85, 0.45, 0.85)
-	lintel_mesh.material = stone
-	lintel.mesh = lintel_mesh
-	lintel.position = Vector3(0, 2.25, 0)
-	entrance.add_child(lintel)
-
-	var opening := MeshInstance3D.new()
-	var opening_mesh := BoxMesh.new()
-	opening_mesh.size = Vector3(1.65, 0.08, 0.12)
-	opening_mesh.material = dark
-	opening.mesh = opening_mesh
-	opening.position = Vector3(0, 0.06, -0.18)
-	entrance.add_child(opening)
-
-	var collision := CollisionShape3D.new()
-	var collision_shape := BoxShape3D.new()
-	collision_shape.size = Vector3(2.85, 2.7, 0.85)
-	collision.shape = collision_shape
-	collision.position.y = 1.35
-	entrance.add_child(collision)
-
-	var marker := Label3D.new()
-	marker.name = "MarkerLabel"
-	marker.text = "?"
-	marker.position = Vector3(0, 3.0, 0)
-	marker.font_size = 42
-	marker.modulate = Color(0.92, 0.78, 0.48)
-	entrance.add_child(marker)
+	PROPS_CHAMBER_SCRIPT.build_stairwell_structure(entrance)
 	add_child(entrance)
-
-	var symbol := Label3D.new()
-	symbol.text = "✦"
-	symbol.position = at + Vector3(0, 0.18, -0.62)
-	symbol.font_size = 28
-	symbol.modulate = Color(0.70, 0.78, 0.76)
-	add_child(symbol)
 	return entrance
-
 func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	var clue := Node3D.new()
 	clue.name = clue_name.replace(" ", "")
@@ -873,176 +803,13 @@ func _build_clue(at: Vector3, clue_name: String, description: String) -> void:
 	clue.set("description", description)
 	clue.set_meta("story_trace", true)
 	clue.add_to_group("interactables")
-	var marker := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.22
-	mesh.height = 0.44
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.72, 0.59, 0.31)
-	material.emission_enabled = true
-	material.emission = Color(0.20, 0.12, 0.035)
-	mesh.material = material
-	marker.mesh = mesh
-	marker.position.y = 0.35
-	clue.add_child(marker)
-	var label := Label3D.new()
-	label.name = "MarkerLabel"
-	label.text = "?"
-	label.position.y = 1.0
-	label.font_size = 42
-	label.modulate = Color(0.92, 0.78, 0.48)
-	clue.add_child(label)
+	PROPS_CHAMBER_SCRIPT.build_clue_prop(clue, clue_name)
 	add_child(clue)
-
 func _build_underground_chamber() -> void:
-	var center := Vector3(0, -7.5, -45)
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color(0.19, 0.20, 0.19)
-	stone.roughness = 1.0
-	var floor_body := StaticBody3D.new()
-	floor_body.name = "UndergroundChamberFloor"
-	floor_body.position = center
-	var floor_mesh := MeshInstance3D.new()
-	var floor_box_mesh := BoxMesh.new()
-	floor_box_mesh.size = Vector3(14, 0.5, 14)
-	floor_box_mesh.material = stone
-	floor_mesh.mesh = floor_box_mesh
-	floor_body.add_child(floor_mesh)
-	var floor_collision := CollisionShape3D.new()
-	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(14, 0.5, 14)
-	floor_collision.shape = floor_shape
-	floor_body.add_child(floor_collision)
-	add_child(floor_body)
-	var chamber_light := OmniLight3D.new()
-	chamber_light.position = center + Vector3(0, 2.8, 0)
-	chamber_light.light_color = Color(0.72, 0.79, 0.76)
-	chamber_light.light_energy = 1.4
-	chamber_light.omni_range = 13.0
-	add_child(chamber_light)
-	for data in [[Vector3(0, 2, -7), Vector3(14, 4, 0.5)], [Vector3(0, 2, 7), Vector3(14, 4, 0.5)], [Vector3(-7, 2, 0), Vector3(0.5, 4, 14)], [Vector3(7, 2, 0), Vector3(0.5, 4, 14)]]:
-		var wall := StaticBody3D.new()
-		wall.position = center + data[0]
-		var wall_mesh := MeshInstance3D.new()
-		var wall_box := BoxMesh.new()
-		wall_box.size = data[1]
-		wall_box.material = stone
-		wall_mesh.mesh = wall_box
-		wall.add_child(wall_mesh)
-		var wall_collision := CollisionShape3D.new()
-		var wall_shape := BoxShape3D.new()
-		wall_shape.size = data[1]
-		wall_collision.shape = wall_shape
-		wall.add_child(wall_collision)
-		add_child(wall)
-	chamber_monument = Node3D.new()
-	chamber_monument.name = "LighthouseMonument"
-	chamber_monument.position = center + Vector3(0, 1, -2)
-	chamber_monument.set_script(INTERACTABLE_SCRIPT)
-	chamber_monument.set("display_name", "The Lighthouse Monument")
-	chamber_monument.set("description", "A carved lighthouse symbol matches the vessel that brought you here. Six shallow impressions circle the monument. The stone feels older than the kingdom above.")
-	chamber_monument.add_to_group("interactables")
-	var monument_mesh := MeshInstance3D.new()
-	var monument_box := BoxMesh.new()
-	monument_box.size = Vector3(2, 2, 1)
-	monument_box.material = stone
-	monument_mesh.mesh = monument_box
-	chamber_monument.add_child(monument_mesh)
-	var monument_collision := CollisionShape3D.new()
-	var monument_shape := BoxShape3D.new()
-	monument_shape.size = Vector3(2, 2, 1)
-	monument_collision.shape = monument_shape
-	chamber_monument.add_child(monument_collision)
-	var symbol := Label3D.new()
-	symbol.text = "✦"
-	symbol.position = Vector3(0, 0.2, 0.56)
-	symbol.font_size = 72
-	symbol.modulate = Color(0.76, 0.82, 0.78)
-	chamber_monument.add_child(symbol)
-	var marker := Label3D.new()
-	marker.name = "MarkerLabel"
-	marker.text = "?"
-	marker.position.y = 1.7
-	marker.font_size = 42
-	marker.modulate = Color(0.92, 0.78, 0.48)
-	chamber_monument.add_child(marker)
-	add_child(chamber_monument)
-
-	# Six shallow dark stone impressions circle the monument, matching its description.
-	var impression_material := StandardMaterial3D.new()
-	impression_material.albedo_color = Color(0.055, 0.065, 0.062)
-	impression_material.roughness = 1.0
-	for impression_index in range(6):
-		var angle := TAU * float(impression_index) / 6.0
-		var impression := MeshInstance3D.new()
-		var impression_mesh := CylinderMesh.new()
-		impression_mesh.top_radius = 0.22
-		impression_mesh.bottom_radius = 0.22
-		impression_mesh.height = 0.035
-		impression_mesh.material = impression_material
-		impression.mesh = impression_mesh
-		impression.position = center + Vector3(cos(angle) * 2.45, 0.285, sin(angle) * 2.45)
-		add_child(impression)
-
-	chamber_inscription = Node3D.new()
-	chamber_inscription.name = "SixthInscription"
-	chamber_inscription.position = center + Vector3(0, 1.0, -6.45)
-	chamber_inscription.set_script(INTERACTABLE_SCRIPT)
-	chamber_inscription.set("display_name", "The Sixth Inscription")
-	chamber_inscription.set("description", "The worn letters read: “When the final shadow crosses the sun, the world shall remember what it was made to forget.” Beneath the words, six names have been carefully erased. The cuts are old; the dust around them is not.")
-	chamber_inscription.set("interaction_enabled", false)
-	chamber_inscription.add_to_group("interactables")
-	var inscription_plaque := MeshInstance3D.new()
-	var plaque_mesh := BoxMesh.new()
-	plaque_mesh.size = Vector3(3.2, 1.35, 0.22)
-	plaque_mesh.material = stone
-	inscription_plaque.mesh = plaque_mesh
-	chamber_inscription.add_child(inscription_plaque)
-	var inscription_text := Label3D.new()
-	inscription_text.text = "WHEN THE FINAL SHADOW\nCROSSES THE SUN"
-	inscription_text.position = Vector3(0, 0.12, 0.13)
-	inscription_text.font_size = 28
-	inscription_text.modulate = Color(0.76, 0.79, 0.72)
-	chamber_inscription.add_child(inscription_text)
-	var inscription_marker := Label3D.new()
-	inscription_marker.name = "MarkerLabel"
-	inscription_marker.text = "?"
-	inscription_marker.position = Vector3(0, 0.95, 0.14)
-	inscription_marker.font_size = 38
-	inscription_marker.modulate = Color(0.92, 0.78, 0.48)
-	chamber_inscription.add_child(inscription_marker)
-	add_child(chamber_inscription)
-
-	chamber_exit = Node3D.new()
-	chamber_exit.name = "StairwellReturn"
-	chamber_exit.position = center + Vector3(0, 0, 5.2)
-	chamber_exit.set_script(INTERACTABLE_SCRIPT)
-	chamber_exit.set("display_name", "Return to the Forest")
-	chamber_exit.set("description", "You climb back toward the watchtower and the cold forest air.")
-	chamber_exit.set("interaction_enabled", false)
-	chamber_exit.add_to_group("interactables")
-	var exit_marker := Label3D.new()
-	exit_marker.name = "MarkerLabel"
-	exit_marker.text = "↑"
-	exit_marker.position.y = 1.8
-	exit_marker.font_size = 52
-	exit_marker.modulate = Color(0.72, 0.82, 0.78)
-	chamber_exit.add_child(exit_marker)
-	add_child(chamber_exit)
-
-func _enter_underground_chamber() -> void:
-	player.global_position = Vector3(0, -6, -45)
-	player.velocity = Vector3.ZERO
-	objective_label.text = "Objective: inspect the lighthouse symbol beneath the watchtower"
-	status_label.text = "Beneath the forest"
-
-func _return_to_forest() -> void:
-	player.global_position = Vector3(4.5, 1, -11)
-	player.velocity = Vector3.ZERO
-	caravan_wreck.set("interaction_enabled", true)
-	objective_label.text = "Objective: inspect the abandoned caravan on the trail"
-	status_label.text = "Forest surface"
-
+	var refs: Dictionary = PROPS_CHAMBER_SCRIPT.build_underground_chamber(self, Vector3(0, -7.5, -45))
+	chamber_monument = refs["monument"] as Node3D
+	chamber_inscription = refs["inscription"] as Node3D
+	chamber_exit = refs["exit"] as Node3D
 func _build_caravan_wreck(at: Vector3) -> void:
 	caravan_wreck = Node3D.new()
 	caravan_wreck.name = "AbandonedCaravan"
@@ -1052,56 +819,7 @@ func _build_caravan_wreck(at: Vector3) -> void:
 	caravan_wreck.set("description", "A merchant cart lies broken across the trail. Its cargo has been searched, but there are no bodies and no clear signs of a struggle. A damp route ledger is pinned beneath a wheel: it marks a village absent from the watchtower map. Six small notches have been cut into the page beside the village name.")
 	caravan_wreck.set("interaction_enabled", false)
 	caravan_wreck.add_to_group("interactables")
-	var timber := StandardMaterial3D.new()
-	timber.albedo_color = Color(0.25, 0.16, 0.105)
-	timber.roughness = 1.0
-	var iron := StandardMaterial3D.new()
-	iron.albedo_color = Color(0.16, 0.17, 0.16)
-	iron.metallic = 0.35
-	var bed := MeshInstance3D.new()
-	var bed_mesh := BoxMesh.new()
-	bed_mesh.size = Vector3(2.8, 0.22, 1.65)
-	bed_mesh.material = timber
-	bed.mesh = bed_mesh
-	bed.position = Vector3(0, 0.82, 0)
-	caravan_wreck.add_child(bed)
-	for side in [-1.0, 1.0]:
-		var wheel := MeshInstance3D.new()
-		var wheel_mesh := CylinderMesh.new()
-		wheel_mesh.top_radius = 0.48
-		wheel_mesh.bottom_radius = 0.48
-		wheel_mesh.height = 0.18
-		wheel_mesh.material = timber
-		wheel.mesh = wheel_mesh
-		wheel.rotation_degrees.z = 90
-		wheel.position = Vector3(side * 1.0, 0.52, 0.88)
-		caravan_wreck.add_child(wheel)
-	for offset in [Vector3(-0.9, 1.35, -0.45), Vector3(0.85, 1.35, -0.45), Vector3(-0.2, 1.35, 0.45)]:
-		var crate := RigidBody3D.new()
-		crate.name = "LooseCargoCrate"
-		crate.mass = 1.8
-		crate.linear_damp = 2.0
-		crate.angular_damp = 3.0
-		crate.position = offset
-		var crate_mesh_instance := MeshInstance3D.new()
-		var crate_mesh := BoxMesh.new()
-		crate_mesh.size = Vector3(0.8, 0.65, 0.7)
-		crate_mesh.material = timber
-		crate_mesh_instance.mesh = crate_mesh
-		crate.add_child(crate_mesh_instance)
-		var crate_collision := CollisionShape3D.new()
-		var crate_shape := BoxShape3D.new()
-		crate_shape.size = Vector3(0.8, 0.65, 0.7)
-		crate_collision.shape = crate_shape
-		crate.add_child(crate_collision)
-		caravan_wreck.add_child(crate)
-	var marker := Label3D.new()
-	marker.name = "MarkerLabel"
-	marker.text = "?"
-	marker.position = Vector3(0, 2.5, 0)
-	marker.font_size = 42
-	marker.modulate = Color(0.92, 0.78, 0.48)
-	caravan_wreck.add_child(marker)
+	PROPS_CHAMBER_SCRIPT.build_caravan_wreck(caravan_wreck)
 	add_child(caravan_wreck)
 func _build_player() -> void:
 	player = PLAYER_SCRIPT.new()
@@ -1187,10 +905,11 @@ func _build_hud() -> void:
 
 	view_mode_button = Button.new()
 	view_mode_button.text = "B"
-	view_mode_button.tooltip_text = "B — Switch first-person / third-person view"
+	view_mode_button.tooltip_text = "First-person view"
 	view_mode_button.custom_minimum_size = Vector2(56, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
+	view_mode_button.visible = false
 	_style_face_button(view_mode_button, Color(0.66, 0.32, 0.28))
 
 	inventory_button = Button.new()
