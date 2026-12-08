@@ -20,7 +20,7 @@ var mobile_controls: MobileControls
 var walk_cycle: float = 0.0
 var camera_home: Vector3 = Vector3(0, 1.1, 5.2)
 var first_person_camera_home: Vector3 = Vector3(0, -0.02, 0.02)
-var is_first_person: bool = false
+var is_first_person: bool = true
 var character_presentation: Node3D
 var camera: Camera3D
 
@@ -173,12 +173,10 @@ func _push_rigid_bodies(delta: float) -> void:
 			body.apply_central_impulse(push_direction * impact_strength)
 
 func toggle_view_mode() -> void:
-	set_first_person(not is_first_person)
+	set_first_person(true)
 
-func set_first_person(enabled: bool) -> void:
-	if is_first_person == enabled:
-		return
-	is_first_person = enabled
+func set_first_person(_enabled: bool) -> void:
+	is_first_person = true
 	_apply_view_mode()
 
 func _apply_view_mode() -> void:
