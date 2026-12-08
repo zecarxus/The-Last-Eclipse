@@ -1170,3 +1170,7 @@ Replace the placeholder character/NPC presentation with authored, rigged humanoi
 7. Ask the owner to test a new APK only after CI export succeeds and the opening flow has a meaningful build.
 
 The owner's phrase “give your 101%” means prioritise quality and real implementation, not claim perfection or invent testing results.
+
+
+### Follow-up correction — 2026-12-08: flight camera also first-person
+The opening-flight camera was changed from an external chase view to a pilot-position camera parented to the flying lighthouse. It inherits vessel yaw, pitch and roll and uses a subtle speed-linked FOV shift. This is source-only and awaits the Godot runtime check; inspect for cockpit/deck occlusion and comfort before device acceptance.
