@@ -107,16 +107,32 @@ func _submit_player_transform(world_position: Vector3, yaw: float) -> void:
 	var sender_id := multiplayer.get_remote_sender_id()
 	if sender_id <= 1 or not players.has(sender_id):
 		return
-	if not world_position.is_finite() or not is_finite(yaw):
+	if not _is_plausible_transform(world_position, yaw):
 		return
 	transform_received.emit(sender_id, world_position, yaw)
-	_relay_player_transform.rpc(sender_id, world_position, yaw)
+	# Relay to every peer except the sender; clients do not need their own echo.
+	for other_id in multiplayer.get_peers():
+		if other_id != sender_id:
+			_relay_player_transform.rpc_id(other_id, sender_id, world_position, yaw)
 
 @rpc("authority", "call_remote", "unreliable")
 func _relay_player_transform(peer_id: int, world_position: Vector3, yaw: float) -> void:
-	if peer_id <= 1 or not world_position.is_finite() or not is_finite(yaw):
+	# Peer 1 is the host. Its transform must be accepted by clients.
+	if multiplayer.get_remote_sender_id() != 1:
+		return
+	if peer_id < 1 or peer_id == multiplayer.get_unique_id():
+		return
+	if not _is_plausible_transform(world_position, yaw):
 		return
 	transform_received.emit(peer_id, world_position, yaw)
+
+
+func _is_plausible_transform(world_position: Vector3, yaw: float) -> bool:
+	if not world_position.is_finite() or not is_finite(yaw):
+		return false
+	if absf(world_position.x) > 2000.0 or absf(world_position.z) > 2000.0:
+		return false
+	return absf(world_position.y) <= 600.0
 
 func claim_role(role_id: String) -> bool:
 	if state != SessionState.HOSTING and state != SessionState.CLIENT:
