@@ -88,7 +88,7 @@ func _build_vessel() -> void:
 	]
 	for rotor_index in range(rotor_positions.size()):
 		var rotor_position := rotor_positions[rotor_index]
-		var support := _add_box("RotorArm_%02d" % rotor_index, Vector3(0.42, 0.42, 3.0), Vector3(rotor_position.x * 0.55, 2.45, rotor_position.z * 0.55), dark_iron)
+		var support := _add_box("RotorArm_%02d" % rotor_index, Vector3(0.42, 0.42, 3.0), Vector3(rotor_position.x * 0.55, 4.05, rotor_position.z * 0.55), dark_iron)
 		support.rotation.y = atan2(rotor_position.x, rotor_position.z)
 		_build_rotor(rotor_index, rotor_position, warm_brass, dark_iron, sailcloth)
 
@@ -176,7 +176,6 @@ func _add_torus(node_name: String, inner_radius: float, outer_radius: float, thi
 	instance.material_override = material
 	instance.position = node_position
 	instance.rotation.x = PI * 0.5
-	instance.scale.y = thickness / maxf(outer_radius - inner_radius, 0.01)
 	add_child(instance)
 	return instance
 
