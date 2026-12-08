@@ -1187,10 +1187,11 @@ func _build_hud() -> void:
 
 	view_mode_button = Button.new()
 	view_mode_button.text = "B"
-	view_mode_button.tooltip_text = "B — Switch first-person / third-person view"
+	view_mode_button.tooltip_text = "First-person view"
 	view_mode_button.custom_minimum_size = Vector2(56, 56)
 	view_mode_button.pressed.connect(_toggle_view_mode)
 	layer.add_child(view_mode_button)
+	view_mode_button.visible = false
 	_style_face_button(view_mode_button, Color(0.66, 0.32, 0.28))
 
 	inventory_button = Button.new()
