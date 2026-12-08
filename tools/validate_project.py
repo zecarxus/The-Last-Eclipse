@@ -325,6 +325,26 @@ else:
     if 'path="res://scripts/opening_flight_controller.gd"' not in flight_scene_path.read_text(encoding="utf-8"):
         errors.append("scenes/opening_flight_prototype.tscn: flight controller is not attached")
 
+# Session cleanup must clear transient readiness and per-peer chat throttles.
+session_script_path = ROOT / "scripts" / "network_session.gd"
+if not session_script_path.is_file():
+    errors.append("network session: scripts/network_session.gd is missing")
+else:
+    session_script = session_script_path.read_text(encoding="utf-8")
+    for required in [
+        "_chat_last_sent_msec.clear()",
+        "_chat_last_sent_msec.erase(peer_id)",
+        "ready_players.clear()",
+        "lobby_changed.emit(players.duplicate(true))",
+    ]:
+        if required not in session_script:
+            errors.append(f"scripts/network_session.gd: missing session cleanup contract {required}")
+    reset_start = session_script.find("func _reset_after_connection_error")
+    reset_end = session_script.find("\nfunc _broadcast_roster", reset_start)
+    reset_body = session_script[reset_start:reset_end] if reset_start >= 0 and reset_end > reset_start else ""
+    if "ready_players.clear()" not in reset_body or "_chat_last_sent_msec.clear()" not in reset_body:
+        errors.append("scripts/network_session.gd: connection failure must clear readiness and chat throttle state")
+
 # Validate local Markdown links and reject accidental escaped line breaks.
 for markdown in [ROOT / "README.md", *((ROOT / "docs").glob("*.md"))]:
     content = markdown.read_text(encoding="utf-8")
