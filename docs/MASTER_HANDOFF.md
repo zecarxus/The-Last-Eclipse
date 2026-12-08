@@ -1138,10 +1138,12 @@ The owner tested the game and reported that the current build looked poor: primi
 - Added `scenes/main_menu.tscn` and `scripts/main_menu.gd`; configured `project.godot` to launch it.
 - Added `scenes/crew_lobby.tscn` and `scripts/crew_lobby.gd`.
 - Added host-authoritative Ready state, lobby-state replication and a host-only synchronized start request to `scripts/network_session.gd`.
+- Added cleanup for transient Ready state and per-peer chat throttles on leave, connection failure and peer disconnect; added source assertions in `tools/validate_project.py`.
 - Lobby routes all peers to `scenes/opening_flight_prototype.tscn` after host launch.
 - Added a black-to-flight fade-in to `scripts/opening_flight_controller.gd`.
 - Locked `scripts/player_controller.gd` to first-person and hid the old third-person switch in the forest HUD.
-- These are source changes only. Godot parser, CI, runtime multiplayer and Samsung A04s visual acceptance have not yet been run for this branch.
+- GitHub Actions runs #588 and #591 passed on this branch. Both passed repository validation and Godot 4.4.1 import/script parsing plus headless launches of the main scene and relevant preview scenes. A fresh run is triggered by the newest session-cleanup commits and must pass before those latest edits are marked validated.
+- Two-device LAN testing, visual inspection, mobile layout/performance and Samsung A04s acceptance remain outstanding. Headless CI does not prove multiplayer correctness or visual quality.
 
 ### Invitation/networking limitation
 The current ENet session is direct-address/LAN oriented. The lobby can display the host's local network address for same-Wi-Fi joining. This is **not** a complete internet invite-code/relay system. Internet play across different networks requires a relay/dedicated server or a suitable NAT traversal solution, plus deployment and security work. Never describe the current LAN address as a universal invite code.
@@ -1161,9 +1163,9 @@ Do not continue adding decorative primitive meshes as a substitute for art. Esta
 Replace the placeholder character/NPC presentation with authored, rigged humanoid assets and purposeful animations. Replace key repeated cube/cylinder architecture and primitive tree silhouettes with licensed or original authored GLB assets. Preserve the A04s rendering baseline and profile every asset batch.
 
 ### Current next actions
-1. Run Godot 4.4.1 import/parser and headless startup on this branch; fix every parse/runtime error.
+1. Confirm the latest CI run for the session-cleanup commits passes.
 2. Verify the Ready/Play RPC flow with at least two peers, including late join, disconnect, host leave and not-ready rejection.
-3. Add a proper invitation mechanism for internet play only after selecting a relay/dedicated-server architecture; do not imply it already works.
+3. Add an internet invitation mechanism only after selecting a relay/dedicated-server architecture; the current address is LAN-only.
 4. Make the flying-lighthouse sequence the first authored visual vertical slice: camera language, vessel scale, exterior/interior views, atmospheric sky/cloud layers, lighting, motion and opening sound design.
 5. Produce or integrate actual art assets with documented licences. No Blender runtime is available in this assistant environment; use generated scripts as source or externally supplied GLB assets, but never claim unexecuted exports.
 6. Rebuild the forest visual identity and characters after the opening slice establishes the approved material/lighting language.
