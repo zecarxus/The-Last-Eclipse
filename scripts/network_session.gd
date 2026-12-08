@@ -8,6 +8,8 @@ signal peer_joined(peer_id: int, player_name: String)
 signal peer_left(peer_id: int, player_name: String)
 signal transform_received(peer_id: int, world_position: Vector3, yaw: float)
 signal chat_message_received(peer_id: int, player_name: String, message: String)
+signal lobby_changed(players: Dictionary)
+signal game_start_requested
 
 const MAX_PLAYERS: int = 6
 const DEFAULT_PORT: int = 24560
@@ -19,6 +21,7 @@ enum SessionState { OFFLINE, HOSTING, CONNECTING, CLIENT }
 var state: SessionState = SessionState.OFFLINE
 var local_player_name: String = "Player"
 var players: Dictionary = {}
+var ready_players: Dictionary = {}
 var _enet_peer: ENetMultiplayerPeer
 var _chat_last_sent_msec: Dictionary = {}
 
@@ -44,7 +47,9 @@ func create_host(port: int = DEFAULT_PORT, player_name: String = "Host") -> Erro
 	multiplayer.multiplayer_peer = _enet_peer
 	state = SessionState.HOSTING
 	players.clear()
+	ready_players.clear()
 	players[1] = local_player_name
+	ready_players[1] = false
 	roster_changed.emit(players.duplicate(true))
 	_emit_state("hosting", "Private session open on port %d. Waiting for players." % port)
 	return OK
@@ -64,6 +69,7 @@ func join_session(address: String, port: int = DEFAULT_PORT, player_name: String
 	multiplayer.multiplayer_peer = _enet_peer
 	state = SessionState.CONNECTING
 	players.clear()
+	ready_players.clear()
 	_emit_state("connecting", "Connecting to %s:%d..." % [address.strip_edges(), port])
 	return OK
 
@@ -75,6 +81,7 @@ func leave_session() -> void:
 		_enet_peer = null
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	players.clear()
+	ready_players.clear()
 	state = SessionState.OFFLINE
 	roster_changed.emit(players.duplicate(true))
 	_emit_state("offline", "You left the session.")
@@ -84,6 +91,56 @@ func is_host() -> bool:
 
 func get_player_count() -> int:
 	return players.size()
+
+
+func set_local_ready(value: bool) -> void:
+	if state == SessionState.HOSTING:
+		ready_players[1] = value
+		_broadcast_lobby()
+	elif state == SessionState.CLIENT:
+		_submit_ready.rpc_id(1, value)
+
+func everyone_ready() -> bool:
+	if players.is_empty():
+		return false
+	for peer_variant in players.keys():
+		if not bool(ready_players.get(int(peer_variant), false)):
+			return false
+	return true
+
+func request_start_game() -> bool:
+	if not is_host() or not everyone_ready():
+		return false
+	_start_game.rpc()
+	game_start_requested.emit()
+	return true
+
+@rpc("any_peer", "call_remote", "reliable")
+func _submit_ready(value: bool) -> void:
+	if not is_host():
+		return
+	var sender_id := multiplayer.get_remote_sender_id()
+	if sender_id <= 1 or not players.has(sender_id):
+		return
+	ready_players[sender_id] = value
+	_broadcast_lobby()
+
+@rpc("authority", "call_remote", "reliable")
+func _receive_lobby(ready_state: Dictionary) -> void:
+	if ready_state.size() > MAX_PLAYERS:
+		return
+	ready_players = ready_state.duplicate(true)
+	lobby_changed.emit(players.duplicate(true))
+
+@rpc("authority", "call_remote", "reliable")
+func _start_game() -> void:
+	if state != SessionState.CLIENT:
+		return
+	game_start_requested.emit()
+
+func _broadcast_lobby() -> void:
+	lobby_changed.emit(players.duplicate(true))
+	_receive_lobby.rpc(ready_players)
 
 func send_player_transform(world_position: Vector3, yaw: float) -> void:
 	if state == SessionState.HOSTING:
@@ -178,12 +235,14 @@ func _on_peer_connected(peer_id: int) -> void:
 	if not is_host():
 		return
 	players[peer_id] = "Joining..."
+	ready_players[peer_id] = false
 	_broadcast_roster()
 	peer_joined.emit(peer_id, "Joining...")
 
 func _on_peer_disconnected(peer_id: int) -> void:
 	var old_name := str(players.get(peer_id, "Player"))
 	players.erase(peer_id)
+	ready_players.erase(peer_id)
 	if is_host():
 		_broadcast_roster()
 	peer_left.emit(peer_id, old_name)
@@ -224,7 +283,9 @@ func request_join(player_name: String) -> void:
 	if not players.has(sender_id) or players.size() > MAX_PLAYERS:
 		return
 	players[sender_id] = _clean_player_name(player_name, "Player")
+	ready_players[sender_id] = false
 	_broadcast_roster()
+	_broadcast_lobby()
 
 @rpc("authority", "call_remote", "reliable")
 func _receive_roster(roster: Dictionary) -> void:
