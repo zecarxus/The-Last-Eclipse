@@ -543,8 +543,11 @@ if 'view_mode_button.visible = false' not in main_script:
     errors.append("forest HUD: third-person view toggle must be hidden for FPP-only design")
 if 'var is_first_person: bool = true' not in player_controller or 'func set_first_person(_enabled: bool) -> void:' not in player_controller:
     errors.append("player controller: first-person-only camera policy is not enforced")
-if "func _start_from_black() -> void:" not in flight_script_path.read_text(encoding="utf-8"):
+flight_source = flight_script_path.read_text(encoding="utf-8")
+if "func _start_from_black() -> void:" not in flight_source:
     errors.append("opening flight: black-to-flight opening fade is missing")
+if 'camera.name = "PilotViewCamera"' not in flight_source or "vessel.add_child(camera)" not in flight_source:
+    errors.append("opening flight: camera must use the first-person pilot viewpoint attached to the vessel")
 
 if errors:
     print("Repository integrity checks failed:")
