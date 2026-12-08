@@ -1103,3 +1103,16 @@ The owner has approved six optional side-quest concepts and explicitly required 
 - The world cannot remain a flat 3D plane. Forest, routes and kingdom require meaningful hills, ridges, valleys, ravines, cliffs, terraces, sloped streets and terrain-following waterways. The kingdom must be a real playable region with elevated geography and skyline.
 
 These are design requirements, not implemented features. Do not report the quests, dragon taming/mount, or elevated world as completed. Do not invent the unassigned subjects for quests 3–5. Do not copy Clash of Clans dragon assets; create an original dragon with only high-level inspiration. See the terrain requirements appended to [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
+
+
+## Graphics development checkpoint — 2026-12-08
+
+**Branch:** `graphics/forest-relief-2026-12-08` (isolated from `main`; no merge performed).  
+**Base:** `a83513eae3912776a7e455e77fd6323d53f8c06f`.  
+**Implemented in this session:** `scripts/main.gd` now samples a deliberately authored set of broad landforms for the forest: a northern ridge, western shelf, eastern spur, southern rise, shallow reunion-camp bowl and a deeper western stream cut. The same `_terrain_height()` sampler continues to place the terrain mesh, stream, banks, trails, trees, landmarks, clues, camp and player spawn, so the geometry and object placement share one source of truth. This is a first relief pass, not the finished landscape or kingdom terrain system.  
+**Files changed:** `scripts/main.gd`; `docs/FOREST_TESTING_CHECKLIST.md` (new manual acceptance checks for skyline, slopes, stream banks, prop alignment and collision).  
+**Source commit:** `ff6c46a782756b381e9367febbe448b6852dc4a3`.  
+**Checklist commit:** `c768e8778d167848e7dae3022a74b71f42665714`.  
+**Validation:** Source replacement was guarded by an exact match against the current main-branch terrain function. No Godot executable/editor or Samsung A04s is available inside this GitHub editing session; do not mark runtime, visual, collision or performance checks passed. Trigger and inspect the branch's Godot validation workflow before proposing integration.  
+**Known constraints:** Existing forest region is still a compact prototype with a 90 m square terrain mesh at 40 subdivisions. Relief is authored from smooth analytical landforms rather than a final hand-sculpted heightmap. No cliff meshes, material layers, distant mountain set or Edrath kingdom terrain were added. The existing `world/forest-expansion-2026-12-07` branch remains separate and diverged; do not merge it or overwrite its work.  
+**Next concrete step:** Run Godot 4.4.1 validation on this branch, inspect failures, then create a small terrain preview/test that measures maximum slope and samples landmark positions; only after that proceed to material variation and a larger terrain chunk/LOD design. Device acceptance remains required before calling the relief complete.
