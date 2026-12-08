@@ -524,3 +524,32 @@ if errors:
     sys.exit(1)
 
 print("Repository integrity checks passed.")
+
+# New owner-approved launch flow: menu -> ready lobby -> host-synchronised flight.
+for required_path in [
+    "scenes/main_menu.tscn",
+    "scripts/main_menu.gd",
+    "scenes/crew_lobby.tscn",
+    "scripts/crew_lobby.gd",
+]:
+    require_file(required_path, "opening flow")
+menu_script = (ROOT / "scripts" / "main_menu.gd").read_text(encoding="utf-8")
+lobby_script = (ROOT / "scripts" / "crew_lobby.gd").read_text(encoding="utf-8")
+if 'run/main_scene="res://scenes/main_menu.tscn"' not in project:
+    errors.append("project.godot: launch scene must be the private crew main menu")
+if 'NetworkSession.create_host(' not in menu_script or 'NetworkSession.join_session(' not in menu_script:
+    errors.append("main menu: host and join actions must use NetworkSession")
+if 'NetworkSession.set_local_ready(' not in lobby_script or 'NetworkSession.request_start_game()' not in lobby_script:
+    errors.append("crew lobby: Ready and host Play must use NetworkSession")
+if 'NetworkSession.game_start_requested.connect(_start_flight)' not in lobby_script or 'res://scenes/opening_flight_prototype.tscn' not in lobby_script:
+    errors.append("crew lobby: synchronized start must route peers to the opening flight")
+if "func everyone_ready() -> bool:" not in network_script or "func request_start_game() -> bool:" not in network_script:
+    errors.append("network session: host launch must be gated by the ready state of every connected player")
+if 'signal lobby_changed(players: Dictionary)' not in network_script or 'signal game_start_requested' not in network_script:
+    errors.append("network session: lobby state and synchronized game-start signals are missing")
+if 'view_mode_button.visible = false' not in main_script:
+    errors.append("forest HUD: third-person view toggle must be hidden for FPP-only design")
+if 'var is_first_person: bool = true' not in player_controller or 'func set_first_person(_enabled: bool) -> void:' not in player_controller:
+    errors.append("player controller: first-person-only camera policy is not enforced")
+if "func _start_from_black() -> void:" not in flight_script_path.read_text(encoding="utf-8"):
+    errors.append("opening flight: black-to-flight opening fade is missing")
