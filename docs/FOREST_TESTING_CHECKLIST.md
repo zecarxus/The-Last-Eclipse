@@ -166,7 +166,7 @@ Record exact error text and the script/line number for every failure.
 - [ ] Confirm the terrain collision follows the visible surface on uphill and downhill routes.
 - [ ] Repeat on Samsung Galaxy A04s and record frame pacing; this source change is not device-validated by headless CI.
 
-## 10. Performance and stability
+## 11. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.
