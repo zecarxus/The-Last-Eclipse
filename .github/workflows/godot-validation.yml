@@ -8,6 +8,7 @@ on:
       - main
       - build/android-debug-apk
       - owner/opening-lobby-fpp-visual-reset
+      - graphics/forest-understory-multimesh
       - diag/render-probe-r2-20261207
   push:
     branches:
