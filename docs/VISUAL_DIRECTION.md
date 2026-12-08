@@ -120,3 +120,23 @@ The current procedural forest and primitive structures are only blockout materia
 
 ### Mobile visual acceptance
 Every major asset batch must be checked in Godot and on the Samsung Galaxy A04s for scale, normals, materials, collision, visibility, draw calls, memory, frame pacing and thermal behaviour. The owner has confirmed the grey-screen issue is fixed; preserve that baseline while increasing visual quality.
+
+
+## Owner visual rejection and reset — 2026-12-08
+
+The owner tested the build and explicitly rejected its current look: cube-like primitives, lifeless placeholder NPCs, odd scene composition and colours that do not match the supplied videos. This is a production-art rejection, not a request for more random decorative geometry.
+
+The current scene is still a prototype. The previous cobalt palette experiment is not considered successful merely because the source contains blue fog and blue materials. Evaluate the whole frame: natural material response, light direction, contrast, scale, silhouette hierarchy, terrain composition, foliage layering, water, architecture and focal points.
+
+### Target visual language
+- Deep cobalt / blue-violet night ambience, without tinting every surface blue.
+- Enormous old trees with irregular trunks, roots, branches and varied canopies.
+- Layered forest floor, moss, ferns, shrubs, fallen timber, rocks and natural stream banks.
+- Moss-covered gothic stonework and ancient architecture integrated into actual elevated terrain.
+- Luminous water and restrained blue-white lantern light.
+- Small warm firelight pockets and lived-in details to make the world feel safe enough to explore.
+- Strong sense of scale, naturalistic lighting and readable silhouettes.
+- Beautifully uncanny, dark and soothing; avoid generic neon fantasy, oversaturated glow and constant horror contrast.
+
+### Production rule
+No more primitive cubes/mannequins may be presented as final character or environment art. Greybox geometry is allowed only when clearly labelled and used for scale/layout validation. Each art pass must replace a meaningful focal asset, not simply add more props. Blender-generated or downloaded assets need actual source/licence checks, scale/material/collision review and Godot import verification. The assistant environment currently has no Blender runtime, so scripts are not evidence of generated GLB output.
