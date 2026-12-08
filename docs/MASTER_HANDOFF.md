@@ -1103,3 +1103,70 @@ The owner has approved six optional side-quest concepts and explicitly required 
 - The world cannot remain a flat 3D plane. Forest, routes and kingdom require meaningful hills, ridges, valleys, ravines, cliffs, terraces, sloped streets and terrain-following waterways. The kingdom must be a real playable region with elevated geography and skyline.
 
 These are design requirements, not implemented features. Do not report the quests, dragon taming/mount, or elevated world as completed. Do not invent the unassigned subjects for quests 3–5. Do not copy Clash of Clans dragon assets; create an original dragon with only high-level inspiration. See the terrain requirements appended to [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
+
+
+---
+
+## Owner correction — 2026-12-08: visual reset, FPP-only and opening lobby
+
+This section supersedes earlier priorities that treated the forest greybox or flying-lighthouse prototype as a completed visual scene.
+
+### Owner's direct visual feedback
+The owner tested the game and reported that the current build looked poor: primitive cubes, lifeless/unconvincing NPCs, odd environment composition, and a colour/material treatment that did not match the supplied video references. Treat this feedback as the current acceptance baseline. Do not defend or relabel placeholder geometry as finished art.
+
+### Accurate current status
+- The launch scene previously opened directly into the forest prototype.
+- The forest is predominantly procedural/primitive greybox art. It is not production-quality environment art.
+- The six protagonists and NPCs do not yet have final authored models, rigs, facial work or animation.
+- The flying lighthouse exists as a low-poly procedural blockout with four rotating mechanisms and six glider boats. It is **not** a finished visual scene or final vehicle asset.
+- The opening flight controller and pilot-station UI prototype exist, but this does not make the opening cinematic/sequence complete.
+- No Blender-generated production GLB is present from this assistant environment; the assistant cannot claim Blender execution or final authored assets.
+- The owner has now explicitly chosen first-person-only exploration. Third-person camera switching must not be offered as a gameplay option.
+
+### New opening flow — approved
+1. Launch into a deliberate main menu, not directly into gameplay.
+2. The owner creates a private crew session.
+3. Other players join through an invitation/address flow.
+4. Show a six-slot crew lobby with player names and per-player Ready state.
+5. Only the host/owner sees the Play/Begin Expedition control.
+6. Host launch is disabled until every connected player is Ready.
+7. Host launch is authoritative and sends all peers into the opening sequence.
+8. Begin on black, then reveal the flying-lighthouse flight scene.
+9. The opening flight is the first playable/story scene; the forest is reached later after the flight emergency.
+
+### Implementation checkpoint on branch `owner/opening-lobby-fpp-visual-reset`
+- Added `scenes/main_menu.tscn` and `scripts/main_menu.gd`; configured `project.godot` to launch it.
+- Added `scenes/crew_lobby.tscn` and `scripts/crew_lobby.gd`.
+- Added host-authoritative Ready state, lobby-state replication and a host-only synchronized start request to `scripts/network_session.gd`.
+- Lobby routes all peers to `scenes/opening_flight_prototype.tscn` after host launch.
+- Added a black-to-flight fade-in to `scripts/opening_flight_controller.gd`.
+- Locked `scripts/player_controller.gd` to first-person and hid the old third-person switch in the forest HUD.
+- These are source changes only. Godot parser, CI, runtime multiplayer and Samsung A04s visual acceptance have not yet been run for this branch.
+
+### Invitation/networking limitation
+The current ENet session is direct-address/LAN oriented. The lobby can display the host's local network address for same-Wi-Fi joining. This is **not** a complete internet invite-code/relay system. Internet play across different networks requires a relay/dedicated server or a suitable NAT traversal solution, plus deployment and security work. Never describe the current LAN address as a universal invite code.
+
+### FPP decision
+First-person is the only supported exploration camera. Remove view-switch controls and keep camera-height, interaction reach, head bob and touch-look tuned for FPP. Remote crew members and NPCs still require complete, believable third-person character models and animation because other players are seen in the world. Consider separate first-person arms/hands only after the character art direction is approved.
+
+### Visual production reset — top priority
+Do not continue adding decorative primitive meshes as a substitute for art. Establish a coherent production art target from the owner's video references:
+- deep cobalt / blue-violet night ambience, with natural local material colours preserved;
+- enormous varied old trees, layered foliage, mossy gothic stonework and real elevation;
+- luminous water and restrained blue-white lantern accents;
+- warm firelight and inhabited details as calm contrast;
+- naturalistic scale, silhouettes, composition, material roughness and believable lighting;
+- uncanny beauty and comfort, not generic neon fantasy or uniformly dark horror.
+
+Replace the placeholder character/NPC presentation with authored, rigged humanoid assets and purposeful animations. Replace key repeated cube/cylinder architecture and primitive tree silhouettes with licensed or original authored GLB assets. Preserve the A04s rendering baseline and profile every asset batch.
+
+### Current next actions
+1. Run Godot 4.4.1 import/parser and headless startup on this branch; fix every parse/runtime error.
+2. Verify the Ready/Play RPC flow with at least two peers, including late join, disconnect, host leave and not-ready rejection.
+3. Add a proper invitation mechanism for internet play only after selecting a relay/dedicated-server architecture; do not imply it already works.
+4. Make the flying-lighthouse sequence the first authored visual vertical slice: camera language, vessel scale, exterior/interior views, atmospheric sky/cloud layers, lighting, motion and opening sound design.
+5. Produce or integrate actual art assets with documented licences. No Blender runtime is available in this assistant environment; use generated scripts as source or externally supplied GLB assets, but never claim unexecuted exports.
+6. Rebuild the forest visual identity and characters after the opening slice establishes the approved material/lighting language.
+7. Ask the owner to test a new APK only after CI export succeeds and the opening flow has a meaningful build.
+
+The owner's phrase “give your 101%” means prioritise quality and real implementation, not claim perfection or invent testing results.
