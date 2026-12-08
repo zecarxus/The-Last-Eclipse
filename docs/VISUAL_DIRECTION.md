@@ -140,3 +140,8 @@ The current scene is still a prototype. The previous cobalt palette experiment i
 
 ### Production rule
 No more primitive cubes/mannequins may be presented as final character or environment art. Greybox geometry is allowed only when clearly labelled and used for scale/layout validation. Each art pass must replace a meaningful focal asset, not simply add more props. Blender-generated or downloaded assets need actual source/licence checks, scale/material/collision review and Godot import verification. The assistant environment currently has no Blender runtime, so scripts are not evidence of generated GLB output.
+
+
+## Forest floor layering — 2026-12-08
+
+A first low-cost understory layer now places 96 fern clumps and 72 stones through two static MultiMeshes. Placement is deterministic and keeps clear of authored routes, the western stream corridor and key story anchors. This is a restrained composition pass, not a dense foliage solution; rendered scale, placement and mobile performance remain unapproved until editor/device review.
