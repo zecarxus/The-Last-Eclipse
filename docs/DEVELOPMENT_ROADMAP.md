@@ -565,3 +565,17 @@ The owner has confirmed that the grey-screen problem is fixed on the Samsung Gal
 - [ ] Profile terrain chunking/LOD, collision, draw calls, memory and frame pacing on Samsung Galaxy A04s.
 
 **Status:** All items above are owner-approved design targets only. They are not implemented or device-verified as of this handoff update. See [SIDE_QUESTS.md](SIDE_QUESTS.md) and the elevated-terrain section in [OWNER_DIRECTED_REWORK.md](OWNER_DIRECTED_REWORK.md).
+
+
+### Forest relief numerical acceptance — 2026-12-08
+
+- [x] Add a Godot-side sampled height-field probe at 0.25 m spacing over the forest region.
+- [x] Estimate maximum slope from central differences and enforce a 28-degree automated gate.
+- [x] Report elevation bounds and sample camp, watchtower, stairwell, stream crossing, caravan, north ridge and western shelf anchors.
+- [x] Wire the probe into the Godot 4.4.1 CI workflow and guard its presence/connection in repository validation.
+- [ ] Confirm the new probe executes successfully in CI on the continuation branch.
+- [ ] Review measured landmarks and slope output; fix the height function if it exceeds the gate.
+- [ ] Add restrained terrain material/vertex-colour variation for ridges, damp low ground and stream margins after the numeric probe passes.
+- [ ] Inspect terrain mesh, collision, player traversal, camera sightlines and frame pacing in Godot and on Samsung Galaxy A04s.
+
+**Scope:** This probe tests the mathematical height function only. It does not prove mesh winding/normals, collider alignment, navigability, visual quality or mobile performance.

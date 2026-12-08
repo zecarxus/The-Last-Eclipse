@@ -157,7 +157,16 @@ Record exact error text and the script/line number for every failure.
 - [ ] The atmosphere remains comfortable to explore for several minutes; it does not feel like constant horror lighting.
 - [ ] Check the atmosphere on the minimum target Android device for readability and frame pacing.
 
-## 10. Performance and stability
+## 10. Elevated forest terrain
+
+- [ ] From player height, confirm the north ridge, western shelf, eastern spur and southern rise create a visibly layered skyline rather than a nearly flat floor.
+- [ ] Walk from the camp bowl toward the watchtower and confirm the slope changes are continuous and traversable.
+- [ ] Follow the western stream and confirm its channel sits below both banks without floating water or buried banks.
+- [ ] Check the watchtower, stairwell, clues, caravan, trees, trail pieces and player spawn remain seated on the sampled terrain.
+- [ ] Confirm the terrain collision follows the visible surface on uphill and downhill routes.
+- [ ] Repeat on Samsung Galaxy A04s and record frame pacing; this source change is not device-validated by headless CI.
+
+## 11. Performance and stability
 
 - [ ] Run for at least 10 minutes without a crash.
 - [ ] Check for noticeable stutter when the scene first loads.

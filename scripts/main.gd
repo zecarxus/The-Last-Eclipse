@@ -299,16 +299,23 @@ func _build_reunion_search() -> void:
 		reunion_search_markers.append(marker)
 
 func _terrain_height(x: float, z: float) -> float:
-	var ridge_distance := Vector2(x, z).distance_squared_to(Vector2(0.0, -13.0))
-	var western_shelf_distance := Vector2(x, z).distance_squared_to(Vector2(-19.0, -20.0))
+	# Broad, authored landforms give the forest a readable ridge-and-valley
+	# silhouette without relying on noisy per-vertex displacement. Every
+	# prop, trail, stream segment and collision surface samples this function.
+	var north_ridge_distance := ((x - 2.0) * (x - 2.0)) / 300.0 + ((z + 15.0) * (z + 15.0)) / 520.0
+	var western_shelf_distance := ((x + 28.0) * (x + 28.0)) / 210.0 + ((z + 18.0) * (z + 18.0)) / 620.0
+	var eastern_spur_distance := ((x - 29.0) * (x - 29.0)) / 330.0 + ((z + 7.0) * (z + 7.0)) / 760.0
+	var southern_rise_distance := ((x + 8.0) * (x + 8.0)) / 780.0 + ((z - 35.0) * (z - 35.0)) / 250.0
 	var camp_bowl_distance := Vector2(x, z).distance_squared_to(Vector2(0.0, 1.0))
 	var stream_center_x := -24.0 + sin((z + 18.0) * 0.12) * 3.0
 	var stream_offset := x - stream_center_x
-	var ridge := 0.72 * exp(-ridge_distance / 240.0)
-	var western_shelf := 0.20 * exp(-western_shelf_distance / 180.0)
-	var camp_bowl := -0.10 * exp(-camp_bowl_distance / 95.0)
-	var stream_cut := -0.24 * exp(-(stream_offset * stream_offset) / 3.2)
-	return ridge + western_shelf + camp_bowl + stream_cut
+	var north_ridge := 3.15 * exp(-north_ridge_distance)
+	var western_shelf := 1.85 * exp(-western_shelf_distance)
+	var eastern_spur := 1.35 * exp(-eastern_spur_distance)
+	var southern_rise := 0.82 * exp(-southern_rise_distance)
+	var camp_bowl := -0.32 * exp(-camp_bowl_distance / 150.0)
+	var stream_cut := -0.92 * exp(-(stream_offset * stream_offset) / 5.5)
+	return north_ridge + western_shelf + eastern_spur + southern_rise + camp_bowl + stream_cut
 
 func _create_forest_terrain_mesh(material: StandardMaterial3D) -> ArrayMesh:
 	var surface := SurfaceTool.new()

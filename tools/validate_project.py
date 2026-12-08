@@ -517,6 +517,25 @@ else:
         if required not in android_workflow:
             errors.append(f"Android export: workflow missing {required}")
 
+# The forest terrain probe must be part of the automated Godot gate.
+terrain_probe_path = ROOT / "tools" / "forest_terrain_probe.gd"
+if not terrain_probe_path.is_file():
+    errors.append("forest terrain: numerical slope probe is missing")
+else:
+    terrain_probe = terrain_probe_path.read_text(encoding="utf-8")
+    for required in [
+        "const SAMPLE_STEP := 0.25",
+        "const MAX_ACCEPTED_SLOPE_DEGREES := 28.0",
+        'scene.call("_terrain_height", x, z)',
+        '"stream_crossing"',
+        '"north_ridge"',
+        "FOREST_TERRAIN_PROBE",
+    ]:
+        if required not in terrain_probe:
+            errors.append(f"forest terrain: probe is missing {required}")
+if "Sample forest terrain slope and landmark heights" not in (ROOT / ".github" / "workflows" / "godot-validation.yml").read_text(encoding="utf-8"):
+    errors.append("forest terrain: Godot workflow does not execute the numerical probe")
+
 if errors:
     print("Repository integrity checks failed:")
     for error in errors:
