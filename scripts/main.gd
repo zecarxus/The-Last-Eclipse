@@ -221,6 +221,7 @@ func _build_environment() -> void:
 	_build_ground_accents()
 
 	_build_tree_line()
+	_build_forest_understory()
 	_build_atmosphere_details()
 	_build_reunion_camp()
 	_build_reunion_search()
@@ -757,6 +758,110 @@ func _build_tree_line() -> void:
 		tree_visual.add_child(crown)
 		add_child(tree_visual)
 		placed += 1
+
+
+func _build_forest_understory() -> void:
+	# Static forest-floor dressing uses two MultiMeshes rather than hundreds of
+	# individual MeshInstance3D nodes. It has no per-frame processing or collision.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 731904
+	var fern_root := MultiMeshInstance3D.new()
+	fern_root.name = "ForestUnderstoryFerns"
+	var fern_mesh := _create_understory_fern_mesh()
+	var fern_material := StandardMaterial3D.new()
+	fern_material.albedo_color = Color(0.075, 0.16, 0.115)
+	fern_material.roughness = 1.0
+	fern_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fern_mesh.surface_set_material(0, fern_material)
+	var fern_multimesh := MultiMesh.new()
+	fern_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	fern_multimesh.mesh = fern_mesh
+	fern_multimesh.instance_count = 96
+	for index in range(fern_multimesh.instance_count):
+		var point := _sample_understory_point(rng)
+		var fern_height := rng.randf_range(0.62, 1.18)
+		var transform := Transform3D(Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3.ONE * fern_height), Vector3(point.x, _terrain_height(point.x, point.y) + 0.015, point.y))
+		fern_multimesh.set_instance_transform(index, transform)
+	fern_root.multimesh = fern_multimesh
+	add_child(fern_root)
+
+	var stone_root := MultiMeshInstance3D.new()
+	stone_root.name = "ForestUnderstoryStones"
+	var stone_mesh := SphereMesh.new()
+	stone_mesh.radius = 0.5
+	stone_mesh.height = 1.0
+	stone_mesh.radial_segments = 7
+	stone_mesh.rings = 4
+	var stone_material := StandardMaterial3D.new()
+	stone_material.albedo_color = Color(0.16, 0.18, 0.19)
+	stone_material.roughness = 1.0
+	stone_mesh.material = stone_material
+	var stone_multimesh := MultiMesh.new()
+	stone_multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	stone_multimesh.mesh = stone_mesh
+	stone_multimesh.instance_count = 72
+	for index in range(stone_multimesh.instance_count):
+		var point := _sample_understory_point(rng)
+		var scale_x := rng.randf_range(0.22, 0.58)
+		var scale_y := rng.randf_range(0.12, 0.3)
+		var scale_z := rng.randf_range(0.2, 0.5)
+		var basis := Basis(Vector3.UP, rng.randf_range(0.0, TAU)).scaled(Vector3(scale_x, scale_y, scale_z))
+		var transform := Transform3D(basis, Vector3(point.x, _terrain_height(point.x, point.y) + scale_y * 0.34, point.y))
+		stone_multimesh.set_instance_transform(index, transform)
+	stone_root.multimesh = stone_multimesh
+	add_child(stone_root)
+
+
+func _sample_understory_point(rng: RandomNumberGenerator) -> Vector2:
+	for attempt in range(80):
+		var point := Vector2(rng.randf_range(-40.0, 40.0), rng.randf_range(-40.0, 40.0))
+		if point.length() < 8.5:
+			continue
+		if _is_near_forest_route(point, 2.65):
+			continue
+		# Keep the western stream ribbon, bridge approaches and authored clues legible.
+		var stream_x := -24.0 + sin((point.y + 18.0) * 0.12) * 3.0
+		if absf(point.x - stream_x) < 2.1:
+			continue
+		var anchors: Array[Vector2] = [
+			Vector2(4.0, -5.0), Vector2(-7.0, -15.0), Vector2(0.0, -12.0),
+			Vector2(4.5, -16.0), Vector2(-5.5, -28.0), Vector2(-13.0, -4.0),
+			Vector2(14.0, -9.0), Vector2(-18.0, -20.0), Vector2(16.0, -27.0),
+			Vector2(1.0, -35.0), Vector2(0.0, 1.0)
+		]
+		var near_anchor := false
+		for anchor in anchors:
+			if point.distance_to(anchor) < 3.1:
+				near_anchor = true
+				break
+		if near_anchor:
+			continue
+		return point
+	return Vector2(36.0, 36.0)
+
+
+func _create_understory_fern_mesh() -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Three folded, pointed fronds form one inexpensive crossed-leaf silhouette.
+	for blade_index in range(3):
+		var angle := TAU * float(blade_index) / 3.0
+		var direction := Vector3(cos(angle), 0.0, sin(angle))
+		var side := Vector3(-direction.z, 0.0, direction.x)
+		var base := Vector3.ZERO
+		var shoulder := direction * 0.31 + Vector3.UP * 0.29
+		var tip := direction * 0.18 + Vector3.UP * 0.78
+		var left := shoulder - side * 0.14
+		var right := shoulder + side * 0.14
+		surface.add_vertex(base)
+		surface.add_vertex(left)
+		surface.add_vertex(tip)
+		surface.add_vertex(base)
+		surface.add_vertex(tip)
+		surface.add_vertex(right)
+	surface.generate_normals()
+	return surface.commit()
+
 
 func _build_landmark(at: Vector3, landmark_name: String, tint: Color) -> StaticBody3D:
 	var tower := StaticBody3D.new()
