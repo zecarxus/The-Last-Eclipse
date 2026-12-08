@@ -1,7 +1,7 @@
 # Opening Flow — Private Crew to Flying Lighthouse
 
 **Implementation branch:** `owner/opening-lobby-fpp-visual-reset` (draft PR #10; not merged into `main`).  
-**Automated validation:** GitHub Actions run #588 passed on this branch. Both jobs passed: repository/reference validation and Godot 4.4.1 import, script parsing, main-scene smoke test, gameplay start check, and headless launches of the lighthouse, pilot station and opening-flight scenes.  
+**Automated validation:** GitHub Actions runs #588 and #591 passed on this branch. Both jobs passed: repository/reference validation and Godot 4.4.1 import, script parsing, main-scene smoke test, gameplay start check, and headless launches of the lighthouse, pilot station and opening-flight scenes. A new run is triggered by the session-cleanup changes and must pass before those latest edits are called validated.  
 **Manual acceptance:** Not yet complete. CI does not prove two-device multiplayer, visual quality, phone layout or Samsung A04s performance.
 
 ## Approved player flow
@@ -38,6 +38,8 @@ The current implementation uses direct ENet host addressing. The host displays a
 - [x] Lobby Ready state and host-only Play gate are connected to the session manager.
 - [x] Godot 4.4.1 import and script parsing pass in CI.
 - [x] CI headlessly launches the main scene and opening-flight prototype.
+- [x] Clear transient Ready state and per-peer chat throttles when a session ends, a connection fails, or a peer disconnects.
+- [x] Add repository assertions to prevent regression of the session-cleanup contract.
 - [ ] Main menu fits 16:9 landscape and common phone safe areas when visually checked.
 - [ ] Host can create a session and sees their own lobby slot on device.
 - [ ] Two devices on the same Wi-Fi can join using the host address.
