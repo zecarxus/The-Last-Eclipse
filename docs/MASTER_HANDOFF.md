@@ -1116,3 +1116,27 @@ These are design requirements, not implemented features. Do not report the quest
 **Validation:** Source replacement was guarded by an exact match against the current main-branch terrain function. No Godot executable/editor or Samsung A04s is available inside this GitHub editing session; do not mark runtime, visual, collision or performance checks passed. Draft PR #8 is open against `main`; as of this checkpoint, the GitHub Actions query returned no workflow run for the PR head or synthetic merge commit, so CI is still unverified. The validation workflow has a pull-request trigger targeting `main`; check its run before proposing integration.  
 **Known constraints:** Existing forest region is still a compact prototype with a 90 m square terrain mesh at 40 subdivisions. Relief is authored from smooth analytical landforms rather than a final hand-sculpted heightmap. A separate 361×361 numerical sample at 0.25 m spacing estimated terrain heights from about −0.51 m to 3.27 m and a peak gradient magnitude near 0.38 (about 21°); this is a mathematical profile check, not a Godot collision or player-traversal test. No cliff meshes, material layers, distant mountain set or Edrath kingdom terrain were added. The existing `world/forest-expansion-2026-12-07` branch remains separate and diverged; do not merge it or overwrite its work.  
 **Next concrete step:** Run Godot 4.4.1 validation on this branch, inspect failures, then create a small terrain preview/test that measures maximum slope and samples landmark positions; only after that proceed to material variation and a larger terrain chunk/LOD design. Device acceptance remains required before calling the relief complete.
+
+
+## Forest relief numerical-probe checkpoint — 2026-12-08
+
+**Continuation branch:** `graphics/forest-terrain-probe-followup-2026-12-08`, based directly on the existing dedicated graphics branch `graphics/forest-relief-2026-12-08`. The prior branch remains untouched. This branch preserves its authored broad forest landforms and adds a repeatable Godot-side numerical acceptance probe.
+
+**Previous graphics checkpoint:** `graphics/forest-relief-2026-12-08` contains terrain source commit `ff6c46a782756b381e9367febbe448b6852dc4a3`, checklist commit `c768e8778d167848e7dae3022a74b71f42665714`, and latest documentation commit `443c4bd7c32a5e6b5c80118778f92653549c2fbb`. The terrain source replaces a low-relief pair of bumps with a north ridge, western shelf, eastern spur, southern rise, camp depression and deeper stream cut. Its recorded independent Python sample estimated heights −0.51 m to 3.27 m and peak slope near 21 degrees; this was not Godot collision/traversal validation.
+
+**New implementation in this branch:**
+- `tools/forest_terrain_probe.gd`: instantiates the actual main scene, samples the connected `_terrain_height()` function over a 90 m square at 0.25 m spacing (130,321 points), estimates slope using central differences, reports minimum/maximum elevation and samples seven named landmarks. It fails the Godot process if the measured maximum slope exceeds 28 degrees.
+- `.github/workflows/godot-validation.yml`: runs the probe after the existing gameplay-start check using the repository's Godot 4.4.1 CI container.
+- `tools/validate_project.py`: verifies that the probe exists, retains the sample/threshold/landmark contract and is wired into CI.
+
+**Commit sequence:**
+- Probe script: `951cfc8bde6a616fbfe135cf1a01b193efabefb6`
+- CI step: `8aa42ac68816ed15cc5b4a531f77309e60f22f88`
+- Validator guard: `20093becc09cd748355e464ebacd8296dfdfac91`
+- Handoff/roadmap update: recorded in the latest branch commit after this entry.
+
+**Validation status at handoff:** Source and workflow wiring have been committed. The new probe has not yet been executed by GitHub Actions at the time of this note. Check the latest run for the branch HEAD before treating the numerical gate as passed. Even a passing probe only validates the mathematical height field and named sample coordinates; it does not validate mesh normals, terrain collision, slope traversal, visual silhouette, frame pacing or thermals.
+
+**Remaining constraints:** The forest is still a compact prototype, with analytical relief rather than a hand-sculpted heightmap. There are no finished cliff/rock strata, terrain material layers, authored distant mountain silhouettes or final forest assets. Claude's character-model/asset work was not touched. No multiplayer/session files were changed. No Godot editor or Samsung Galaxy A04s runtime was available in this repository-editing session.
+
+**Next step:** Inspect the probe's actual CI output. If it passes, add a lightweight terrain material/vertex-colour pass that separates upper ridges, damp low ground and stream margins without adding expensive shader features; then build a dedicated visual preview and obtain Godot editor/device captures before acceptance. If the probe fails, adjust the authored height function or threshold based on measured output—do not simply raise the threshold.
