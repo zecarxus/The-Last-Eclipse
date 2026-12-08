@@ -737,7 +737,7 @@ func _build_tree_line() -> void:
 				break
 		if blocks_anchor:
 			continue
-			var elder_height := rng.randf_range(18.0, 30.0)
+		var elder_height := rng.randf_range(18.0, 30.0)
 		OZAVRY_ATMOSPHERE_SCRIPT.build_cathedral_elder_tree(self, Vector3(x, _terrain_height(x, z), z), elder_height, rng)
 		elders_placed += 1
 
