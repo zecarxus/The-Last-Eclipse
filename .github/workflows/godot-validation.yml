@@ -59,6 +59,9 @@ jobs:
       - name: Gameplay start check (player exists, one camera, ground holds)
         run: godot --headless --path . --script res://tools/headless_check.gd
 
+      - name: Sample forest terrain slope and landmark heights
+        run: godot --headless --path . --script res://tools/forest_terrain_probe.gd
+
       - name: Launch northern approach preview briefly
         run: godot --headless --path . res://scenes/northern_approach_preview.tscn --quit-after 5
 
