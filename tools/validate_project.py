@@ -563,6 +563,23 @@ if 'view_mode_button.visible = false' not in main_script:
     errors.append("forest HUD: third-person view toggle must be hidden for FPP-only design")
 if 'var is_first_person: bool = true' not in player_controller or 'func set_first_person(_enabled: bool) -> void:' not in player_controller:
     errors.append("player controller: first-person-only camera policy is not enforced")
+understory_source = main_script
+for required in [
+    "func _build_forest_understory() -> void:",
+    "func _sample_understory_point(rng: RandomNumberGenerator) -> Vector2:",
+    "func _create_understory_fern_mesh() -> ArrayMesh:",
+    "ForestUnderstoryFerns",
+    "ForestUnderstoryStones",
+    "fern_multimesh.instance_count = 96",
+    "stone_multimesh.instance_count = 72",
+    "_is_near_forest_route(point, 2.65)",
+    "absf(point.x - stream_x) < 2.1",
+]:
+    if required not in understory_source:
+        errors.append(f"forest understory: missing batched-dressing contract {required}")
+if "_build_forest_understory()" not in understory_source:
+    errors.append("forest understory: batched dressing is not connected to environment construction")
+
 lighthouse_source = (ROOT / "scripts" / "flying_lighthouse.gd").read_text(encoding="utf-8")
 for required in [
     "func _add_torus(",
