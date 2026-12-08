@@ -7,6 +7,7 @@ on:
       - prototype/character-presence
       - main
       - build/android-debug-apk
+      - owner/opening-lobby-fpp-visual-reset
       - diag/render-probe-r2-20261207
   push:
     branches:
