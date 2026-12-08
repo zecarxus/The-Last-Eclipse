@@ -55,3 +55,8 @@ Exploration is first-person only. There is no third-person toggle. Tune movement
 - Voice chat.
 - Reconnect tokens, host migration or session persistence.
 - Final cinematic cutscene, final lighthouse model, authored character assets or final audio.
+
+
+## Flight camera update — first-person pilot viewpoint
+
+The opening flight now creates a camera at the pilot position and parents it to the flying lighthouse, so the view follows vessel heading, pitch and roll. A subtle speed-linked FOV shift communicates acceleration. This is not visually accepted yet: check sightlines, deck/hull occlusion, camera comfort and mobile performance in Godot and on the target phone.
