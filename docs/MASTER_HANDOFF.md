@@ -1176,3 +1176,13 @@ The owner's phrase “give your 101%” means prioritise quality and real implem
 
 ### Follow-up correction — 2026-12-08: flight camera also first-person
 The opening-flight camera was changed from an external chase view to a pilot-position camera parented to the flying lighthouse. It inherits vessel yaw, pitch and roll and uses a subtle speed-linked FOV shift. This is source-only and awaits the Godot runtime check; inspect for cockpit/deck occlusion and comfort before device acceptance.
+
+
+## 2026-12-08 continuation — flying-lighthouse opening scene
+
+- Active implementation branch remains `owner/opening-lobby-fpp-visual-reset` (draft PR #10; not merged).
+- Rechecked GitHub Actions run #599 (run ID `48023137442`): both repository-integrity and Godot 4.4.1 import/smoke-test jobs completed successfully, including headless launches of the lighthouse preview, pilot station and opening-flight prototype.
+- Refined `scripts/flying_lighthouse.gd`: added layered structural collars, circular deck/gallery rails, lantern seals, tower buttresses, raised rotor support arms, sculpted glider hull forms, raised bows and wing ribs. This is a procedural stylised art pass, not final authored art and not visually accepted in a rendered editor/device session.
+- Added validator assertions for the new vessel structure in `tools/validate_project.py` and updated `docs/OPENING_FLOW.md` plus this roadmap.
+- The visual refinement commits are newer than run #599; recheck the latest Actions run before claiming they pass.
+- Remaining acceptance: inspect multiple rendered angles, confirm rotor/rail clearances and pilot sightline, test the pilot UI in landscape on Samsung A04s, tune touch targets, and implement the actual emergency glider release/landing transition. Do not call the opening scene finished until those visual/device checks are completed.
