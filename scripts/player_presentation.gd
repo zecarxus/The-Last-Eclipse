@@ -1,10 +1,8 @@
 extends Node3D
 
 # Articulated dark-fantasy Knight presentation.
-# Automatically uses res://assets/models/knight.glb if present; otherwise renders
-# an armored knight silhouette with cloak, sallet helm, scabbard, and knee/elbow joints.
+# Uses the procedural knight until a real authored model is added to the project.
 
-const KNIGHT_MODEL_PATH := "res://assets/models/knight.glb"
 const ProceduralTextures := preload("res://scripts/procedural_textures.gd")
 
 var body: Node3D
@@ -28,16 +26,6 @@ var idle_clock: float = 0.0
 
 
 func _ready() -> void:
-	if ResourceLoader.exists(KNIGHT_MODEL_PATH):
-		var packed := load(KNIGHT_MODEL_PATH) as PackedScene
-		if packed:
-			external_model = packed.instantiate() as Node3D
-			if external_model:
-				external_model.name = "AuthoredKnightModel"
-				add_child(external_model)
-				external_anim = _find_animation_player(external_model)
-				_attach_communicator_nodes(external_model)
-				return
 	_build_knight()
 
 
@@ -56,10 +44,6 @@ func update_motion(delta: float, world_velocity: Vector3, max_speed: float, grou
 	if communicator_indicator_mat:
 		var pulse := 0.72 + sin(idle_clock * 2.6) * 0.28
 		communicator_indicator_mat.emission = Color(0.10, 0.34, 0.26) * pulse
-
-	if external_model:
-		_update_external_animation(speed_ratio, moving)
-		return
 
 	if moving:
 		walk_phase += delta * lerpf(3.8, 9.4, speed_ratio)
