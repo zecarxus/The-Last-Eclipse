@@ -517,14 +517,6 @@ else:
         if required not in android_workflow:
             errors.append(f"Android export: workflow missing {required}")
 
-if errors:
-    print("Repository integrity checks failed:")
-    for error in errors:
-        print(f" - {error}")
-    sys.exit(1)
-
-print("Repository integrity checks passed.")
-
 # New owner-approved launch flow: menu -> ready lobby -> host-synchronised flight.
 for required_path in [
     "scenes/main_menu.tscn",
@@ -553,3 +545,12 @@ if 'var is_first_person: bool = true' not in player_controller or 'func set_firs
     errors.append("player controller: first-person-only camera policy is not enforced")
 if "func _start_from_black() -> void:" not in flight_script_path.read_text(encoding="utf-8"):
     errors.append("opening flight: black-to-flight opening fade is missing")
+
+if errors:
+    print("Repository integrity checks failed:")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+
+print("Repository integrity checks passed.")
+
