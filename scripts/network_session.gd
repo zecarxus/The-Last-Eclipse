@@ -245,6 +245,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	ready_players.erase(peer_id)
 	if is_host():
 		_broadcast_roster()
+		_broadcast_lobby()
 	peer_left.emit(peer_id, old_name)
 	roster_changed.emit(players.duplicate(true))
 
