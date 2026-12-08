@@ -1197,3 +1197,10 @@ The opening-flight camera was changed from an external chase view to a pilot-pos
 - New commit sequence begins with `17dc9706e048525c02c64fce704fd67cd38d8886` (main.gd), followed by the validator update. Documentation commits follow in this branch. Fresh Godot CI must pass before source is called validated.
 - No GLB was generated and no rendered screenshot/device profile is available in this environment. This is an efficient forest-floor composition layer, not a replacement for the still-required authored hero assets and major tree/architecture art.
 - **Tomorrow's first step:** inspect the latest Actions run for this branch; if green, open the forest scene in Godot and capture the fern/stone density at player eye height and from the stream crossing. Adjust scatter spacing/scale from that visual evidence, then profile the same build on the A04s. Do not add more prop classes until this pass is visually accepted.
+
+
+### Review and CI tracking — 2026-12-08
+
+- Incremental graphics PR: [#11](https://github.com/zecarxus/The-Last-Eclipse/pull/11), draft, targeting `owner/opening-lobby-fpp-visual-reset` so the PR contains only the seven incremental graphics/documentation/workflow files. It is not merged.
+- The base checkpoint is 35 commits ahead of `main`; those earlier opening/lobby changes remain isolated in PR #10. PR #11 is intentionally stacked on that branch to avoid re-bundling its unrelated changes.
+- At the time of this handoff update, GitHub had not yet reported a new status check for the PR #11 head. The workflow trigger now includes this graphics branch; verify the resulting Actions run before considering code validated.
