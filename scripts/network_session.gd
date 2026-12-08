@@ -48,6 +48,7 @@ func create_host(port: int = DEFAULT_PORT, player_name: String = "Host") -> Erro
 	state = SessionState.HOSTING
 	players.clear()
 	ready_players.clear()
+	_chat_last_sent_msec.clear()
 	players[1] = local_player_name
 	ready_players[1] = false
 	roster_changed.emit(players.duplicate(true))
@@ -70,6 +71,7 @@ func join_session(address: String, port: int = DEFAULT_PORT, player_name: String
 	state = SessionState.CONNECTING
 	players.clear()
 	ready_players.clear()
+	_chat_last_sent_msec.clear()
 	_emit_state("connecting", "Connecting to %s:%d..." % [address.strip_edges(), port])
 	return OK
 
@@ -82,6 +84,7 @@ func leave_session() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	players.clear()
 	ready_players.clear()
+	_chat_last_sent_msec.clear()
 	state = SessionState.OFFLINE
 	roster_changed.emit(players.duplicate(true))
 	_emit_state("offline", "You left the session.")
@@ -243,6 +246,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	var old_name := str(players.get(peer_id, "Player"))
 	players.erase(peer_id)
 	ready_players.erase(peer_id)
+	_chat_last_sent_msec.erase(peer_id)
 	if is_host():
 		_broadcast_roster()
 		_broadcast_lobby()
@@ -266,8 +270,11 @@ func _reset_after_connection_error(message: String) -> void:
 		_enet_peer = null
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	players.clear()
+	ready_players.clear()
+	_chat_last_sent_msec.clear()
 	state = SessionState.OFFLINE
 	roster_changed.emit(players.duplicate(true))
+	lobby_changed.emit(players.duplicate(true))
 	_emit_state("offline", message)
 
 func _broadcast_roster() -> void:
